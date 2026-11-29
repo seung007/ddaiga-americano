@@ -14,6 +14,19 @@
     "checkedAt": "2026-11-13",
     "checkedBy": "수집기"
   },
+  "on-cloud-6": {
+    "kind": "newFamily",
+    "brand": "On",
+    "model": "Cloud 6",
+    "gender": "unisex",
+    "priceKrw": 199000,
+    "url": "https://www.on.com/ko-kr/products/cloud-6-m-3mf1007/mens/navy-black-shoes-3MF10070516",
+    "imageUrl": "https://images.ctfassets.net/hnk2vsx53n6l/2TJb32FXobL6jRJEJ8YBiw/a3cebb67ef6f6312f360e6789194cd56/fea941ee270f03df47cfd268de1e864adb160450.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
+    "weightG": 267,
+    "dropMm": 8,
+    "checkedAt": "2026-11-29",
+    "checkedBy": "수집기"
+  },
   "on-cloud-6-coast": {
     "kind": "newFamily",
     "brand": "On",
@@ -66,30 +79,17 @@
     "checkedAt": "2026-11-13",
     "checkedBy": "수집기"
   },
-  "on-cloudmuse": {
+  "on-cloudsoma": {
     "kind": "newFamily",
     "brand": "On",
-    "model": "Cloudmuse",
+    "model": "Cloudsoma",
     "gender": "unisex",
-    "priceKrw": 209000,
-    "url": "https://www.on.com/ko-kr/products/cloudmuse-m-3mg3110/mens/black-black-shoes-3MG31101043",
-    "imageUrl": "https://images.ctfassets.net/hnk2vsx53n6l/6Go3uAEhi4JbeBJpFk5uXk/aa8b02717ece79b12a47db9068085308/2eabe5906a819819e5d00702e2261917e642d33c.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
-    "weightG": 235,
-    "dropMm": 8,
-    "checkedAt": "2026-11-17",
-    "checkedBy": "수집기"
-  },
-  "on-cloudswift-amp-w": {
-    "kind": "newFamily",
-    "brand": "On",
-    "model": "Cloudswift Amp",
-    "gender": "female",
-    "priceKrw": 229000,
-    "url": "https://www.on.com/ko-kr/products/cloudswift-amp-w-3wg1039/womens/white-white-shoes-3WG10391200",
-    "imageUrl": "https://images.ctfassets.net/hnk2vsx53n6l/2H7TdkPAuutsLWZGc7MQia/3d1ef6147e08a4abccba5137866f8ba4/2fb84336ff25c4d590c4c931b3e125472f9a5099.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
-    "weightG": 291,
-    "dropMm": 8,
-    "checkedAt": "2026-11-26",
+    "priceKrw": 219000,
+    "url": "https://www.on.com/ko-kr/products/cloudsoma-m-3mf3065/mens/white-white-shoes-3MF30651200",
+    "imageUrl": "https://images.ctfassets.net/hnk2vsx53n6l/7nYEaFBCCvHP1r4BktA3um/99ca034f1187a865586044ab82a9fe5c/421a343ad274590944dc3e4eef2b987d1761d93c.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
+    "weightG": 225,
+    "dropMm": 6,
+    "checkedAt": "2026-11-29",
     "checkedBy": "수집기"
   },
   "on-cloudvista-3-w": {
@@ -211,6 +211,61 @@
     "weightBasis": "UK 8 사이즈 기준",
     "dropMm": 8,
     "checkedAt": "2026-11-26",
+    "checkedBy": "수집기"
+  },
+  "puma-deviate-pure-nitro": {
+    "kind": "newFamily",
+    "brand": "Puma",
+    "model": "Deviate Pure NITRO",
+    "gender": "unisex",
+    "priceKrw": 189000,
+    "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%ED%93%A8%EC%96%B4-%3Cbr%3Edeviate-pure-nitro/313904.html",
+    "imageUrl": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/313904/03/sv01/fnd/KOR/fmt/png/디비에이트-나이트로-퓨어-brDeviate-Pure-NITRO",
+    "weightG": 220,
+    "dropMm": 8,
+    "checkedAt": "2026-11-29",
+    "checkedBy": "수집기"
+  },
+  "puma-deviate-pure-nitro-hello-sunrise": {
+    "kind": "newFamily",
+    "brand": "Puma",
+    "model": "Deviate Pure NITRO Hello Sunrise",
+    "gender": "unisex",
+    "priceKrw": 209000,
+    "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%ED%93%A8%EC%96%B4-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%ED%97%AC%EB%A1%9C-%EC%84%A0%EB%9D%BC%EC%9D%B4%EC%A6%88-%3Cbr%3Edeviate-pure-nitro-hello-sunrise/314852.html",
+    "imageUrl": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/314852/01/sv01/fnd/KOR/fmt/png/디비에이트-퓨어-나이트로-헬로-선라이즈-brDeviate-Pure-NITRO-Hello-Sunrise",
+    "weightG": 220,
+    "weightBasis": "UK 8 기준",
+    "dropMm": 8,
+    "checkedAt": "2026-11-29",
+    "checkedBy": "수집기"
+  },
+  "puma-fast-r-nitro-elite-3": {
+    "kind": "newFamily",
+    "brand": "Puma",
+    "model": "FAST-R Nitro Elite 3",
+    "gender": "unisex",
+    "priceKrw": 379000,
+    "url": "https://kr.puma.com/kr/ko/pd/%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%EC%97%98%EB%A6%AC%ED%8A%B8-3-%3Cbr%3Efast-r-nitro-elite-3/312060.html",
+    "imageUrl": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/312060/03/sv01/fnd/KOR/fmt/png/패스트알-나이트로-엘리트-3-brFAST-R-Nitro-Elite-3",
+    "weightG": 170,
+    "weightBasis": "UK 8 사이즈 기준",
+    "dropMm": 8,
+    "checkedAt": "2026-11-29",
+    "checkedBy": "수집기"
+  },
+  "puma-fast-r-nitro-elite-3-st": {
+    "kind": "newFamily",
+    "brand": "Puma",
+    "model": "FAST-R NITRO Elite 3 ST",
+    "gender": "unisex",
+    "priceKrw": 379000,
+    "url": "https://kr.puma.com/kr/ko/pd/%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%EC%97%98%EB%A6%AC%ED%8A%B8-3-%EC%87%BC%ED%83%80%EC%9E%84-%3Cbr%3Efast-r-nitro-elite-3-st/313615.html",
+    "imageUrl": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/313615/01/sv01/fnd/KOR/fmt/png/패스트알-나이트로-엘리트-3-쇼타임-brFAST-R-NITRO-Elite-3-ST",
+    "weightG": 170,
+    "weightBasis": "UK 8 사이즈 기준",
+    "dropMm": 8,
+    "checkedAt": "2026-11-29",
     "checkedBy": "수집기"
   }
 }

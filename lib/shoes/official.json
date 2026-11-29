@@ -7,14 +7,23 @@
   },
   "asics-gel-kayano-32": {
     "brand": "Asics",
-    "listed": false,
-    "checkedAt": "2026-11-26",
+    "priceKrw": 199000,
+    "listed": true,
+    "url": "https://www.asics.co.kr/goods/view?no=21550",
+    "newerModel": "Gel-Kayano 33",
+    "checkedAt": "2026-11-29",
     "checkedBy": "수집기"
   },
   "asics-gel-kayano-32-w": {
     "brand": "Asics",
-    "listed": false,
-    "checkedAt": "2026-11-26",
+    "priceKrw": 199000,
+    "listed": true,
+    "url": "https://www.asics.co.kr/goods/view?no=21554",
+    "widths": [
+      "D"
+    ],
+    "newerModel": "Gel-Kayano 33",
+    "checkedAt": "2026-11-29",
     "checkedBy": "수집기"
   },
   "asics-gel-kayano-33": {
@@ -292,12 +301,12 @@
     "brand": "New Balance",
     "priceKrw": 389000,
     "listed": true,
-    "url": "https://www.nbkorea.com/product/productDetail.action?styleCode=NBPFGF718J&colCode=45&cIdx=1288",
+    "url": "https://www.nbkorea.com/product/productDetail.action?styleCode=NBPFGF718Y&colCode=80&cIdx=1288",
     "widths": [
       "2E",
       "D"
     ],
-    "checkedAt": "2026-11-28",
+    "checkedAt": "2026-11-29",
     "checkedBy": "수집기"
   },
   "nike-downshifter-14": {
