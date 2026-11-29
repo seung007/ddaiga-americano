@@ -1,148 +1,5 @@
 [
   {
-    "id": "peace-forest-2026",
-    "name": "2026 평화의숲 마라톤",
-    "date": "2026-11-22",
-    "region": "서울",
-    "distancesKm": [
-      5,
-      10
-    ],
-    "status": "접수중",
-    "venue": "상암월드컵공원 평화의광장",
-    "startTime": "08:00",
-    "registrationStart": "2026-08-01",
-    "registrationEnd": "2026-11-15",
-    "fees": [
-      {
-        "label": "5km",
-        "distanceKm": 5,
-        "krw": 50000
-      },
-      {
-        "label": "10km",
-        "distanceKm": 10,
-        "krw": 50000
-      }
-    ],
-    "organizer": "세계평화사랑연맹",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-peace-forest-marathon",
-    "officialUrl": "https://peace-run.kr/",
-    "factsFrom": "공식",
-    "checkedAt": "2026-09-28"
-  },
-  {
-    "id": "zeiss-smile-2026",
-    "name": "자이스 스마일 레이스",
-    "date": "2026-11-22",
-    "region": "서울",
-    "distancesKm": [
-      5,
-      10
-    ],
-    "status": "접수중",
-    "venue": "여의도공원 문화의마당 일대",
-    "startTime": "07:30",
-    "fees": [
-      {
-        "label": "5km",
-        "distanceKm": 5,
-        "krw": 55000
-      },
-      {
-        "label": "10km",
-        "distanceKm": 10,
-        "krw": 65000
-      }
-    ],
-    "capacity": "총 7,000명",
-    "organizer": "ZEISS, 한국실명예방재단",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/smile-run-together-for-a-brighter-world",
-    "officialUrl": "https://zeiss-smilerace.kr",
-    "factsFrom": "공식",
-    "checkedAt": "2026-09-28",
-    "cutoff": "10km 1시간 30분 · 5km 1시간",
-    "note": "접수는 선착순 모집이 끝날 때까지이고, 입금 기준 선착순 5,000명이면 조기 마감될 수 있습니다(공식 참가안내)."
-  },
-  {
-    "id": "wyd-peace-run-2026",
-    "name": "2027 서울 세계청년대회 성공 기원 평화런",
-    "date": "2026-11-28",
-    "region": "서울",
-    "distancesKm": [
-      5,
-      10
-    ],
-    "status": "접수중",
-    "venue": "여의도공원 문화의마당",
-    "startTime": "07:30",
-    "registrationStart": "2026-08-28",
-    "fees": [
-      {
-        "label": "5km",
-        "distanceKm": 5,
-        "krw": 45000
-      },
-      {
-        "label": "10km",
-        "distanceKm": 10,
-        "krw": 60000
-      }
-    ],
-    "capacity": "7,000명",
-    "organizer": "2027 서울 세계청년대회 조직위원회, 가톨릭평화방송·평화신문",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-seoul-world-youth-day-success-commemoration-peace-run",
-    "factsFrom": "공식",
-    "checkedAt": "2026-09-28",
-    "cutoff": "10km 1시간 30분 · 5km 1시간",
-    "officialUrl": "https://peacerun.kr/marathon/code/8051/sub01-01.php",
-    "note": "8/28 본접수 시작, 마감일 없이 입금 기준 선착순 7,000명이면 조기 마감(공식 참가안내)."
-  },
-  {
-    "id": "namwon-chunhyang-2026",
-    "name": "2026 남원춘향 전국 마라톤",
-    "date": "2026-11-28",
-    "region": "전북",
-    "distancesKm": [
-      5,
-      10,
-      21.0975,
-      42.195
-    ],
-    "status": "마감",
-    "venue": "남원 종합스포츠타운 운동장",
-    "registrationStart": "2026-07-01",
-    "fees": [
-      {
-        "label": "5km",
-        "distanceKm": 5,
-        "krw": 30000
-      },
-      {
-        "label": "10km",
-        "distanceKm": 10,
-        "krw": 45000
-      },
-      {
-        "label": "하프",
-        "distanceKm": 21.0975,
-        "krw": 45000
-      },
-      {
-        "label": "풀코스",
-        "distanceKm": 42.195,
-        "krw": 50000
-      }
-    ],
-    "organizer": "전국마라톤협회",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-namwon-chunghyang-national-marathon",
-    "officialUrl": "https://mara1080.com/event/c2cec79b-c38a-4832-bf4f-7ecb499cdcd5",
-    "officialKind": "접수대행",
-    "factsFrom": "모음",
-    "checkedAt": "2026-09-28",
-    "note": "1차 접수는 6/30 선착순 6,000명(입금 기준)으로 마감, 9/11 10시에 연 2차 선착순 500명도 마감됐습니다(공식 공지). 기존 신청자의 입금·변경·환불은 9/30까지. 예전에 10/30 마감으로 적혀 있던 것을 고쳤습니다."
-  },
-  {
     "id": "gimhae-eoullim-2026",
     "name": "가야왕도김해 전국어울림 마라톤",
     "date": "2026-11-29",
@@ -307,47 +164,6 @@
     "factsFrom": "공식",
     "checkedAt": "2026-09-28",
     "note": "9/14 10시 선착순 접수가 열렸고, 공식 신청 페이지에 「참가신청 접수가 종료되었습니다」 표시. 매니아(기념품 없음)·학생 참가비는 따로 있습니다."
-  },
-  {
-    "id": "kimdaejung-mokpo-2026",
-    "name": "2026 김대중마라톤대회",
-    "date": "2026-11-22",
-    "region": "전남",
-    "distancesKm": [
-      5,
-      10,
-      21.0975
-    ],
-    "status": "접수중",
-    "venue": "목포종합경기장",
-    "startTime": "09:00",
-    "registrationStart": "2026-09-01",
-    "registrationEnd": "2026-10-15",
-    "fees": [
-      {
-        "label": "5km",
-        "distanceKm": 5,
-        "krw": 20000
-      },
-      {
-        "label": "10km",
-        "distanceKm": 10,
-        "krw": 40000
-      },
-      {
-        "label": "하프",
-        "distanceKm": 21.0975,
-        "krw": 40000
-      }
-    ],
-    "cutoff": "하프 3시간",
-    "capacity": "총 6,000명 선착순 (하프 1,000 · 10km 2,500 · 5km 2,500)",
-    "organizer": "김대중마라톤대회 조직위원회 · 전남광주통합특별시교육청",
-    "sourceUrl": "http://www.djrun.kr/",
-    "officialUrl": "http://www.djrun.kr/",
-    "factsFrom": "공식",
-    "checkedAt": "2026-09-28",
-    "note": "선착순 6,000명이 차면 10/15 전에 마감될 수 있습니다. 하프는 대한육상연맹 공인코스(공식 대회안내)."
   },
   {
     "id": "hangang-citizens-2026",
@@ -646,49 +462,6 @@
     "checkedBy": "수집기"
   },
   {
-    "id": "10k-night-run-2026",
-    "name": "2026 서리풀 잠수교 10K 런 (2026 잠수교 10K 나이트런) 취소",
-    "date": "2026-11-22",
-    "region": "서울",
-    "distancesKm": [
-      10
-    ],
-    "status": "마감",
-    "venue": "반포한강공원 달빛광장",
-    "registrationStart": "2026-08-19",
-    "registrationEnd": "2026-08-23",
-    "fees": [
-      {
-        "label": "10km",
-        "distanceKm": 10,
-        "krw": 80000
-      }
-    ],
-    "sourceUrl": "https://www.kormarathon.com/ko/races/10k-night-run",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
-    "checkedBy": "수집기"
-  },
-  {
-    "id": "the-last-run-goodbye-jamsil-2026",
-    "name": "2026 The Last Run : 굿바이잠실",
-    "date": "2026-11-22",
-    "region": "서울",
-    "distancesKm": [
-      10
-    ],
-    "status": "마감",
-    "venue": "서울 잠실종합운동장",
-    "registrationStart": "2026-10-22",
-    "registrationEnd": "2026-10-30",
-    "organizer": "중앙일보S",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-the-last-run-goodbye-jamsil-2c3264b4e42349e08ac8d2dc3b0f6a4d",
-    "officialUrl": "https://lgtwinslastrungoodbyejamsil.com/",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
-    "checkedBy": "수집기"
-  },
-  {
     "id": "seongnam-heritage-run-2026",
     "name": "2026 성남 헤리티지런",
     "date": "2026-12-12",
@@ -750,37 +523,6 @@
     "officialUrl": "https://energyrun.kr",
     "factsFrom": "모음",
     "checkedAt": "2026-11-25",
-    "checkedBy": "수집기"
-  },
-  {
-    "id": "bathrun-2026",
-    "name": "목욕런 2026",
-    "date": "2026-11-28",
-    "region": "서울",
-    "distancesKm": [
-      5,
-      10
-    ],
-    "status": "마감",
-    "venue": "상암 월드컵공원(평화광장 집결)",
-    "registrationStart": "2026-08-10",
-    "registrationEnd": "2026-08-24",
-    "fees": [
-      {
-        "label": "5km",
-        "distanceKm": 5,
-        "krw": 50000
-      },
-      {
-        "label": "10km",
-        "distanceKm": 10,
-        "krw": 60000
-      }
-    ],
-    "sourceUrl": "https://www.kormarathon.com/ko/races/bathrun-2026",
-    "officialUrl": "https://mokyokrun.shop/",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
     "checkedBy": "수집기"
   },
   {
@@ -946,34 +688,6 @@
     "checkedBy": "수집기"
   },
   {
-    "id": "muju-firefly-peace-marathon-2026",
-    "name": "2026 무주반딧불 평화마라톤대회",
-    "date": "2026-11-22",
-    "region": "전북",
-    "distancesKm": [
-      5,
-      10,
-      21.0975
-    ],
-    "status": "마감",
-    "venue": "무주 등나무운동장",
-    "registrationStart": "2026-09-01",
-    "registrationEnd": "2026-10-25",
-    "fees": [
-      {
-        "label": "하프",
-        "distanceKm": 21.0975,
-        "krw": 50000
-      }
-    ],
-    "organizer": "무주군체육회",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-muju-firefly-peace-marathon",
-    "officialUrl": "https://mujumarathon.com/",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
-    "checkedBy": "수집기"
-  },
-  {
     "id": "oak-valley-winter-half-marathon-2026",
     "name": "오크밸리 윈터 하프 마라톤",
     "date": "2026-12-05",
@@ -1110,32 +824,6 @@
     "officialUrl": "https://mara1080.com/event/ccf77de8-1b14-4170-afcb-c2eeaee1a78d/registration/apply",
     "factsFrom": "모음",
     "checkedAt": "2026-11-21",
-    "checkedBy": "수집기"
-  },
-  {
-    "id": "long-run-2026",
-    "name": "2026 카카오페이 롱런",
-    "date": "2026-11-28",
-    "region": "경기",
-    "distancesKm": [
-      10
-    ],
-    "status": "마감",
-    "venue": "하남 미사 경정공원",
-    "registrationStart": "2026-10-20",
-    "registrationEnd": "2026-11-03",
-    "fees": [
-      {
-        "label": "10km",
-        "distanceKm": 10,
-        "krw": 60000
-      }
-    ],
-    "organizer": "카카오페이",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-long-run-aafaeb7ee8e740cc999eedd4ec700e1f",
-    "officialUrl": "https://fest.kakaopay.com/esg/longrun/about",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
     "checkedBy": "수집기"
   },
   {
@@ -1336,44 +1024,6 @@
     "checkedBy": "수집기"
   },
   {
-    "id": "seoul-silver-grass-marathon-2026",
-    "name": "2026 서울 억새풀 마라톤대회",
-    "date": "2026-11-22",
-    "region": "서울",
-    "distancesKm": [
-      5,
-      10,
-      21.0975
-    ],
-    "status": "마감",
-    "venue": "영등포 영롱이 억새구장",
-    "registrationStart": "2026-08-24",
-    "registrationEnd": "2026-10-12",
-    "fees": [
-      {
-        "label": "5km",
-        "distanceKm": 5,
-        "krw": 40000
-      },
-      {
-        "label": "10km",
-        "distanceKm": 10,
-        "krw": 45000
-      },
-      {
-        "label": "하프",
-        "distanceKm": 21.0975,
-        "krw": 50000
-      }
-    ],
-    "organizer": "세계일보, 한국마라톤연맹",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-seoul-silver-grass-marathon",
-    "officialUrl": "https://ssrun.kr",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
-    "checkedBy": "수집기"
-  },
-  {
     "id": "jeonmahyeop-goheung-nuriho-marathon-2027",
     "name": "2027 전마협 고흥 누리호 마라톤",
     "date": "2027-02-13",
@@ -1441,57 +1091,6 @@
     "officialUrl": "https://www.youthrun.co.kr",
     "factsFrom": "모음",
     "checkedAt": "2026-11-22",
-    "checkedBy": "수집기"
-  },
-  {
-    "id": "positive-half-marathon-2026",
-    "name": "2026 긍정 하프 마라톤",
-    "date": "2026-11-28",
-    "region": "서울",
-    "distancesKm": [
-      21.0975
-    ],
-    "status": "마감",
-    "venue": "뚝섬 한강공원",
-    "registrationStart": "2026-08-20",
-    "registrationEnd": "2026-08-24",
-    "organizer": "주식회사 굿러너컴퍼니",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-positive-half-marathon",
-    "officialUrl": "https://www.goodrunner.co.kr/race/race.html?id=111",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
-    "checkedBy": "수집기"
-  },
-  {
-    "id": "minister-of-employment-and-labor-cup-workplace-mar-2026",
-    "name": "제6회 고용노동부장관배 직장인마라톤대회",
-    "date": "2026-11-22",
-    "region": "경기",
-    "distancesKm": [
-      5,
-      10
-    ],
-    "status": "마감",
-    "venue": "하남 미사경정공원 일원",
-    "registrationStart": "2026-09-09",
-    "registrationEnd": "2026-10-08",
-    "fees": [
-      {
-        "label": "5km",
-        "distanceKm": 5,
-        "krw": 50000
-      },
-      {
-        "label": "10km",
-        "distanceKm": 10,
-        "krw": 60000
-      }
-    ],
-    "organizer": "직장인마라톤 조직위원회",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/6th-minister-of-employment-and-labor-cup-workplace-marathon",
-    "officialUrl": "https://krun.or.kr",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
     "checkedBy": "수집기"
   },
   {
@@ -1612,44 +1211,6 @@
     "checkedBy": "수집기"
   },
   {
-    "id": "spotv-night-run-let-s-run-park-seoul-2026",
-    "name": "2026 한국마사회와 함께하는 SPOTV NIGHT RUN",
-    "date": "2026-11-28",
-    "region": "경기",
-    "distancesKm": [
-      0.45,
-      3.5,
-      7
-    ],
-    "status": "마감",
-    "venue": "렛츠런파크 (과천시 경마공원대로 107)",
-    "registrationStart": "2026-10-31",
-    "registrationEnd": "2026-11-14",
-    "fees": [
-      {
-        "label": "0.45km",
-        "distanceKm": 0.45,
-        "krw": 15000
-      },
-      {
-        "label": "3.5km",
-        "distanceKm": 3.5,
-        "krw": 40000
-      },
-      {
-        "label": "7km",
-        "distanceKm": 7,
-        "krw": 70000
-      }
-    ],
-    "organizer": "SPOTV, 한국마사회",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-spotv-night-run-let-s-run-park-seoul-09137a501011467590f53bedd3c5d93c",
-    "officialUrl": "https://spotvrun.co.kr/",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-14",
-    "checkedBy": "수집기"
-  },
-  {
     "id": "national-new-year-shirtless-marathon-2027",
     "name": "제19회 전국새해알몸마라톤대회",
     "date": "2027-01-03",
@@ -1674,25 +1235,6 @@
     "officialUrl": "https://r.dgrunner.co.kr:9023/run/1100.asp?T=3&wgu=1",
     "factsFrom": "모음",
     "checkedAt": "2026-11-26",
-    "checkedBy": "수집기"
-  },
-  {
-    "id": "busan-student-and-citizen-relay-run-2026",
-    "name": "부산항일학생의거 86주년 부산학생시민 이어달리기",
-    "date": "2026-11-22",
-    "region": "부산",
-    "distancesKm": [
-      16
-    ],
-    "status": "마감",
-    "venue": "구덕운동장 → 남포동·부산역·서면 → 부산학생교육문화회관",
-    "registrationStart": "2026-10-13",
-    "registrationEnd": "2026-11-10",
-    "organizer": "사단법인 부산항일학생의거기념사업회",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/busan-student-and-citizen-relay-run-0d5bce9df881499584b12ad08231e47f",
-    "officialUrl": "https://forms.gle/kuXEkqnkUQPY8Twm6",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-10",
     "checkedBy": "수집기"
   },
   {
@@ -1767,50 +1309,6 @@
     "officialUrl": "http://love.myrunup.kr/home/entry/participate/agree.ubs",
     "factsFrom": "모음",
     "checkedAt": "2026-11-18",
-    "checkedBy": "수집기"
-  },
-  {
-    "id": "daegu-mayor-s-cup-sports-for-all-athletics-champio-2026",
-    "name": "제19회 대구광역시장기 생활체육 육상대회",
-    "date": "2026-11-22",
-    "region": "대구",
-    "distancesKm": [
-      0.1,
-      0.2,
-      0.4,
-      10
-    ],
-    "status": "마감",
-    "venue": "대구스타디움 (대구 수성구 유니버시아드로 180)",
-    "registrationStart": "2026-10-15",
-    "registrationEnd": "2026-11-05",
-    "fees": [
-      {
-        "label": "0.1km",
-        "distanceKm": 0.1,
-        "krw": 20000
-      },
-      {
-        "label": "0.2km",
-        "distanceKm": 0.2,
-        "krw": 20000
-      },
-      {
-        "label": "0.4km",
-        "distanceKm": 0.4,
-        "krw": 20000
-      },
-      {
-        "label": "10km",
-        "distanceKm": 10,
-        "krw": 20000
-      }
-    ],
-    "organizer": "대구광역시체육회",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/19th-daegu-mayor-s-cup-sports-for-all-athletics-championships-6be7c6878d9b42d4aaaa85a481ab7edf",
-    "officialUrl": "http://marathon.pe.kr/",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-07",
     "checkedBy": "수집기"
   },
   {
@@ -1966,38 +1464,6 @@
     "checkedBy": "수집기"
   },
   {
-    "id": "kind-seo-gu-study-room-give-run-2026",
-    "name": "2026 착한서구 공부방 GIVE & RUN",
-    "date": "2026-11-28",
-    "region": "광주",
-    "distancesKm": [
-      5,
-      10
-    ],
-    "status": "마감",
-    "venue": "영산강 자전거길 (전남광주통합특별시 서구 서창둑길 377, 극락교~서창교)",
-    "registrationStart": "2026-10-15",
-    "registrationEnd": "2026-11-17",
-    "fees": [
-      {
-        "label": "5km",
-        "distanceKm": 5,
-        "krw": 25000
-      },
-      {
-        "label": "10km",
-        "distanceKm": 10,
-        "krw": 40000
-      }
-    ],
-    "organizer": "전남광주통합특별시 서구, 서구지역사회보장협의체",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-kind-seo-gu-study-room-give-run-dfe28bfd5a4a46dcaac5d0334a35d1c2",
-    "officialUrl": "https://www.xn--ok0by8pbse4oj.kr:9021/run/1100.asp?T=5&wgu=1",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
-    "checkedBy": "수집기"
-  },
-  {
     "id": "one-more-run-2026",
     "name": "2026 ONE MORE RUN",
     "date": "2026-12-12",
@@ -2066,28 +1532,6 @@
     "officialUrl": "https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a",
     "factsFrom": "모음",
     "checkedAt": "2026-11-07",
-    "checkedBy": "수집기"
-  },
-  {
-    "id": "incheon-marathon-2026",
-    "name": "2026 인천마라톤",
-    "date": "2026-11-22",
-    "region": "인천",
-    "distancesKm": [
-      5,
-      10,
-      42.195
-    ],
-    "status": "마감",
-    "venue": "아시아드주경기장",
-    "registrationStart": "2026-09-07",
-    "registrationEnd": "2026-09-07",
-    "extraRegistration": "10/27~10/27",
-    "organizer": "인천광역시, 대한육상연맹",
-    "sourceUrl": "https://www.kormarathon.com/ko/races/incheon-marathon-2026",
-    "officialUrl": "http://incheonmarathon.or.kr/",
-    "factsFrom": "모음",
-    "checkedAt": "2026-11-13",
     "checkedBy": "수집기"
   },
   {
