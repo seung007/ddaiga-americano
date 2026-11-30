@@ -421,12 +421,13 @@
   },
   "asics-gel-kayano-33": {
     "stack": {
-      "mm": 37,
+      "mm": 40,
       "src": {
-        "from": "runrepeat",
-        "url": "https://runrepeat.com/asics-gel-kayano-33",
-        "quote": "Heel stack 36.8 mm (lab)",
-        "checkedAt": "2026-11-24"
+        "from": "brand",
+        "url": "https://www.asics.com/us/en-us/blog/gt-2000-everything-you-need-to-know/",
+        "quote": "Stack Height M 32 – 40 mm | W 31 – 39 mm (GEL-KAYANO 33 열)",
+        "checkedAt": "2026-11-27",
+        "note": "아식스 공식 블로그. 2026-11-27 Chrome 으로 읽음. 밑창 두께는 뒤꿈치(큰 값)"
       }
     },
     "drop": {
@@ -951,12 +952,13 @@
   },
   "asics-superblast-2": {
     "stack": {
-      "mm": 43,
+      "mm": 45,
       "src": {
-        "from": "runrepeat",
-        "url": "https://runrepeat.com/asics-superblast-2",
-        "quote": "Heel stack 42.8 mm (lab)",
-        "checkedAt": "2026-11-24"
+        "from": "brand",
+        "url": "https://www.asics.com/nz/en-nz/blog/article/comparing-the-new-superblast--vs-superblast-2",
+        "quote": "compared to 37mm to 45mm in the previous model",
+        "checkedAt": "2026-11-27",
+        "note": "아식스 공식 블로그. 2026-11-27 Chrome 으로 읽음. 밑창 두께는 뒤꿈치(큰 값). SUPERBLAST 3 비교 글의 「이전 모델」 = SUPERBLAST 2"
       }
     },
     "drop": {
@@ -992,12 +994,13 @@
   },
   "asics-superblast-3": {
     "stack": {
-      "mm": 46,
+      "mm": 47,
       "src": {
-        "from": "runrepeat",
-        "url": "https://runrepeat.com/asics-superblast-3",
-        "quote": "Heel stack 45.8 mm (lab)",
-        "checkedAt": "2026-11-24"
+        "from": "brand",
+        "url": "https://www.asics.com/nz/en-nz/blog/article/comparing-the-new-superblast--vs-superblast-2",
+        "quote": "The total stack height of the SUPERBLAST™ 3 ranges from 38.5mm to 46.5mm",
+        "checkedAt": "2026-11-27",
+        "note": "아식스 공식 블로그. 2026-11-27 Chrome 으로 읽음. 밑창 두께는 뒤꿈치(큰 값). 46.5 를 반올림"
       }
     },
     "drop": {
