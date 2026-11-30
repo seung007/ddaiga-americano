@@ -49,7 +49,7 @@ const QUESTION = /(\?|나요|까요|인가요|할까|일까|는가)\s*$/;
  * 2026-11-18 확정 틀(docs/운영/가이드_틀.md)로 바꾼 글. 롤아웃하면서 한 편씩 넣는다 — 다 넣으면 이 목록을 없애고 전체에 적용한다.
  * 들어 있으면: 틀 부품이 다 있어야 하고(MUST), 옛 부품(딱지·접힘·[n])이 남아 있으면 안 된다(BANNED).
  */
-const NEW_TEMPLATE = new Set(["start-running", "return-to-running", "half-marathon-training", "training-types", "beginner-guide", "shin-splints", "knee-pain", "warmup", "cooldown", "posture", "first-10k", "plantar-fasciitis", "cadence", "midfoot", "rest-day", "wide-foot", "flat-feet", "intermediate-guide", "it-band", "achilles", "half-marathon-race-day", "marathon-training", "advanced-guide", "get-faster", "carbon-plate", "hwang-young-jo", "kwon-eun-ju", "heart-rate-zones", "cold-weather-running"]);
+const NEW_TEMPLATE = new Set(["start-running", "return-to-running", "half-marathon-training", "training-types", "beginner-guide", "shin-splints", "knee-pain", "warmup", "cooldown", "posture", "first-10k", "plantar-fasciitis", "cadence", "midfoot", "rest-day", "wide-foot", "flat-feet", "intermediate-guide", "it-band", "achilles", "half-marathon-race-day", "marathon-training", "advanced-guide", "get-faster", "carbon-plate", "hwang-young-jo", "kwon-eun-ju", "heart-rate-zones", "cold-weather-running", "muscle-soreness"]);
 /**
  * 바꾸는 순서 (2026-11-18 Claude 제안 — hyun 님 확인 전). 앞에서부터 한 편씩 바꾸고 NEW_TEMPLATE 에 넣는다 — 검사가 끝에 「다음」을 알려 준다.
  * 0. 견본에서 정정한 주장(환기역치·OR 7.56·86%)이 그대로 남아 있을 수 있는 글 — 틀보다 정정이 먼저(AGENTS 신뢰 규칙 3)
@@ -288,7 +288,45 @@ function templateCore({ nums, ones, kpItems, lead, text, faqText, faq, faqQs, h2
   if (up && up < "2026-11-18") bad(`원장 updated(${up})가 틀 확정일보다 앞 — 글을 고쳤으면 updated 도 고친다`);
 }
 
+// 내용 파일로 옮기지 않은 page.tsx 글과 그 이유 (2026-12-01 조사 — 지금 내용 파일 형식에 없는 부품).
+// 여기 없는 글 폴더가 app/injury 에 생기면 실패한다 — 새 글은 lib/guide/content/<slug>.json 으로 쓴다(형식이 다시 두 벌이 되지 않게).
+// 글을 옮기면 이 목록에서 뺀다(폴더가 없는데 목록에 있으면 실패). 목록이 비면 이 코드를 지운다.
+const PAGE_KEEP = new Map([
+  ["achilles", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
+  ["advanced-guide", "링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
+  ["beginner-guide", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
+  ["cadence", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
+  ["carbon-plate", "ShoeJsonLd · 링크 단추 줄 · 할 일 설명 줄"],
+  ["cooldown", "유튜브 영상 · Stretch · 링크 단추 줄 · 할 일 설명 줄"],
+  ["first-10k", "유튜브 영상 · 할 일 설명 줄 · 단계 딱지 링크"],
+  ["flat-feet", "ShoeJsonLd · 링크 단추 줄"],
+  ["get-faster", "링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
+  ["half-marathon-race-day", "ChafingMap · CourseMap · PaceCurve · 링크 단추 줄 · 할 일 설명 줄"],
+  ["half-marathon-training", "할 일 설명 줄 · 단계 딱지 링크"],
+  ["hwang-young-jo", "유튜브 영상 · 할 일 설명 줄"],
+  ["intermediate-guide", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
+  ["it-band", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
+  ["knee-pain", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
+  ["kwon-eun-ju", "유튜브 영상 · 할 일 설명 줄"],
+  ["marathon-training", "링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
+  ["midfoot", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
+  ["plantar-fasciitis", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
+  ["posture", "유튜브 영상 · 할 일 설명 줄"],
+  ["rest-day", "할 일 설명 줄"],
+  ["return-to-running", "할 일 설명 줄"],
+  ["shin-splints", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
+  ["start-running", "할 일 설명 줄 · 단계 딱지 링크"],
+  ["training-types", "할 일 설명 줄 · 단계 딱지 링크"],
+  ["warmup", "유튜브 영상 · ExerciseFigure · 링크 단추 줄"],
+  ["wide-foot", "유튜브 영상 · WideShoeList · 링크 단추 줄 · 할 일 설명 줄"],
+]);
 const guideDir = path.join(ROOT, "app/injury");
+for (const slug of readdirSync(guideDir)) {
+  if (LIST_PAGES.has(slug) || slug.startsWith("[") || !existsSync(path.join(guideDir, slug, "page.tsx"))) continue;
+  if (!PAGE_KEEP.has(slug)) errors.push(`app/injury/${slug}: 새 page.tsx 글 — 새 글은 내용 파일(lib/guide/content/${slug}.json)로 쓴다. 옮길 수 없는 이유가 있으면 PAGE_KEEP 에 이유와 함께`);
+}
+for (const slug of PAGE_KEEP.keys())
+  if (!existsSync(path.join(guideDir, slug, "page.tsx"))) errors.push(`PAGE_KEEP 의 ${slug}: 폴더가 없음 — 옮겼으면 목록에서 뺀다`);
 let guides = 0;
 for (const slug of readdirSync(guideDir)) {
   const file = path.join(guideDir, slug, "page.tsx");
