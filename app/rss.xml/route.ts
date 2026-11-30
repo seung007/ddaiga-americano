@@ -30,7 +30,7 @@ type Item = { title: string; link: string; description: string; category: string
 
 const TOOLS: Item[] = [
   { title: "한강 코스 가상 달리기", link: "/courses", description: "목표 거리와 페이스를 넣으면 한강 산책로 위에서 몇 왕복인지, 얼마나 걸리는지 보여줍니다.", category: "도구" },
-  { title: "러닝화 두께 비교", link: "/tools/shoe-side", description: "러닝화 최대 3개의 뒤꿈치·앞꿈치 두께와 드롭, 무게를 같은 축척으로 겹쳐 봅니다.", category: "도구" },
+  { title: "러닝화 두께 비교", link: "/tools/shoe-side", description: "러닝화 두 켤레의 다른 점과 뒤꿈치·앞꿈치 두께, 앞뒤 굽 차이를 같은 축척으로 겹쳐 봐요.", category: "도구" },
   { title: "러닝화 수명 계산기와 기록장", link: "/tools/shoe-life", description: "신발별로 달린 거리를 적어 연구가 측정한 지점(160·320·480·640km)에 얹어 봅니다.", category: "도구" },
   { title: "러닝 페이스 계산기", link: "/tools/pace", description: "목표 시간과 km당 페이스를 양방향으로 계산하고 구간 통과 시간표를 만듭니다.", category: "도구" },
 ];

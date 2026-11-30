@@ -450,7 +450,7 @@ if (existsSync(blogDir)) {
   const VERBATIM = ["이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."];
   // 신발 화면은 전문어도 막는다(5절 나와 같은 목록). 「앞뒤 굽 차이(드롭)」처럼 괄호 안 풀이는 둔다 — 사람들이 그 말로 검색한다
   const SHOE_SCREENS = new Set(["app/shoes/[id]/page.tsx", "app/shoes/page.tsx", "app/compare/[slug]/page.tsx", "components/ShoesBrowser.tsx",
-    "components/ShoeCompareSpecs.tsx", "components/ShoeSideProfile.tsx", "app/tools/shoe-side/ShoeSideTool.tsx", "app/tools/shoe-side/layout.tsx",
+    "components/ShoeCompareSpecs.tsx", "components/ShoeSideProfile.tsx", "app/tools/shoe-side/page.tsx", "app/tools/shoe-side/ShoeSidePicker.tsx", "app/tools/shoe-side/layout.tsx",
     "app/tools/shoe-life/ShoeLifeClient.tsx", "app/tools/shoe-life/layout.tsx", "app/tools/page.tsx", "lib/faq.ts(신발)"]);
   const SHOE_WORDS = /(?<!\()(과회내|과내전|라스트|스택|미드솔|맥시멀|드롭|힐드롭|토박스)/;
   // 2026-11-24 신발 스펙을 한 기준으로 바꾸며 없앤 말 — SCREEN_TODO 파일도 예외 없이 막는다(hyun 님 「화면에 나오면 실패」)

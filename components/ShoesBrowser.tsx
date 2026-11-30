@@ -328,9 +328,9 @@ export default function ShoesBrowser() {
         </div>
       )}
       {liked.length >= 2 && (
-        /* 2026-10-13: 찜한 신발을 바로 견주는 길 — 두께 비교 도구는 3켤레까지(?s=a,b,c) */
+        /* 2026-10-13: 찜한 신발을 바로 견주는 길 — 두께 비교 도구는 2026-11-30부터 두 켤레(?s=a,b), 가장 최근에 찜한 둘 */
         <Link
-          href={`/tools/shoe-side?s=${liked.filter((id) => SHOES.some((x) => x.id === id)).slice(-3).join(",")}`}
+          href={`/tools/shoe-side?s=${liked.filter((id) => SHOES.some((x) => x.id === id)).slice(-2).join(",")}`}
           className="mt-3 inline-flex rounded-full border border-emerald-300 px-4 text-sm text-emerald-700 hover:bg-emerald-50"
         >
           찜한 신발 두께 비교 →
