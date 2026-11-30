@@ -49,15 +49,15 @@ const QUESTION = /(\?|나요|까요|인가요|할까|일까|는가)\s*$/;
  * 2026-11-18 확정 틀(docs/운영/가이드_틀.md)로 바꾼 글. 롤아웃하면서 한 편씩 넣는다 — 다 넣으면 이 목록을 없애고 전체에 적용한다.
  * 들어 있으면: 틀 부품이 다 있어야 하고(MUST), 옛 부품(딱지·접힘·[n])이 남아 있으면 안 된다(BANNED).
  */
-const NEW_TEMPLATE = new Set(["start-running", "return-to-running", "half-marathon-training", "training-types", "beginner-guide", "shin-splints", "knee-pain", "warmup", "cooldown", "posture", "first-10k", "plantar-fasciitis", "cadence", "midfoot", "rest-day", "wide-foot", "flat-feet", "intermediate-guide", "it-band", "achilles", "half-marathon-race-day", "marathon-training", "advanced-guide", "get-faster", "carbon-plate", "hwang-young-jo", "kwon-eun-ju"]);
+const NEW_TEMPLATE = new Set(["start-running", "return-to-running", "half-marathon-training", "training-types", "beginner-guide", "shin-splints", "knee-pain", "warmup", "cooldown", "posture", "first-10k", "plantar-fasciitis", "cadence", "midfoot", "rest-day", "wide-foot", "flat-feet", "intermediate-guide", "it-band", "achilles", "half-marathon-race-day", "marathon-training", "advanced-guide", "get-faster", "carbon-plate", "hwang-young-jo", "kwon-eun-ju", "heart-rate-zones", "cold-weather-running"]);
 /**
  * 바꾸는 순서 (2026-11-18 Claude 제안 — hyun 님 확인 전). 앞에서부터 한 편씩 바꾸고 NEW_TEMPLATE 에 넣는다 — 검사가 끝에 「다음」을 알려 준다.
  * 0. 견본에서 정정한 주장(환기역치·OR 7.56·86%)이 그대로 남아 있을 수 있는 글 — 틀보다 정정이 먼저(AGENTS 신뢰 규칙 3)
  * 1~4. 독자가 실제로 거치는 단계 순서(처음 → 10km → 하프 → 풀·기록). 다치는 글은 그 부상이 많이 생기는 단계에 붙였다
  * 5. 인물 글 — 이야기 글이라 질문형 틀이 안 맞을 수 있다. 차례가 오면 틀을 그대로 씌울지 먼저 묻는다
  * 새 가이드를 만들면 이 목록에도 넣는다(빠지면 검사가 막는다).
- * heart-rate-zones 는 page.tsx 가 아니라 내용 파일(lib/guide/content/heart-rate-zones.json) + 공용 GuideArticle 로 그려진다.
- *   차례가 오면 GuideArticle 을 새 틀 부품으로 바꾸는 일이 따로 있다 — 이 검사의 NEW_TEMPLATE 은 page.tsx 만 본다.
+ * 내용 파일 글(lib/guide/content/<slug>.json)은 공용 GuideArticle 로 그려진다. 2026-11-30 GuideArticle 을 확정 틀 부품으로 바꿨고,
+ *   NEW_TEMPLATE 에 든 내용 파일 글은 checkContentTemplate 이 page.tsx 글과 같은 규칙을 건다.
  * 한 편 바꿀 때마다: npm run check → npm run guide:compare -- <글> 로 견본과 같은 휴대폰 화면에서 비교(scripts/guide-compare.mjs).
  */
 /** 새 틀로 바꿨지만 본문이 아직 문장 규칙(docs/운영/가이드_문장_규칙.md)에 걸리는 글 — 고칠 때마다 뺀다. 2026-11-20 규칙을 검사로 옮긴 날의 상태 */
@@ -74,7 +74,9 @@ const ROLLOUT = [
   "intermediate-guide", "it-band", "achilles", "half-marathon-race-day",
   "marathon-training", "advanced-guide", "get-faster", "carbon-plate",
   "hwang-young-jo", "kwon-eun-ju",
-  "heart-rate-zones", // 맨 마지막 — 공용 부품 GuideArticle 을 새 틀로 바꾸는 일이라 다른 글이 끝난 뒤에
+  "heart-rate-zones", // 공용 부품 GuideArticle 을 새 틀로 바꾸는 일이라 다른 글이 끝난 뒤에(2026-11-30 바꿈)
+  "cold-weather-running", // 2026-11-19 예약 작업 초안 — 내용 파일 글
+  "muscle-soreness", // 2026-11-30 초안 — 절마다 한 줄 요약(oneLine)이 아직 없다
 ];
 /**
  * 보류 — 지금은 바꾸지 않는 글과 이유. 「다음」을 고를 때 건너뛴다(없으면 보류 글에서 순서가 멈춘다).
@@ -133,6 +135,9 @@ function checkTerms(s, bad) {
   if (start > 0 && end > start) units.push(["본문", readable(s.slice(start, end))]);
   const faq = s.match(/const FAQ[\s\S]*?\n\];/);
   if (faq) for (const m of faq[0].matchAll(/q:\s*"([^"]*)",\s*a:\s*"([^"]*)"/g)) units.push([`FAQ 「${m[1]}」`, `${m[1]}\n${m[2]}`]);
+  checkTermUnits(units, bad);
+}
+function checkTermUnits(units, bad) {
   for (const [where, text] of units) {
     const found = new Map();
     for (const t of TERMS) { const i = text.indexOf(t); if (i >= 0) found.set(t, i); }
@@ -183,19 +188,74 @@ function checkWording(text, bad, where = "") {
 function checkTemplateRules(s, bad, entry) {
   const start = s.indexOf("return ("), end = s.indexOf("<Sources");
   const body = start > 0 && end > start ? s.slice(start, end) : "";
-  const text = readable(body);
-  const nums = (body.match(/<Num n=\{/g) || []).length;
-  if (nums < 4 || nums > 6) bad(`번호 붙은 큰 질문 ${nums}개 — 틀은 4~6개`);
-  const ones = (body.match(/<OneLine>/g) || []).length;
-  if (ones !== nums) bad(`한 줄 요약(<OneLine>) ${ones}개인데 큰 질문은 ${nums}개 — 절마다 끝에 하나`);
   const kp = body.match(/<KeyPoints[\s\S]*?\]\}\s*\/>/);
-  const kpItems = kp ? (kp[0].match(/<>/g) || []).length : 0;
-  if (kpItems !== 3) bad(`3줄 요약(<KeyPoints>) 항목 ${kpItems}개 — 3개`);
   const lead = body.match(/<Lead>([\s\S]*?)<\/Lead>/);
-  if (!lead) bad("<Lead> 없음");
-  else if (/\d/.test(lead[1].replace(/\{[^}]*\}/g, ""))) bad("<Lead>(첫 문단)에 숫자가 있음 — 숫자·예고 문장 없이");
   const faq = s.match(/const FAQ[\s\S]*?\n\];/)?.[0] ?? "";
-  const all = `${text}\n${[...faq.matchAll(/[qa]:\s*"([^"]*)"/g)].map((m) => m[1]).join("\n")}`;
+  templateCore({
+    nums: (body.match(/<Num n=\{/g) || []).length,
+    ones: (body.match(/<OneLine>/g) || []).length,
+    kpItems: kp ? (kp[0].match(/<>/g) || []).length : 0,
+    lead: lead ? lead[1].replace(/\{[^}]*\}/g, "") : null,
+    text: readable(body),
+    faqText: [...faq.matchAll(/[qa]:\s*"([^"]*)"/g)].map((m) => m[1]),
+    faq: [...faq.matchAll(/q:\s*"([^"]*)",\s*a:\s*"([^"]*)"/g)].map((m) => ({ q: m[1], a: m[2] })),
+    faqQs: [...faq.matchAll(/q:\s*"([^"]*)"/g)].map((m) => m[1]),
+    h2q: [...body.matchAll(/<Num\b[^>]*\/>\s*([^<{]+)/g)].map((m) => m[1]),
+  }, bad, entry, slugOf(entry, s));
+}
+
+/**
+ * 내용 파일 글(lib/guide/content/<slug>.json + components/guide/GuideArticle.tsx)에 같은 틀 규칙을 건다 (2026-11-30).
+ * 계기: 11-18 확정 틀을 page.tsx 글에만 걸어, 공용 부품으로 그리는 글(심박·추운 날·예약 작업 초안)은 옛 모양 그대로 통과했다.
+ * 화면에 보이는 글자를 읽는 순서대로 모은다: 3줄 요약 → 첫 문단 → 큰 질문마다 [질문 → 답 → 본문·표·할 일·주의 → 한 줄 요약]. 참고 문헌 설명은 접힌 출처라 뺀다(page.tsx 글과 같다).
+ */
+function contentUnits(c) {
+  const out = [...(c.summary ?? []).map((x) => x.t), c.lead ?? ""];
+  for (const sec of c.sections ?? []) {
+    out.push(sec.q, sec.answer ?? "");
+    for (const b of sec.blocks ?? []) {
+      if (b.p !== undefined) out.push(b.p);
+      else if (b.note !== undefined) out.push(b.note);
+      else if (b.todo) out.push(...(b.todo.map((t) => t.t)), b.title ?? "");
+      else if (b.warn) out.push(b.warn.title, ...b.warn.items);
+      else if (b.table) out.push(b.table.head.join(" "), ...b.table.rows.map((r) => r.map((x) => x.t).join(" ")));
+      else if (b.evidence) out.push(...b.evidence.map((e) => e.t));
+    }
+    if (sec.oneLine) out.push(sec.oneLine);
+  }
+  return out.filter(Boolean).join("\n");
+}
+function checkContentTemplate(c, bad, entry, slug) {
+  const secs = c.sections ?? [];
+  if ((c.sections ?? []).some((sec) => sec.blocks?.some((b) => b.evidence))) bad("확정 틀에서 뺀 부품이 남음: evidence(근거 보기) — 본문 문단(p)으로");
+  for (const sec of secs) if (sec.oneLine && /\d/.test(sec.oneLine)) bad(`「${sec.q}」 한 줄 요약에 숫자 — 숫자는 출처가 붙는 본문에만`);
+  const text = contentUnits(c);
+  const faq = (c.faq ?? []).map(({ q, a }) => ({ q, a }));
+  templateCore({
+    nums: secs.length,
+    ones: secs.filter((sec) => sec.oneLine?.trim()).length,
+    kpItems: (c.summary ?? []).length,
+    lead: c.lead ?? null,
+    text,
+    faqText: faq.flatMap((x) => [x.q, x.a]),
+    faq,
+    faqQs: faq.map((x) => x.q),
+    h2q: secs.map((sec) => sec.q),
+  }, bad, entry, slug);
+  const units = [["본문", text]];
+  for (const x of faq) units.push([`FAQ 「${x.q}」`, `${x.q}\n${x.a}`]);
+  checkTermUnits(units, bad);
+  checkWording(`${text}\n${faq.map((x) => `${x.q}\n${x.a}`).join("\n")}`.replace(/\*\*/g, ""), bad);
+}
+
+/** 틀 규칙 본체 — page.tsx 글과 내용 파일 글이 같은 줄을 지나간다. 받는 값은 화면에 보이는 글자와 개수뿐이다 */
+function templateCore({ nums, ones, kpItems, lead, text, faqText, faq, faqQs, h2q }, bad, entry, slug) {
+  if (nums < 4 || nums > 6) bad(`번호 붙은 큰 질문 ${nums}개 — 틀은 4~6개`);
+  if (ones !== nums) bad(`한 줄 요약(<OneLine>) ${ones}개인데 큰 질문은 ${nums}개 — 절마다 끝에 하나`);
+  if (kpItems !== 3) bad(`3줄 요약(<KeyPoints>) 항목 ${kpItems}개 — 3개`);
+  if (lead === null) bad("<Lead> 없음");
+  else if (/\d/.test(lead)) bad("<Lead>(첫 문단)에 숫자가 있음 — 숫자·예고 문장 없이");
+  const all = `${text}\n${faqText.join("\n")}`;
   const hit = (re, msg) => { const m = all.match(re); if (m) bad(`${msg}: 「…${all.slice(Math.max(0, m.index - 12), m.index + m[0].length + 6).replace(/\n/g, " ")}…」`); };
   hit(/(합니다|입니다|습니다|됩니다|십시오)(?=[.!?\s]|$)/, "말투는 「~요」 — 「~니다」가 있음");
   hit(/추천해요|추천합니다|추천드려요/, "사이트가 정한 기준의 말끝은 「권해요」");
@@ -211,18 +271,18 @@ function checkTemplateRules(s, bad, entry) {
   hit(/마일(?!리지)|파운드|인치|피트|야드|온스/, "단위는 km·kg·cm 로 환산(환산은 계산이다). 원래 단위는 접힌 출처에만");
   // FAQ 가 큰 질문과 같은 질문이면 본문 반복이다(견본에서 5문항 중 3개가 겹쳐 글이 길게 읽혔다)
   const norm = (t) => t.replace(/[\s?.,!]/g, "");
-  const h2q = [...body.matchAll(/<Num\b[^>]*\/>\s*([^<{]+)/g)].map((m) => norm(m[1]));
-  for (const m of faq.matchAll(/q:\s*"([^"]*)"/g)) if (h2q.includes(norm(m[1]))) bad(`FAQ 「${m[1]}」가 큰 질문과 같은 질문 — 한 곳에만`);
+  const h2n = h2q.map(norm);
+  for (const q of faqQs) if (h2n.includes(norm(q))) bad(`FAQ 「${q}」가 큰 질문과 같은 질문 — 한 곳에만`);
   // FAQ 답도 본문처럼 (2026-11-18): 답마다 굵은 할 일·핵심 숫자 1~3곳(**…**), 연구 언급은 많아야 한 번.
   // 이미 새 틀로 바꾼 글 중 아직 FAQ 를 못 고친 글은 FAQ_TODO 에서 빼 가며 고친다.
-  if (!FAQ_TODO.has(slugOf(entry, s))) for (const m of faq.matchAll(/q:\s*"([^"]*)",\s*a:\s*"([^"]*)"/g)) {
-    const bolds = (m[2].match(/\*\*.+?\*\*/g) || []).length;
-    if (bolds < 1 || bolds > 3) bad(`FAQ 「${m[1]}」 굵은 곳 ${bolds}개 — 할 일·핵심 숫자 1~3곳을 **…** 로`);
-    const len = m[2].replace(/\*\*|\s/g, "").length, sents = (m[2].match(/[.?!](\s|$)/g) || []).length;
-    if (len > 130 || sents > 4) bad(`FAQ 「${m[1]}」 답이 김(${len}자·${sents}문장) — 130자·4문장 안으로. 견본은 62~110자`);
-    const j = m[2].match(/무작위|메타분석|환자-대조군|중앙값|유의[하한]|예후|코크런|응답률|관찰 연구|확실성|체계적 고찰/);
-    if (j) bad(`FAQ 「${m[1]}」 논문 용어 「${j[0]}」 — 쉬운 말로(「시험」「여러 연구를 모아 보니」「회복」「절반이 ~일 안에」)`);
-    if ((m[2].match(/연구/g) || []).length > 1) bad(`FAQ 「${m[1]}」 연구 언급이 두 번 이상 — 답과 할 일이 먼저, 연구는 한 번 짧게`);
+  if (!FAQ_TODO.has(slug)) for (const { q, a } of faq) {
+    const bolds = (a.match(/\*\*.+?\*\*/g) || []).length;
+    if (bolds < 1 || bolds > 3) bad(`FAQ 「${q}」 굵은 곳 ${bolds}개 — 할 일·핵심 숫자 1~3곳을 **…** 로`);
+    const len = a.replace(/\*\*|\s/g, "").length, sents = (a.match(/[.?!](\s|$)/g) || []).length;
+    if (len > 130 || sents > 4) bad(`FAQ 「${q}」 답이 김(${len}자·${sents}문장) — 130자·4문장 안으로. 견본은 62~110자`);
+    const j = a.match(/무작위|메타분석|환자-대조군|중앙값|유의[하한]|예후|코크런|응답률|관찰 연구|확실성|체계적 고찰/);
+    if (j) bad(`FAQ 「${q}」 논문 용어 「${j[0]}」 — 쉬운 말로(「시험」「여러 연구를 모아 보니」「회복」「절반이 ~일 안에」)`);
+    if ((a.match(/연구/g) || []).length > 1) bad(`FAQ 「${q}」 연구 언급이 두 번 이상 — 답과 할 일이 먼저, 연구는 한 번 짧게`);
   }
   const up = entry?.match(/updated:\s*"(\d{4}-\d{2}-\d{2})"/)?.[1];
   if (up && up < "2026-11-18") bad(`원장 updated(${up})가 틀 확정일보다 앞 — 글을 고쳤으면 updated 도 고친다`);
@@ -270,6 +330,19 @@ for (const slug of readdirSync(guideDir)) {
     if (!checked) bad("날짜 줄 checked={N}(연구 N편과 대조) 없음");
     else if (Number(checked[1]) !== srcs) bad(`날짜 줄은 연구 ${checked[1]}편인데 출처 목록은 ${srcs}편`);
   }
+}
+
+// 내용 파일 글 (2026-11-30): NEW_TEMPLATE 에 든 글은 page.tsx 글과 같은 틀 규칙을 건다(checkContentTemplate).
+// 아직 안 든 글(예약 작업 초안 등)은 check-content 의 형식 검사만 받는다 — 틀로 바꾸면 NEW_TEMPLATE 에 넣는다
+const contentDir = path.join(ROOT, "lib/guide/content");
+for (const f of existsSync(contentDir) ? readdirSync(contentDir).filter((n) => n.endsWith(".json")) : []) {
+  const slug = f.slice(0, -5);
+  if (!ROLLOUT.includes(slug)) errors.push(`lib/guide/content/${f}: 바꾸는 순서(scripts/check-geo.mjs ROLLOUT)에 없음`);
+  if (!NEW_TEMPLATE.has(slug)) continue;
+  let c;
+  try { c = JSON.parse(readFileSync(path.join(contentDir, f), "utf8")); } catch { continue; } // JSON 오류는 check-content 가 잡는다
+  guides++;
+  checkContentTemplate(c, (m) => errors.push(`lib/guide/content/${f}: ${m}`), articles.split("\n").find((l) => l.includes(`href: "/injury/${slug}"`)), slug);
 }
 
 const blogDir = path.join(ROOT, "docs/블로그");
@@ -357,7 +430,6 @@ if (existsSync(blogDir)) {
 {
   const SCREEN_TODO = new Map([
     ["app/injury/page.tsx", "가이드 첫 화면 「~니다」 7곳·딱지 1곳 — 가이드 글 세션(④)"],
-    ["components/guide/GuideArticle.tsx", "가이드 공용 부품 「~니다」 2곳 — 가이드 글 세션(④)"],
     ["components/guide/GuideSignals.tsx", "가이드 공용 부품 「~니다」 2곳 — 가이드 글 세션(④)"],
     ["components/guide/LevelCheck.tsx", "가이드 공용 부품 「~니다」 4곳·문장 규칙 2곳 — 가이드 글 세션(④)"],
     ["components/guide/Read.tsx", "가이드 공용 부품 문장 규칙 2곳 — 가이드 글 세션(④)"],
