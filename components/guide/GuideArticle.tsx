@@ -51,7 +51,18 @@ function step(t: string): { t: React.ReactNode; d?: React.ReactNode } {
 function BlockView({ b }: { b: Block }) {
   if ("p" in b) return <P><Inline text={b.p} /></P>;
   if ("note" in b) return <Caveat><Inline text={b.note} /></Caveat>;
-  if ("todo" in b) return <Steps title={b.title} items={b.todo.map((it) => step(it.t))} />;
+  if ("todo" in b)
+    return <Steps title={b.title} items={b.todo.map((it) => (it.d ? { t: <Inline text={it.t} />, d: <Inline text={it.d} /> } : step(it.t)))} />;
+  if ("links" in b)
+    return (
+      <div className="mt-3 flex flex-wrap gap-2">
+        {b.links.map((l) => (
+          <Link key={l.href + l.t} href={l.href} className="rounded-full border border-gray-200 px-3 py-1.5 text-sm text-gray-700 hover:border-emerald-400">
+            {l.t}
+          </Link>
+        ))}
+      </div>
+    );
   if ("warn" in b)
     return (
       <Warn title={b.warn.title}>
@@ -105,17 +116,34 @@ function BlockView({ b }: { b: Block }) {
 export default function GuideArticle({ slug, entry, c, related }: { slug: string; entry: Entry; c: GuideContent; related: Entry[] }) {
   const href = `/injury/${slug}`;
   const url = pageUrl(href);
+  const date = c.datePublished === null ? undefined : (c.datePublished ?? entry.published);
+  const finder =
+    c.finder === null ? null : (
+      <FinderCta
+        from={slug}
+        variant={c.finder ? c.finder.variant : "inline"}
+        headline={c.finder?.headline ?? "지금 발에 맞는 신발이 궁금하다면"}
+        sub={c.finder ? c.finder.sub : "발볼과 발 모양, 용도를 넣으면 맞는 신발을 추려 드려요."}
+      />
+    );
+  const finderAfter = c.finder?.after;
   return (
     <>
-      <ArticleJsonLd headline={entry.title} description={entry.desc} url={url} datePublished={entry.published} />
-      <BreadcrumbJsonLd trail={[["러닝 가이드", "/injury"], [entry.tag, href]]} />
+      <ArticleJsonLd headline={entry.title} description={entry.desc} url={url} {...(date ? { datePublished: date } : {})} />
+      <BreadcrumbJsonLd trail={[["러닝 가이드", "/injury"], [c.crumb ?? entry.tag, href]]} />
       <main>
       <article className="mx-auto w-full min-w-0 max-w-2xl px-5 py-10 text-gray-800">
         <Link href="/injury" className="mb-5 inline-block text-sm text-emerald-600 hover:underline">
           ← 러닝 가이드
         </Link>
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${entry.tagColor}`}>{entry.tag}</span>
+          {c.badge?.href ? (
+            <Link href={c.badge.href} className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800">
+              {c.badge.label}
+            </Link>
+          ) : (
+            <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${entry.tagColor}`}>{c.badge?.label ?? entry.tag}</span>
+          )}
         </div>
         <h1 className="break-keep text-[28px] font-bold leading-tight text-gray-900">{entry.title}</h1>
         {/* 만든 방법(c.made)은 화면에 내지 않는다 — 사이트 주인 결정(2026-11-09). 검증기·check-content 가 읽는 기록으로 남는다 */}
@@ -125,7 +153,7 @@ export default function GuideArticle({ slug, entry, c, related }: { slug: string
 
         <Lead><Inline text={c.lead} /></Lead>
 
-        <TableOfContents items={c.sections.map((s) => ({ id: s.id, label: s.q }))} />
+        <TableOfContents items={c.sections.map((s) => ({ id: s.id, label: s.toc ?? s.q }))} />
 
         {c.sections.map((s, n) => (
           <Fragment key={s.id}>
@@ -138,10 +166,11 @@ export default function GuideArticle({ slug, entry, c, related }: { slug: string
               <BlockView key={i} b={b} />
             ))}
             {s.oneLine && <OneLine><Inline text={s.oneLine} /></OneLine>}
+            {finderAfter === s.id && finder}
           </Fragment>
         ))}
 
-        <FinderCta from={slug} variant="inline" headline="지금 발에 맞는 신발이 궁금하다면" sub="발볼과 발 모양, 용도를 넣으면 맞는 신발을 추려 드려요." />
+        {!finderAfter && finder}
 
         <div className="mt-14">
           <FaqSection items={c.faq.map(({ q, a }) => ({ q, a }))} />
@@ -179,7 +208,7 @@ export default function GuideArticle({ slug, entry, c, related }: { slug: string
           ))}
         </Sources>
         <AuthorNote />
-        <p className="mt-3 text-xs text-gray-400">이 글은 의학적 진단을 대체하지 않아요. 통증이 이어지면 전문의와 상담하세요.</p>
+        <p className="mt-3 text-xs text-gray-400">{c.disclaimer ?? "이 글은 의학적 진단을 대체하지 않아요. 통증이 이어지면 전문의와 상담하세요."}</p>
       </article>
       </main>
     </>

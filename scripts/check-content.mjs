@@ -82,7 +82,9 @@ for (const f of files) {
     texts.push([`「${s.q}」 답`, s.answer ?? "", s.cite, s.basis, true]);
     for (const b of s.blocks ?? []) {
       if (b.p !== undefined) texts.push([`「${s.q}」 문단`, b.p, b.cite, b.basis, true]);
-      else if (b.todo) for (const t of b.todo) texts.push([`「${s.q}」 할 일`, t.t, t.cite, t.basis, true]);
+      else if (b.todo) for (const t of b.todo) texts.push([`「${s.q}」 할 일`, t.d ? `${t.t} ${t.d}` : t.t, t.cite, t.basis, true]);
+      // 링크 단추 줄(2026-12-01): 사이트 안 주소만, 있는 경로만
+      else if (b.links) for (const l of b.links) { if (!/^\/[^\s]*$/.test(l.href) || !routeExists(l.href.split("#")[0])) bad(`「${s.q}」 링크 단추 ${l.href} — 사이트 안의 있는 경로만`); }
       else if (b.table) {
         b.table.rows.forEach((row, r) =>
           // 첫 열은 줄 이름(「30세」 「1구간」)이라 숫자 검사를 하지 않는다. 값은 둘째 열부터

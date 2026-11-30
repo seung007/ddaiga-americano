@@ -25,10 +25,13 @@ export type Cite = string[];
 export type Block =
   | { p: string; cite?: Cite; basis?: Basis }
   | { note: string }
-  | { todo: { t: string; cite?: Cite; basis?: Basis }[]; title?: string }
+  /** 할 일 ①②③ — t 는 굵은 한 줄, d 는 그 아래 설명 줄(견본 Steps 의 d, 2026-12-01). d 가 없으면 t 의 첫 문장만 굵게 */
+  | { todo: { t: string; d?: string; cite?: Cite; basis?: Basis }[]; title?: string }
   | { warn: { title: string; items: string[] } }
   | { table: { head: string[]; rows: { t: string; cite?: Cite; basis?: Basis }[][] } }
-  | { evidence: { t: string; cite: Cite }[]; label?: string };
+  | { evidence: { t: string; cite: Cite }[]; label?: string }
+  /** 링크 단추 줄(견본의 「~라면 →」 단추, 2026-12-01). 사이트 안 주소만 */
+  | { links: { t: string; href: string }[] };
 
 export type Section = {
   /** 목차·주소의 # 뒤에 쓰는 영문 id */
@@ -40,6 +43,8 @@ export type Section = {
   cite?: Cite;
   basis?: Basis;
   blocks: Block[];
+  /** 목차에 쓰는 짧은 이름 — 없으면 q 를 쓴다(2026-12-01, page.tsx 글을 옮기며) */
+  toc?: string;
   /** 절 끝 한 줄 요약(2026-11-30 확정 틀). 숫자·출처 없이 그 절의 답을 다시 한 줄로. 새 틀 글(check-geo NEW_TEMPLATE)은 절마다 있어야 한다 */
   oneLine?: string;
 };
@@ -70,6 +75,19 @@ export type GuideContent = {
   related: string[];
   /** 만든 방법 — 기록용(검증기·check-content 가 읽음). 2026-11-09 사이트 주인 결정으로 화면에는 내지 않는다 */
   made: { by: "ai-draft" | "human"; verified: string; checker: string };
+  // ── page.tsx 글을 옮기며 더한 칸 (2026-12-01). 없으면 지금까지의 모양 그대로 ──
+  /** 제목 위 딱지 — 없으면 원장 tag. href 가 있으면 가이드 목록의 단계로 가는 링크(「5단계 · 완주 → 기록」) */
+  badge?: { label: string; href?: string };
+  /** 빵 부스러기(BreadcrumbJsonLd) 마지막 이름 — 없으면 원장 tag */
+  crumb?: string;
+  /** 신발 찾기 상자. 없으면 기본 문구로 FAQ 앞에, null 이면 그리지 않는다. after 는 그 절 다음에 둘 때 절 id */
+  finder?: { headline: string; sub?: string; variant?: "inline"; after?: string } | null;
+  /** 구조화 데이터의 발행일 — 없으면 원장 published, null 이면 넣지 않는다(옮기기 전 페이지와 같게) */
+  datePublished?: string | null;
+  /** 글 끝 면책 한 줄 — 없으면 기본 문장 */
+  disclaimer?: string;
+  /** 옮기기 전 page.tsx 머리 주석(경위 · 무엇이 틀렸고 왜 고쳤나). 화면에 내지 않는다 — 다음 사람을 막는 기록이라 남긴다 */
+  history?: string[];
 };
 
 const DIR = path.join(process.cwd(), "lib", "guide", "content");

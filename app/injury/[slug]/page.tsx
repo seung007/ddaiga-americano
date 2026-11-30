@@ -21,7 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const e = entryOf(slug);
   if (!e) return {};
   return {
-    title: `${e.title} — 뛰다가 아메리카노`,
+    // 2026-12-01: 「|」로 — page.tsx 글 27편과 같은 꼴(옮긴 글의 제목이 바뀌지 않게)
+    title: `${e.title} | 뛰다가 아메리카노`,
     description: e.desc,
     alternates: { canonical: `/injury/${slug}` },
   };
