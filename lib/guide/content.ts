@@ -40,6 +40,8 @@ export type Section = {
   cite?: Cite;
   basis?: Basis;
   blocks: Block[];
+  /** 절 끝 한 줄 요약(2026-11-30 확정 틀). 숫자·출처 없이 그 절의 답을 다시 한 줄로. 새 틀 글(check-geo NEW_TEMPLATE)은 절마다 있어야 한다 */
+  oneLine?: string;
 };
 
 export type Reference = {
@@ -57,7 +59,7 @@ export type Reference = {
 export type GuideContent = {
   /** 글 유형 — 소제목 순서 틀. 계획 문서 「유형별 틀」 */
   type: "injury" | "concept" | "race-prep" | "training" | "compare";
-  /** 「한눈에」 3~4줄 */
+  /** 3줄 요약 — 새 틀 글은 정확히 3줄(check-geo). basis 는 기록용이고 화면에 딱지로 그리지 않는다 */
   summary: { t: string; basis?: Basis; cite?: Cite }[];
   /** 글 맨 위 두 문장 — 이 글이 무엇에 답하는지 */
   lead: string;
