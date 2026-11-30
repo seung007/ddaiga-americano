@@ -71,7 +71,7 @@ export const ARTICLES: GuideArticle[] = [
   // 2026-11-07: 첫 내용 파일 글(lib/guide/content/heart-rate-zones.json) — AI 초안, 판정 2회 검증. 읽기 시간은 같은 규약(보이는 글자 1,958 ÷ 600)
   { href: "/injury/heart-rate-zones", tag: "훈련 방법", tagColor: "text-indigo-700 bg-indigo-50", title: "달릴 때 심박수가 너무 높아요, 괜찮을까요?", desc: "달리기만 하면 심박수가 높게 나와 불안하다면. 워치와 나이 공식이 얼마나 틀리는지, 존2를 어떻게 정하는지, 쉬운 달리기를 얼마나 섞는지 연구로 확인했어요.", stages: "all", published: "2026-11-07", updated: "2026-12-01" },
   // 2026-11-19: 내용 파일 글(lib/guide/content/cold-weather-running.json) — AI 초안(예약 작업), 판정 2회 검증
-  { href: "/injury/cold-weather-running", tag: "훈련 방법", tagColor: "text-indigo-700 bg-indigo-50", title: "추운 날 달릴 때 무엇을 조심해야 하나요?", desc: "찬 공기에 기침이 나고 숨이 막힌다면. 겹쳐 입는 법, 준비운동 뒤 바로 나가야 하는 이유, 입을 가리는 마스크의 득실, 빙판길과 멈출 신호를 연구로 확인했어요.", stages: "all", published: "2026-11-19", updated: "2026-11-30" },
+  { href: "/injury/cold-weather-running", tag: "훈련 방법", tagColor: "text-indigo-700 bg-indigo-50", title: "추운 날 달릴 때 무엇을 조심해야 하나요?", desc: "찬 공기에 기침이 나고 숨이 막힌다면. 겹쳐 입는 법, 준비운동 뒤 바로 나가야 하는 이유, 입을 가리는 마스크의 득실, 빙판길과 멈출 신호를 연구로 확인했어요.", stages: "all", published: "2026-11-19", updated: "2026-12-01" },
   // 2026-11-30: 내용 파일 글(lib/guide/content/muscle-soreness.json) — AI 초안, 판정 2회 검증. 편성 11-26(예약 작업이 이번 주 초안 수 제한에 걸려 멈춘 것을 손으로 이어 씀)
   { href: "/injury/muscle-soreness", tag: "회복", tagColor: "text-indigo-600 bg-indigo-50", title: "달리고 다음 날 근육통, 뛰어도 되나요?", desc: "달린 다음 날 다리가 뻐근하다면. 근육통이 생기는 까닭, 뛰어도 되는 정도와 멈출 신호, 마사지·압박 옷·찬물·폼롤러·스트레칭 가운데 효과가 확인된 것을 정리했어요.", stages: "all", published: "2026-11-30", updated: "2026-12-01" },
   // 2026-11-09 다시 씀: 제목·소제목을 오픈채팅 심박 질문(질문자 20명, 질문 71건 — 「걷기만 해도 높다」 「존2가 어디까지」 「워치가 튄다」)의 말로 바꾸고,
