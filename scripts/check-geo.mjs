@@ -216,7 +216,8 @@ function contentUnits(c) {
     for (const b of sec.blocks ?? []) {
       if (b.p !== undefined) out.push(b.p);
       else if (b.note !== undefined) out.push(b.note);
-      else if (b.todo) out.push(...(b.todo.map((t) => t.t)), b.title ?? "");
+      else if (b.todo) out.push(...b.todo.flatMap((t) => [t.t, t.d ?? ""]), b.title ?? "");
+      else if (b.links) out.push(...b.links.map((l) => l.t));
       else if (b.warn) out.push(b.warn.title, ...b.warn.items);
       else if (b.table) out.push(b.table.head.join(" "), ...b.table.rows.map((r) => r.map((x) => x.t).join(" ")));
       else if (b.evidence) out.push(...b.evidence.map((e) => e.t));
