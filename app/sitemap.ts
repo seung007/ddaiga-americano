@@ -4,6 +4,7 @@ import type { MetadataRoute } from "next";
 import { COMPARE_SLUGS } from "@/lib/compares";
 import { upcomingRaces } from "@/lib/races";
 import { SHOES } from "@/lib/shoes/data";
+import { NEW_FAMILIES } from "@/lib/shoes/auto";
 import { verifiedAt } from "@/lib/shoes/labels";
 import { officialOf } from "@/lib/shoes/official";
 import { ARTICLES } from "@/lib/guide/articles";
@@ -132,5 +133,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...core, ...injury, ...guideLists, ...compare, ...races, ...shoes];
+  // 2026-12-02: 분류 전 새 계열 상세
+  const newFamilies: MetadataRoute.Sitemap = NEW_FAMILIES.map((s) => ({
+    url: `${BASE_URL}/shoes/${s.id}`,
+    lastModified: new Date(s.checkedAt),
+    changeFrequency: "monthly",
+    priority: 0.4,
+  }));
+
+  return [...core, ...injury, ...guideLists, ...compare, ...races, ...shoes, ...newFamilies];
 }
