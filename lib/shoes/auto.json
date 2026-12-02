@@ -27,19 +27,6 @@
     "checkedAt": "2026-11-29",
     "checkedBy": "수집기"
   },
-  "on-cloud-6-coast": {
-    "kind": "newFamily",
-    "brand": "On",
-    "model": "Cloud 6 Coast",
-    "gender": "unisex",
-    "priceKrw": 209000,
-    "url": "https://www.on.com/ko-kr/products/cloud-6-coast-3mf1003/mens/black-rock-shoes-3MF10030080",
-    "imageUrl": "https://images.ctfassets.net/hnk2vsx53n6l/7JDwayE2jGgvXcjHbA1Pf1/750ab4157609ac031a9c14ca2eaa3b81/fd2154d7e8e60cae5a6505b106d782737cfc416d.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
-    "weightG": 226,
-    "dropMm": 8,
-    "checkedAt": "2026-11-28",
-    "checkedBy": "수집기"
-  },
   "on-cloudboom-strike-2": {
     "kind": "newFamily",
     "brand": "On",
@@ -129,32 +116,6 @@
     "weightG": 205,
     "dropMm": 6,
     "checkedAt": "2026-11-18",
-    "checkedBy": "수집기"
-  },
-  "on-the-roger-advantage-w": {
-    "kind": "newFamily",
-    "brand": "On",
-    "model": "THE ROGER Advantage",
-    "gender": "female",
-    "priceKrw": 199000,
-    "url": "https://www.on.com/ko-kr/products/the-roger-advantage-w-3wf3039/womens/white-white-shoes-3WF30391200",
-    "imageUrl": "https://images.ctfassets.net/hnk2vsx53n6l/jSG3u89KreyGcqlh5NcIY/dd97ed185ea86ed329eccc15ee77c228/70684e04064e96326cfc7c58e2a259a9200a8b87.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
-    "weightG": 265,
-    "dropMm": 6,
-    "checkedAt": "2026-11-26",
-    "checkedBy": "수집기"
-  },
-  "on-the-roger-clubhouse-pro-2-w": {
-    "kind": "newFamily",
-    "brand": "On",
-    "model": "THE ROGER Clubhouse Pro 2",
-    "gender": "female",
-    "priceKrw": 229000,
-    "url": "https://www.on.com/ko-kr/products/the-roger-clubhouse-pro-2-w-3wg3005/womens/white-ivory-shoes-3WG30050924",
-    "imageUrl": "https://images.ctfassets.net/hnk2vsx53n6l/6VwK7RLrDBGmndbvvYZINo/aad332b18e56eea770af6ef768d7012f/ef38e9e8b6177663fd006578d6a0079a926bf9e8.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
-    "weightG": 328,
-    "dropMm": 5,
-    "checkedAt": "2026-11-28",
     "checkedBy": "수집기"
   },
   "puma-deviate-nitro-4": {
