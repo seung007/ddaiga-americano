@@ -6,7 +6,7 @@ import ArticleJsonLd from "@/components/ArticleJsonLd";
 import ArticleMeta, { AuthorNote } from "@/components/ArticleMeta";
 import { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
 import TableOfContents from "@/components/TableOfContents";
-import { Lead, P, H2, Warn, Num, KeyPoints, Steps, OneLine, Caveat, Sources, Src, Ref } from "@/components/guide/Read";
+import { Lead, P, H2, H3, Warn, Num, KeyPoints, Steps, OneLine, Caveat, Sources, Src, Ref } from "@/components/guide/Read";
 import type { GuideArticle as Entry } from "@/lib/guide/articles";
 import type { Block, GuideContent } from "@/lib/guide/content";
 import { pageUrl } from "@/lib/site";
@@ -50,6 +50,12 @@ function step(t: string): { t: React.ReactNode; d?: React.ReactNode } {
 
 function BlockView({ b }: { b: Block }) {
   if ("p" in b) return <P><Inline text={b.p} /></P>;
+  if ("h3" in b)
+    return (
+      <h3 id={b.id} className={b.id ? `${H3} scroll-mt-20` : H3}>
+        <Inline text={b.h3} />
+      </h3>
+    );
   if ("note" in b) return <Caveat><Inline text={b.note} /></Caveat>;
   if ("todo" in b)
     return <Steps title={b.title} items={b.todo.map((it) => (it.d ? { t: <Inline text={it.t} />, d: <Inline text={it.d} /> } : step(it.t)))} />;

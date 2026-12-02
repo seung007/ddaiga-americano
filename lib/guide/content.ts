@@ -30,6 +30,8 @@ export type Block =
   | { warn: { title: string; items: string[] } }
   | { table: { head: string[]; rows: { t: string; cite?: Cite; basis?: Basis }[][] } }
   | { evidence: { t: string; cite: Cite }[]; label?: string }
+  /** 절 안 작은 제목(견본의 H3, 2026-12-02). id 가 있으면 다른 글이 #id 로 걸어 온다 — 옮길 때 그대로 */
+  | { h3: string; id?: string; cite?: Cite; basis?: Basis }
   /** 링크 단추 줄(견본의 「~라면 →」 단추, 2026-12-01). 사이트 안 주소만 */
   | { links: { t: string; href: string }[] };
 

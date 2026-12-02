@@ -215,6 +215,7 @@ function contentUnits(c) {
     out.push(sec.q, sec.answer ?? "");
     for (const b of sec.blocks ?? []) {
       if (b.p !== undefined) out.push(b.p);
+      else if (b.h3 !== undefined) out.push(b.h3);
       else if (b.note !== undefined) out.push(b.note);
       else if (b.todo) out.push(...b.todo.flatMap((t) => [t.t, t.d ?? ""]), b.title ?? "");
       else if (b.links) out.push(...b.links.map((l) => l.t));
@@ -289,19 +290,19 @@ function templateCore({ nums, ones, kpItems, lead, text, faqText, faq, faqQs, h2
   if (up && up < "2026-11-18") bad(`원장 updated(${up})가 틀 확정일보다 앞 — 글을 고쳤으면 updated 도 고친다`);
 }
 
-// 내용 파일로 옮기지 않은 page.tsx 글과 그 이유 (2026-12-01 조사 — 지금 내용 파일 형식에 없는 부품).
+// 내용 파일로 옮기지 않은 page.tsx 글과 그 이유 (2026-12-01 조사 — 지금 내용 파일 형식에 없는 부품, 12-02 옮기기에서 막힌 까닭으로 고침).
 // 여기 없는 글 폴더가 app/injury 에 생기면 실패한다 — 새 글은 lib/guide/content/<slug>.json 으로 쓴다(형식이 다시 두 벌이 되지 않게).
 // 글을 옮기면 이 목록에서 뺀다(폴더가 없는데 목록에 있으면 실패). 목록이 비면 이 코드를 지운다.
 const PAGE_KEEP = new Map([
   ["achilles", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
-  ["advanced-guide", "링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
+  ["advanced-guide", "표가 없음(내용 파일은 표 1개 이상 — check-content). 형식 부품은 2026-12-01 에 갖춤"],
   ["beginner-guide", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
   ["cadence", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
   ["carbon-plate", "ShoeJsonLd · 링크 단추 줄 · 할 일 설명 줄"],
   ["cooldown", "유튜브 영상 · Stretch · 링크 단추 줄 · 할 일 설명 줄"],
   ["first-10k", "유튜브 영상 · 할 일 설명 줄 · 단계 딱지 링크"],
   ["flat-feet", "ShoeJsonLd · 링크 단추 줄"],
-  ["get-faster", "링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
+  ["get-faster", "표가 없음(내용 파일은 표 1개 이상 — check-content). 형식 부품은 2026-12-01 에 갖춤"],
   ["half-marathon-race-day", "ChafingMap · CourseMap · PaceCurve · 링크 단추 줄 · 할 일 설명 줄"],
   ["half-marathon-training", "할 일 설명 줄 · 단계 딱지 링크"],
   ["hwang-young-jo", "유튜브 영상 · 할 일 설명 줄"],
@@ -313,8 +314,8 @@ const PAGE_KEEP = new Map([
   ["midfoot", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
   ["plantar-fasciitis", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
   ["posture", "유튜브 영상 · 할 일 설명 줄"],
-  ["rest-day", "할 일 설명 줄"],
-  ["return-to-running", "할 일 설명 줄"],
+  ["rest-day", "표가 없음(내용 파일은 표 1개 이상 — check-content). 이어서 볼 글 후보도 본문 링크에 하나뿐"],
+  ["return-to-running", "참고 문헌 2곳이 PubMed·PMC·DOI 밖(read.qxmd · aafp) — 내용 파일은 셋만 받는다"],
   ["shin-splints", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
   ["start-running", "할 일 설명 줄 · 단계 딱지 링크"],
   ["training-types", "할 일 설명 줄 · 단계 딱지 링크"],
