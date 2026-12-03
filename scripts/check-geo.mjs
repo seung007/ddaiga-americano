@@ -216,6 +216,7 @@ function contentUnits(c) {
     out.push(sec.q, sec.answer ?? "");
     for (const b of sec.blocks ?? []) {
       if (b.p !== undefined) out.push(b.p);
+      else if (b.h3 !== undefined) out.push(b.h3);
       else if (b.note !== undefined) out.push(b.note);
       else if (b.todo) out.push(...b.todo.flatMap((t) => [t.t, t.d ?? ""]), b.title ?? "");
       else if (b.links) out.push(...b.links.map((l) => l.t));
@@ -290,35 +291,35 @@ function templateCore({ nums, ones, kpItems, lead, text, faqText, faq, faqQs, h2
   if (up && up < "2026-11-18") bad(`원장 updated(${up})가 틀 확정일보다 앞 — 글을 고쳤으면 updated 도 고친다`);
 }
 
-// 내용 파일로 옮기지 않은 page.tsx 글과 그 이유 (2026-12-01 조사 — 지금 내용 파일 형식에 없는 부품).
+// 내용 파일로 옮기지 않은 page.tsx 글과 그 이유 (2026-12-01 조사 — 지금 내용 파일 형식에 없는 부품, 12-02 옮기기에서 막힌 까닭으로 고침).
 // 여기 없는 글 폴더가 app/injury 에 생기면 실패한다 — 새 글은 lib/guide/content/<slug>.json 으로 쓴다(형식이 다시 두 벌이 되지 않게).
 // 글을 옮기면 이 목록에서 뺀다(폴더가 없는데 목록에 있으면 실패). 목록이 비면 이 코드를 지운다.
 const PAGE_KEEP = new Map([
   ["achilles", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
-  ["advanced-guide", "링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
+  ["advanced-guide", "표가 없음(내용 파일은 표 1개 이상 — check-content). 형식 부품은 2026-12-01 에 갖춤"],
   ["beginner-guide", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
   ["cadence", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
   ["carbon-plate", "ShoeJsonLd · 링크 단추 줄 · 할 일 설명 줄"],
   ["cooldown", "유튜브 영상 · Stretch · 링크 단추 줄 · 할 일 설명 줄"],
   ["first-10k", "유튜브 영상 · 할 일 설명 줄 · 단계 딱지 링크"],
   ["flat-feet", "ShoeJsonLd · 링크 단추 줄"],
-  ["get-faster", "링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
+  ["get-faster", "표가 없음(내용 파일은 표 1개 이상 — check-content). 형식 부품은 2026-12-01 에 갖춤"],
   ["half-marathon-race-day", "ChafingMap · CourseMap · PaceCurve · 링크 단추 줄 · 할 일 설명 줄"],
-  ["half-marathon-training", "할 일 설명 줄 · 단계 딱지 링크"],
+  ["half-marathon-training", "FAQ 숫자에 받치는 초록이 없고, 참고 문헌 R9·R11 을 쓰는 문장을 못 찾음, 원장 desc 가 페이지 설명과 다름"],
   ["hwang-young-jo", "유튜브 영상 · 할 일 설명 줄"],
   ["intermediate-guide", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
   ["it-band", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
   ["knee-pain", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
   ["kwon-eun-ju", "유튜브 영상 · 할 일 설명 줄"],
-  ["marathon-training", "링크 단추 줄 · 할 일 설명 줄 · 단계 딱지 링크"],
+  ["marathon-training", "FAQ 3문항 모두 숫자가 있는데 받치는 초록을 못 찾음(내용 파일은 FAQ 숫자에 출처를 요구 — check-content)"],
   ["midfoot", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
   ["plantar-fasciitis", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
   ["posture", "유튜브 영상 · 할 일 설명 줄"],
-  ["rest-day", "할 일 설명 줄"],
-  ["return-to-running", "할 일 설명 줄"],
+  ["rest-day", "표가 없음(내용 파일은 표 1개 이상 — check-content). 이어서 볼 글 후보도 본문 링크에 하나뿐"],
+  ["return-to-running", "참고 문헌 2곳이 PubMed·PMC·DOI 밖(read.qxmd · aafp) — 내용 파일은 셋만 받는다"],
   ["shin-splints", "유튜브 영상 · 링크 단추 줄 · 할 일 설명 줄"],
-  ["start-running", "할 일 설명 줄 · 단계 딱지 링크"],
-  ["training-types", "할 일 설명 줄 · 단계 딱지 링크"],
+  ["start-running", "견본 글. FAQ 4문항 모두 숫자, 첫 문단의 문헌·DOI 만 있는 문헌을 쓰는 문장 칸이 없음, 진도표가 walkRun.ts 에서 그려짐"],
+  ["training-types", "옮기면 글 틀 검사가 본문의 「파틀렉·스트라이드·크로스 트레이닝」 풀이 없음을 잡음(지금 page.tsx 는 배열로 그려 검사가 못 봄) — 문장을 고쳐야 옮겨짐"],
   ["warmup", "유튜브 영상 · ExerciseFigure · 링크 단추 줄"],
   ["wide-foot", "유튜브 영상 · WideShoeList · 링크 단추 줄 · 할 일 설명 줄"],
 ]);

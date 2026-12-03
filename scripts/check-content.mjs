@@ -82,6 +82,11 @@ for (const f of files) {
     texts.push([`「${s.q}」 답`, s.answer ?? "", s.cite, s.basis, true]);
     for (const b of s.blocks ?? []) {
       if (b.p !== undefined) texts.push([`「${s.q}」 문단`, b.p, b.cite, b.basis, true]);
+      // 작은 제목(2026-12-02): 숫자가 들면 문단과 같이 출처나 「저희 제안」. id 는 절 id 와도 겹치지 않게
+      else if (b.h3 !== undefined) {
+        texts.push([`「${s.q}」 작은 제목`, b.h3, b.cite, b.basis, true]);
+        if (b.id !== undefined) { if (!/^[a-z0-9-]+$/.test(b.id) || ids.has(b.id)) bad(`작은 제목 id 「${b.id}」 — 영문 소문자, 겹치지 않게`); ids.add(b.id); }
+      }
       else if (b.todo) for (const t of b.todo) texts.push([`「${s.q}」 할 일`, t.d ? `${t.t} ${t.d}` : t.t, t.cite, t.basis, true]);
       // 링크 단추 줄(2026-12-01): 사이트 안 주소만, 있는 경로만
       else if (b.links) for (const l of b.links) { if (!/^\/[^\s]*$/.test(l.href) || !routeExists(l.href.split("#")[0])) bad(`「${s.q}」 링크 단추 ${l.href} — 사이트 안의 있는 경로만`); }
