@@ -40,8 +40,14 @@
   },
   "asics-gel-nimbus-27": {
     "brand": "Asics",
-    "listed": false,
-    "checkedAt": "2026-11-26",
+    "priceKrw": 189000,
+    "listed": true,
+    "url": "https://www.asics.co.kr/goods/view?no=20343",
+    "widths": [
+      "4E"
+    ],
+    "newerModel": "Gel-Nimbus 28",
+    "checkedAt": "2026-12-03",
     "checkedBy": "수집기"
   },
   "asics-gel-nimbus-28": {
@@ -127,11 +133,11 @@
     "brand": "Asics",
     "priceKrw": 179000,
     "listed": true,
-    "url": "https://www.asics.co.kr/goods/view?no=22024",
+    "url": "https://www.asics.co.kr/goods/view?no=22026",
     "widths": [
       "2E"
     ],
-    "checkedAt": "2026-12-02",
+    "checkedAt": "2026-12-03",
     "checkedBy": "수집기"
   },
   "asics-superblast-2": {
@@ -346,7 +352,7 @@
     "priceKrw": 219000,
     "listed": true,
     "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4-%ED%94%8C%EB%9F%AC%EC%8A%A4-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-DXTuhZ4J/FQ7262-002",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-12-03",
     "checkedBy": "수집기"
   },
   "nike-pegasus-premium": {
@@ -440,9 +446,9 @@
   "on-cloudboom-max": {
     "brand": "On",
     "priceKrw": 279000,
-    "listed": true,
+    "listed": false,
     "url": "https://www.on.com/ko-kr/products/cloudboom-max-m-3mf3031/mens/white-pearl-shoes-3MF30310590",
-    "checkedAt": "2026-11-28",
+    "checkedAt": "2026-12-03",
     "checkedBy": "수집기"
   },
   "on-cloudmonster-2": {

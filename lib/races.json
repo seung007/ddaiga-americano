@@ -594,7 +594,7 @@
       10,
       21.0975
     ],
-    "status": "접수중",
+    "status": "마감",
     "venue": "신정교 하부 영롱이 억새구장",
     "registrationStart": "2026-08-01",
     "registrationEnd": "2026-12-02",
@@ -619,7 +619,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/3rd-positive-power-marathon",
     "officialUrl": "https://www.powerrun.kr",
     "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-12-02",
     "checkedBy": "수집기"
   },
   {
@@ -887,7 +887,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/23rd-miryang-arirang-marathon-b52dfaee00764f3fb29bf70f808ec49a",
     "officialUrl": "https://www.miryangmarathon.com/home.php",
     "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-12-03",
     "checkedBy": "수집기"
   },
   {
@@ -1020,7 +1020,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/9th-ocean-view-gijang-sea-marathon-cae5abe02a6546479380104382cf9d18",
     "officialUrl": "https://www.badarun.co.kr",
     "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-12-03",
     "checkedBy": "수집기"
   },
   {
@@ -1058,7 +1058,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/2027-jeonmahyeop-goheung-nuriho-marathon-cd28112a28d04ab7ac9141a02a466473",
     "officialUrl": "https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168",
     "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-12-03",
     "checkedBy": "수집기"
   },
   {
@@ -1308,7 +1308,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/2026-jeongeup-hometown-love-marathon-5b10e501c99d484f8311dea3aec5e08e",
     "officialUrl": "http://love.myrunup.kr/home/entry/participate/agree.ubs",
     "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-12-03",
     "checkedBy": "수집기"
   },
   {
@@ -1396,7 +1396,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/2027-polar-bear-marathon-a34e9e8dd5bc4899bd3503b5aabda316",
     "officialUrl": "https://polarbearrun.kr/join/register.asp",
     "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-12-03",
     "checkedBy": "수집기"
   },
   {
@@ -1564,7 +1564,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/2027-muju-firefly-half-marathon-26741c145eca4c9390b7cfb256c78f3d",
     "officialUrl": "https://mara1080.com/event/6b68a627-24cf-4844-ac1d-9358b2a54227",
     "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-12-03",
     "checkedBy": "수집기"
   },
   {
@@ -1583,7 +1583,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/2027-new-years-sunrise-run",
     "officialUrl": "http://새해일출런.kr/",
     "factsFrom": "모음",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-12-03",
     "checkedBy": "수집기"
   },
   {
@@ -1615,7 +1615,7 @@
     "distancesKm": [
       6.4
     ],
-    "status": "접수중",
+    "status": "마감",
     "venue": "신정호 국민관광지 야외음악당",
     "registrationStart": "2026-11-01",
     "registrationEnd": "2026-12-02",
@@ -1630,7 +1630,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/2026-yi-sun-sin-run-festa-09c5c89e2a2748e389a6a9c36b8ef321",
     "officialUrl": "https://yssmarathon.com/",
     "factsFrom": "모음",
-    "checkedAt": "2026-11-28",
+    "checkedAt": "2026-12-01",
     "checkedBy": "수집기"
   },
   {
@@ -1766,6 +1766,50 @@
     "officialUrl": "https://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29",
     "factsFrom": "모음",
     "checkedAt": "2026-11-28",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "jeonbuk-state-3-1-marathon-2027",
+    "name": "전북특별자치도 3.1절 마라톤",
+    "date": "2027-02-28",
+    "region": "전북",
+    "distancesKm": [
+      5,
+      10,
+      21.0975,
+      31
+    ],
+    "status": "접수중",
+    "venue": "전주월드컵경기장",
+    "registrationStart": "2026-11-30",
+    "registrationEnd": "2026-12-20",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 45000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 55000
+      },
+      {
+        "label": "31km",
+        "distanceKm": 31,
+        "krw": 60000
+      }
+    ],
+    "organizer": "전북중앙신문",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/jeonbuk-state-3-1-marathon-9429e4489877499ba0179eb4e1fcba50",
+    "officialUrl": "https://jbrun31.com",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-03",
     "checkedBy": "수집기"
   }
 ]
