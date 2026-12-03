@@ -12,6 +12,10 @@
  *  ④ listed 가 true/false 가 아님. listed=true 인데 priceKrw 없음
  *  ⑤ priceKrw 가 정수가 아니거나 1만~200만 원 밖 — 자릿수 오류 방지
  *  ⑥ url 이 https 가 아니거나 수집기가 읽는 공식몰 밖 주소 (2026-11-10 뉴발란스·온·아디다스·푸마·나이키 추가 — 파이프라인 sources.py 와 같은 목록)
+ *     2026-12-04 살로몬(salomon.co.kr) 추가 (hyun 님 지시).
+ *     새 브랜드 공식몰은 HOSTS 에 호스트 한 줄을 더하고, 아래 --selftest 에 통과·거절 각 1건을 더한다.
+ *     호스트는 글자 그대로 비교한다 — www 가 붙은 주소와 안 붙은 주소는 다른 호스트다.
+ *     파이프라인 sources.py 에도 같은 호스트를 넣어야 수집기가 그 몰을 읽는다(이 검사는 막기만 한다).
  *  ⑦ brand 가 data.ts 의 그 신발 brand 와 다름
  *  ⑧ 알 수 없는 필드
  *
@@ -27,7 +31,33 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const HOSTS = new Set([
   "www.asics.co.kr", "saucony.co.kr", "www.brooksrunning.co.kr", "kor.mizuno.com",
   "www.nbkorea.com", "www.on.com", "www.adidas.co.kr", "kr.puma.com", "www.nike.com",
+  "salomon.co.kr", // 2026-12-04
 ]);
+
+/** 공식몰 주소면 null, 아니면 실패 사유 (⑥). official.json·auto.json 이 같이 쓴다 */
+function officialUrlError(url) {
+  let u;
+  try { u = new URL(url); } catch { return "url 형식"; }
+  if (u.protocol !== "https:" || !HOSTS.has(u.host)) return `공식몰 밖 주소 ${u.host}`;
+  return null;
+}
+
+/**
+ * 판정 함수 오프라인 시험 — `node scripts/check-official.mjs --selftest` (check-all 의 「공식몰판정」)
+ * 공식몰을 하나 더할 때마다 통과·거절 각 1건을 더한다.
+ */
+if (process.argv.includes("--selftest")) {
+  const cases = [
+    // [주소, 통과해야 하나]
+    ["https://salomon.co.kr/product/detail.html?product_no=1", true],
+    ["https://salomon.co.kr.example.com/product/detail.html?product_no=1", false], // 공식몰 이름을 앞에 붙인 다른 호스트
+  ];
+  const fails = cases.filter(([url, want]) => (officialUrlError(url) === null) !== want);
+  for (const [url, want] of fails) console.error(`  ✗ ${url} → ${want ? "거절됨 (통과 기대)" : "통과됨 (거절 기대)"}`);
+  if (fails.length) { console.error(`공식몰 판정 시험 실패 ${fails.length}건`); process.exit(1); }
+  console.log(`공식몰 판정 시험 ${cases.length}건 통과`);
+  process.exit(0);
+}
 const FIELDS = new Set(["brand", "priceKrw", "listed", "url", "widths", "newerModel", "checkedAt", "checkedBy"]);
 
 const official = JSON.parse(await readFile(path.join(ROOT, "lib/shoes/official.json"), "utf8"));
@@ -61,10 +91,8 @@ if (typeof official !== "object" || Array.isArray(official) || official === null
     if (e.priceKrw !== undefined && !(Number.isInteger(e.priceKrw) && e.priceKrw >= 10000 && e.priceKrw <= 2000000))
       bad(id, `priceKrw 범위 밖 ${e.priceKrw}`);
     if (e.url !== undefined) {
-      try {
-        const u = new URL(e.url);
-        if (u.protocol !== "https:" || !HOSTS.has(u.host)) bad(id, `공식몰 밖 주소 ${u.host}`);
-      } catch { bad(id, "url 형식"); }
+      const urlErr = officialUrlError(e.url);
+      if (urlErr) bad(id, urlErr);
     }
     if (e.brand !== brandOf.get(id)) bad(id, `brand 불일치 ${e.brand} ≠ ${brandOf.get(id)}`);
     if (e.widths !== undefined && !(Array.isArray(e.widths) && e.widths.every((w) => typeof w === "string"))) bad(id, "widths 형식");
@@ -95,10 +123,8 @@ if (typeof auto !== "object" || Array.isArray(auto) || auto === null) {
     if (!(Number.isInteger(e.priceKrw) && e.priceKrw >= 10000 && e.priceKrw <= 2000000)) bad(tag, `priceKrw 범위 밖 ${e.priceKrw}`);
     if (!(Number.isInteger(e.weightG) && e.weightG >= 150 && e.weightG <= 400)) bad(tag, `weightG 범위 밖 ${e.weightG}`);
     if (!(typeof e.dropMm === "number" && e.dropMm >= 0 && e.dropMm <= 14)) bad(tag, `dropMm 범위 밖 ${e.dropMm}`);
-    try {
-      const u = new URL(e.url);
-      if (u.protocol !== "https:" || !HOSTS.has(u.host)) bad(tag, `공식몰 밖 주소 ${u.host}`);
-    } catch { bad(tag, "url 형식"); }
+    const urlErr = officialUrlError(e.url);
+    if (urlErr) bad(tag, urlErr);
     try {
       if (new URL(e.imageUrl).protocol !== "https:") bad(tag, "사진은 https 만");
     } catch { bad(tag, "imageUrl 형식"); }

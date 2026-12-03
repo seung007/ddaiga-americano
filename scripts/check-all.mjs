@@ -71,6 +71,8 @@ const CHECKS = [
   { name: "대회일정", cmd: "node", args: ["scripts/check-races.mjs"],                  net: false },
   // 2026-11-02 신발 수집기가 사람 확인 없이 쓰는 lib/shoes/official.json 의 마지막 문
   { name: "공식몰확인", cmd: "node", args: ["scripts/check-official.mjs"],              net: false },
+  // 2026-12-04: 공식몰 주소 판정 시험(통과·거절). 공식몰을 더할 때마다 시험도 한 쌍씩 는다
+  { name: "공식몰판정", cmd: "node", args: ["scripts/check-official.mjs", "--selftest"], net: false },
   // 2026-11-02 새 가이드·블로그 원고가 질문형 소제목·FAQ·최종 수정일·작성 표시를 빠뜨리지 않게 (AGENTS.md 「새 글·페이지 규칙」)
   { name: "글구조",   cmd: "node", args: ["scripts/check-geo.mjs"],                   net: false },
   // 2026-11-07: 내용 파일 가이드(lib/guide/content/*.json) — 양식 빠뜨림·출처 없는 숫자
