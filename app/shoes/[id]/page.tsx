@@ -21,7 +21,7 @@ import type { Shoe } from "@/lib/shoes/types";
 import { COMPARE_SLUGS } from "@/lib/compares";
 import { affiliateFor } from "@/lib/shoes/affiliate";
 import { SHOES, LISTED_SHOES } from "@/lib/shoes/data";
-import { NEW_FAMILIES } from "@/lib/shoes/auto";
+import { NEW_FAMILIES, sourceLabel } from "@/lib/shoes/auto";
 import NewFamilyDetail from "@/components/NewFamilyDetail";
 import { hasWide, STABILITY_KO, USE_KO, verifiedAt, won, stackText, dropText, weightText, feelText, SOFT_KO, NONE } from "@/lib/shoes/labels";
 import { GENDER_FIT_LABEL, KR_AVAILABILITY_LABEL, withFootTypes } from "@/lib/shoes/types";
@@ -48,9 +48,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!s) {
     const nf = NEW_FAMILIES.find((x) => x.id === id);
     if (!nf) return {};
+    // 2026-12-03: 칸이 빈 신발은 그 값을 설명에서 뺀다. KREAM 주소면 「KREAM」으로 적는다
+    const src = sourceLabel(nf);
+    const facts = [
+      nf.category === "trail" ? "트레일" : null,
+      nf.priceKrw !== undefined ? `${src === "KREAM" ? "KREAM 표기 가격" : "공식몰 정가"} ${nf.priceKrw.toLocaleString()}원` : null,
+      nf.weightG !== undefined ? `무게 ${nf.weightG}g` : null,
+      nf.dropMm !== undefined ? `앞뒤 굽 차이 ${nf.dropMm}mm` : null,
+    ].filter(Boolean);
     return {
-      title: `${nf.brand} ${nf.model} 가격·무게 — 공식몰 ${nf.checkedAt} 확인 | 뛰다가 아메리카노`,
-      description: `${nf.brand} ${nf.model}: 공식몰 정가 ${nf.priceKrw.toLocaleString()}원 · 무게 ${nf.weightG}g · 앞뒤 굽 차이 ${nf.dropMm}mm. 쿠션·안정성·용도는 아직 분류하지 않았어요.`,
+      title: `${nf.brand} ${nf.model} 가격·무게 — ${src} ${nf.checkedAt} 확인 | 뛰다가 아메리카노`,
+      description: `${nf.brand} ${nf.model}${facts.length ? `: ${facts.join(" · ")}` : ""}. 쿠션·안정성·용도는 아직 분류하지 않았어요.`,
       alternates: { canonical: `/shoes/${nf.id}` },
     };
   }

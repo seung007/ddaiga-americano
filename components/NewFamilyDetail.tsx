@@ -1,7 +1,7 @@
 import Link from "next/link";
 import ShoeThumb from "@/components/ShoeThumb";
 import { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
-import type { AutoEntry } from "@/lib/shoes/auto";
+import { isTrail, sourceLabel, type AutoEntry } from "@/lib/shoes/auto";
 import { won } from "@/lib/shoes/labels";
 
 /**
@@ -10,6 +10,8 @@ import { won } from "@/lib/shoes/labels";
  * 수집기가 공식몰에서 읽은 값(가격·무게·앞뒤 굽 차이·사진·상품 주소)만 보인다. 쿠션·안정성·용도·발볼은
  * 분류할 근거가 없어 칸을 만들지 않는다 — 빈 칸에 짐작을 채우지 않는다(AGENTS.md 「모르면 모른다고 적는다」).
  * 모양은 /shoes/[id] 머리 부분과 같은 틀을 쓴다(디자인을 새로 만들지 않는다).
+ * 2026-12-03: 칸이 빈 신발 — 무게·드롭은 「—」, 가격 없으면 가격 줄을 빼고, 사진 없으면 ShoeThumb 의 사진 없음 그림.
+ *   KREAM 주소면 「공식몰」 대신 「KREAM」으로 적는다. 트레일은 「트레일」 표시.
  */
 const GENDER_KO = { male: "남성", female: "여성", unisex: "공용" } as const;
 
@@ -19,6 +21,10 @@ function host(u: string): string {
   } catch {
     return u;
   }
+}
+
+export function TrailTag() {
+  return <span className="rounded-full border border-gray-300 px-2 py-0.5 text-xs font-medium text-gray-700">트레일</span>;
 }
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -32,6 +38,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 
 export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }) {
   const name = `${s.brand} ${s.model}`;
+  const src = sourceLabel(s);
   return (
     <>
       <BreadcrumbJsonLd trail={[["러닝화", "/shoes"], [name, `/shoes/${s.id}`]]} />
@@ -45,29 +52,41 @@ export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }
               <ShoeThumb src={s.imageUrl} alt={name} model={s.model} className="h-full w-full" />
             </div>
             <div className="min-w-0">
-              <p className="text-sm text-gray-500">{s.brand}</p>
-              <h1 className="text-[32px] md:text-[40px] font-bold leading-tight text-gray-900">{s.model}</h1>
-              <p className="mt-2 text-xl text-gray-800">
-                {won(s.priceKrw)} <span className="text-sm text-gray-500">공식몰 정가 · {s.checkedAt} 자동 확인</span>
+              <p className="flex items-center gap-2 text-sm text-gray-500">
+                {s.brand}
+                {isTrail(s) && <TrailTag />}
               </p>
+              <h1 className="text-[32px] md:text-[40px] font-bold leading-tight text-gray-900">{s.model}</h1>
+              {s.priceKrw !== undefined && (
+                <p className="mt-2 text-xl text-gray-800">
+                  {won(s.priceKrw)}{" "}
+                  <span className="text-sm text-gray-500">
+                    {src === "KREAM" ? "KREAM 표기 가격" : "공식몰 정가"} · {s.checkedAt} 자동 확인
+                  </span>
+                </p>
+              )}
             </div>
           </header>
         </div>
         <article className="mx-auto max-w-5xl px-6 pb-12 [&>*]:max-w-2xl">
           <p className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-4 text-sm leading-relaxed text-gray-700">
-            공식몰 러닝 목록에서 {s.checkedAt} 자동으로 확인한 새 신발이에요. 쿠션·안정성·용도를 아직 분류하지 않아서 신발 찾기 추천에는 넣지 않았어요.
+            {src === "KREAM" ? "KREAM 상품 페이지" : "공식몰 러닝 목록"}에서 {s.checkedAt} 자동으로 확인한 새 신발이에요.{" "}
+            {isTrail(s) ? "트레일 신발이라 " : "쿠션·안정성·용도를 아직 분류하지 않아서 "}신발 찾기 추천에는 넣지 않았어요.
           </p>
           <dl className="mt-6 divide-y divide-gray-100 rounded-2xl border border-gray-200">
             <Row label="대상">{GENDER_KO[s.gender]}</Row>
+            {isTrail(s) && <Row label="종류">트레일</Row>}
             <Row label="무게">
-              {s.weightG}g{s.weightBasis ? ` (${s.weightBasis})` : ""}
+              {s.weightG === undefined
+                ? "—"
+                : `${s.weightG}g${s.weightBasis ? ` (${s.weightBasis})` : ""}${s.weightSource === "image" ? " · 사양 그림에서 읽은 값" : ""}`}
             </Row>
-            <Row label="앞뒤 굽 차이">{s.dropMm}mm</Row>
+            <Row label="앞뒤 굽 차이">{s.dropMm === undefined ? "—" : `${s.dropMm}mm`}</Row>
             <Row label="값 출처">
               <a href={s.url} rel="nofollow noopener" target="_blank" className="underline underline-offset-2">
                 {host(s.url)}
               </a>{" "}
-              상품 페이지 · 서로 다른 날 두 번 같은 값
+              상품 페이지{src === "KREAM" ? "" : " · 서로 다른 날 두 번 같은 값"}
             </Row>
           </dl>
           <a
@@ -76,7 +95,7 @@ export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }
             rel="noopener noreferrer"
             className="mt-6 flex min-h-11 items-center justify-center rounded-full bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700"
           >
-            공식몰에서 보기 →
+            {src}에서 보기 →
           </a>
         </article>
       </main>
