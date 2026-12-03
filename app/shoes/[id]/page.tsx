@@ -21,6 +21,8 @@ import type { Shoe } from "@/lib/shoes/types";
 import { COMPARE_SLUGS } from "@/lib/compares";
 import { affiliateFor } from "@/lib/shoes/affiliate";
 import { SHOES, LISTED_SHOES } from "@/lib/shoes/data";
+import { NEW_FAMILIES } from "@/lib/shoes/auto";
+import NewFamilyDetail from "@/components/NewFamilyDetail";
 import { hasWide, STABILITY_KO, USE_KO, verifiedAt, won, stackText, dropText, weightText, feelText, SOFT_KO, NONE } from "@/lib/shoes/labels";
 import { GENDER_FIT_LABEL, KR_AVAILABILITY_LABEL, withFootTypes } from "@/lib/shoes/types";
 import { pageUrl } from "@/lib/site";
@@ -33,7 +35,8 @@ import { pageUrl } from "@/lib/site";
  */
 
 export function generateStaticParams() {
-  return SHOES.map((s) => ({ id: s.id }));
+  // 2026-12-02: 분류 전 새 계열도 상세가 있다(components/NewFamilyDetail)
+  return [...SHOES.map((s) => ({ id: s.id })), ...NEW_FAMILIES.map((s) => ({ id: s.id }))];
 }
 export const dynamicParams = false;
 
@@ -42,7 +45,15 @@ const PAGE = (id: string) => pageUrl(`/shoes/${id}`);
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const s = SHOES.find((x) => x.id === id);
-  if (!s) return {};
+  if (!s) {
+    const nf = NEW_FAMILIES.find((x) => x.id === id);
+    if (!nf) return {};
+    return {
+      title: `${nf.brand} ${nf.model} 가격·무게 — 공식몰 ${nf.checkedAt} 확인 | 뛰다가 아메리카노`,
+      description: `${nf.brand} ${nf.model}: 공식몰 정가 ${nf.priceKrw.toLocaleString()}원 · 무게 ${nf.weightG}g · 앞뒤 굽 차이 ${nf.dropMm}mm. 쿠션·안정성·용도는 아직 분류하지 않았어요.`,
+      alternates: { canonical: `/shoes/${nf.id}` },
+    };
+  }
   return {
     title: `${s.brand} ${s.model} 스펙·가격 — 무게 ${weightText(s)} · 앞뒤 굽 차이 ${dropText(s)} | 뛰다가 아메리카노`,
     description: `${s.brand} ${s.model}: ${s.blurb}`.slice(0, 155),
@@ -129,7 +140,11 @@ function Position({ value, all, unit, low, high }: { value: number; all: number[
 export default async function ShoeDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const s = SHOES.find((x) => x.id === id);
-  if (!s) notFound();
+  if (!s) {
+    const nf = NEW_FAMILIES.find((x) => x.id === id);
+    if (nf) return <NewFamilyDetail s={nf} />;
+    notFound();
+  }
 
   const name = `${s.brand} ${s.model}`;
   const checked = verifiedAt(s.id);

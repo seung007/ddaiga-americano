@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ShoeThumb from "@/components/ShoeThumb";
 import { NEW_FAMILIES } from "@/lib/shoes/auto";
 
@@ -5,7 +6,8 @@ import { NEW_FAMILIES } from "@/lib/shoes/auto";
  * 「공식몰에 새로 올라온 신발」 (2026-11-10)
  *
  * 수집기가 공식몰 러닝 목록에서 찾은 **새 계열** 신발(lib/shoes/auto.ts newFamily). 쿠션·안정성·용도를 판단할 근거가 없어
- * 추천·비교·상세 페이지를 만들지 않고, 공식몰 값(가격·무게·드롭)과 공식몰 링크만 보인다.
+ * 추천에는 넣지 않고, 공식몰 값(가격·무게·드롭)과 공식몰 링크만 보인다.
+ * 2026-12-02: 상세 페이지(components/NewFamilyDetail)가 생겨 모델 이름이 상세로 이어진다.
  * 모양은 목록 카드와 같은 테두리·모서리를 쓴다(디자인을 새로 만들지 않는다).
  */
 export default function NewFamilyList() {
@@ -23,7 +25,11 @@ export default function NewFamilyList() {
           <li key={s.id} className="flex flex-col rounded-2xl border border-gray-200 p-3">
             <ShoeThumb src={s.imageUrl} alt={`${s.brand} ${s.model}`} model={s.model} className="aspect-square w-full" />
             <p className="mt-2 text-xs text-gray-500">{s.brand}</p>
-            <p className="text-base font-semibold text-gray-900">{s.model}</p>
+            <p className="text-base font-semibold text-gray-900">
+              <Link href={`/shoes/${s.id}`} className="hover:underline">
+                {s.model}
+              </Link>
+            </p>
             <p className="mt-1 text-sm text-gray-600">
               {s.weightG}g{s.weightBasis ? ` (${s.weightBasis})` : ""} · 드롭 {s.dropMm}mm
             </p>

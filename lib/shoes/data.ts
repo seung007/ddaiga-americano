@@ -1,5 +1,5 @@
 import type { Shoe } from "./types";
-import { withAutoNextGen } from "./auto";
+import { withAutoNextGen, NEW_FAMILIES } from "./auto";
 import { withSpecs, type ShoeEntry } from "./specs";
 
 /**
@@ -3719,3 +3719,5 @@ export const SHOES: Shoe[] = withAutoNextGen(MANUAL_SHOES);
  * 여성판 상세 주소는 SHOES 로 그대로 열린다.
  */
 export const LISTED_SHOES: Shoe[] = SHOES.filter((s) => !s.variantOf);
+/** 사이트에 보이는 신발 수 = 분류된 신발 + 분류 전 새 계열 (2026-12-02 hyun 님 결정: 신발 수에 넣고 추천에서만 뺀다) */
+export const SHOE_COUNT: number = LISTED_SHOES.length + NEW_FAMILIES.length;
