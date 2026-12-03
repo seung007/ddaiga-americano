@@ -89,6 +89,43 @@ export function profileFromSaved(p: SavedProfile): RunnerProfile | null {
   };
 }
 
+/**
+ * 지난 추천 저장값의 기한 (2026-12-03 hyun 님 지시: 30일). 「다시 보기」는 이 브라우저에만 남은 답을 다시 쓰는 것이라
+ * 오래 두지 않는다. 처리방침에도 같은 기한을 적었다(app/privacy). /shoe-finder 와 /shoes 가 이 함수 하나로 읽는다.
+ */
+export const SAVED_PROFILE_DAYS = 30;
+
+/**
+ * 저장된 답을 읽는다. t(저장 시각)가 없거나 · 숫자가 아니거나 · 미래이거나 · 30일을 넘었거나 · 키·체중이 선택지 밖이거나 ·
+ * JSON 이 깨졌으면 **지우고** null. 저장소가 막힌 브라우저도 null.
+ */
+export function readSavedProfile(now: number = Date.now()): SavedProfile | null {
+  let raw: string | null;
+  try {
+    raw = window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+  if (!raw) return null;
+  let p: SavedProfile | null = null;
+  try {
+    const v = JSON.parse(raw) as SavedProfile;
+    const t = v && typeof v === "object" ? v.t : undefined;
+    const fresh = typeof t === "number" && Number.isFinite(t) && t > 0 && t <= now && now - t <= SAVED_PROFILE_DAYS * 86_400_000;
+    if (fresh && profileFromSaved(v)) p = v;
+  } catch {
+    /* 깨진 값 — 아래에서 지운다 */
+  }
+  if (!p) {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      /* 지우지 못해도 보여 주지는 않는다 */
+    }
+  }
+  return p;
+}
+
 /** 저장된 답을 사람이 읽는 한 줄로 */
 export function describeSaved(p: SavedProfile): string {
   const h = HEIGHT_OPTIONS.find((o) => o.value === p.h);

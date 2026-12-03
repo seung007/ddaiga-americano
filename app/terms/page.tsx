@@ -3,7 +3,7 @@ export default function TermsPage() {
   return (
     <main className="mx-auto w-full max-w-2xl px-6 py-12 text-gray-800">
       <h1 className="text-2xl font-bold text-gray-900 mb-2">이용약관 및 면책 고지</h1>
-      <p className="text-sm text-gray-400 mb-10">최종 업데이트: 2026년 10월</p>
+      <p className="text-sm text-gray-400 mb-10">최종 업데이트: 2026년 12월</p>
 
       <section className="mb-10">
         <h2 className="text-base font-semibold text-gray-900 mb-3">1. 서비스 목적</h2>
@@ -97,8 +97,9 @@ export default function TermsPage() {
       <section className="mb-10">
         <h2 className="text-base font-semibold text-gray-900 mb-3">6. 개인정보</h2>
         <p className="text-sm leading-relaxed text-gray-700">
-          본 서비스는 키, 체중, 발볼, 발 타입 등의 입력값을 서버에 저장하지 않습니다.
-          모든 계산은 사용자의 브라우저에서만 처리되며, 입력 데이터는 외부로 전송되지 않습니다.
+          추천 계산은 사용자의 브라우저에서 처리됩니다. 추천기에서 고른 답(키·체중은 구간 값)과 추천된 신발은
+          이름·IP 없이 통계로 모으며, 추천기 화면의 「통계에 포함하지 않기」로 끌 수 있습니다.
+          모으는 칸과 보관 기간은 <a href="/privacy" className="underline">개인정보 처리방침</a>에 적었습니다.
         </p>
       </section>
 
