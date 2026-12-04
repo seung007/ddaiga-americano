@@ -1,4 +1,19 @@
 {
+  "nike-4": {
+    "kind": "newFamily",
+    "category": "road",
+    "brand": "Nike",
+    "model": "줌 라이벌 플라이 4",
+    "gender": "unisex",
+    "priceKrw": 129000,
+    "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%EC%A4%8C-%EB%9D%BC%EC%9D%B4%EB%B2%8C-%ED%94%8C%EB%9D%BC%EC%9D%B4-4-%EB%A1%9C%EB%93%9C-%EB%A0%88%EC%9D%B4%EC%8B%B1%ED%99%94-oJcB2qbg/FV6040-402",
+    "imageUrl": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/14dba090-4253-4051-b17b-2ce9a66fee48/NIKE+AIR+ZOOM+RIVAL+FLY+4.png",
+    "weightG": 258,
+    "weightBasis": "280mm 기준",
+    "dropMm": 8,
+    "checkedAt": "2026-12-04",
+    "checkedBy": "수집기"
+  },
   "nike-alphafly-4": {
     "kind": "nextGen",
     "brand": "Nike",
@@ -38,19 +53,6 @@
     "weightG": 210,
     "dropMm": 5,
     "checkedAt": "2026-11-13",
-    "checkedBy": "수집기"
-  },
-  "on-cloudvista-3-w": {
-    "kind": "newFamily",
-    "brand": "On",
-    "model": "Cloudvista 3",
-    "gender": "female",
-    "priceKrw": 199000,
-    "url": "https://www.on.com/ko-kr/products/cloudvista-3-w-3wg3019/womens/pearl-cinder-shoes-3WG30195428",
-    "imageUrl": "https://images.ctfassets.net/hnk2vsx53n6l/4e2kpjGM1JU0hVdHBsr1Ye/57178b0bd867823e0917b0628434a411/e0b537c304260014d51907bb55024cef29b9a6f6.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
-    "weightG": 240,
-    "dropMm": 5,
-    "checkedAt": "2026-11-18",
     "checkedBy": "수집기"
   },
   "on-lightspray-cloudboom-strike-2": {
@@ -202,6 +204,21 @@
     "weightBasis": "UK 8 사이즈 기준",
     "dropMm": 10,
     "checkedAt": "2026-12-03",
+    "checkedBy": "수집기"
+  },
+  "puma-voyage-nitro-4": {
+    "kind": "newFamily",
+    "category": "road",
+    "brand": "Puma",
+    "model": "Voyage NITRO 4",
+    "gender": "unisex",
+    "priceKrw": 219000,
+    "url": "https://kr.puma.com/kr/ko/pd/%EB%B3%B4%EC%95%BC%EC%A7%80-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-4-%3Cbr%3Evoyage-nitro-4/311041.html",
+    "imageUrl": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/311041/13/sv01/fnd/KOR/fmt/png/보야지-나이트로-4-brVoyage-NITRO-4",
+    "weightG": 290,
+    "weightBasis": "UK 8 사이즈 기준",
+    "dropMm": 6,
+    "checkedAt": "2026-12-04",
     "checkedBy": "수집기"
   }
 }
