@@ -86,6 +86,10 @@ const CHECKS = [
   { name: "주소정본", cmd: "node", args: ["scripts/check-site-url.mjs"],                net: false },
   // 2026-10-14: 외부 후기 모음 — 형식·신발 id·평가어. 링크 생존은 --live (아래 net)
   { name: "외부후기", cmd: "node", args: ["scripts/check-reviews.mjs"],                  net: false },
+  // 2026-12-04: 머지·순서 안내 전 판정(merge-check)과 답 보내기 전 검사(Stop 훅)의 판정 함수. 네트워크 없이 시험만 돈다
+  //   경위: docs/운영/AGENTS_사례.md 「머지 순서를 보고서만 보고 안내했다」
+  { name: "머지판정", cmd: "node", args: ["scripts/merge-check.mjs", "--selftest"],     net: false },
+  { name: "답검사",   cmd: "node", args: ["scripts/hook-answer.mjs", "--selftest"],     net: false },
   // 2026-10-20: 공개 저장소에 원문·비밀값·로컬 전용 파일이 올라가면 막는다. 한 번 올라가면 회수 불가 (council 2026-10-20)
   { name: "유출",     cmd: "node", args: ["scripts/check-leak.mjs"],                     net: false },
   // 2026-09-16: Cowork 단독 작업으로 전환해 담당구역 검사를 뺐다 (AGENTS.md 「작업 방식」). 스크립트는 남겨 둠.
