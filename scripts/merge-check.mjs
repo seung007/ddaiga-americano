@@ -57,6 +57,9 @@ export const READERS = [
   {
     file: "lib/shoes/auto.contract.json",
     reader: "ddaiga-pipeline 계약 파일 읽기(2026-12-04 도입 중 — version 이 바뀌면 수집기가 멈춘다)",
+    // 수집기가 아직 이 파일을 읽지 않는다(2026-12-04 pipeline main 에 auto.contract 0건). 읽는 쪽이 없는데 「못 읽음」으로 막으면 틀린 경보다
+    // (#58 되돌리기를 막았다). 파이프라인의 계약 파일 읽기 PR 이 머지되면 true 로 바꾼다
+    active: false,
     detectors: {
       "version 1": (t) => contract(t)?.version === 1,
       "칸 이름(officialHosts·kream·fields·required·optionalForNewFamily·ranges·enums)": (t) => {
@@ -137,7 +140,7 @@ async function run(repo, num) {
   const breaks = [];
   if (repo === AMERICANO) {
     for (const entry of READERS) {
-      if (!files.includes(entry.file) || !Object.keys(entry.detectors).length) continue;
+      if (!files.includes(entry.file) || !Object.keys(entry.detectors).length || entry.active === false) continue;
       const get = (ref) => { try { return gh(`repos/${repo}/contents/${entry.file}?ref=${ref}`, true); } catch { return ""; } };
       const names = readerBreaks(entry, get(base), get(pr.head.sha));
       if (names.length) breaks.push({ file: entry.file, reader: entry.reader, names });
