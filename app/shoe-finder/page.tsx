@@ -10,15 +10,16 @@ import AffiliateNotice from "@/components/AffiliateNotice";
 import ChipRow, { Why } from "@/components/finder/ChipRow";
 import { affiliateFor, pickTwoBuyLinks, resolveBuyLinks } from "@/lib/shoes/affiliate";
 import { shoePlaceholder } from "@/lib/shoes/placeholder";
+import { SHOES } from "@/lib/shoes/data";
 import { recommendShoes } from "@/lib/shoes/recommend";
 import type { Finding, SrcKey } from "@/lib/shoes/recommend";
 import { Ref, Sources, Src } from "@/components/guide/Read";
 import { BODY_TYPE_LABEL, KR_AVAILABILITY_LABEL } from "@/lib/shoes/types";
 import type { FootType, FootWidth, Gender, InjuryArea, Recommendation, RunDistance, RunnerLevel, Shoe, ShoeUse } from "@/lib/shoes/types";
 import {
-  FOOT_OPTIONS, HEIGHT_OPTIONS, STABILITY_LABEL, STORAGE_KEY, USE_LABEL, USE_NAME, USES, WEIGHT_OPTIONS,
+  FOOT_OPTIONS, HEIGHT_OPTIONS, readSavedProfile, STABILITY_LABEL, STORAGE_KEY, USE_LABEL, USE_NAME, USES, WEIGHT_OPTIONS,
   type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP } from "@/lib/shoes/profileOptions";
-import { gtagEvent } from "@/lib/gtag";
+import { finderEvent, knownShoeIds, sendFinderAction, sendFinderRun, setStatsOff, statsOff } from "@/lib/finderStats";
 import { stackText, dropText, weightText, feelText, SOFT_KO, NONE } from "@/lib/shoes/labels";
 
 // 옵션표·저장 프로필·GA 헬퍼는 `/shoes`(내 조건으로 보기)와 같이 쓰려고 lib 로 옮겼다 (2026-09-16).
@@ -173,6 +174,19 @@ const SRC: Record<SrcKey, (n: number) => React.ReactNode> = {
   </Src>),
 };
 
+/**
+ * 구매 링크 클릭 — GA 이벤트와 통계 「이후 행동」을 같이 보낸다(통계를 끈 브라우저는 둘 다 안 보냄).
+ * 제휴 링크 클릭을 따로 셀 수 있어야 수익 파이프가 실제로 도는지 잰다.
+ */
+function buyClick(shoe: Shoe, link: { label: string; isAffiliate?: boolean }) {
+  finderEvent("buy_link_click", {
+    shoe: `${shoe.brand} ${shoe.model}`,
+    store: link.label,
+    affiliate: link.isAffiliate ? "yes" : "no",
+  });
+  sendFinderAction("buy_click", shoe.id);
+}
+
 export default function ShoeFinderPage() {
   const [gender,    setGender]    = useState<Gender | "">("");
   const [heightRange, setHeightRange] = useState<HeightRange | "">("");
@@ -198,6 +212,23 @@ export default function ShoeFinderPage() {
   const [distance,  setDistance]  = useState<RunDistance | "">("");
   const [injuries,  setInjuries]  = useState<InjuryArea[]>([]);
   const [savedProfile, setSavedProfile] = useState<SavedProfile | null>(null);
+  /**
+   * 2026-12-03 신발 찾기 통계(lib/finderStats.ts). 페이지를 연 뒤 **첫 결과에서만 한 줄** 보낸다.
+   *   직접 답함·홈 카드에서 옴 → answered · 옛 공유 주소(?h=&w=) → shared_view(용도·신발만) ·
+   *   「지난 추천 다시 보기」 → 안 보냄(같은 사람을 두 번 센다) · 조건을 고쳐 다시 받음 → 안 보냄
+   * 무엇으로 보낼지는 결과가 나오기 전에 statsKindRef 에 정하고, 결과가 처음 나올 때 보낸다(추천된 신발 id 가 그때 정해진다).
+   */
+  const statsKindRef = useRef<"answered" | "shared_view" | null>(null);
+  const firstResultSeenRef = useRef(false);
+  /** 새 공유 주소(?r=신발id,…&u=용도)로 들어온 친구 화면. 친구의 몸 정보는 주소에 없다 */
+  const [sharedView, setSharedView] = useState<{ ids: string[]; use: ShoeUse | "" } | null>(null);
+  /** 「통계에 포함하지 않기」 — 첫 화면과 마지막 화면의 두 줄이 같은 값을 보게 페이지에 둔다 */
+  const [noStats, setNoStats] = useState(false);
+  function toggleNoStats() {
+    const next = !noStats;
+    setStatsOff(next);
+    setNoStats(next);
+  }
 
   /**
    * 퍼널 계측용 플래그.
@@ -258,7 +289,7 @@ export default function ShoeFinderPage() {
     if (!startFiredRef.current) {
       startFiredRef.current = true;
       startedAtRef.current = Date.now();
-      gtagEvent("recommend_form_start", {});
+      finderEvent("recommend_form_start", {});
     }
     setCurrentStep(s => Math.min(s + 1, TOTAL_STEPS - 1));
   }
@@ -288,9 +319,24 @@ export default function ShoeFinderPage() {
 
   // 마운트 시: ① 공유 URL 파라미터 복원 ② localStorage 지난 추천 확인
   useEffect(() => {
+    setNoStats(statsOff());
     try {
       const sp = new URLSearchParams(window.location.search);
+      // 2026-12-03 새 공유 주소. 사이트 목록에 없는 신발 id 는 버린다. 하나도 안 남으면 평소 첫 화면
+      if (sp.get("r") !== null) {
+        const ids = knownShoeIds((sp.get("r") ?? "").split(","));
+        if (ids.length) {
+          const ru = sp.get("u") ?? "";
+          const u: ShoeUse | "" = USES.some(o => o.value === ru) ? (ru as ShoeUse) : "";
+          setSharedView({ ids, use: u });
+          firstResultSeenRef.current = true;
+          sendFinderRun({ kind: "shared_view", use: u, shoe_ids: ids });
+          return;
+        }
+      }
       if (sp.get("h") && sp.get("w")) {
+        // 옛 공유 주소(2026-12-03 전). 계속 열린다. 통계에는 용도·신발만 — 주소의 키·체중·부상은 넣지 않는다
+        statsKindRef.current = "shared_view";
         applyProfile({
           g: sp.get("g") ?? "", h: sp.get("h")!, w: sp.get("w")!,
           f: (sp.get("f") ?? "").split(",").filter(Boolean),
@@ -306,7 +352,7 @@ export default function ShoeFinderPage() {
         const f = (sp.get("f") ?? "").split(",")
           .find(id => FOOT_OPTIONS.some(o => o.id === id && o.category === "width")) ?? "";
         if (u || f) {
-          gtagEvent("finder_from_home", { width: f || "unset", use: u || "unset" });
+          finderEvent("finder_from_home", { width: f || "unset", use: u || "unset" });
           startFiredRef.current = true;
           homeRef.current = true;
           startedAtRef.current = Date.now();
@@ -318,8 +364,9 @@ export default function ShoeFinderPage() {
           if (u) setCurrentStep(1);
         }
       }
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setSavedProfile(JSON.parse(raw) as SavedProfile);
+      // 2026-12-03: 30일이 지났거나 깨진 저장값은 지우고 「다시 보기」를 보이지 않는다
+      const saved = readSavedProfile();
+      if (saved) setSavedProfile(saved);
     } catch { /* 손상된 데이터는 무시 */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -331,29 +378,22 @@ export default function ShoeFinderPage() {
     };
   }
 
+  /**
+   * 공유 주소 — 2026-12-03 부터 **추천된 신발 id 와 용도만** 담는다. 키·체중·성별·부상은 넣지 않는다
+   * (전에는 답 전부를 ?h=&w=&inj= 로 실었다. 그 주소는 계속 열린다). 신발 id 는 영문 소문자·숫자·- 라 그대로 쓴다
+   */
   function buildShareUrl(): string {
-    const p = currentProfileForSave();
-    const sp = new URLSearchParams();
-    if (p.g) sp.set("g", p.g);
-    sp.set("h", p.h); sp.set("w", p.w);
-    if (p.f.length) sp.set("f", p.f.join(","));
-    if (p.u) sp.set("u", p.u);
-    if (p.b) sp.set("b", String(p.b));
-    if (p.lv) sp.set("lv", p.lv);
-    if (p.d) sp.set("d", p.d);
-    if (p.inj.length) sp.set("inj", p.inj.join(","));
-    return `${window.location.origin}/shoe-finder?${sp.toString()}`;
+    const ids = (result?.primary ?? []).map(r => r.shoe.id);
+    return `${window.location.origin}/shoe-finder?r=${ids.join(",")}${use ? `&u=${use}` : ""}`;
   }
 
   function toggleCompare(id: string) {
-    setCompareIds(prev => {
-      if (prev.includes(id)) return prev.filter(x => x !== id);
-      if (prev.length < 2) {
-        gtagEvent("compare_add", { shoe_id: id });
-        return [...prev, id];
-      }
-      return prev;
-    });
+    // 2026-12-03: 이벤트를 상태 갱신 함수 밖으로 뺐다. 갱신 함수는 개발 모드에서 두 번 불려 통계가 두 줄 들어갔다
+    if (compareIds.includes(id)) { setCompareIds(prev => prev.filter(x => x !== id)); return; }
+    if (compareIds.length >= 2) return;
+    finderEvent("compare_add", { shoe_id: id });
+    sendFinderAction("compare_add", id);
+    setCompareIds(prev => (prev.includes(id) || prev.length >= 2 ? prev : [...prev, id]));
   }
 
   const weightKg = heightRange && weightRange
@@ -378,6 +418,25 @@ export default function ShoeFinderPage() {
       injuryHistory: injuries.length ? injuries : undefined,
     });
   }, [submitted, weightKg, heightCm, selectedWidth, selectedType, use, gender, budget, level, distance, injuries]);
+
+  // 통계 — 결과가 처음 나올 때 한 번. 보낼 종류가 없으면(다시 보기) 보내지 않고 「첫 결과」만 지나간다
+  useEffect(() => {
+    if (!result || firstResultSeenRef.current) return;
+    firstResultSeenRef.current = true;
+    const kind = statsKindRef.current;
+    statsKindRef.current = null;
+    const shoe_ids = result.primary.map(r => r.shoe.id);
+    if (kind === "shared_view") sendFinderRun({ kind, use, shoe_ids });
+    if (kind === "answered" && use && heightRange && weightRange) {
+      sendFinderRun({
+        kind, use, level, distance, gender, height_range: heightRange, weight_range: weightRange,
+        foot_width: FOOT_OPTIONS.find(o => o.category === "width" && footSelections.includes(o.id))?.id ?? "",
+        foot_type: FOOT_OPTIONS.find(o => o.category === "type" && footSelections.includes(o.id))?.id ?? "",
+        injuries, budget, shoe_ids,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result]);
 
   const sortedPrimary = useMemo(() => {
     if (!result) return [];
@@ -405,6 +464,7 @@ export default function ShoeFinderPage() {
     setError("");
     setSubmitted(true);
     setExpandedId(null);
+    if (!firstResultSeenRef.current) statsKindRef.current = "answered";
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(currentProfileForSave()));
     } catch { /* 저장 실패는 무시 */ }
@@ -419,7 +479,7 @@ export default function ShoeFinderPage() {
       // from=restore → 공유 링크·지난 추천으로 결과 화면부터 시작한 뒤 재제출
       // from=home    → 홈 추천 카드에서 발볼·용도를 넘겨받음 (2026-11-05). 분모는 finder_from_home
       // (from=preset 은 2026-10-13 ~ 11-10 에만 있었다. 프리셋을 걷었다)
-      gtagEvent("recommend_form_complete", {
+      finderEvent("recommend_form_complete", {
         gender: gender || "unset",
         level: level || "unset",
         from: homeRef.current ? "home" : restoredRef.current ? "restore" : "form",
@@ -447,7 +507,7 @@ export default function ShoeFinderPage() {
     setEditingStep(field.screen);
     setError("");
     setExpandedId(null);
-    gtagEvent("recommend_inline_edit", { field: field.label });
+    finderEvent("recommend_inline_edit", { field: field.label });
   }
 
   function finishInlineEdit() {
@@ -504,6 +564,22 @@ export default function ShoeFinderPage() {
 
   const homeWidth = fromHome?.f ? footSelections.find(id => FOOT_OPTIONS.some(o => o.id === id && o.category === "width")) : undefined;
 
+  if (sharedView) {
+    return (
+      <SharedResult
+        ids={sharedView.ids}
+        use={sharedView.use}
+        onStart={() => {
+          // 내 답으로 새로 받는다 — 주소를 비우고 첫 화면. 이 답은 answered 로 센다
+          try { window.history.replaceState(null, "", "/shoe-finder"); } catch {}
+          firstResultSeenRef.current = false;
+          setSharedView(null);
+          handleReset();
+        }}
+      />
+    );
+  }
+
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-12 text-gray-900">
       <header className="mb-6">
@@ -511,6 +587,7 @@ export default function ShoeFinderPage() {
         <p className="mt-1.5 text-gray-500 text-sm leading-relaxed">
           네 화면에 답하면 내 발에 맞는 신발 4켤레를 골라드려요.
         </p>
+        {!submitted && <StatsLine off={noStats} onToggle={toggleNoStats} className="mt-1" />}
       </header>
 
       {!submitted && savedProfile && (
@@ -563,7 +640,7 @@ export default function ShoeFinderPage() {
             <p className="text-xs font-semibold text-gray-500">
               내 조건 <span className="font-normal text-gray-400">(눌러서 고치기)</span>
             </p>
-            <ShareResultButton buildUrl={buildShareUrl} />
+            <ShareResultButtons buildUrl={buildShareUrl} />
           </div>
           <div className="flex flex-wrap gap-1.5">
             {FIELDS.map((f, i) => {
@@ -737,11 +814,14 @@ export default function ShoeFinderPage() {
             </button>
             )}
 
-            <p className="text-center text-xs text-gray-400 leading-relaxed -mt-2">
-              키·체중·발 정보는 <strong className="font-medium text-gray-500">이 화면 계산에만</strong> 쓰이고 브라우저에서만 처리되며 서버에 저장되지 않아요.{" "}
-              「추천 결과 보기」를 누르면{" "}
-              <a href="/privacy" className="underline hover:text-gray-600">개인정보 처리방침</a>에 동의하는 것으로 봐요.
-            </p>
+            {/* 2026-12-03: 「서버에 저장되지 않아요」를 고쳤다 — 고른 답은 통계로 모은다(lib/finderStats.ts) */}
+            <div className="-mt-2 text-center">
+              <StatsLine off={noStats} onToggle={toggleNoStats} />
+              <p className="text-xs text-gray-400 leading-relaxed">
+                「추천 결과 보기」를 누르면{" "}
+                <a href="/privacy" className="underline hover:text-gray-600">개인정보 처리방침</a>에 동의하는 것으로 봐요.
+              </p>
+            </div>
           </>
         )}
 
@@ -1029,12 +1109,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
               <div className="flex flex-wrap items-center gap-2">
                 {buyLinks.map((link, li) => (
                   <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer"
-                    onClick={() => gtagEvent("buy_link_click", {
-                      shoe: `${shoe.brand} ${shoe.model}`,
-                      store: link.label,
-                      // 제휴 링크 클릭을 따로 셀 수 있어야 수익 파이프가 실제로 도는지 잰다.
-                      affiliate: link.isAffiliate ? "yes" : "no",
-                    })}
+                    onClick={() => buyClick(shoe, link)}
                     className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-lg transition-colors
                       ${link.isOfficial || (!hasOfficial && li === 0) ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-gray-700 hover:bg-gray-800 text-white"}`}>
                     {link.isOfficial ? <Store size={16} strokeWidth={1.5} aria-hidden /> : <ShoppingCart size={16} strokeWidth={1.5} aria-hidden />} {link.label}{link.isAffiliate ? " · 제휴" : ""} ↗
@@ -1175,11 +1250,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
             <div className="flex flex-wrap gap-2 mb-3">
               {resolveBuyLinks(shoe.id, shoe.buyLinks).map(link => (
                 <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer"
-                  onClick={() => gtagEvent("buy_link_click", {
-                    shoe: `${shoe.brand} ${shoe.model}`,
-                    store: link.label,
-                    affiliate: link.isAffiliate ? "yes" : "no",
-                  })}
+                  onClick={() => buyClick(shoe, link)}
                   className={`inline-flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors
                     ${link.isOfficial ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-gray-700 hover:bg-gray-800 text-white"}`}>
                   {link.isOfficial ? <Store size={16} strokeWidth={1.5} aria-hidden /> : <ShoppingCart size={16} strokeWidth={1.5} aria-hidden />}{link.isOfficial ? "공식 구매하기" : link.label}{link.isAffiliate ? " · 제휴" : ""} ↗
@@ -1199,20 +1270,101 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
   );
 }
 
-function ShareResultButton({ buildUrl }: { buildUrl: () => string }) {
-  const [copied, setCopied] = useState(false);
-  function copy() {
-    navigator.clipboard.writeText(buildUrl()).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
+/**
+ * 결과 공유 (2026-12-03) — 「공유」는 휴대폰 공유 창(navigator.share), 없으면 링크 복사. 「링크 복사」는 늘 복사.
+ * 통계 「이후 행동」: 공유 버튼을 누르면 share, 링크 복사가 되면 link_copy. 공유 창에서 취소했는지는 세지 않는다
+ */
+function ShareResultButtons({ buildUrl }: { buildUrl: () => string }) {
+  const [done, setDone] = useState<"" | "share" | "copy">("");
+  function flash(which: "share" | "copy") {
+    setDone(which);
+    setTimeout(() => setDone(""), 2000);
   }
+  function copy(which: "share" | "copy") {
+    navigator.clipboard.writeText(buildUrl()).then(() => {
+      if (which === "copy") sendFinderAction("link_copy");
+      flash(which);
+    }, () => {});
+  }
+  function share() {
+    sendFinderAction("share");
+    if (typeof navigator.share === "function") {
+      navigator.share({ title: "러닝화 추천 결과", url: buildUrl() }).catch(() => {});
+      return;
+    }
+    copy("share");
+  }
+  const cls = (on: boolean) => `text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors
+        ${on ? "border-emerald-500 bg-emerald-50 text-emerald-700" : "border-gray-300 bg-white text-gray-600 hover:border-emerald-400 hover:text-emerald-600"}`;
   return (
-    <button type="button" onClick={copy}
-      className={`text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors
-        ${copied ? "border-emerald-500 bg-emerald-50 text-emerald-700" : "border-gray-300 bg-white text-gray-600 hover:border-emerald-400 hover:text-emerald-600"}`}>
-      {copied ? "✓ 링크 복사됨" : "결과 링크 복사"}
-    </button>
+    <div className="flex shrink-0 gap-1.5">
+      <button type="button" onClick={share} className={cls(done === "share")}>
+        {done === "share" ? "✓ 링크 복사됨" : "공유"}
+      </button>
+      <button type="button" onClick={() => copy("copy")} className={cls(done === "copy")}>
+        {done === "copy" ? "✓ 링크 복사됨" : "링크 복사"}
+      </button>
+    </div>
+  );
+}
+
+/** 「통계에 포함하지 않기」 한 줄 — 첫 화면과 마지막 화면 */
+function StatsLine({ off, onToggle, className = "" }: { off: boolean; onToggle: () => void; className?: string }) {
+  return (
+    <p className={`text-xs leading-relaxed text-gray-400 ${className}`}>
+      {off ? (
+        <>
+          통계에서 뺐어요.{" "}
+          <button type="button" onClick={onToggle} className="font-medium text-gray-600 underline underline-offset-2">
+            되돌리기
+          </button>
+        </>
+      ) : (
+        <>
+          키·체중은 구간으로만 받고, 고른 답은 이름·IP(인터넷 접속 주소) 없이 추천 통계에 모아요.{" "}
+          <button type="button" onClick={onToggle} className="font-medium text-gray-600 underline underline-offset-2">
+            통계에 포함하지 않기
+          </button>
+        </>
+      )}
+    </p>
+  );
+}
+
+/**
+ * 친구가 공유한 결과 (2026-12-03). 신발 이름·가격·상세 링크만 — 「왜 추천했는지」는 친구의 몸 정보로 계산한 것이라 보이지 않는다.
+ * 주소에는 신발 id 와 용도만 있다. 「나도 받아 보기」는 내 답을 받는 첫 화면으로 간다
+ */
+function SharedResult({ ids, use, onStart }: { ids: string[]; use: ShoeUse | ""; onStart: () => void }) {
+  const shoes = ids.map(id => SHOES.find(s => s.id === id)).filter((s): s is Shoe => !!s);
+  return (
+    <main className="mx-auto w-full max-w-3xl px-6 py-12 text-gray-900">
+      <header className="mb-6">
+        <h1 className="text-[32px] md:text-[40px] font-bold leading-tight text-gray-900">친구가 받은 추천이에요</h1>
+        <p className="mt-1.5 text-sm leading-relaxed text-gray-500">
+          친구의 발과 몸에 맞춰 고른 {shoes.length}켤레예요{use ? `(용도: ${USE_NAME[use]})` : ""}. 내 발에 맞는 신발은 직접 답하면 골라 드려요.
+        </p>
+      </header>
+      <ul className="flex flex-col gap-3">
+        {shoes.map(s => (
+          <li key={s.id} className="flex items-center justify-between gap-3 rounded-xl border border-gray-200 px-4 py-3">
+            <div className="min-w-0">
+              <p className="text-xs text-gray-500">{s.brand}</p>
+              <p className="truncate font-semibold text-gray-900">{s.model}</p>
+              <p className="text-sm text-gray-600">{s.priceKrw.toLocaleString()}원</p>
+            </div>
+            <Link href={`/shoes/${s.id}`}
+              className="flex min-h-11 shrink-0 items-center rounded-lg border border-gray-200 px-3 text-sm font-medium text-gray-700 hover:border-emerald-400 hover:text-emerald-700">
+              자세히 보기
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <button type="button" onClick={onStart}
+        className="mt-6 min-h-12 w-full rounded-xl bg-emerald-600 px-5 text-base font-semibold text-white transition-colors hover:bg-emerald-700">
+        나도 받아 보기
+      </button>
+    </main>
   );
 }
 
@@ -1392,11 +1544,7 @@ function CompareTable({ shoes, userWidth, userFootType }: { shoes: Shoe[]; userW
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => gtagEvent("buy_link_click", {
-                shoe: `${shoe.brand} ${shoe.model}`,
-                store: link.label,
-                affiliate: link.isAffiliate ? "yes" : "no",
-              })}
+              onClick={() => buyClick(shoe, link)}
               aria-label={`${shoe.brand} ${shoe.model} 구매 (새 창)`}
               className={`flex min-h-11 items-center justify-center rounded-xl px-3 py-2 text-center text-sm font-semibold text-white transition-colors ${COMPARE_BUTTON_COLORS[i]}`}
             >

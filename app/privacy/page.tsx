@@ -4,14 +4,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
   title: "개인정보 처리방침 — 뛰다가 아메리카노",
   description:
-    "뛰다가 아메리카노가 수집·처리하는 정보와 그 목적, 보관 방식, 이용자 권리를 안내합니다. 키·체중 등 신체 정보는 서버에 저장하지 않습니다.",
+    "뛰다가 아메리카노가 수집·처리하는 정보와 그 목적, 보관 방식, 이용자 권리를 안내합니다. 추천기 답은 키·체중 구간 같은 선택지 값만 통계로 모읍니다.",
 };
 
 export default function PrivacyPage() {
   return (
     <main className="mx-auto w-full max-w-2xl px-6 py-12 text-gray-800">
       <h1 className="text-2xl font-bold text-gray-900 mb-2">개인정보 처리방침</h1>
-      <p className="text-sm text-gray-400 mb-10">최종 업데이트: 2026년 10월</p>
+      <p className="text-sm text-gray-400 mb-10">최종 업데이트: 2026년 12월</p>
 
       <section className="mb-10">
         <p className="text-sm leading-relaxed text-gray-700">
@@ -23,19 +23,27 @@ export default function PrivacyPage() {
 
       <section className="mb-10">
         <h2 className="text-base font-semibold text-gray-900 mb-3">1. 수집하는 정보</h2>
+        {/* 2026-12-03: 「신체 입력값은 서버에 저장되지 않습니다」가 더는 사실이 아니어서 고쳤다 — 추천기 답을 통계로 모은다
+            (lib/finderStats.ts · supabase/2026-12-03_finder_stats.sql). 「익명」이라고 단정하지 않고 빼는 칸을 적는다:
+            방문이 적어 날짜·성별·구간 조합으로 사람이 좁혀질 여지가 있다 */}
         <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-5 py-4 mb-4">
-          <p className="text-sm font-semibold text-emerald-800 mb-1">신체 입력값은 서버에 저장되지 않습니다</p>
+          <p className="text-sm font-semibold text-emerald-800 mb-1">추천기 답은 구간 값으로 통계에 모읍니다</p>
           <p className="text-sm leading-relaxed text-emerald-700">
-            추천기에 입력하는 <strong>키·체중·발볼·발 타입·예산</strong> 등의 정보는
-            이용자의 <strong>브라우저 안에서만</strong> 추천 계산에 사용되며, 본 서비스 서버로
-            전송·저장되지 않습니다. 「지난 추천 다시 보기」를 위해 입력값이 <strong>이 브라우저의 저장소(localStorage)</strong>에
-            남을 수 있고, 브라우저의 사이트 데이터를 지우면 사라집니다.
+            「추천 결과 보기」를 누르면 아래 값이 날짜(일 단위)와 함께 <strong>Supabase(데이터 보관 서비스)</strong>에 저장됩니다.
+            이름·IP(인터넷 접속 주소)·기기 번호·정확한 시각·직접 쓴 글은 통계 표에 넣지 않습니다.
           </p>
+          <ul className="mt-2 text-sm leading-relaxed text-emerald-700 space-y-1 list-disc list-inside">
+            <li>모으는 칸: 날짜, 용도, 달리기 경험, 일주일 거리, 성별, 키 구간, 체중 구간, 발볼·발 모양, 아팠던 곳, 예산, 추천된 신발 4개, 직접 답했는지·공유 주소로 봤는지</li>
+            <li>공유 주소로 본 경우: 용도와 추천된 신발만 모읍니다</li>
+            <li>따로 세는 것: 구매 링크 누름, 공유, 링크 복사, 비교 추가. 어느 추천에서 나온 행동인지는 저장하지 않습니다</li>
+            <li>끄는 방법: 추천기 화면의 「통계에 포함하지 않기」를 누르면 이 브라우저에서는 위 통계와 추천기 관련 Google Analytics 이벤트를 보내지 않습니다. 브라우저의 사이트 데이터를 지우면 이 설정도 지워집니다</li>
+            <li>「지난 추천 다시 보기」용 답은 이 브라우저의 저장소(localStorage)에만 30일 남고, 30일이 지나면 지워집니다</li>
+          </ul>
         </div>
         <ul className="text-sm leading-relaxed text-gray-700 space-y-2 list-disc list-inside">
           {/* 2026-10-12 (council Steward·Dev): 「페이지를 닫으면 사라짐」「외부 전송 없음」이 코드와 달랐다 —
               shoe-finder 는 입력을 localStorage 에 남기고, 완료 이벤트에 성별·러닝 수준을 GA 로 보낸다. 사실대로 고쳤다. */}
-          <li><strong>추천기 입력값</strong>(키·체중·발볼·발 타입·용도·예산·성별): 서버 미저장. 이 브라우저 저장소에만 보관(지난 추천 다시 보기). 통계 이벤트에는 <strong>성별·러닝 수준 선택값만</strong> 포함되고 키·체중 등 수치는 보내지 않습니다</li>
+          <li><strong>추천기 입력값</strong>(키·체중 구간·발볼·발 모양·용도·예산·성별 등): 선택지 값을 위 상자대로 통계에 모읍니다. 답 전체는 이 브라우저 저장소에 30일 보관(지난 추천 다시 보기). Google Analytics 이벤트에는 <strong>성별·러닝 수준 선택값만</strong> 포함되고 키·체중은 보내지 않습니다</li>
           <li><strong>러닝화 기록장</strong>(신발 이름·달린 거리·날짜): 이 브라우저 저장소에만 보관, 서버 미저장. 파일로 내보내기·전부 지우기 가능</li>
           <li><strong>30분 달리기 플랜</strong>(단계·회차·한 날짜): 진행 상황은 이 브라우저 저장소에만 보관, 서버 미저장. 「처음부터 다시」로 지우기 가능. 수료증에 넣는 이름은 저장하지 않습니다</li>
           <li><strong>도구 사용 통계</strong>: 가상 달리기의 목표 거리·페이스, 기록장에 더한 거리(숫자만), 두께 비교에서 고른 신발(목록 id), 30분 달리기 플랜의 단계·회차 번호, 가이드 글의 「근거 보기」를 연 횟수와 「도움이 됐나요?」 예/아니요(글 주소만), 찜한 신발(목록 id) 등. 직접 입력한 신발 이름은 보내지 않습니다</li>
@@ -76,12 +84,18 @@ export default function PrivacyPage() {
           OpenStreetMap 지도를 표시합니다. 지도를 불러올 때 이용자의 브라우저가 해당 지도 서버에 직접 접속하므로, 접속 IP 등
           일반적인 접속 정보가 그 회사의 방침에 따라 처리됩니다. 위치 정보는 보내지 않습니다(「가까운 코스 찾기」 위치는 브라우저 안에서만 계산).
         </p>
+        {/* 2026-12-03 hyun 님 지시: 통계 표에는 IP 가 없지만, 요청을 받는 Supabase 서버의 접속 기록에는 남을 수 있다 */}
+        <p className="text-sm leading-relaxed text-gray-700 mt-3">
+          <strong>추천기 통계</strong>: 1항 상자의 값은 이용자의 브라우저가 <strong>Supabase</strong> 서버에 직접 보냅니다. 통계 표에는 IP를 넣지 않지만,
+          Supabase의 접속 기록에는 접속 IP 등 일반적인 접속 정보가 남을 수 있으며 그 회사의 방침에 따라 처리됩니다.
+        </p>
       </section>
 
       <section className="mb-10">
         <h2 className="text-base font-semibold text-gray-900 mb-3">4. 보관 및 제3자 제공</h2>
         <ul className="text-sm leading-relaxed text-gray-700 space-y-2 list-disc list-inside">
-          <li>신체 입력값은 저장하지 않으므로 보관 기간이 없습니다.</li>
+          <li>추천기 통계(1항 상자): 12개월이 지난 줄은 지우고, 달마다 칸별로 합친 숫자(예: 그 달 「장거리」를 고른 횟수)만 남깁니다. 칸을 엮은 조합은 남기지 않습니다.</li>
+          <li>「지난 추천 다시 보기」용 답: 이 브라우저에 30일 보관한 뒤 지웁니다.</li>
           <li>이용 통계는 분석 도구 제공사(Google·Vercel)의 정책에 따라 보관됩니다.</li>
           <li>본 서비스는 이용자 정보를 제3자에게 판매·대여하지 않습니다.</li>
           <li>법령에 따른 요청이 있는 경우를 제외하고 외부에 제공하지 않습니다.</li>
@@ -102,6 +116,7 @@ export default function PrivacyPage() {
         <p className="text-sm leading-relaxed text-gray-700">
           본 서비스는 식별 가능한 개인정보를 저장하지 않으므로 별도의 열람·정정·삭제 절차가
           필요하지 않습니다. 분석 데이터 수집을 원치 않으면 위 3항의 방법으로 차단할 수 있습니다.
+          추천기 통계는 추천기 화면의 「통계에 포함하지 않기」로 끌 수 있습니다.
           14세 미만 아동의 개인정보는 수집하지 않습니다.
         </p>
       </section>

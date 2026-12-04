@@ -4,10 +4,10 @@ import { officialOf } from "@/lib/shoes/official";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import ShoeThumb from "@/components/ShoeThumb";
-import { gtagEvent } from "@/lib/gtag";
+import { finderEvent } from "@/lib/finderOptOut";
 import { SHOES, LISTED_SHOES } from "@/lib/shoes/data";
 import { hasWide, USE_KO, won, SOFT_KO, SOFT_ORDER, THICK_KO, THICK_ORDER, thicknessOf, dropText, weightText, feelText } from "@/lib/shoes/labels";
-import { describeSaved, profileFromSaved, STORAGE_KEY, type SavedProfile } from "@/lib/shoes/profileOptions";
+import { describeSaved, profileFromSaved, readSavedProfile, type SavedProfile } from "@/lib/shoes/profileOptions";
 import { rankAllShoes } from "@/lib/shoes/recommend";
 import type { Shoe, ShoeUse } from "@/lib/shoes/types";
 import { matchesQuery, searchKeyOf } from "@/lib/shoes/aliases";
@@ -114,11 +114,9 @@ export default function ShoesBrowser() {
       /* 주소를 못 읽으면 기본값 */
     }
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const p = JSON.parse(raw) as SavedProfile;
-        if (profileFromSaved(p)) setSaved(p);
-      }
+      // 2026-12-03: 30일이 지났거나 깨진 저장값은 지우고 보이지 않는다(추천기와 같은 함수)
+      const p = readSavedProfile();
+      if (p) setSaved(p);
       const l = localStorage.getItem(LIKE_KEY);
       if (l) setLiked(JSON.parse(l));
     } catch {
@@ -240,7 +238,7 @@ export default function ShoesBrowser() {
               aria-pressed={mine}
               onClick={() => {
                 setMine((m) => !m);
-                if (!mine) gtagEvent("shoes_my_filter", { from: "shoes" });
+                if (!mine) finderEvent("shoes_my_filter", { from: "shoes" });
               }}
               className={`h-11 rounded-full px-4 text-sm font-semibold transition-colors ${
                 mine ? "bg-emerald-600 text-white" : "border border-emerald-400 bg-white text-emerald-700"

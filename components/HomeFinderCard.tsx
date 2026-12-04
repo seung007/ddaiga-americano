@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { gtagEvent } from "@/lib/gtag";
+import { finderEvent } from "@/lib/finderOptOut";
 
 /**
  * 홈 첫 화면 — 추천기 입구 (2026-11-05 「H01 수정안」 → 2026-11-10 디자인 A안)
@@ -126,7 +126,7 @@ export default function HomeFinderCard({ shoes, count }: { shoes: FinderShoe[]; 
               <li key={t.k} className="use-in" style={{ animationDelay: `${80 + i * 60}ms` }}>
                 <Link
                   href={`/shoe-finder?from=home&u=${t.k}`}
-                  onClick={() => gtagEvent("home_finder_cta", { width: "unset", use: t.k })}
+                  onClick={() => finderEvent("home_finder_cta", { width: "unset", use: t.k })}
                   aria-label={`${t.label}, ${t.desc} 용도로 추천 시작`}
                   className="use-tile press flex items-center gap-3 rounded-2xl text-[#111111] md:flex-col md:items-stretch md:gap-0"
                 >
@@ -190,7 +190,7 @@ export default function HomeFinderCard({ shoes, count }: { shoes: FinderShoe[]; 
                 <Link
                   key={s.id}
                   href={`/shoes/${s.id}`}
-                  onClick={() => gtagEvent("home_shoe_click", { shoe: s.id, from: "finder_card" })}
+                  onClick={() => finderEvent("home_shoe_click", { shoe: s.id, from: "finder_card" })}
                   className="press flex w-[300px] shrink-0 snap-start flex-col gap-1 text-[#111111]"
                 >
                   <span className="grid h-[300px] place-items-center overflow-hidden rounded-2xl bg-[#F2F2F0] p-6">
