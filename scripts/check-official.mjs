@@ -12,7 +12,7 @@
  *  ④ listed 가 true/false 가 아님. listed=true 인데 priceKrw 없음
  *  ⑤ priceKrw 가 정수가 아니거나 1만~200만 원 밖 — 자릿수 오류 방지
  *  ⑥ url 이 https 가 아니거나 수집기가 읽는 공식몰 밖 주소 (2026-11-10 뉴발란스·온·아디다스·푸마·나이키 추가 — 파이프라인 sources.py 와 같은 목록)
- *     브랜드 공식몰을 더하려면 계약 파일(lib/shoes/auto.contract.json) officialHosts 에 한 줄 + 아래 SELFTEST 에 그 호스트의 통과·거절 사례 한 쌍
+ *     브랜드 공식몰을 더하려면 HOSTS 에 호스트 한 줄 + 아래 SELFTEST 에 그 호스트의 통과·거절 사례 한 쌍(2026-12-04 살로몬)
  *  ⑦ brand 가 data.ts 의 그 신발 brand 와 다름
  *  ⑧ 알 수 없는 필드
  *
@@ -29,53 +29,19 @@
  *  · category — "road" | "trail" 만. 없으면 road
  *  · weightSource — "image"(미즈노 사양 그림 판독) 만. weightG 없이 혼자 있으면 거절
  * 판정 함수(checkAuto)는 실제 파일을 보기 전에 시험 사례를 먼저 돌린다(맨 아래 SELFTEST). 판정이 망가지면 그것부터 실패한다.
- *
- * 2026-12-04 계약 파일 — 공식몰 목록·칸 목록·필수 여부·범위·허용값은 lib/shoes/auto.contract.json 에서 읽는다.
- *   수집기(ddaiga-pipeline)도 같은 파일을 읽는다. 전에는 이 파일 안에만 있어서 수집기가 검사기 글을 보고 짐작했다.
- *   옮기면서 판정 결과는 바꾸지 않았다(SELFTEST 전부 그대로 통과). 파일이 없거나 · 깨졌거나 · 모르는 version 이면 exit 1.
- *   계약 파일에 없는 규칙(코드에 남음): id 형식 · checkedAt 형식과 미래 날짜 · model 빈 글자 · data.ts 와 겹침 ·
- *   이전 세대 브랜드 일치 · weightSource 는 weightG 가 있을 때만 · official.json 의 칸·listed 규칙
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-
-// ── 계약 파일 ─────────────────────────────────────────────────────
-/** 이 검사기가 아는 계약 version. 계약 규칙을 바꾸면 version 을 올리고 여기도 같이 고친다 */
-const KNOWN_CONTRACT_VERSIONS = [1];
-const CONTRACT_PATH = path.join(ROOT, "lib/shoes/auto.contract.json");
-function stop(msg) {
-  console.error(`공식몰 자동 확인 검사 중단: ${msg}`);
-  process.exit(1);
-}
-let C;
-try {
-  C = JSON.parse(await readFile(CONTRACT_PATH, "utf8"));
-} catch (e) {
-  stop(`계약 파일을 읽지 못함 (lib/shoes/auto.contract.json) — ${e.code ?? e.message}`);
-}
-if (!KNOWN_CONTRACT_VERSIONS.includes(C?.version)) stop(`모르는 계약 version ${C?.version} (아는 것: ${KNOWN_CONTRACT_VERSIONS.join(", ")})`);
-{
-  const arr = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
-  const range = (r) => r && typeof r.min === "number" && typeof r.max === "number" && typeof r.integer === "boolean";
-  const shapeOk =
-    arr(C.officialHosts) && arr(C.fields) && arr(C.required) && arr(C.optionalForNewFamily) &&
-    C.kream && typeof C.kream.host === "string" && typeof C.kream.pathPattern === "string" &&
-    typeof C.kream.allowQuery === "boolean" && typeof C.kream.allowFragment === "boolean" &&
-    typeof C.urlScheme === "string" && typeof C.imageUrlScheme === "string" &&
-    ["priceKrw", "weightG", "dropMm"].every((k) => range(C.ranges?.[k])) &&
-    ["kind", "gender", "category", "weightSource", "checkedBy"].every((k) => arr(C.enums?.[k]));
-  if (!shapeOk) stop("계약 파일 형식이 version 1 과 다름");
-}
-const HOSTS = new Set(C.officialHosts);
-const KREAM_PATH = new RegExp(C.kream.pathPattern);
-const AUTO_FIELDS = new Set(C.fields);
-const RANGES = C.ranges;
-const ENUMS = C.enums;
-/** 범위 안인가 — integer 면 정수만, 아니면 숫자면 됨 */
-const inRange = (v, r) => (r.integer ? Number.isInteger(v) : typeof v === "number") && v >= r.min && v <= r.max;
+const HOSTS = new Set([
+  "www.asics.co.kr", "saucony.co.kr", "www.brooksrunning.co.kr", "kor.mizuno.com",
+  "www.nbkorea.com", "www.on.com", "www.adidas.co.kr", "kr.puma.com", "www.nike.com",
+  "salomon.co.kr", // 2026-12-04 hyun 님 지시
+]);
 const FIELDS = new Set(["brand", "priceKrw", "listed", "url", "widths", "newerModel", "checkedAt", "checkedBy"]);
+const AUTO_FIELDS = new Set(["kind", "brand", "model", "gender", "basedOn", "priceKrw", "url", "imageUrl", "weightG", "weightBasis",
+  "dropMm", "category", "weightSource", "checkedAt", "checkedBy"]);
 
 /** auto.json 한 줄 판정 — 어긋난 까닭 목록을 돌려준다(빈 목록 = 통과) */
 function checkAuto(id, e, { brandOf, modelsOf, auto, today }) {
@@ -84,12 +50,8 @@ function checkAuto(id, e, { brandOf, modelsOf, auto, today }) {
   if (brandOf.has(id)) out.push("data.ts 와 id 가 겹침");
   if (!/^[a-z0-9-]+$/.test(id)) out.push("id 는 영문 소문자·숫자·- 만");
   for (const k of Object.keys(e)) if (!AUTO_FIELDS.has(k)) out.push(`알 수 없는 필드 ${k}`);
-  // 필수 칸: required 는 늘, optionalForNewFamily 는 newFamily 가 아니면 필수
-  const optionalForNew = e.kind === "newFamily";
-  const requiredHere = optionalForNew ? C.required : [...C.required, ...C.optionalForNewFamily];
-  for (const k of requiredHere) if (!has(k)) out.push(`필수 칸 없음 ${k}`);
-  if (!ENUMS.kind.includes(e.kind)) out.push(`kind ${e.kind}`);
-  if (!ENUMS.gender.includes(e.gender)) out.push(`gender ${e.gender}`);
+  if (!["nextGen", "newFamily"].includes(e.kind)) out.push(`kind ${e.kind}`);
+  if (!["male", "female", "unisex"].includes(e.gender)) out.push(`gender ${e.gender}`);
   if (typeof e.model !== "string" || !e.model.trim()) out.push("model 없음");
   if (modelsOf.has(`${e.brand}|${e.model}`)) out.push("data.ts 에 같은 모델이 있음 — 수집기가 지워야 한다");
   if (e.kind === "nextGen") {
@@ -97,31 +59,31 @@ function checkAuto(id, e, { brandOf, modelsOf, auto, today }) {
     if (!baseBrand) out.push(`이전 세대 ${e.basedOn} 없음`);
     else if (baseBrand !== e.brand) out.push(`이전 세대 브랜드 불일치 ${baseBrand}`);
   }
-  if (!ENUMS.checkedBy.includes(e.checkedBy)) out.push(`checkedBy 는 ${ENUMS.checkedBy.join("·")} 만`);
+  if (e.checkedBy !== "수집기") out.push('checkedBy 는 "수집기" 만');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt ?? "") || Number.isNaN(Date.parse(e.checkedAt))) out.push("checkedAt 형식");
   else if (e.checkedAt > today) out.push("checkedAt 이 미래");
-  // 가격·사진: 칸이 있거나 이 항목에 필수면 값을 본다(newFamily 는 칸 없음을 받는다)
-  if (has("priceKrw") || requiredHere.includes("priceKrw"))
-    if (!inRange(e.priceKrw, RANGES.priceKrw)) out.push(`priceKrw 범위 밖 ${e.priceKrw}`);
-  if (has("imageUrl") || requiredHere.includes("imageUrl")) {
+  // 가격·사진: newFamily 만 칸 없음을 받는다
+  const optionalForNew = e.kind === "newFamily";
+  if (has("priceKrw") || !optionalForNew)
+    if (!(Number.isInteger(e.priceKrw) && e.priceKrw >= 10000 && e.priceKrw <= 2000000)) out.push(`priceKrw 범위 밖 ${e.priceKrw}`);
+  if (has("imageUrl") || !optionalForNew) {
     try {
-      if (new URL(e.imageUrl).protocol !== `${C.imageUrlScheme}:`) out.push(`사진은 ${C.imageUrlScheme} 만`);
+      if (new URL(e.imageUrl).protocol !== "https:") out.push("사진은 https 만");
     } catch { out.push("imageUrl 형식"); }
   }
   // 무게·드롭: 칸이 없으면 통과, 있으면 범위
-  if (has("weightG") && !inRange(e.weightG, RANGES.weightG)) out.push(`weightG 범위 밖 ${e.weightG}`);
-  if (has("dropMm") && !inRange(e.dropMm, RANGES.dropMm)) out.push(`dropMm 범위 밖 ${e.dropMm}`);
-  if (has("category") && !ENUMS.category.includes(e.category)) out.push(`category ${e.category} — ${ENUMS.category.join("·")} 만`);
+  if (has("weightG") && !(Number.isInteger(e.weightG) && e.weightG >= 150 && e.weightG <= 400)) out.push(`weightG 범위 밖 ${e.weightG}`);
+  if (has("dropMm") && !(typeof e.dropMm === "number" && e.dropMm >= 0 && e.dropMm <= 14)) out.push(`dropMm 범위 밖 ${e.dropMm}`);
+  if (has("category") && !["road", "trail"].includes(e.category)) out.push(`category ${e.category} — road·trail 만`);
   if (has("weightSource")) {
-    if (!ENUMS.weightSource.includes(e.weightSource)) out.push(`weightSource ${e.weightSource} — ${ENUMS.weightSource.join("·")} 만`);
+    if (e.weightSource !== "image") out.push(`weightSource ${e.weightSource} — "image" 만`);
     if (!has("weightG")) out.push("weightSource 가 있는데 weightG 없음");
   }
   try {
     const u = new URL(e.url);
-    if (u.protocol !== `${C.urlScheme}:`) out.push(`${C.urlScheme} 아님 ${u.protocol}`);
-    else if (u.host === C.kream.host) {
-      if (!KREAM_PATH.test(u.pathname) || (!C.kream.allowQuery && u.search) || (!C.kream.allowFragment && u.hash))
-        out.push(`KREAM 은 ${C.kream.pathPattern} 만 ${u.pathname}${u.search}`);
+    if (u.protocol !== "https:") out.push(`https 아님 ${u.protocol}`);
+    else if (u.host === "kream.co.kr") {
+      if (!/^\/products\/\d+$/.test(u.pathname) || u.search || u.hash) out.push(`KREAM 은 /products/<숫자> 만 ${u.pathname}${u.search}`);
     } else if (!HOSTS.has(u.host)) out.push(`허용 밖 주소 ${u.host}`);
   } catch { out.push("url 형식"); }
   return out;
@@ -218,12 +180,12 @@ if (typeof official !== "object" || Array.isArray(official) || official === null
     else if (e.checkedAt > today) bad(id, "checkedAt 이 미래");
     if (typeof e.listed !== "boolean") bad(id, "listed 는 true/false");
     if (e.listed && e.priceKrw === undefined) bad(id, "listed=true 인데 priceKrw 없음");
-    if (e.priceKrw !== undefined && !inRange(e.priceKrw, RANGES.priceKrw)) bad(id, `priceKrw 범위 밖 ${e.priceKrw}`);
+    if (e.priceKrw !== undefined && !(Number.isInteger(e.priceKrw) && e.priceKrw >= 10000 && e.priceKrw <= 2000000))
+      bad(id, `priceKrw 범위 밖 ${e.priceKrw}`);
     if (e.url !== undefined) {
       try {
         const u = new URL(e.url);
-        // KREAM 은 official.json 에 받지 않는다(그 파일은 공식몰 정가) — officialHosts 만
-        if (u.protocol !== `${C.urlScheme}:` || !HOSTS.has(u.host)) bad(id, `공식몰 밖 주소 ${u.host}`);
+        if (u.protocol !== "https:" || !HOSTS.has(u.host)) bad(id, `공식몰 밖 주소 ${u.host}`);
       } catch { bad(id, "url 형식"); }
     }
     if (e.brand !== brandOf.get(id)) bad(id, `brand 불일치 ${e.brand} ≠ ${brandOf.get(id)}`);
