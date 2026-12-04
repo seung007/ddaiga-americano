@@ -19,6 +19,7 @@ import type { FootType, FootWidth, Gender, InjuryArea, Recommendation, RunDistan
 import {
   FOOT_OPTIONS, HEIGHT_OPTIONS, readSavedProfile, STABILITY_LABEL, STORAGE_KEY, USE_LABEL, USE_NAME, USES, WEIGHT_OPTIONS,
   type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP } from "@/lib/shoes/profileOptions";
+import FeedbackForm from "@/components/FeedbackForm";
 import { finderEvent, knownShoeIds, sendFinderAction, sendFinderRun, setStatsOff, statsOff } from "@/lib/finderStats";
 import { stackText, dropText, weightText, feelText, SOFT_KO, NONE } from "@/lib/shoes/labels";
 
@@ -999,6 +1000,13 @@ export default function ShoeFinderPage() {
           )}
 
           <RelatedGuides footType={selectedType} footWidth={selectedWidth} use={use} injuries={injuries} />
+
+          {/* 2026-12-04 hyun 님 지시로 다시 붙임. 2026-06-29 커뮤니티 Q&A 커밋(f323d38)에서 이유 기록 없이 빠졌고, 그 뒤 피드백 0건.
+              첫 결과·「다시 보기」·옛 공유 주소가 모두 이 블록을 그린다. 「통계에 포함하지 않기」와 상관없이 보인다 — 직접 보내는 글이라 통계와 다르다.
+              key: 조건을 고쳐 추천이 바뀌면 창을 새로 연다(보낸 뒤의 「감사해요」가 다른 추천에 남지 않게) */}
+          <FeedbackForm key={result.primary.map(r => r.shoe.id).join(",")}
+            shoeIds={result.primary.map(r => r.shoe.id)}
+            bodyType={result.bodyType} />
 
           <p className="mt-10 text-xs text-gray-400 leading-relaxed">
             ※ 이 추천은 <span className="font-medium text-gray-500">참고용 정보</span>예요. 같은 신발도 달리는 페이스나 착지법에 따라 체감이 달라질 수 있으니, 최종 선택은 직접 신어보고 결정하세요. 의료 진단·전문 피팅을 대체하지 않으며, 통증·기저 질환이 있다면 전문 의료인과 상담 후 고르세요.{" "}
