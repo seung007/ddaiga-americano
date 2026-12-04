@@ -12,6 +12,7 @@
  *  ④ listed 가 true/false 가 아님. listed=true 인데 priceKrw 없음
  *  ⑤ priceKrw 가 정수가 아니거나 1만~200만 원 밖 — 자릿수 오류 방지
  *  ⑥ url 이 https 가 아니거나 수집기가 읽는 공식몰 밖 주소 (2026-11-10 뉴발란스·온·아디다스·푸마·나이키 추가 — 파이프라인 sources.py 와 같은 목록)
+ *     브랜드 공식몰을 더하려면 HOSTS 에 호스트 한 줄 + 아래 SELFTEST 에 그 호스트의 통과·거절 사례 한 쌍(2026-12-04 살로몬)
  *  ⑦ brand 가 data.ts 의 그 신발 brand 와 다름
  *  ⑧ 알 수 없는 필드
  *
@@ -36,6 +37,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const HOSTS = new Set([
   "www.asics.co.kr", "saucony.co.kr", "www.brooksrunning.co.kr", "kor.mizuno.com",
   "www.nbkorea.com", "www.on.com", "www.adidas.co.kr", "kr.puma.com", "www.nike.com",
+  "salomon.co.kr", // 2026-12-04 hyun 님 지시
 ]);
 const FIELDS = new Set(["brand", "priceKrw", "listed", "url", "widths", "newerModel", "checkedAt", "checkedBy"]);
 const AUTO_FIELDS = new Set(["kind", "brand", "model", "gender", "basedOn", "priceKrw", "url", "imageUrl", "weightG", "weightBasis",
@@ -125,6 +127,8 @@ const SELFTEST = [
   ["KREAM http", nf({ url: "http://kream.co.kr/products/123" }), false],
   ["KREAM 비슷한 호스트", nf({ url: "https://kream.co.kr.evil.com/products/123" }), false],
   ["허용 밖 호스트", nf({ url: "https://www.musinsa.com/products/1" }), false],
+  ["살로몬 공식몰", nf({ url: "https://salomon.co.kr/product/detail.html?product_no=1" }), true],
+  ["살로몬 이름을 앞에 붙인 다른 호스트", nf({ url: "https://salomon.co.kr.example.com/product/detail.html?product_no=1" }), false],
   ["category trail", nf({ category: "trail" }), true],
   ["category road", nf({ category: "road" }), true],
   ["category 모름", nf({ category: "mountain" }), false],
