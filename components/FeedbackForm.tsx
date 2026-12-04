@@ -20,6 +20,7 @@ export default function FeedbackForm({ shoeIds, bodyType }: FeedbackFormProps) {
 
     setStatus("submitting");
 
+    // .select() 를 붙이지 않는다 — anon 은 feedback 표에 넣기만 하고 읽기 권한이 없다(2026-12-04 정리). 붙이면 넣기까지 실패한다
     const { error } = await supabase.from("feedback").insert({
       rating,
       content: content.trim() || null,
@@ -59,7 +60,8 @@ export default function FeedbackForm({ shoeIds, bodyType }: FeedbackFormProps) {
                 onMouseEnter={() => setHovered(n)}
                 onMouseLeave={() => setHovered(0)}
                 aria-label={`${n}점`}
-                className="text-3xl leading-none transition-transform hover:scale-110 focus:outline-none"
+                aria-pressed={rating === n}
+                className="flex min-h-11 min-w-11 items-center justify-center text-3xl leading-none transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-emerald-500 rounded-lg"
               >
                 <span className={n <= activeRating ? "text-amber-400" : "text-gray-200"}>★</span>
               </button>
