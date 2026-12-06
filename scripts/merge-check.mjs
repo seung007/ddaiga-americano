@@ -99,7 +99,7 @@ export function readerBreaks(entry, mainText, headText) {
 }
 
 /** GitHub 응답 → 판정. 순수 함수라 시험한다 */
-export function judge({ pr, behindBy, files, breaks }) {
+export function judge({ pr, behindBy, files, breaks, overlaps = [] }) {
   const block = [], warn = [];
   if (pr.merged) return { block, warn, info: ["이미 머지됨"] };
   if (pr.state !== "open") block.push(`PR 이 열려 있지 않음(${pr.state})`);
@@ -111,6 +111,8 @@ export function judge({ pr, behindBy, files, breaks }) {
   else if (ms === "behind") warn.push("main 보다 뒤(behind) — 머지는 되지만 main 의 최근 변경과 함께 돌려 본 적이 없음");
   if (behindBy > 0) warn.push(`main 보다 ${behindBy}커밋 뒤에서 갈라짐 — 그 사이 main 에 들어온 변경과 같은 파일을 고쳤는지 확인`);
   for (const b of breaks) block.push(`${b.file}: 머지하면 ${b.reader} 가 「${b.names.join("」「")}」을(를) 못 읽음 — 읽는 쪽을 먼저 고친 뒤 머지(순서 있음)`);
+  for (const o of overlaps)
+    warn.push(`열린 PR #${o.number} 도 같은 파일을 고침(${o.files.join(", ")}) — 하나를 넣으면 다른 쪽은 main 위로 다시 올리고 시험도 다시. 순서를 정해서 안내할 것`);
   const touched = files.filter((f) => READERS.some((r) => r.file === f));
   for (const f of touched) {
     const r = READERS.find((x) => x.file === f);
@@ -146,7 +148,16 @@ async function run(repo, num) {
       if (names.length) breaks.push({ file: entry.file, reader: entry.reader, names });
     }
   }
-  const v = judge({ pr, behindBy: cmp.behind_by ?? 0, files, breaks });
+  // 같은 저장소의 다른 열린 PR 이 같은 파일을 고치면, 하나를 넣는 순간 다른 쪽이 충돌하거나 시험 결과가 낡는다
+  // (2026-12-07 pipeline #27·#28 이 project.py 를 같이 고쳤는데 둘 다 「머지 가능」으로만 나왔다)
+  const overlaps = [];
+  for (const o of gh(`repos/${repo}/pulls?state=open&per_page=50`)) {
+    if (o.number === num) continue;
+    const of = gh(`repos/${repo}/pulls/${o.number}/files?per_page=100`).map((f) => f.filename);
+    const same = files.filter((f) => of.includes(f));
+    if (same.length) overlaps.push({ number: o.number, files: same });
+  }
+  const v = judge({ pr, behindBy: cmp.behind_by ?? 0, files, breaks, overlaps });
   console.log(`${repo} #${num} 「${pr.title}」 (${pr.head.ref} ${pr.head.sha.slice(0, 7)} → ${base}, mergeable_state=${pr.mergeable_state})`);
   for (const s of v.info) console.log(`  · ${s}`);
   for (const s of v.block) console.log(`  ✗ ${s}`);
@@ -191,6 +202,7 @@ function selftest() {
     ["main 보다 뒤 → 경고", j({ behindBy: 3 }).warn.length === 1],
     ["읽는 쪽 파일을 바꿨지만 판정은 그대로 → 경고(순서 상관없음 금지)", (() => { const v = j({ files: ["scripts/check-official.mjs"] }); return !v.block.length && v.warn.length === 1; })()],
     ["읽는 쪽이 못 읽음 → 막음", j({ files: ["scripts/check-official.mjs"], breaks: [{ file: "scripts/check-official.mjs", reader: "r", names: ["x"] }] }).block.length === 1],
+    ["다른 열린 PR 과 같은 파일 → 경고", (() => { const v = judge({ pr: pr({}), behindBy: 0, files: ["a.py"], breaks: [], overlaps: [{ number: 9, files: ["a.py"] }] }); return !v.block.length && v.warn.length === 1; })()],
     ["이미 머지됨 → 막을 것 없음", j({ pr: { merged: true, state: "closed" } }).block.length === 0],
   );
   const bad = cases.filter(([, ok]) => !ok);
