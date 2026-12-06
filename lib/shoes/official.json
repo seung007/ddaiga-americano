@@ -10,20 +10,24 @@
     "priceKrw": 199000,
     "listed": true,
     "url": "https://www.asics.co.kr/goods/view?no=19922",
+    "widths": [
+      "2E",
+      "4E"
+    ],
     "newerModel": "Gel-Kayano 33",
-    "checkedAt": "2026-12-02",
+    "checkedAt": "2026-12-07",
     "checkedBy": "수집기"
   },
   "asics-gel-kayano-32-w": {
     "brand": "Asics",
     "priceKrw": 199000,
     "listed": true,
-    "url": "https://www.asics.co.kr/goods/view?no=21554",
+    "url": "https://www.asics.co.kr/goods/view?no=21009",
     "widths": [
       "D"
     ],
     "newerModel": "Gel-Kayano 33",
-    "checkedAt": "2026-11-29",
+    "checkedAt": "2026-12-07",
     "checkedBy": "수집기"
   },
   "asics-gel-kayano-33": {
@@ -477,8 +481,8 @@
     "brand": "On",
     "priceKrw": 199000,
     "listed": true,
-    "url": "https://www.on.com/ko-kr/products/cloudrunner-3-m-3mg1007/mens/grain-saffron-shoes-3MG10075160",
-    "checkedAt": "2026-11-28",
+    "url": "https://www.on.com/ko-kr/products/cloudrunner-3-m-3mg1007/mens/platinum-squash-shoes-3MG10075244",
+    "checkedAt": "2026-12-07",
     "checkedBy": "수집기"
   },
   "on-cloudrunner-3-max": {
