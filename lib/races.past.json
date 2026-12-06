@@ -3894,5 +3894,521 @@
     "factsFrom": "모음",
     "checkedAt": "2026-11-13",
     "checkedBy": "수집기"
+  },
+  {
+    "id": "gimhae-eoullim-2026",
+    "name": "가야왕도김해 전국어울림 마라톤",
+    "date": "2026-11-29",
+    "region": "경남",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "김해롯데워터파크 제3주차장",
+    "registrationStart": "2026-08-12",
+    "registrationEnd": "2026-10-25",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 40000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "김해시장애인육상연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/gaya-royal-capital-gimhae-national-marathon",
+    "officialUrl": "https://gimhaemarathon.imweb.me/",
+    "factsFrom": "공식",
+    "checkedAt": "2026-09-28",
+    "capacity": "선착순 4,000명 (장애인 + 비장애인)",
+    "note": "접수 8/12~10/25, 인원이 차면 자동으로 먼저 마감됩니다. 10/25 이후 환불 불가(공식 사이트). 11/29 오전 7시 40분 집합."
+  },
+  {
+    "id": "cheonan-independence-2026",
+    "name": "2026 천안희망나눔 마라톤",
+    "date": "2026-11-29",
+    "region": "충남",
+    "distancesKm": [
+      3.65,
+      5,
+      10
+    ],
+    "status": "접수중",
+    "venue": "천안 독립기념관 겨레의큰마당",
+    "registrationStart": "2026-07-31",
+    "registrationEnd": "2026-09-30",
+    "fees": [
+      {
+        "label": "3.65km",
+        "distanceKm": 3.65,
+        "krw": 19000
+      },
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 39000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 39000
+      }
+    ],
+    "organizer": "충남 사랑의열매, 천안시사랑의열매나눔봉사단",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2nd-cheonan-independence-hall-marathon",
+    "factsFrom": "공식",
+    "checkedAt": "2026-10-05",
+    "officialUrl": "https://runwithus.co.kr/",
+    "startTime": "10km 09:00~09:06 (A~C그룹) · 5km 09:10·09:13 (A·B그룹) · 걷기 3.65km 09:30",
+    "note": "일정 모음 사이트에는 「제2회 천안독립기념관 마라톤」으로 올라와 있습니다. 공식 사이트 이름은 「2026 천안희망나눔 마라톤」(이봉주와 함께하는 대회)이고 날짜·장소·종목·참가비는 같습니다. 접수 마감일은 공식 사이트에 안 나와 있습니다."
+  },
+  {
+    "id": "hangang-citizens-2026",
+    "name": "제23회 한강시민 마라톤대회",
+    "date": "2026-12-05",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "여의도 한강공원 너른들판 (물빛무대 앞 광장)",
+    "startTime": "09:00",
+    "registrationEnd": "2026-10-28",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "cutoff": "하프 3시간 · 10km 2시간 · 5km 1시간",
+    "organizer": "(사)대한생활체육회 · (사)대한생활체육마라톤협회",
+    "sourceUrl": "http://www.hangangmarathon.kr/",
+    "officialUrl": "http://www.hangangmarathon.kr/",
+    "factsFrom": "공식",
+    "checkedAt": "2026-09-28",
+    "note": "접수는 10/28(수) 12시까지 — 종목별 선착순으로 먼저 마감될 수 있습니다. 환불도 10/28 12시까지, 제반비용 5% 제외(공식 대회안내)."
+  },
+  {
+    "id": "hanam-misa-lake-energy-run-2026",
+    "name": "2026 하남 미사 호수 에너지런",
+    "date": "2026-12-05",
+    "region": "경기",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "마감",
+    "venue": "하남미사 경정공원",
+    "registrationStart": "2026-08-01",
+    "registrationEnd": "2026-11-26",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      }
+    ],
+    "organizer": "(사)행복한가게",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-hanam-misa-lake-energy-run",
+    "officialUrl": "https://energyrun.kr",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-25",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "seoul-love-marathon-2026",
+    "name": "2026 서울사랑마라톤",
+    "date": "2026-11-29",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "마감",
+    "venue": "서울 성북구 석관동 일대",
+    "registrationStart": "2026-09-23",
+    "registrationEnd": "2026-10-31",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 40000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 45000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "서울특별시 · 서울특별시육상연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/seoul-love-marathon-2026",
+    "officialUrl": "https://seoulloverun.com",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-18",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "earth-ulsan-run-2026",
+    "name": "어울런(Earth Ulsan Run)",
+    "date": "2026-12-05",
+    "region": "울산",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "마감",
+    "venue": "태화강 남구 둔치",
+    "registrationStart": "2026-10-22",
+    "registrationEnd": "2026-10-27",
+    "fees": [
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 20000
+      }
+    ],
+    "organizer": "컬랩윈주식회사",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/earth-ulsan-run-53906641b4d040c594c02b5f7210c452",
+    "officialUrl": "https://earth-ulsan.run/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-21",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "oak-valley-winter-half-marathon-2026",
+    "name": "오크밸리 윈터 하프 마라톤",
+    "date": "2026-12-05",
+    "region": "강원",
+    "distancesKm": [
+      21.0975
+    ],
+    "status": "마감",
+    "venue": "오크밸리",
+    "registrationStart": "2026-09-03",
+    "registrationEnd": "2026-09-15",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/oak-valley-winter-half-marathon",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-21",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "wonju-chiak-marathon-2026",
+    "name": "2026 원주 치악마라톤",
+    "date": "2026-11-29",
+    "region": "강원",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "마감",
+    "venue": "원주종합운동장",
+    "registrationStart": "2026-09-16",
+    "registrationEnd": "2026-10-30",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 30000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 45000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "강원도민일보, 원주시육상연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-wonju-chiak-marathon-7f764242a3364d45abb444a8af69b83f",
+    "officialUrl": "https://wonju.raceplan.co.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-18",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "sawe-world-record-international-marathon-festival-2026",
+    "name": "2026 월드 레코드 금산 국제 마라톤 축제",
+    "date": "2026-12-05",
+    "region": "충남",
+    "distancesKm": [
+      14
+    ],
+    "status": "마감",
+    "venue": "금산세계인삼엑스포광장",
+    "registrationStart": "2026-08-31",
+    "registrationEnd": "2026-09-10",
+    "organizer": "전국마라톤협회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/sawe-2026-world-record-international-marathon-festival",
+    "officialUrl": "https://mara1080.com/event/ccf77de8-1b14-4170-afcb-c2eeaee1a78d/registration/apply",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-21",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "ahn-jung-geun-peace-marathon-2026",
+    "name": "제14회 안중근 평화 마라톤 대회",
+    "date": "2026-11-29",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "마감",
+    "venue": "여의도공원 문화의마당",
+    "registrationStart": "2026-11-17",
+    "registrationEnd": "2026-11-22",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      }
+    ],
+    "organizer": "안중근평화재단청년아카데미",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/14th-ahn-jung-geun-peace-marathon",
+    "officialUrl": "https://ajgrun.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-21",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "jeongeup-community-flea-market-run-2026",
+    "name": "2026 정읍 공동체 프리마켓 런",
+    "date": "2026-11-29",
+    "region": "전북",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "접수예정",
+    "venue": "정읍천변 어린이전용축구장 (정읍시 벚꽃로 401)",
+    "registrationStart": "2026-11-15",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 40000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 40000
+      }
+    ],
+    "organizer": "정읍시공동체협회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-jeongeup-community-flea-market-run",
+    "officialUrl": "https://www.xn--ob0bs4k27c8xc9da633vynbkyur2ft5hckl.kr:9016/run/1100.asp?T=3&wgu=1",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-19",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "cheonan-hope-sharing-marathon-2026",
+    "name": "2026 천안희망나눔 마라톤",
+    "date": "2026-11-29",
+    "region": "충남",
+    "distancesKm": [
+      3.65,
+      5,
+      10
+    ],
+    "status": "마감",
+    "venue": "천안 독립기념관 겨레의집 (충청남도 천안시 동남구 목천읍 독립기념관로 1)",
+    "registrationStart": "2026-09-01",
+    "registrationEnd": "2026-10-25",
+    "fees": [
+      {
+        "label": "3.65km",
+        "distanceKm": 3.65,
+        "krw": 19000
+      },
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 39000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 39000
+      }
+    ],
+    "organizer": "충남 사랑의열매 · 천안시사랑의열매나눔봉사단",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-cheonan-hope-sharing-marathon-f5e887b0df1d4bbdb046f7b0ae6aa98e",
+    "officialUrl": "https://runwithus.co.kr",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-18",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "garden5-life-race-2026",
+    "name": "제4회 garden5 LIFE RACE",
+    "date": "2026-12-05",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "마감",
+    "venue": "송파구 가든파이브 라이프 중앙광장",
+    "registrationStart": "2026-09-15",
+    "registrationEnd": "2026-10-21",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 40000
+      }
+    ],
+    "organizer": "(주)스포테인 / 국민체육진흥협회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/4th-garden5-life-race-f989573765a34eaaa804837455213e7d",
+    "officialUrl": "http://www.irunman.kr/sub1_1.php?uid=97",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-21",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "hug-run-2026",
+    "name": "2026 허그런",
+    "date": "2026-12-05",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "마감",
+    "venue": "상암 월드컵경기장 평화의공원 평화광장",
+    "registrationStart": "2026-10-06",
+    "registrationEnd": "2026-11-08",
+    "organizer": "동방사회복지회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-hug-run",
+    "officialUrl": "https://hugrun.kr",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-21",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "moak-trail-run-2026",
+    "name": "2026 모악트레일런",
+    "date": "2026-12-05",
+    "region": "전북",
+    "distancesKm": [
+      10,
+      23
+    ],
+    "status": "마감",
+    "venue": "대한민국술테마박물관 (전북 완주군 구이면 덕천전원길 232-58)",
+    "registrationStart": "2026-10-01",
+    "registrationEnd": "2026-11-20",
+    "fees": [
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 40000
+      },
+      {
+        "label": "23km",
+        "distanceKm": 23,
+        "krw": 60000
+      }
+    ],
+    "organizer": "완주군, 완주군체육회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-moak-trail-run-41df47c07e1b4237a10110f2eef09945",
+    "officialUrl": "https://samsam3315.imweb.me/77",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-05",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "national-marathon-association-gold-run-race-2026",
+    "name": "전국마라톤협회 2026 골드런 레이스",
+    "date": "2026-12-05",
+    "region": "충남",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "마감",
+    "venue": "금산세계인삼엑스포주차장",
+    "registrationStart": "2026-10-01",
+    "registrationEnd": "2026-11-06",
+    "organizer": "전국마라톤협회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/national-marathon-association-2026-gold-run-race-9edbeefdd0fb40db98fcf9316e00c03a",
+    "officialUrl": "http://mara1080.com/event/df4b4e7d-4fbc-4843-858c-f15c032e92cb",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "gwangjin-gu-mayor-s-cup-athletics-competition-2026",
+    "name": "제9회 광진구청장배 육상대회",
+    "date": "2026-11-29",
+    "region": "서울",
+    "distancesKm": [
+      10
+    ],
+    "status": "마감",
+    "venue": "중랑천 체육공원 생활체육 에어로빅장 (중곡동 물놀이장 옆)",
+    "registrationStart": "2026-09-15",
+    "registrationEnd": "2026-11-11",
+    "fees": [
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 45000
+      }
+    ],
+    "organizer": "광진구체육회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/9th-gwangjin-gu-mayor-s-cup-athletics-competition-d83e36e5d791418f9c2c339b7fca3730",
+    "officialUrl": "https://ksgaaf.co.kr",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-25",
+    "checkedBy": "수집기"
   }
 ]
