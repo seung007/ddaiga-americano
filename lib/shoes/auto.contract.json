@@ -1,0 +1,43 @@
+{
+  "$comment": "수집기(ddaiga-pipeline)와 검사기(scripts/check-official.mjs)가 같이 읽는 auto.json 규칙. 2026-12-04 check-official.mjs 에 있던 값을 그대로 옮겼다. 규칙을 바꾸면 version 을 올리고 검사기의 아는 version 목록도 같이 고친다. officialHosts·ranges.priceKrw 는 official.json 판정에도 쓴다. kream 은 auto.json 에만.",
+  "version": 1,
+  "officialHosts": [
+    "www.asics.co.kr",
+    "saucony.co.kr",
+    "www.brooksrunning.co.kr",
+    "kor.mizuno.com",
+    "www.nbkorea.com",
+    "www.on.com",
+    "www.adidas.co.kr",
+    "kr.puma.com",
+    "www.nike.com",
+    "salomon.co.kr"
+  ],
+  "kream": {
+    "host": "kream.co.kr",
+    "pathPattern": "^/products/[0-9]+$",
+    "allowQuery": false,
+    "allowFragment": false,
+    "officialJson": false
+  },
+  "urlScheme": "https",
+  "imageUrlScheme": "https",
+  "fields": [
+    "kind", "brand", "model", "gender", "basedOn", "priceKrw", "url", "imageUrl", "weightG", "weightBasis",
+    "dropMm", "category", "weightSource", "checkedAt", "checkedBy"
+  ],
+  "required": ["kind", "model", "gender", "url", "checkedAt", "checkedBy"],
+  "optionalForNewFamily": ["brand", "basedOn", "priceKrw", "imageUrl"],
+  "ranges": {
+    "priceKrw": { "min": 10000, "max": 2000000, "integer": true },
+    "weightG": { "min": 150, "max": 400, "integer": true },
+    "dropMm": { "min": 0, "max": 14, "integer": false }
+  },
+  "enums": {
+    "kind": ["nextGen", "newFamily"],
+    "gender": ["male", "female", "unisex"],
+    "category": ["road", "trail"],
+    "weightSource": ["image"],
+    "checkedBy": ["수집기"]
+  }
+}

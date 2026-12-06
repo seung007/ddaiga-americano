@@ -57,9 +57,8 @@ export const READERS = [
   {
     file: "lib/shoes/auto.contract.json",
     reader: "ddaiga-pipeline 계약 파일 읽기(2026-12-04 도입 중 — version 이 바뀌면 수집기가 멈춘다)",
-    // 수집기가 아직 이 파일을 읽지 않는다(2026-12-04 pipeline main 에 auto.contract 0건). 읽는 쪽이 없는데 「못 읽음」으로 막으면 틀린 경보다
-    // (#58 되돌리기를 막았다). 파이프라인의 계약 파일 읽기 PR 이 머지되면 true 로 바꾼다
-    active: false,
+    // 2026-12-07: 수집기가 계약 파일을 읽는다(pipeline #27 머지, pipeline/shoes/site_rules.py). 계약이 있으면 그것만 보고,
+    // 깨졌거나 version 이 1 이 아니면 신발 반영 전체를 멈춘다
     detectors: {
       "version 1": (t) => contract(t)?.version === 1,
       "칸 이름(officialHosts·kream·fields·required·optionalForNewFamily·ranges·enums)": (t) => {
@@ -70,6 +69,11 @@ export const READERS = [
   },
 ];
 
+const CONTRACT_FILE = "lib/shoes/auto.contract.json";
+export function contractOk(text) {
+  const c = contract(text);
+  return Boolean(c) && c.version === 1 && ["officialHosts", "kream", "fields", "required", "optionalForNewFamily", "ranges", "enums"].every((k) => k in c);
+}
 function contract(text) {
   try { return JSON.parse(text); } catch { return null; }
 }
@@ -143,7 +147,9 @@ async function run(repo, num) {
   if (repo === AMERICANO) {
     for (const entry of READERS) {
       if (!files.includes(entry.file) || !Object.keys(entry.detectors).length || entry.active === false) continue;
-      const get = (ref) => { try { return gh(`repos/${repo}/contents/${entry.file}?ref=${ref}`, true); } catch { return ""; } };
+      const get = (ref, f = entry.file) => { try { return gh(`repos/${repo}/contents/${f}?ref=${ref}`, true); } catch { return ""; } };
+      // 수집기는 계약 파일이 있으면 검사기 글을 읽지 않는다(site_rules.py ①). PR 판에 바른 계약 파일이 있으면 검사기 글 모양은 따지지 않는다
+      if (entry.file === "scripts/check-official.mjs" && contractOk(get(pr.head.sha, CONTRACT_FILE))) continue;
       const names = readerBreaks(entry, get(base), get(pr.head.sha));
       if (names.length) breaks.push({ file: entry.file, reader: entry.reader, names });
     }
@@ -191,6 +197,7 @@ function selftest() {
   cases.push(
     ["계약 파일 값만 바뀜 → 끊김 없음", readerBreaks(contractEntry, c1, c1.replace("[]", '["a.com"]')).length === 0],
     ["계약 파일 version 2 → 끊김", readerBreaks(contractEntry, c1, c1.replace('"version":1', '"version":2')).length === 1],
+    ["바른 계약 파일 → contractOk", contractOk(c1) && !contractOk("{") && !contractOk(c1.replace('"version":1', '"version":2'))],
     ["계약 파일 깨진 JSON → 끊김", readerBreaks(contractEntry, c1, "{").length === 2],
   );
   const pr = (o) => ({ state: "open", merged: false, mergeable_state: "clean", ...o });
