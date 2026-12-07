@@ -334,3 +334,11 @@ export function enNameOf(brand: string, model: string): string {
   const bare = model.replace(/\s*\([^)]*\)/g, "").trim();
   return HANGUL.test(bare) ? brand : `${brand} ${bare}`;
 }
+
+/** H1 용 — koNameOf 에서 앞의 브랜드 한글을 뗀 이름(「호카 클리프톤 10」 → 「클리프톤 10」). 브랜드는 H1 윗줄에 따로 있다 */
+export function koModelOf(brand: string, model: string): string | null {
+  const ko = koNameOf(brand, model);
+  if (!ko) return null;
+  const head = `${BRAND_KO[brand]?.[0] ?? brand} `;
+  return ko.startsWith(head) ? ko.slice(head.length) : ko;
+}

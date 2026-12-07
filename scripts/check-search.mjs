@@ -21,7 +21,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const jiti = createJiti(import.meta.url, { alias: { "@": ROOT } });
 const { SHOES } = await jiti.import(path.join(ROOT, "lib/shoes/data.ts"));
 const { NEW_FAMILIES } = await jiti.import(path.join(ROOT, "lib/shoes/auto.ts"));
-const { searchKeyOf, matchesQuery, koNameOf } = await jiti.import(path.join(ROOT, "lib/shoes/aliases.ts"));
+const { searchKeyOf, matchesQuery, koNameOf, koModelOf } = await jiti.import(path.join(ROOT, "lib/shoes/aliases.ts"));
 
 const LIVE = [...SHOES, ...NEW_FAMILIES].map((s) => ({ name: `${s.brand} ${s.model}`, key: searchKeyOf(s.brand, s.model) }));
 
@@ -118,7 +118,19 @@ const KO_NAMES = [
   ["Nobrand", "Cloudsoma", "Nobrand 클라우드소마"],                     // 모르는 브랜드는 영문 그대로
 ];
 
+// H1 용 — 브랜드를 뗀 이름. [브랜드, 모델, 기대값]
+const KO_MODELS = [
+  ["Hoka", "Clifton 10", "클리프톤 10"],
+  ["Salomon", "에어로 블레이즈 4", "에어로 블레이즈 4"],
+  ["Nobrand", "Cloudsoma", "클라우드소마"],                             // 모르는 브랜드(영문 그대로 붙은 것)도 뗀다
+  ["New Balance", "MT410CK5", null],
+];
+
 const fails = [];
+for (const [brand, model, want] of KO_MODELS) {
+  const got = koModelOf(brand, model);
+  if (got !== want) fails.push(`H1 이름 「${brand} ${model}」 → ${JSON.stringify(got)} (기대 ${JSON.stringify(want)})`);
+}
 for (const [brand, model, want] of KO_NAMES) {
   const got = koNameOf(brand, model);
   if (got !== want) fails.push(`한글 이름 「${brand} ${model}」 → ${JSON.stringify(got)} (기대 ${JSON.stringify(want)})`);
@@ -142,4 +154,4 @@ const noKo = [...SHOES, ...NEW_FAMILIES].filter((s) => !koNameOf(s.brand, s.mode
 if (noKo.length) console.log(`알림: 한글 이름이 안 생기는 신발 ${noKo.length}개(제목은 영문 그대로) — ${noKo.join(", ")}`);
 for (const f of fails) console.error(`✗ ${f}`);
 if (fails.length) process.exit(1);
-console.log(`검색 시험 ${CASES.length}건 + 한글 이름 ${KO_NAMES.length}건 + 고정 신발 ${FIXED.length}개 자기 이름 통과 (실제 목록 ${LIVE.length}개는 알림만)`);
+console.log(`검색 시험 ${CASES.length}건 + 한글 이름 ${KO_NAMES.length + KO_MODELS.length}건 + 고정 신발 ${FIXED.length}개 자기 이름 통과 (실제 목록 ${LIVE.length}개는 알림만)`);
