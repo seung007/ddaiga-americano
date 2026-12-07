@@ -12,7 +12,8 @@
       "Features 에 「Carbon plate」 가 있을 때만 hasCarbon true. 없으면 비운다(false 로 적지 않는다)",
       "Terrain 이 Road 가 아니면 뺀다",
       "여성판은 공용판 값을 이어받는다(variantOf)",
-      "추천에 넣는 조건은 다음 세대 규칙과 같다 — 무게·가격·사진 있음 · 공식몰 주소 · 용도·안정성·발볼 확인 · Road"
+      "추천에 넣는 조건은 다음 세대 규칙과 같다 — 무게·가격·사진 있음 · 공식몰 주소 · 용도·안정성·발볼 확인 · Road",
+      "신발마다 읽을 당시 auto.json 의 model · gender 를 그대로 적는다. 지금 auto.json 과 다르면 그 신발은 「분류 전」으로 돌아가고(auto.ts classOf) 다시 분류한다"
     ],
     "ledgerDiffs": {
       "note": "맞춤(2026-12-07)에서 기존 원장(data.ts)과 RunRepeat 표가 다른 곳. 원장은 고치지 않았다",
@@ -66,6 +67,8 @@
   },
   "shoes": {
     "asics-21213": {
+      "model": "글라이드라이드 맥스 2",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/asics-glideride-max-2",
         "title": "ASICS Glideride Max 2 review",
@@ -110,6 +113,8 @@
       }
     },
     "asics-22447": {
+      "model": "소닉블라스트 2",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/asics-sonicblast-2",
         "title": "ASICS Sonicblast 2 review",
@@ -154,6 +159,8 @@
       }
     },
     "asics-22602": {
+      "model": "젤 컨텐드 10",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Gel Contend 8 · 9 만 있음)",
       "terrain": {
@@ -178,6 +185,8 @@
       }
     },
     "asics-22784": {
+      "model": "소닉블라스트 2 텐카",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "영문 모델명을 스타일 번호(1011C311)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음",
       "terrain": {
@@ -202,6 +211,8 @@
       }
     },
     "asics-new-22114": {
+      "model": "메타 슬릭",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -226,6 +237,8 @@
       }
     },
     "asics-new-22247": {
+      "model": "메가블라스트",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/asics-megablast",
         "title": "ASICS Megablast review",
@@ -270,6 +283,8 @@
       }
     },
     "asics-new-22688": {
+      "model": "요기리 스피드",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)",
       "terrain": {
@@ -294,6 +309,8 @@
       }
     },
     "asics-new-22691": {
+      "model": "젤 슬로우쿠시",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -318,6 +335,8 @@
       }
     },
     "asics-new-22785": {
+      "model": "메가블라스트 텐카",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음",
       "terrain": {
@@ -342,6 +361,8 @@
       }
     },
     "mizuno-hyperwarp-elite": {
+      "model": "HYPERWARP ELITE",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -366,6 +387,8 @@
       }
     },
     "mizuno-hyperwarp-pro": {
+      "model": "HYPERWARP PRO",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -390,6 +413,8 @@
       }
     },
     "mizuno-hyperwarp-pure": {
+      "model": "HYPERWARP PURE",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -414,6 +439,8 @@
       }
     },
     "mizuno-maximizer-26": {
+      "model": "MAXIMIZER 26",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -438,6 +465,8 @@
       }
     },
     "mizuno-neo-cosmo-2": {
+      "model": "NEO COSMO 2",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -462,6 +491,8 @@
       }
     },
     "mizuno-sky-prime": {
+      "model": "SKY PRIME",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -486,6 +517,8 @@
       }
     },
     "mizuno-wave-horizon-8": {
+      "model": "WAVE HORIZON 8",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -510,6 +543,8 @@
       }
     },
     "mizuno-wave-prophecy-15": {
+      "model": "WAVE PROPHECY 15",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -534,6 +569,8 @@
       }
     },
     "new-balance-amaste-v1": {
+      "model": "Amaste V1",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -558,6 +595,8 @@
       }
     },
     "new-balance-nbpfgf730k": {
+      "model": "엘립스 V1",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함",
       "terrain": {
@@ -582,6 +621,8 @@
       }
     },
     "new-balance-sc-rebel-v1": {
+      "model": "SC Rebel V1",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -606,6 +647,8 @@
       }
     },
     "nike-fv6040": {
+      "model": "줌 라이벌 플라이 4",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -630,6 +673,8 @@
       }
     },
     "nike-im9291": {
+      "model": "퀘스트 7",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/nike-quest-7",
         "title": "Nike Quest 7 review",
@@ -673,6 +718,8 @@
       }
     },
     "on-cloudboom-strike-2": {
+      "model": "Cloudboom Strike 2",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)",
       "terrain": {
@@ -697,6 +744,8 @@
       }
     },
     "on-cloudboom-volt": {
+      "model": "Cloudboom Volt",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -721,6 +770,8 @@
       }
     },
     "on-lightspray-cloudboom-strike-2": {
+      "model": "LightSpray Cloudboom Strike 2",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/on-light-spray-cloudboom-strike-2",
         "title": "On LightSpray Cloudboom Strike 2 review",
@@ -766,6 +817,8 @@
       }
     },
     "on-lightspray-cloudmonster-3-hyper": {
+      "model": "LightSpray Cloudmonster 3 Hyper",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 에는 「On Cloudmonster 3 Hyper」(https://runrepeat.com/on-cloudmonster-3-hyper)만 있다 — LightSpray 판과 이름이 달라 쓰지 않음",
       "terrain": {
@@ -790,6 +843,8 @@
       }
     },
     "puma-darter-pro-2": {
+      "model": "Darter Pro 2",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -814,6 +869,8 @@
       }
     },
     "puma-deviate-nitro-4": {
+      "model": "Deviate NITRO 4",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/puma-deviate-nitro-4",
         "title": "PUMA Deviate Nitro 4 review",
@@ -861,6 +918,8 @@
       }
     },
     "puma-deviate-nitro-4-rc": {
+      "model": "Deviate NITRO 4 RC",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro 4 는 있으나 RC 는 다른 이름)",
       "terrain": {
@@ -885,6 +944,8 @@
       }
     },
     "puma-deviate-nitro-elite-4": {
+      "model": "Deviate NITRO Elite 4",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/puma-deviate-nitro-elite-4",
         "title": "PUMA Deviate Nitro Elite 4 review",
@@ -930,6 +991,8 @@
       }
     },
     "puma-deviate-nitro-elite-4-rc-w": {
+      "model": "Deviate NITRO Elite 4 RC",
+      "gender": "female",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro Elite 4 는 있으나 RC 는 다른 이름)",
       "terrain": {
@@ -954,6 +1017,8 @@
       }
     },
     "puma-deviate-pure-nitro": {
+      "model": "Deviate Pure NITRO",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/puma-deviate-pure-nitro",
         "title": "PUMA Deviate Pure Nitro review",
@@ -998,6 +1063,8 @@
       }
     },
     "puma-deviate-pure-nitro-hello-sunrise": {
+      "model": "Deviate Pure NITRO Hello Sunrise",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 에는 「PUMA Deviate Pure Nitro」만 있다 — Hello Sunrise 판과 이름이 달라 쓰지 않음",
       "terrain": {
@@ -1022,6 +1089,8 @@
       }
     },
     "puma-fast-fwd-nitro-elite-2": {
+      "model": "Fast-FWD NITRO Elite 2",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -1046,6 +1115,8 @@
       }
     },
     "puma-fast-r-nitro-elite-3": {
+      "model": "FAST-R Nitro Elite 3",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/puma-fast-r-nitro-elite-3",
         "title": "PUMA Fast-R Nitro Elite 3 review",
@@ -1091,6 +1162,8 @@
       }
     },
     "puma-magnify-nitro-3": {
+      "model": "Magnify NITRO 3",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/puma-magnify-nitro-3",
         "title": "PUMA Magnify Nitro 3 review",
@@ -1135,6 +1208,8 @@
       }
     },
     "puma-voyage-nitro-4": {
+      "model": "Voyage NITRO 4",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {
@@ -1159,6 +1234,8 @@
       }
     },
     "salomon-l45397900": {
+      "model": "에어로 블레이즈 4",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Aero Blaze 4 GRVL 만 있음)",
       "terrain": {
@@ -1183,6 +1260,8 @@
       }
     },
     "salomon-l45401900": {
+      "model": "에어로 블레이즈 4 그래블",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/salomon-aero-blaze-4-grvl",
         "title": "Salomon Aero Blaze 4 GRVL review",
@@ -1216,6 +1295,8 @@
       }
     },
     "salomon-l45467200": {
+      "model": "S/LAB 판타즘 3 SC",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)",
       "terrain": {
@@ -1240,6 +1321,8 @@
       }
     },
     "salomon-l49161600": {
+      "model": "S/LAB 판타즘 3",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)",
       "terrain": {
@@ -1264,6 +1347,8 @@
       }
     },
     "salomon-l49175500": {
+      "model": "에어로 글라이드 4 그래블",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/salomon-aero-glide-4-grvl",
         "title": "Salomon Aero Glide 4 GRVL review",
@@ -1297,6 +1382,8 @@
       }
     },
     "salomon-l49228800": {
+      "model": "에어로 글라이드 4",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/salomon-aero-glide-4",
         "title": "Salomon Aero Glide 4 review",
@@ -1341,6 +1428,8 @@
       }
     },
     "saucony-endorphin-trainer": {
+      "model": "Endorphin Trainer",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/saucony-endorphin-trainer",
         "title": "Saucony Endorphin Trainer review",
@@ -1387,6 +1476,8 @@
       }
     },
     "saucony-guide-19-w": {
+      "model": "Guide 19 (여성)",
+      "gender": "female",
       "runrepeat": {
         "url": "https://runrepeat.com/saucony-guide-19",
         "title": "Saucony Guide 19 review",
@@ -1433,6 +1524,8 @@
       "variantOf": "saucony-guide-19"
     },
     "saucony-omni-st-23": {
+      "model": "Omni ST 23",
+      "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)",
       "terrain": {
@@ -1457,6 +1550,8 @@
       }
     },
     "saucony-paramount-max": {
+      "model": "Paramount Max",
+      "gender": "unisex",
       "runrepeat": {
         "url": "https://runrepeat.com/saucony-paramount-max",
         "title": "Saucony Paramount Max review",
@@ -1500,6 +1595,8 @@
       }
     },
     "saucony-progrid-guide-7-w": {
+      "model": "ProGrid Guide 7",
+      "gender": "female",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
       "terrain": {

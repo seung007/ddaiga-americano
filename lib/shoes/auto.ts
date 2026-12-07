@@ -100,6 +100,9 @@ interface ClassField<T> {
   why?: string;
 }
 export interface AutoClass {
+  /** 읽을 당시 auto.json 의 model · gender. 지금 auto.json 과 다르면 classOf 가 「분류 전」으로 되돌린다 */
+  model: string;
+  gender: AutoEntry["gender"];
   runrepeat: { url: string; title: string; reads: string[] } | null;
   why?: string;
   terrain: ClassField<"road" | "trail">;
@@ -115,10 +118,13 @@ export const AUTO_CLASS: Record<string, AutoClass> = (AUTO_CLASS_JSON as unknown
 /**
  * 분류 전 신발 중 추천에 넣을 수 있나 — 다음 세대 규칙(recommendable)과 같은 조건(로드 · 무게·가격·사진 있음 · 공식몰 주소)
  * + RunRepeat 에서 용도·안정성·발볼이 다 확인됐고 Terrain 이 Road. 하나라도 비면 「분류 전」 그대로
+ * + 읽을 당시 적어 둔 model · gender 가 지금 auto.json 과 같다. 수집기가 바꿨으면 다시 분류할 때까지 「분류 전」
+ *   (발볼 Men/Women 줄을 gender 로 골랐고, 이름이 바뀌면 같은 신발인지 다시 봐야 해서)
  */
 function classOf(id: string, e: AutoEntry): AutoClass | undefined {
   const c = AUTO_CLASS[id];
   if (!c || recommendable(e) || isTrail(e) || isKream(e.url)) return undefined;
+  if (c.model !== e.model || c.gender !== e.gender) return undefined;
   if (e.weightG === undefined || e.priceKrw === undefined || e.imageUrl === undefined) return undefined;
   if (c.terrain.value !== "road" || !c.runrepeat) return undefined;
   if (!c.uses.value?.length || !c.stability.value || !c.widthOptions.value?.length) return undefined;
@@ -210,7 +216,8 @@ export function withAutoNextGen(manual: Shoe[]): Shoe[] {
       blurb: "공식몰에서 자동으로 확인한 새 모델이에요. 용도·안정성·발볼은 RunRepeat 표 기준이에요.",
       scienceBasis: "용도·안정성·발볼은 RunRepeat 상품 페이지 표의 값을 그대로 옮겼어요. 무게·굽 차이·가격은 공식몰 값이에요.",
       youtubeReviews: [],
-      ...(variantOf ? { variantOf, genderFit: "womens_last" as const } : {}),
+      // genderFit 은 붙이지 않는다 — RunRepeat 표에 여성 전용 라스트 여부가 없다. 같은 모델의 여성판이라는 것만 잇는다
+      ...(variantOf ? { variantOf } : {}),
     };
     out.push(shoe);
     byId.set(id, shoe);
