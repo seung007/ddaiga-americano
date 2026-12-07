@@ -203,21 +203,43 @@ export default function ShoesBrowser() {
   }, [pq, brand, use, thick, soft, price, wide, stability, carbon, likedOnly, ranking]);
 
   /**
-   * 한 줄로 세운 목록. 가격순은 둘을 섞어 줄 세운다(가격을 모르는 신발은 맨 뒤).
-   * 기본순·가벼운순은 분류된 신발 뒤에 붙인다 — 분류 전 신발은 무게를 잰 사이즈를 몰라 같은 줄에 세울 수 없다.
+   * 한 줄로 세운 목록 — 분류 전 신발을 따로 묶지 않고 같은 줄에 세운다(2026-12-07 hyun 님: 「똑같이 다 같게」).
+   *   기본순: 같은 브랜드의 분류된 신발 뒤에 하나씩 돌아가며 넣는다. 그 브랜드가 목록에 없으면 맨 뒤
+   *   가격순: 둘을 섞어 줄 세운다(가격을 모르는 신발은 맨 뒤)
+   *   가벼운순: 잰 사이즈를 모르는 신발 자리(맨 뒤 묶음)에 무게순으로. 무게를 모르면 그 뒤 — 기존 규칙(2026-11-24) 그대로
    */
   const items = useMemo<({ t: "c"; s: Shoe } | { t: "n"; s: NewShoe })[]>(() => {
-    const c = shown.map((s) => ({ t: "c" as const, s }));
-    const n = shownNew.map((s) => ({ t: "n" as const, s }));
+    type Item = { t: "c"; s: Shoe } | { t: "n"; s: NewShoe };
+    const c: Item[] = shown.map((s) => ({ t: "c" as const, s }));
+    const n: Item[] = shownNew.map((s) => ({ t: "n" as const, s }));
     if (sort === "price_asc" || sort === "price_desc") {
       const dir = sort === "price_asc" ? 1 : -1;
       const known = [...c, ...n.filter((x) => x.s.priceKrw !== undefined)];
       known.sort((a, b) => dir * ((a.s.priceKrw as number) - (b.s.priceKrw as number)));
       return [...known, ...n.filter((x) => x.s.priceKrw === undefined)];
     }
-    return [...c, ...n];
+    if (sort === "light") {
+      const sized = c.filter((x) => (x.s as Shoe).weightSizeMm != null);
+      const unsized = [...c.filter((x) => (x.s as Shoe).weightSizeMm == null), ...n.filter((x) => x.s.weightG !== undefined)];
+      unsized.sort((a, b) => (a.s.weightG as number) - (b.s.weightG as number));
+      return [...sized, ...unsized, ...n.filter((x) => x.s.weightG === undefined)];
+    }
+    // 기본순 — 같은 브랜드의 분류된 신발 뒤에 하나씩 돌아가며 넣는다(한 곳에 몰리지 않게)
+    const slots = new Map<string, number[]>();
+    c.forEach((x, i) => slots.set(x.s.brand, [...(slots.get(x.s.brand) ?? []), i]));
+    const used = new Map<string, number>();
+    const after = new Map<number, Item[]>();
+    const tail: Item[] = [];
+    for (const x of n) {
+      const at = slots.get(x.s.brand);
+      if (!at) { tail.push(x); continue; }
+      const k = used.get(x.s.brand) ?? 0;
+      used.set(x.s.brand, k + 1);
+      const i = at[k % at.length];
+      after.set(i, [...(after.get(i) ?? []), x]);
+    }
+    return [...c.flatMap((x, i) => [x, ...(after.get(i) ?? [])]), ...tail];
   }, [shown, shownNew, sort]);
-  const firstNew = sort === "default" || sort === "light" ? shown.length : -1;
 
   /**
    * 2026-11-10 디자인 점검: 휴대폰에서 필터가 첫 화면을 다 차지해 신발이 830px 아래에서 시작했다.
@@ -410,11 +432,6 @@ export default function ShoesBrowser() {
               const s = it.s;
               return (
                 <li key={s.id} className="contents">
-                  {i === firstNew && shown.length > 0 && (
-                    <p className="col-span-full mt-4 border-t border-gray-200 pt-4 text-sm font-semibold text-gray-500">
-                      새로 확인한 신발 — 아직 쿠션·안정성·용도를 분류하지 않아 추천에는 넣지 않았어요
-                    </p>
-                  )}
                   <div className="relative flex flex-col rounded-2xl border border-gray-200 p-3 transition-colors hover:border-emerald-400">
                     <Link href={`/shoes/${s.id}`} className="flex flex-1 flex-col">
                       {(() => {
