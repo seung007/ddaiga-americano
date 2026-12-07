@@ -363,7 +363,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
             </Row>
             <Row label="푹신함">{s.softness ? SOFT_KO[s.softness] : NONE}</Row>
             <Row label="안정성">{STABILITY_KO[s.stability]}</Row>
-            <Row label="발볼 옵션">{s.widthOptions.join(" · ")}</Row>
+            <Row label="발볼 옵션">{s.widthOptions.length ? s.widthOptions.join(" · ") : NONE}</Row>
             {s.genderFit && <Row label="신발 틀">{GENDER_FIT_LABEL[s.genderFit]}</Row>}
             <Row label="국내 구매">{KR_AVAILABILITY_LABEL[s.krAvailability]}</Row>
           </dl>

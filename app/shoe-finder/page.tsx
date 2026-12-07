@@ -1088,9 +1088,10 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                 `앞뒤 굽 차이 ${dropText(shoe)}`,
                 weightText(shoe),
                 // 2026-11-10: B·D·2E 기호 대신 홈과 같은 말(좁게·보통·넓게)
-                `발볼 ${shoe.widthOptions.map(w => ({ B: "좁게", D: "보통", "2E": "넓게", "4E": "아주 넓게" } as Record<string, string>)[w] ?? w).join("·")}`,
+                // 2026-12-08: 폭을 확인 못 한 신발(widthUnknown)은 발볼 태그를 뺀다
+                shoe.widthOptions.length ? `발볼 ${shoe.widthOptions.map(w => ({ B: "좁게", D: "보통", "2E": "넓게", "4E": "아주 넓게" } as Record<string, string>)[w] ?? w).join("·")}` : null,
                 shoe.uses.map(u => USE_LABEL[u]).join("·"),
-              ].map((t, i) => <Tag key={i}>{t}</Tag>)}
+              ].filter((t): t is string => !!t).map((t, i) => <Tag key={i}>{t}</Tag>)}
             </div>
 
             <div className="mt-3">
@@ -1193,7 +1194,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                 ["무게", weightText(shoe), SPEC_HELP.weight],
                 ["푹신함", shoe.softness ? SOFT_KO[shoe.softness] : NONE, SPEC_HELP.softness],
                 ["안정화", STABILITY_LABEL[shoe.stability], SPEC_HELP.stability],
-                ["발볼 폭", shoe.widthOptions.join(" · "), SPEC_HELP.width],
+                ["발볼 폭", shoe.widthOptions.length ? shoe.widthOptions.join(" · ") : NONE, SPEC_HELP.width],
                 // 2026-09-21: 판단 필드가 선택이 됐다. 추천 결과에는 값이 있는 신발만
                 // 오지만(recommend.ts 의 RECOMMENDABLE), 타입상 없을 수 있어 방어한다
                 // 2026-10-06: 「권장 체중」「권장 신장」 행을 뺐다 — 출처 없는 사이트 분류이고 체중은 추천에 안 쓴다.

@@ -38,6 +38,7 @@ const USE_KR: Record<string, string> = { daily: "데일리", long: "장거리", 
 // 이어진 폭이 셋 이상이면 「좁음~아주 넓음」처럼 범위로 — 다 늘어놓으면 390px 에서 두 줄이 된다
 const WIDTH_ORDER = ["B", "D", "2E", "4E"];
 function widthText(opts: string[]): string {
+  if (!opts.length) return "—"; // 2026-12-08 폭을 확인 못 한 신발 — labels.ts NONE 과 같은 표시
   const idx = opts.map(w => WIDTH_ORDER.indexOf(w)).filter(i => i >= 0).sort((x, y) => x - y);
   const contiguous = idx.length === opts.length && idx.every((v, k) => k === 0 || v === idx[k - 1] + 1);
   if (contiguous && idx.length >= 3) return `${WIDTH_KR[WIDTH_ORDER[idx[0]]]}~${WIDTH_KR[WIDTH_ORDER[idx[idx.length - 1]]]}`;

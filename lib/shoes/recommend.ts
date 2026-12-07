@@ -143,6 +143,8 @@ function idealDropRange(heightCm: number): [number, number] {
 }
 
 function hasMatchingWidth(shoe: Shoe, fw: FootWidth): boolean {
+  // 2026-12-08 hyun 님 「발 폭이 없어도 다른 거 비교 가능하면 넣어도 좋다」 — 폭을 모르는 신발은 넓은 발볼에만 빼고 후보에 둔다(점수는 아래에서 0)
+  if (shoe.widthUnknown) return fw !== "wide";
   return shoe.widthOptions.some((w) => WIDTH_MATCH[fw].includes(w));
 }
 
@@ -183,8 +185,9 @@ function scoreShoe(shoe: RecommendableShoe, profile: RunnerProfile, bodyType: Bo
 
   // ── 2. 발볼 (20점) ─────────────────────────────────────────
   const widthOk = hasMatchingWidth(shoe, profile.footWidth);
-  possible += 20;
-  if (widthOk) {
+  // 폭을 모르는 신발은 발볼을 비교에서 뺀다 — 만점(possible)에도 넣지 않고, 아래 rawScore 에서 나머지 항목 비율로 맞춘다
+  if (!shoe.widthUnknown) possible += 20;
+  if (widthOk && !shoe.widthUnknown) {
     score += 20;
     // 2026-11-23 hyun 님 「카드마다 맞은 항목을 data.ts 실제 값으로」: 맞은 폭 값을 그대로 적는다
     const widths = shoe.widthOptions.filter((w) => WIDTH_MATCH[profile.footWidth].includes(w)).map((w) => WIDTH_NAME[w]);
@@ -306,9 +309,11 @@ function scoreShoe(shoe: RecommendableShoe, profile: RunnerProfile, bodyType: Bo
     // 이전에는 가점 합계를 그대로 보여 줬다. 근거가 약한 가점을 줄여 오면서(안정화 +8→+3, 체중 점수 삭제 등)
     // 조건이 다 맞아도 60~75 에 머물렀다(648 프로필 1위 점수: 최고 75·중앙값 66·80 이상 0건). 추천이 나빠진 게 아니라 눈금이 틀어진 것.
     // 100 은 「완벽한 신발」이 아니라 「고른 조건에 모두 맞음(사이트 기준)」이다 — 화면 문구도 그렇게 쓴다.
-    // 순위는 rawScore 로 정한다(rankBy). possible·free 가 프로필 고정값이라 % 순서와 같다.
+    // 순위는 rawScore 로 정한다(rankBy). possible·free 가 프로필 고정값이라 % 순서와 같다(폭을 모르는 신발은 아래처럼 맞춘다).
     score: Math.max(0, Math.min(100, Math.round(((score - free) / possible) * 100))),
-    rawScore: score,
+    // 2026-12-08 폭을 모르는 신발(widthUnknown) — 발볼 20점을 뺀 나머지 항목으로만 비교한다.
+    //   다른 신발과 같은 눈금에 올리려고, 나머지 항목에서 받은 비율을 발볼을 넣은 만점에 그대로 늘린다(받은 비율 = 화면 점수)
+    rawScore: shoe.widthUnknown ? free + ((score - free) * (possible + 20)) / possible : score,
     possible,
     reasons,
     widthOk,

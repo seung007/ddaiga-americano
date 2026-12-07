@@ -4705,5 +4705,237 @@
       }
     },
     "softness": null
+  },
+  "mizuno-hyperwarp-elite": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Elite/descpage-MHWE0.html",
+        "quote": "Heel Stack: 39 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 3.5,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Elite/descpage-MHWE0.html",
+        "quote": "Heel-Toe Offset: 3.5 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": null,
+    "softness": null
+  },
+  "mizuno-hyperwarp-pro": {
+    "stack": {
+      "mm": 46,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pro/descpage-MHWP40.html",
+        "quote": "Heel Stack: 46 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 5.5,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pro/descpage-MHWP40.html",
+        "quote": "Heel-Toe Offset: 5.5 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": null,
+    "softness": null
+  },
+  "mizuno-hyperwarp-pure": {
+    "stack": {
+      "mm": 33,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pure/descpage-MHWP0.html",
+        "quote": "Heel Stack: 33 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 3.5,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pure/descpage-MHWP0.html",
+        "quote": "Heel-Toe Offset: 3.5 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": {
+      "g": 139,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pure/descpage-MHWP0.html",
+        "quote": "Weight: 4.9 oz | 139 g (men's and unisex styles are based on a men's size 9)",
+        "checkedAt": "2026-12-08",
+        "note": "남성 US 9 = 270mm"
+      }
+    },
+    "softness": null
+  },
+  "on-cloudboom-strike-2": {
+    "stack": {
+      "mm": 43,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Strike_2/descpage-OCBS2U1.html",
+        "quote": "Heel Stack: 43 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 5,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Strike_2/descpage-OCBS2U1.html",
+        "quote": "Heel-Toe Offset: 5 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": null,
+    "softness": null
+  },
+  "asics-new-22688": {
+    "stack": {
+      "mm": 43,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_Yogiri_Speed/descpage-AS4Y1U3.html",
+        "quote": "Heel Stack: 43 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": null,
+    "weight": null,
+    "softness": null
+  },
+  "asics-new-22114": {
+    "stack": {
+      "mm": 29,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_METASLEEK/descpage-AMSLK01.html",
+        "quote": "Heel Stack: 29 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_METASLEEK/descpage-AMSLK01.html",
+        "quote": "Heel-Toe Offset: 8 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": {
+      "g": 125,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_METASLEEK/descpage-AMSLK01.html",
+        "quote": "Weight: 4.4 oz | 125 g (men's and unisex styles are based on a men's size 9)",
+        "checkedAt": "2026-12-08",
+        "note": "남성 US 9 = 270mm"
+      }
+    },
+    "softness": null
+  },
+  "asics-new-22691": {
+    "stack": {
+      "mm": 47,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_Gel_Slowcush/descpage-AGSCU02.html",
+        "quote": "Heel Stack: 47 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_Gel_Slowcush/descpage-AGSCU02.html",
+        "quote": "Heel-Toe Offset: 8 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": null,
+    "softness": null
+  },
+  "asics-new-22785": {
+    "stack": {
+      "mm": 45,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_MEGABLAST/descpage-ASMBU6.html",
+        "quote": "Heel Stack: 45 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_MEGABLAST/descpage-ASMBU6.html",
+        "quote": "Heel-Toe Offset: 8 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": null,
+    "softness": null
+  },
+  "salomon-l45467200": {
+    "stack": {
+      "mm": 42,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3_SC/descpage-SL3PHUA.html",
+        "quote": "Heel Stack: 42 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3_SC/descpage-SL3PHUA.html",
+        "quote": "Heel-Toe Offset: 6 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": null,
+    "softness": null
+  },
+  "salomon-l49161600": {
+    "stack": {
+      "mm": 42,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3/descpage-SL3PHU0.html",
+        "quote": "Heel Stack: 42 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3/descpage-SL3PHU0.html",
+        "quote": "Heel-Toe Offset: 6 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": null,
+    "softness": null
   }
 }

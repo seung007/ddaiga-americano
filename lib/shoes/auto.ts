@@ -137,7 +137,9 @@ function classOf(id: string, e: AutoEntry): AutoClass | undefined {
   // 무게는 공식몰 값이 없으면 스펙 원장(specs.json — 판매처 표, 사이즈 기준 있음) 값
   if ((e.weightG ?? SPECS[id]?.weight?.g) === undefined || e.priceKrw === undefined || e.imageUrl === undefined) return undefined;
   if (c.terrain.value !== "road" || !sourceOf(c)) return undefined;
-  if (!c.uses.value?.length || !c.stability.value || !c.widthOptions.value?.length) return undefined;
+  // 발볼은 비어도 된다(2026-12-08) — 출처에 폭 칸이 없다는 이유(why)가 있을 때만. 화면 「—」, 추천은 넓은 발볼에만 뺀다
+  if (!c.uses.value?.length || !c.stability.value) return undefined;
+  if (!c.widthOptions.value?.length && !(c.widthOptions.value === null && c.widthOptions.why)) return undefined;
   return c;
 }
 
@@ -207,7 +209,8 @@ export function withAutoNextGen(manual: Shoe[]): Shoe[] {
       model: e.model,
       imageUrl: e.imageUrl!,
       colorways: [],
-      widthOptions: c.widthOptions.value!,
+      widthOptions: c.widthOptions.value ?? [],
+      ...(c.widthOptions.value === null ? { widthUnknown: true as const } : {}),
       heelDropMm: sp?.drop?.mm ?? e.dropMm,
       stackHeightMm: sp?.stack?.mm ?? undefined,
       weightG: sp?.weight?.g ?? e.weightG!, // classOf 가 둘 중 하나는 있는 것만 넘긴다

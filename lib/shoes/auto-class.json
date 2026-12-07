@@ -19,7 +19,7 @@
       "Best Use → uses: Daily Trainers → daily · Performance Trainers → tempo · Race Super Shoes → racing (맞춤: 원장 Guide 19 · Adrenaline 25 · 1080 v15 = daily, Zoom Fly 6 · Boston 13 · Rebellion Flash 3 = tempo 포함, Metaspeed Sky Tokyo = racing)",
       "Stability 칸(선택된 칸) → stability: Neutral → neutral · Stable → stability (맞춤: Adrenaline 25 Stable · 1080 v15 Neutral). 칸이 없으면 비운다(Guide 19 는 칸 없음)",
       "Surface: Roads & Pavement 만 road. 그 밖(예: Rocky & Technical Trails)은 trail",
-      "발볼: 상품 페이지의 「Men's Shoe Widths: D」 한 줄. 넓은 판은 따로 상품 페이지라 이 페이지에 없다 — D 만 적는다(넓은 판이 있어도 덜 추천될 뿐 틀린 추천은 아니다). 유니섹스 페이지에는 폭 칸이 없어 비운다",
+      "발볼: 상품 페이지의 「Men's Shoe Widths: D」 한 줄. 넓은 판은 따로 상품 페이지라 이 페이지에 없다 — D 만 적는다(넓은 판이 있어도 덜 추천될 뿐 틀린 추천은 아니다). 유니섹스 페이지에는 폭 칸이 없어 비운다 — 이런 신발은 「발볼 미확인」으로 추천에 넣고(hyun 님 2026-12-08 「발 폭이 없어도 다른 거 비교 가능하면 넣어도 좋다」) 넓은 발볼을 고른 사람에게는 빼며, 화면에 「확인 못 함」으로 보인다",
       "hasCarbon: 상품 설명(#product_overview)에 carbon 과 plate 가 함께 있는 문장이 있을 때만 true. 「Best Use」 설명(Often built with carbon-fiber plates…)은 쓰지 않는다",
       "무게·두께·굽 차이는 스펙 원장(specs.json, from retailer)에 넣는다 — 남성 US 9 = 270mm, 여성 US 8 = 250mm(기존 brooks-ghost-17-w 등과 같은 규칙)"
     ],
@@ -223,25 +223,43 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/ASICS_METASLEEK/descpage-AMSLK01.html",
+        "title": "ASICS METASLEEK Unisex Shoes Black/White",
+        "modelNo": "1013A202",
+        "reads": [
+          "2026-12-07T21:22Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:23Z 2차"
+        ]
+      },
+      "sameModelBy": "스타일 번호 1013A202 — 아식스 한국몰 상품 페이지(no=22114)와 Running Warehouse Model Number",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/ASICS_METASLEEK/descpage-AMSLK01.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": [
+          "racing"
+        ],
+        "quote": "Race Super Shoes",
+        "url": "https://www.runningwarehouse.com/ASICS_METASLEEK/descpage-AMSLK01.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/ASICS_METASLEEK/descpage-AMSLK01.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "why": "Running Warehouse 유니섹스 페이지에는 폭 칸(「Men's Shoe Widths」)이 없다. 미즈노 미국몰·Road Runner Sports 는 robots.txt 가 Claude 를 막고, 아식스 공식몰(캐나다·한국)은 폭 표기가 없다 — 발볼 미확인으로 추천(넓은 발볼에는 빼고, 화면에 「확인 못 함」)"
       },
       "hasCarbon": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "why": "상품 설명에 카본 플레이트 문구 없음"
       }
     },
     "asics-new-22247": {
@@ -295,25 +313,45 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/ASICS_Yogiri_Speed/descpage-AS4Y1U3.html",
+        "title": "ASICS Yogiri Speed Unisex Shoes Energy Orange/White",
+        "modelNo": "1013A196",
+        "reads": [
+          "2026-12-07T21:22Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:23Z 2차"
+        ]
+      },
+      "sameModelBy": "스타일 번호 1013A196 — 아식스 한국몰 상품 페이지(no=22688)와 Running Warehouse Model Number",
       "terrain": {
-        "value": null,
-        "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/ASICS_Yogiri_Speed/descpage-AS4Y1U3.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)"
+        "value": [
+          "racing"
+        ],
+        "quote": "Race Super Shoes",
+        "url": "https://www.runningwarehouse.com/ASICS_Yogiri_Speed/descpage-AS4Y1U3.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/ASICS_Yogiri_Speed/descpage-AS4Y1U3.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
         "value": null,
-        "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)"
+        "why": "Running Warehouse 유니섹스 페이지에는 폭 칸(「Men's Shoe Widths」)이 없다. 미즈노 미국몰·Road Runner Sports 는 robots.txt 가 Claude 를 막고, 아식스 공식몰(캐나다·한국)은 폭 표기가 없다 — 발볼 미확인으로 추천(넓은 발볼에는 빼고, 화면에 「확인 못 함」)"
       },
       "hasCarbon": {
-        "value": null,
-        "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)"
+        "value": true,
+        "quote": "a super shoe that combines explosive cushioning, carbon-plated propulsion",
+        "url": "https://www.runningwarehouse.com/ASICS_Yogiri_Speed/descpage-AS4Y1U3.html",
+        "checkedAt": "2026-12-08"
       }
     },
     "asics-new-22691": {
@@ -321,25 +359,43 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/ASICS_Gel_Slowcush/descpage-AGSCU02.html",
+        "title": "ASICS Gel Slowcush Unisex Shoes Orange Glow/Tomato",
+        "modelNo": "1013A187",
+        "reads": [
+          "2026-12-07T21:22Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:23Z 2차"
+        ]
+      },
+      "sameModelBy": "스타일 번호 1013A187 — 아식스 한국몰 상품 페이지(no=22691)와 Running Warehouse Model Number",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/ASICS_Gel_Slowcush/descpage-AGSCU02.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": [
+          "daily"
+        ],
+        "quote": "Daily Trainers",
+        "url": "https://www.runningwarehouse.com/ASICS_Gel_Slowcush/descpage-AGSCU02.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/ASICS_Gel_Slowcush/descpage-AGSCU02.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "why": "Running Warehouse 유니섹스 페이지에는 폭 칸(「Men's Shoe Widths」)이 없다. 미즈노 미국몰·Road Runner Sports 는 robots.txt 가 Claude 를 막고, 아식스 공식몰(캐나다·한국)은 폭 표기가 없다 — 발볼 미확인으로 추천(넓은 발볼에는 빼고, 화면에 「확인 못 함」)"
       },
       "hasCarbon": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "why": "상품 설명에 카본 플레이트 문구 없음"
       }
     },
     "asics-new-22785": {
@@ -347,25 +403,43 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/ASICS_MEGABLAST/descpage-ASMBU6.html",
+        "title": "ASICS MEGABLAST Unisex Shoes Orange Glow/White",
+        "modelNo": "1013A199",
+        "reads": [
+          "2026-12-07T21:22Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:23Z 2차"
+        ]
+      },
+      "sameModelBy": "스타일 번호 1013A199 — 아식스 한국몰 「메가블라스트 텐카」(no=22785)와 Running Warehouse 「MEGABLAST」 Model Number 가 같다",
       "terrain": {
-        "value": null,
-        "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/ASICS_MEGABLAST/descpage-ASMBU6.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+        "value": [
+          "tempo"
+        ],
+        "quote": "Performance Trainers",
+        "url": "https://www.runningwarehouse.com/ASICS_MEGABLAST/descpage-ASMBU6.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/ASICS_MEGABLAST/descpage-ASMBU6.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
         "value": null,
-        "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+        "why": "Running Warehouse 유니섹스 페이지에는 폭 칸(「Men's Shoe Widths」)이 없다. 미즈노 미국몰·Road Runner Sports 는 robots.txt 가 Claude 를 막고, 아식스 공식몰(캐나다·한국)은 폭 표기가 없다 — 발볼 미확인으로 추천(넓은 발볼에는 빼고, 화면에 「확인 못 함」)"
       },
       "hasCarbon": {
         "value": null,
-        "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+        "why": "상품 설명에 카본 플레이트 문구 없음"
       }
     },
     "mizuno-hyperwarp-elite": {
@@ -373,25 +447,45 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Elite/descpage-MHWE0.html",
+        "title": "Mizuno Hyperwarp Elite Unisex Shoes White/Yellow",
+        "modelNo": "411591",
+        "reads": [
+          "2026-12-07T21:22Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:23Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명 HYPERWARP ELITE — 버전 숫자 없는 단일 모델(미즈노 한국몰 · Running Warehouse 이름 같음)",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Elite/descpage-MHWE0.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": [
+          "racing"
+        ],
+        "quote": "Race Super Shoes",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Elite/descpage-MHWE0.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Elite/descpage-MHWE0.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "why": "Running Warehouse 유니섹스 페이지에는 폭 칸(「Men's Shoe Widths」)이 없다. 미즈노 미국몰·Road Runner Sports 는 robots.txt 가 Claude 를 막고, 아식스 공식몰(캐나다·한국)은 폭 표기가 없다 — 발볼 미확인으로 추천(넓은 발볼에는 빼고, 화면에 「확인 못 함」)"
       },
       "hasCarbon": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": true,
+        "quote": "the full-length SMOOTH SPEED PLATE lends a carbon fiber supercharge",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Elite/descpage-MHWE0.html",
+        "checkedAt": "2026-12-08"
       }
     },
     "mizuno-hyperwarp-pro": {
@@ -399,25 +493,43 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pro/descpage-MHWP40.html",
+        "title": "Mizuno Hyperwarp Pro Unisex Shoes White/Yellow",
+        "modelNo": "411588",
+        "reads": [
+          "2026-12-07T21:22Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:23Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명 HYPERWARP PRO — 버전 숫자 없는 단일 모델",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pro/descpage-MHWP40.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": [
+          "racing"
+        ],
+        "quote": "Race Super Shoes",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pro/descpage-MHWP40.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pro/descpage-MHWP40.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "why": "Running Warehouse 유니섹스 페이지에는 폭 칸(「Men's Shoe Widths」)이 없다. 미즈노 미국몰·Road Runner Sports 는 robots.txt 가 Claude 를 막고, 아식스 공식몰(캐나다·한국)은 폭 표기가 없다 — 발볼 미확인으로 추천(넓은 발볼에는 빼고, 화면에 「확인 못 함」)"
       },
       "hasCarbon": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "why": "상품 설명은 「carbon-infused nylon WAVE plate」 — 카본 플레이트가 아니라 카본을 섞은 나일론 판"
       }
     },
     "mizuno-hyperwarp-pure": {
@@ -425,25 +537,45 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pure/descpage-MHWP0.html",
+        "title": "Mizuno Hyperwarp Pure Unisex Shoes White/Yellow",
+        "modelNo": "411586",
+        "reads": [
+          "2026-12-07T21:22Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:23Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명 HYPERWARP PURE — 버전 숫자 없는 단일 모델",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pure/descpage-MHWP0.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": [
+          "racing"
+        ],
+        "quote": "Race Super Shoes",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pure/descpage-MHWP0.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pure/descpage-MHWP0.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "why": "Running Warehouse 유니섹스 페이지에는 폭 칸(「Men's Shoe Widths」)이 없다. 미즈노 미국몰·Road Runner Sports 는 robots.txt 가 Claude 를 막고, 아식스 공식몰(캐나다·한국)은 폭 표기가 없다 — 발볼 미확인으로 추천(넓은 발볼에는 빼고, 화면에 「확인 못 함」)"
       },
       "hasCarbon": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": true,
+        "quote": "100% carbon fiber plate for optimized performance",
+        "url": "https://www.runningwarehouse.com/Mizuno_Hyperwarp_Pure/descpage-MHWP0.html",
+        "checkedAt": "2026-12-08"
       }
     },
     "mizuno-maximizer-26": {
@@ -774,25 +906,45 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Strike_2/descpage-OCBS2U1.html",
+        "title": "On Cloudboom Strike 2 Unisex Shoes White/Camellia",
+        "modelNo": "3UG30055076",
+        "reads": [
+          "2026-12-07T21:22Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:23Z 2차"
+        ]
+      },
+      "sameModelBy": "스타일 번호 3UG3005 — 온 한국몰 주소 cloudboom-strike-2-u-3ug3005 와 Running Warehouse Model Number 3UG30055076",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Strike_2/descpage-OCBS2U1.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)"
+        "value": [
+          "racing"
+        ],
+        "quote": "Race Super Shoes",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Strike_2/descpage-OCBS2U1.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Strike_2/descpage-OCBS2U1.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)"
+        "why": "Running Warehouse 유니섹스 페이지에는 폭 칸(「Men's Shoe Widths」)이 없다. 미즈노 미국몰·Road Runner Sports 는 robots.txt 가 Claude 를 막고, 아식스 공식몰(캐나다·한국)은 폭 표기가 없다 — 발볼 미확인으로 추천(넓은 발볼에는 빼고, 화면에 「확인 못 함」)"
       },
       "hasCarbon": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)"
+        "value": true,
+        "quote": "The On Cloudboom Strike 2 is a carbon-plated super racing shoe",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Strike_2/descpage-OCBS2U1.html",
+        "checkedAt": "2026-12-08"
       }
     },
     "on-cloudboom-volt": {
@@ -1399,25 +1551,45 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3_SC/descpage-SL3PHUA.html",
+        "title": "Salomon S/Lab Phantasm 3 SC Unisex Shoes Wh/Fiery Red",
+        "modelNo": "L45467200",
+        "reads": [
+          "2026-12-07T21:22Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:23Z 2차"
+        ]
+      },
+      "sameModelBy": "스타일 번호 L45467200 — 살로몬 한국몰 주소와 Running Warehouse Model Number",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3_SC/descpage-SL3PHUA.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+        "value": [
+          "racing"
+        ],
+        "quote": "Race Super Shoes",
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3_SC/descpage-SL3PHUA.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3_SC/descpage-SL3PHUA.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+        "why": "Running Warehouse 유니섹스 페이지에는 폭 칸(「Men's Shoe Widths」)이 없다. 미즈노 미국몰·Road Runner Sports 는 robots.txt 가 Claude 를 막고, 아식스 공식몰(캐나다·한국)은 폭 표기가 없다 — 발볼 미확인으로 추천(넓은 발볼에는 빼고, 화면에 「확인 못 함」)"
       },
       "hasCarbon": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+        "value": true,
+        "quote": "Full-length carbon fiber plate drives smooth forward momentum",
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3_SC/descpage-SL3PHUA.html",
+        "checkedAt": "2026-12-08"
       }
     },
     "salomon-l49161600": {
@@ -1425,25 +1597,45 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3/descpage-SL3PHU0.html",
+        "title": "Salomon S/Lab Phantasm 3 Unisex Shoes Wh/Wh/Fiery Red",
+        "modelNo": "L49161600",
+        "reads": [
+          "2026-12-07T21:22Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:23Z 2차"
+        ]
+      },
+      "sameModelBy": "스타일 번호 L49161600 — 살로몬 한국몰 주소와 Running Warehouse Model Number",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3/descpage-SL3PHU0.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+        "value": [
+          "racing"
+        ],
+        "quote": "Race Super Shoes",
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3/descpage-SL3PHU0.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3/descpage-SL3PHU0.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+        "why": "Running Warehouse 유니섹스 페이지에는 폭 칸(「Men's Shoe Widths」)이 없다. 미즈노 미국몰·Road Runner Sports 는 robots.txt 가 Claude 를 막고, 아식스 공식몰(캐나다·한국)은 폭 표기가 없다 — 발볼 미확인으로 추천(넓은 발볼에는 빼고, 화면에 「확인 못 함」)"
       },
       "hasCarbon": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+        "value": true,
+        "quote": "a full-length energyBLADE carbon plate",
+        "url": "https://www.runningwarehouse.com/Salomon_S_Lab_Phantasm_3/descpage-SL3PHU0.html",
+        "checkedAt": "2026-12-08"
       }
     },
     "salomon-l49175500": {
