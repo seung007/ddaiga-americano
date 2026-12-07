@@ -162,7 +162,11 @@ export interface Shoe {
   heightRangeCm?: [number, number];
   primaryBodyTypes?: BodyType[];
   uses: ShoeUse[];
-  /** 카본 플레이트 여부 — true면 초보자 패널티 적용 (근거는 recommend.ts 주석 참조. 논문 아님) */
+  /**
+   * 카본 플레이트 여부 — 추천 점수에는 쓰지 않는다(recommend.ts 7번: 입문자 카본화 −12 는 2026-11-23 0점으로 뺐다).
+   * 등급 묶음(tiers.ts) · FAQ(faq.ts) · 브랜드 글(brands.ts)이 읽는다. 자동 분류(auto-class.json)는 RunRepeat Features 에
+   * 「Carbon plate」가 있을 때만 true 로 적고, 없으면 비워 둔다
+   */
   hasCarbon?: boolean;
   blurb: string;
   scienceBasis: string;
