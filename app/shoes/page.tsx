@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import ShoesBrowser from "@/components/ShoesBrowser";
-import NewFamilyList from "@/components/NewFamilyList";
 import { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
-import { LISTED_SHOES } from "@/lib/shoes/data";
+import { SHOE_COUNT } from "@/lib/shoes/data";
 
 /**
  * 러닝화 목록 (2026-09-16)
@@ -14,7 +13,7 @@ import { LISTED_SHOES } from "@/lib/shoes/data";
  */
 
 export const metadata: Metadata = {
-  title: `러닝화 ${LISTED_SHOES.length}종 한눈에 — 발볼·쿠션·용도로 고르기 | 뛰다가 아메리카노`,
+  title: `러닝화 ${SHOE_COUNT}종 한눈에 — 발볼·쿠션·용도로 고르기 | 뛰다가 아메리카노`,
   description:
     "브랜드·용도·밑창 두께·푹신함·발볼·가격으로 러닝화를 거르고, 발 모양·발볼을 넣으면 내 조건에 맞는 순서로 줄 세워 봐요. 스펙 확인 날짜를 같이 적어요.",
   alternates: { canonical: "/shoes" },
@@ -27,8 +26,8 @@ export default function ShoesPage() {
       <main className="mx-auto w-full min-w-0 max-w-3xl px-6 py-12 text-gray-800">
         <h1 className="text-[32px] md:text-[40px] font-bold leading-tight text-gray-900">러닝화</h1>
         {/* 2026-09-17: 설명 문단·링크 3개를 뺐다. 목록과 필터가 첫 화면에 바로 보이게 */}
+        {/* 2026-12-07: 분류 전 신발(자동 확인)을 맨 아래 따로 두지 않고 본 목록에 합쳤다 — ShoesBrowser 머리 주석 */}
         <ShoesBrowser />
-        <NewFamilyList />
       </main>
     </>
   );
