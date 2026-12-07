@@ -2,7 +2,8 @@
 /**
  * lib/shoes/auto-class.json 검사 (2026-12-07)
  *
- * 분류 전 신발(lib/shoes/auto.ts NEW_FAMILIES)을 RunRepeat 상품 페이지 표로 분류한 파일. 이 값으로 신발이 추천에 들어간다.
+ * 분류 전 신발(lib/shoes/auto.ts NEW_FAMILIES)을 RunRepeat 상품 페이지 표로 분류한 파일. RunRepeat 에 없는 신발은
+ * Running Warehouse 상품 페이지로(2026-12-08, 신발 하나에 출처 하나 — runningwarehouse 칸). 이 값으로 신발이 추천에 들어간다.
  * 그래서 칸마다 표의 값 그대로(quote)와 주소가 있어야 하고, value 는 quote 에서 정해진 규칙으로만 나와야 한다.
  *
  *  ① 모양 — about · shoes, 신발마다 model · gender(읽을 당시 auto.json 값) · terrain · uses · stability · widthOptions · hasCarbon
@@ -60,6 +61,29 @@ export function widthsOf(quote, gender) {
 }
 export const carbonOf = (quote) => quote.split("|").map((s) => s.trim()).includes("Carbon plate");
 
+// 2026-12-08 두 번째 출처 — Running Warehouse 상품 페이지. RunRepeat 페이지가 없는 신발만(신발 하나에 출처 하나)
+//   맞춤: 원장 Guide 19 · Adrenaline 25 · 1080 v15(Daily Trainers = daily), Zoom Fly 6 · Boston 13 · Rebellion Flash 3
+//   (Performance Trainers = tempo 포함), Metaspeed Sky Tokyo(Race Super Shoes = racing), Adrenaline 25 Stable · 1080 v15 Neutral
+export const RW_USE = { "Daily Trainers": "daily", "Performance Trainers": "tempo", "Race Super Shoes": "racing" };
+export const RW_STAB = { Neutral: "neutral", Stable: "stability" };
+export const RW_SURFACE = { "Roads & Pavement": "road", "Rocky & Technical Trails": "trail", "Light Trails": "trail" };
+const RW_WIDTH = { B: "B", D: "D", "2E": "2E", "4E": "4E" };
+export function rwUsesOf(quote) {
+  const parts = quote.split(",").map((s) => s.trim()).filter(Boolean);
+  const order = ["daily", "long", "tempo", "racing"];
+  return { value: order.filter((u) => parts.some((p) => RW_USE[p] === u)), unknown: parts.filter((p) => !RW_USE[p]) };
+}
+/** 「Men's Shoe Widths: D」 줄 → widthOptions. 남성·공용판만 — 여성 폭 표기(B 가 보통)는 우리 표기와 달라 받지 않는다 */
+export function rwWidthsOf(quote, gender) {
+  if (gender === "female") return { value: [], unknown: ["여성 폭 표기는 받지 않음"] };
+  const parts = quote.split(",").map((s) => s.trim()).filter(Boolean);
+  const codes = parts.map((p) => (p.startsWith("Men's ") ? p.slice(6) : null));
+  const order = ["B", "D", "2E", "4E"];
+  return { value: order.filter((w) => codes.some((c) => RW_WIDTH[c] === w)), unknown: parts.filter((p, i) => !codes[i] || !RW_WIDTH[codes[i]]) };
+}
+/** 상품 설명 문장에 carbon 과 plate 가 함께 있을 때만 */
+export const rwCarbonOf = (quote) => /carbon/i.test(quote) && /plate/i.test(quote) && !/often built with/i.test(quote);
+
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 function checkShoe(id, c) {
@@ -74,20 +98,47 @@ function checkShoe(id, c) {
     const diff = ["model", "gender"].filter((k) => e[k] !== c[k]).map((k) => `${k} ${JSON.stringify(c[k])} → ${JSON.stringify(e[k])}`);
     if (diff.length) notices.stale.push(`${id} (${diff.join(", ")})`);
   }
+  const reads2 = (r) => Array.isArray(r?.reads) && r.reads.length >= 2 && r.reads.every((d) => typeof d === "string" && d);
   if (c.runrepeat !== null) {
     const r = c.runrepeat;
     if (!r || typeof r.url !== "string" || !r.url.startsWith("https://runrepeat.com/")) err(id, "runrepeat.url 이 runrepeat.com 주소가 아니다");
     if (!r || typeof r.title !== "string" || !r.title) err(id, "runrepeat.title(페이지 제목) 이 없다");
-    if (!r || !Array.isArray(r.reads) || r.reads.length < 2 || !r.reads.every((d) => typeof d === "string" && d)) err(id, "runrepeat.reads 에 두 번 읽은 시각이 없다");
+    if (!reads2(r)) err(id, "runrepeat.reads 에 두 번 읽은 시각이 없다");
+    if (c.runningwarehouse) err(id, "출처는 하나 — RunRepeat 가 있으면 runningwarehouse 를 두지 않는다");
   } else if (!c.why) err(id, "RunRepeat 페이지가 없는데 why 가 없다");
+  const w = c.runningwarehouse;
+  if (w !== undefined && w !== null) {
+    if (typeof w.url !== "string" || !w.url.startsWith("https://www.runningwarehouse.com/")) err(id, "runningwarehouse.url 이 runningwarehouse.com 주소가 아니다");
+    if (typeof w.title !== "string" || !w.title) err(id, "runningwarehouse.title(페이지 제목) 이 없다");
+    if (typeof w.modelNo !== "string" || !w.modelNo) err(id, "runningwarehouse.modelNo(페이지의 Model Number) 가 없다");
+    if (!reads2(w)) err(id, "runningwarehouse.reads 에 두 번 읽은 시각이 없다");
+  }
+  const rw = !c.runrepeat && w ? w : null;
+  const srcUrl = c.runrepeat?.url ?? rw?.url;
   for (const f of FIELDS) {
     const x = c[f];
     if (!x || typeof x !== "object" || !("value" in x)) { err(id, `${f} 칸이 없거나 value 가 없다`); continue; }
     if (x.value === null) { if (!x.why) err(id, `${f}: 비운 칸에 why 가 없다`); continue; }
     if (typeof x.quote !== "string" || !x.quote) err(id, `${f}: quote 가 없다`);
-    if (!c.runrepeat || x.url !== c.runrepeat.url) err(id, `${f}: url 이 그 신발의 RunRepeat 주소와 다르다`);
+    if (!srcUrl || x.url !== srcUrl) err(id, `${f}: url 이 그 신발의 출처 주소(RunRepeat · Running Warehouse)와 다르다`);
     if (typeof x.checkedAt !== "string" || !DAY.test(x.checkedAt)) err(id, `${f}: checkedAt 이 YYYY-MM-DD 가 아니다`);
     if (typeof x.quote !== "string") continue;
+    if (rw) {
+      if (f === "terrain" && x.value !== RW_SURFACE[x.quote]) err(id, `terrain: "${x.quote}" → ${x.value}`);
+      if (f === "stability" && x.value !== RW_STAB[x.quote]) err(id, `stability: "${x.quote}" → ${x.value}`);
+      if (f === "hasCarbon" && (x.value !== true || !rwCarbonOf(x.quote))) err(id, "hasCarbon: true 는 상품 설명에 carbon · plate 가 함께 있을 때만");
+      if (f === "uses") {
+        const u = rwUsesOf(x.quote);
+        if (!same(u.value, x.value)) err(id, `uses: "${x.quote}" → ${JSON.stringify(u.value)} 인데 ${JSON.stringify(x.value)}`);
+        if (u.unknown.length && !same(x.unmapped ?? [], u.unknown)) err(id, `uses: 규칙에 없는 Best Use 값 ${JSON.stringify(u.unknown)} 을 unmapped 로 남기지 않았다`);
+      }
+      if (f === "widthOptions") {
+        const ww = rwWidthsOf(x.quote, c.gender);
+        if (ww.unknown.length) err(id, `widthOptions: 규칙에 없는 값 ${JSON.stringify(ww.unknown)}`);
+        if (!same(ww.value, x.value)) err(id, `widthOptions: "${x.quote}"(${c.gender}) → ${JSON.stringify(ww.value)} 인데 ${JSON.stringify(x.value)}`);
+      }
+      continue;
+    }
     if (f === "terrain" && x.value !== TERRAIN[x.quote]) err(id, `terrain: "${x.quote}" → ${x.value}`);
     if (f === "stability" && x.value !== ARCH[x.quote]) err(id, `stability: "${x.quote}" → ${x.value}`);
     if (f === "hasCarbon" && (x.value !== true || !carbonOf(x.quote))) err(id, `hasCarbon: true 는 Features 에 「Carbon plate」가 있을 때만`);
@@ -135,6 +186,13 @@ function selftest(cls, dataTs) {
     carbonOf("Orthotic friendly | Cushioned | Carbon plate | Removable insole") && !carbonOf("Cushioned | Rocker") &&
     same(usesOf("Daily running, Trail").unknown, ["Trail"]);
   if (!rules) fail.push("변환 규칙(usesOf · widthsOf · carbonOf)");
+  const rwRules = same(rwUsesOf("Race Super Shoes").value, ["racing"]) && same(rwUsesOf("Performance Trainers").value, ["tempo"]) &&
+    same(rwUsesOf("Daily Trainer Trail").unknown, ["Daily Trainer Trail"]) &&
+    same(rwWidthsOf("Men's D", "unisex").value, ["D"]) && rwWidthsOf("Women's B", "female").unknown.length === 1 &&
+    rwWidthsOf("Women's B", "unisex").unknown.length === 1 &&
+    rwCarbonOf("a carbon PWRPLATE keeps things efficient") && !rwCarbonOf("Often built with carbon-fiber plates and cutting-edge superfoams") &&
+    RW_SURFACE["Rocky & Technical Trails"] === "trail";
+  if (!rwRules) fail.push("Running Warehouse 변환 규칙(rwUsesOf · rwWidthsOf · rwCarbonOf · RW_SURFACE)");
 
   // 수집기가 auto.json 을 바꾼 경우 — 오류가 늘지 않고 알림 1.
   // 지금 auto.json 이 아니라 이 파일에 적어 둔 값으로 만든 auto.json 에서 시작한다 —
@@ -165,6 +223,13 @@ function selftest(cls, dataTs) {
     ["적어 둔 gender 가 없음", (c) => { delete c.shoes[id].gender; }],
     ["hasCarbon false", (c) => { c.shoes[id].hasCarbon = { value: false }; }],
   ];
+  // Running Warehouse 로 분류한 신발이 있으면 — 출처를 둘 다 두거나, 값이 규칙과 다르면 오류
+  const rwId = ids.find((k) => cls.shoes[k].runningwarehouse);
+  if (rwId) {
+    bad.push(["출처 둘(RunRepeat + Running Warehouse)", (c) => { c.shoes[rwId].runrepeat = { url: "https://runrepeat.com/x", title: "x", reads: ["a", "b"] }; }]);
+    bad.push(["Running Warehouse 용도 값이 규칙과 다름", (c) => { c.shoes[rwId].uses.value = ["long"]; }]);
+    bad.push(["Running Warehouse 두 번 읽지 않음", (c) => { c.shoes[rwId].runningwarehouse.reads = ["한 번"]; }]);
+  } else fail.push("Running Warehouse 로 분류한 신발이 없어 시험 못 함");
   for (const [label, mutate] of bad) {
     const c = clone(cls);
     mutate(c);

@@ -1,6 +1,6 @@
 {
   "about": {
-    "what": "분류 전 신발(lib/shoes/auto.ts NEW_FAMILIES 중 트레일이 아닌 것)을 기존 신발(data.ts sourceUrl)과 같은 출처인 RunRepeat 상품 페이지 표로 분류한 값",
+    "what": "분류 전 신발(lib/shoes/auto.ts NEW_FAMILIES 중 트레일이 아닌 것)을 기존 신발(data.ts sourceUrl)과 같은 출처인 RunRepeat 상품 페이지 표로 분류한 값 + RunRepeat 에 없는 신발은 Running Warehouse 상품 페이지(2026-12-08)",
     "checkedAt": "2026-12-07",
     "rules": [
       "표의 칸 값만 받는다(Pace · Arch support · Widths available · Features · Terrain). 리뷰 본문은 읽지 않는다",
@@ -13,7 +13,15 @@
       "Terrain 이 Road 가 아니면 뺀다",
       "여성판은 공용판 값을 이어받는다(variantOf)",
       "추천에 넣는 조건은 다음 세대 규칙과 같다 — 무게·가격·사진 있음 · 공식몰 주소 · 용도·안정성·발볼 확인 · Road",
-      "신발마다 읽을 당시 auto.json 의 model · gender 를 그대로 적는다. 지금 auto.json 과 다르면 그 신발은 「분류 전」으로 돌아가고(auto.ts classOf) 다시 분류한다"
+      "신발마다 읽을 당시 auto.json 의 model · gender 를 그대로 적는다. 지금 auto.json 과 다르면 그 신발은 「분류 전」으로 돌아가고(auto.ts classOf) 다시 분류한다",
+      "2026-12-08 두 번째 출처 Running Warehouse(runningwarehouse.com) — RunRepeat 페이지가 없는 신발만. 신발 하나에 출처는 하나(RunRepeat 가 있으면 RunRepeat)",
+      "Running Warehouse 는 클라우드에서 406 을 돌려줘 hyun 님 크롬(집 네트워크)으로 읽었다. robots.txt 는 검색 주소(/search-*.html · /SearchResults/)만 막는다. 1초에 1번, cache no-store 로 두 번 읽어 같은 값만 썼다",
+      "Best Use → uses: Daily Trainers → daily · Performance Trainers → tempo · Race Super Shoes → racing (맞춤: 원장 Guide 19 · Adrenaline 25 · 1080 v15 = daily, Zoom Fly 6 · Boston 13 · Rebellion Flash 3 = tempo 포함, Metaspeed Sky Tokyo = racing)",
+      "Stability 칸(선택된 칸) → stability: Neutral → neutral · Stable → stability (맞춤: Adrenaline 25 Stable · 1080 v15 Neutral). 칸이 없으면 비운다(Guide 19 는 칸 없음)",
+      "Surface: Roads & Pavement 만 road. 그 밖(예: Rocky & Technical Trails)은 trail",
+      "발볼: 상품 페이지의 「Men's Shoe Widths: D」 한 줄. 넓은 판은 따로 상품 페이지라 이 페이지에 없다 — D 만 적는다(넓은 판이 있어도 덜 추천될 뿐 틀린 추천은 아니다). 유니섹스 페이지에는 폭 칸이 없어 비운다",
+      "hasCarbon: 상품 설명(#product_overview)에 carbon 과 plate 가 함께 있는 문장이 있을 때만 true. 「Best Use」 설명(Often built with carbon-fiber plates…)은 쓰지 않는다",
+      "무게·두께·굽 차이는 스펙 원장(specs.json, from retailer)에 넣는다 — 남성 US 9 = 270mm, 여성 US 8 = 250mm(기존 brooks-ghost-17-w 등과 같은 규칙)"
     ],
     "ledgerDiffs": {
       "note": "맞춤(2026-12-07)에서 기존 원장(data.ts)과 RunRepeat 표가 다른 곳. 원장은 고치지 않았다",
@@ -495,25 +503,47 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/Mizuno_Sky_Prime/descpage-MSKYPM1.html",
+        "title": "Mizuno Sky Prime Men's Shoes GF White/Orange.com",
+        "modelNo": "411625",
+        "reads": [
+          "2026-12-07T21:06Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:12Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명 SKY PRIME — 버전 숫자 없는 단일 모델(미즈노 한국몰 · Running Warehouse 이름 같음)",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/Mizuno_Sky_Prime/descpage-MSKYPM1.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": [
+          "daily"
+        ],
+        "quote": "Daily Trainers",
+        "url": "https://www.runningwarehouse.com/Mizuno_Sky_Prime/descpage-MSKYPM1.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/Mizuno_Sky_Prime/descpage-MSKYPM1.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": [
+          "D"
+        ],
+        "quote": "Men's D",
+        "url": "https://www.runningwarehouse.com/Mizuno_Sky_Prime/descpage-MSKYPM1.html",
+        "checkedAt": "2026-12-08"
       },
       "hasCarbon": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "why": "상품 설명에 카본 플레이트 문구 없음"
       }
     },
     "mizuno-wave-horizon-8": {
@@ -599,25 +629,47 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/New_Balance_Ellipse_v1/descpage-NBEV1M1.html",
+        "title": "New Balance Ellipse v1 Men's Shoes Deep/Blue/Green",
+        "modelNo": "MELPS4B2",
+        "reads": [
+          "2026-12-07T21:06Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:12Z 2차"
+        ]
+      },
+      "sameModelBy": "뉴발란스 한국몰 상품 설명의 영문명 「Ellipse」 + 모델명 V1 — Running Warehouse 「Ellipse v1」. 한국몰 코드(NBPFGF730K)는 미국 코드와 달라 맞대지 못함",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/New_Balance_Ellipse_v1/descpage-NBEV1M1.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함"
+        "value": [
+          "daily"
+        ],
+        "quote": "Daily Trainers",
+        "url": "https://www.runningwarehouse.com/New_Balance_Ellipse_v1/descpage-NBEV1M1.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/New_Balance_Ellipse_v1/descpage-NBEV1M1.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
-        "value": null,
-        "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함"
+        "value": [
+          "D"
+        ],
+        "quote": "Men's D",
+        "url": "https://www.runningwarehouse.com/New_Balance_Ellipse_v1/descpage-NBEV1M1.html",
+        "checkedAt": "2026-12-08"
       },
       "hasCarbon": {
         "value": null,
-        "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함"
+        "why": "상품 설명에 카본 플레이트 문구 없음"
       }
     },
     "new-balance-sc-rebel-v1": {
@@ -748,25 +800,49 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Volt/descpage-ONCBNM1.html",
+        "title": "On Cloudboom Volt Men's Shoes Black/Juniper",
+        "modelNo": "3MF30984766",
+        "reads": [
+          "2026-12-07T21:06Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:12Z 2차"
+        ]
+      },
+      "sameModelBy": "스타일 번호 3MF3098 — 온 한국몰 주소 cloudboom-volt-m-3mf3098 와 Running Warehouse Model Number 3MF30984766",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Volt/descpage-ONCBNM1.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": [
+          "racing"
+        ],
+        "quote": "Race Super Shoes",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Volt/descpage-ONCBNM1.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Volt/descpage-ONCBNM1.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": [
+          "D"
+        ],
+        "quote": "Men's D",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Volt/descpage-ONCBNM1.html",
+        "checkedAt": "2026-12-08"
       },
       "hasCarbon": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": true,
+        "quote": "two layers of Helion HF superfoam sandwiching a carbon Speedboard plate",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Volt/descpage-ONCBNM1.html",
+        "checkedAt": "2026-12-08"
       }
     },
     "on-lightspray-cloudboom-strike-2": {
@@ -1093,25 +1169,49 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/PUMA_Fast-FWD_Nitro_Elite_2/descpage-PUFNEM2.html",
+        "title": "PUMA Fast-FWD Nitro Elite 2 Men's Shoes Wh/Heat/Fire/Bk",
+        "modelNo": "313692-02",
+        "reads": [
+          "2026-12-07T21:06Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:12Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명·버전 같음(Fast-FWD NITRO Elite 2)",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/PUMA_Fast-FWD_Nitro_Elite_2/descpage-PUFNEM2.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": [
+          "racing"
+        ],
+        "quote": "Race Super Shoes",
+        "url": "https://www.runningwarehouse.com/PUMA_Fast-FWD_Nitro_Elite_2/descpage-PUFNEM2.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://www.runningwarehouse.com/PUMA_Fast-FWD_Nitro_Elite_2/descpage-PUFNEM2.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": [
+          "D"
+        ],
+        "quote": "Men's D",
+        "url": "https://www.runningwarehouse.com/PUMA_Fast-FWD_Nitro_Elite_2/descpage-PUFNEM2.html",
+        "checkedAt": "2026-12-08"
       },
       "hasCarbon": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+        "value": true,
+        "quote": "a carbon PWRPLATE keeps things efficient, propulsive, and snappy",
+        "url": "https://www.runningwarehouse.com/PUMA_Fast-FWD_Nitro_Elite_2/descpage-PUFNEM2.html",
+        "checkedAt": "2026-12-08"
       }
     },
     "puma-fast-r-nitro-elite-3": {
@@ -1528,25 +1628,47 @@
       "gender": "unisex",
       "runrepeat": null,
       "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)",
+      "runningwarehouse": {
+        "url": "https://www.runningwarehouse.com/Saucony_Omni_ST_23/descpage-S23OMM1.html",
+        "title": "Saucony Omni ST 23 Men's Shoes White/Birch",
+        "modelNo": "S21072-103",
+        "reads": [
+          "2026-12-07T21:06Z 1차 (hyun 님 크롬, 집 네트워크)",
+          "2026-12-07T21:12Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명·버전 같음(Omni ST 23)",
       "terrain": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)"
+        "value": "road",
+        "quote": "Roads & Pavement",
+        "url": "https://www.runningwarehouse.com/Saucony_Omni_ST_23/descpage-S23OMM1.html",
+        "checkedAt": "2026-12-08"
       },
       "uses": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)"
+        "value": [
+          "daily"
+        ],
+        "quote": "Daily Trainers",
+        "url": "https://www.runningwarehouse.com/Saucony_Omni_ST_23/descpage-S23OMM1.html",
+        "checkedAt": "2026-12-08"
       },
       "stability": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)"
+        "value": "stability",
+        "quote": "Stable",
+        "url": "https://www.runningwarehouse.com/Saucony_Omni_ST_23/descpage-S23OMM1.html",
+        "checkedAt": "2026-12-08"
       },
       "widthOptions": {
-        "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)"
+        "value": [
+          "D"
+        ],
+        "quote": "Men's D",
+        "url": "https://www.runningwarehouse.com/Saucony_Omni_ST_23/descpage-S23OMM1.html",
+        "checkedAt": "2026-12-08"
       },
       "hasCarbon": {
         "value": null,
-        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)"
+        "why": "상품 설명에 카본 플레이트 문구 없음"
       }
     },
     "saucony-paramount-max": {

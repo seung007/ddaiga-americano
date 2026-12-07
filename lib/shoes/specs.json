@@ -4501,5 +4501,209 @@
         "checkedAt": "2026-11-24"
       }
     }
+  },
+  "mizuno-sky-prime": {
+    "stack": {
+      "mm": 46,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Mizuno_Sky_Prime/descpage-MSKYPM1.html",
+        "quote": "Heel Stack: 46 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Mizuno_Sky_Prime/descpage-MSKYPM1.html",
+        "quote": "Heel-Toe Offset: 6 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": null,
+    "softness": null
+  },
+  "on-cloudboom-volt": {
+    "stack": {
+      "mm": 41,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Volt/descpage-ONCBNM1.html",
+        "quote": "Heel Stack: 41 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 4,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Volt/descpage-ONCBNM1.html",
+        "quote": "Heel-Toe Offset: 4 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": null,
+    "softness": null
+  },
+  "puma-fast-fwd-nitro-elite-2": {
+    "stack": {
+      "mm": 30,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/PUMA_Fast-FWD_Nitro_Elite_2/descpage-PUFNEM2.html",
+        "quote": "Heel Stack: 30 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/PUMA_Fast-FWD_Nitro_Elite_2/descpage-PUFNEM2.html",
+        "quote": "Heel-Toe Offset: 8 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": {
+      "g": 130,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/PUMA_Fast-FWD_Nitro_Elite_2/descpage-PUFNEM2.html",
+        "quote": "Weight: 4.6 oz | 130 g (men's styles are based on a men's size 9)",
+        "checkedAt": "2026-12-08",
+        "note": "남성 US 9 = 270mm"
+      }
+    },
+    "softness": null
+  },
+  "saucony-omni-st-23": {
+    "stack": {
+      "mm": 40,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Saucony_Omni_ST_23/descpage-S23OMM1.html",
+        "quote": "Heel Stack: 40 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Saucony_Omni_ST_23/descpage-S23OMM1.html",
+        "quote": "Heel-Toe Offset: 8 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": {
+      "g": 286,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Saucony_Omni_ST_23/descpage-S23OMM1.html",
+        "quote": "Weight: 10.1 oz | 286 g (men's styles are based on a men's size 9)",
+        "checkedAt": "2026-12-08",
+        "note": "남성 US 9 = 270mm"
+      }
+    },
+    "softness": null
+  },
+  "new-balance-nbpfgf730k": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/New_Balance_Ellipse_v1/descpage-NBEV1M1.html",
+        "quote": "Heel Stack: 37 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/New_Balance_Ellipse_v1/descpage-NBEV1M1.html",
+        "quote": "Heel-Toe Offset: 8 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": {
+      "g": 261,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/New_Balance_Ellipse_v1/descpage-NBEV1M1.html",
+        "quote": "Weight: 9.2 oz | 261 g (men's styles are based on a men's size 9)",
+        "checkedAt": "2026-12-08",
+        "note": "남성 US 9 = 270mm"
+      }
+    },
+    "softness": null
+  },
+  "saucony-guide-19-w": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Saucony_Guide_19/descpage-SG19W2.html",
+        "quote": "Heel Stack: 37 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Saucony_Guide_19/descpage-SG19W2.html",
+        "quote": "Heel-Toe Offset: 6 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": {
+      "g": 258,
+      "sizeMm": 250,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Saucony_Guide_19/descpage-SG19W2.html",
+        "quote": "Weight: 9.1 oz | 258 g (women's styles are based on a women's size 8)",
+        "checkedAt": "2026-12-08",
+        "note": "여성 US 8 = 250mm"
+      }
+    },
+    "softness": null
+  },
+  "saucony-paramount-max": {
+    "stack": {
+      "mm": 46,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Saucony_Paramount_Max/descpage-SPMAXM4.html",
+        "quote": "Heel Stack: 46 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Saucony_Paramount_Max/descpage-SPMAXM4.html",
+        "quote": "Heel-Toe Offset: 6 mm",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    "weight": {
+      "g": 281,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Saucony_Paramount_Max/descpage-SPMAXM4.html",
+        "quote": "Weight: 9.9 oz | 281 g (men's styles are based on a men's size 9)",
+        "checkedAt": "2026-12-08",
+        "note": "남성 US 9 = 270mm"
+      }
+    },
+    "softness": null
   }
 }
