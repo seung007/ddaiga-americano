@@ -95,9 +95,7 @@ export default function PrivacyPage() {
       <section className="mb-10">
         <h2 className="text-base font-semibold text-gray-900 mb-3">4. 보관 및 제3자 제공</h2>
         <ul className="text-sm leading-relaxed text-gray-700 space-y-2 list-disc list-inside">
-          {/* 2026-12-07 hyun 님 결정: 보관 기간이 지난 줄은 지우지 않고 숨긴다(다시 볼 수 있게). 「지운다」고 적으면 사실과 달라서 「숨긴다」로 고침 */}
-          <li>추천기 통계(1항 상자): 12개월이 지난 줄은 달마다 칸별로 합친 숫자(예: 그 달 「장거리」를 고른 횟수)로 정리하고, 원래 줄은 숨김 처리해 운영자만 볼 수 있게 보관합니다.</li>
-          <li>추천 피드백: 12개월이 지나면 숨김 처리해 운영자만 볼 수 있게 보관합니다.</li>
+          <li>추천기 통계(1항 상자): 12개월이 지난 줄은 지우고, 달마다 칸별로 합친 숫자(예: 그 달 「장거리」를 고른 횟수)만 남깁니다. 칸을 엮은 조합은 남기지 않습니다.</li>
           <li>「지난 추천 다시 보기」용 답: 이 브라우저에 30일 보관한 뒤 지웁니다.</li>
           <li>이용 통계는 분석 도구 제공사(Google·Vercel)의 정책에 따라 보관됩니다.</li>
           <li>본 서비스는 이용자 정보를 제3자에게 판매·대여하지 않습니다.</li>
