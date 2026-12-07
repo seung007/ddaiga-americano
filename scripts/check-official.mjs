@@ -77,12 +77,46 @@ const ENUMS = C.enums;
 const inRange = (v, r) => (r.integer ? Number.isInteger(v) : typeof v === "number") && v >= r.min && v <= r.max;
 const FIELDS = new Set(["brand", "priceKrw", "listed", "url", "widths", "newerModel", "checkedAt", "checkedBy"]);
 
+/**
+ * 자동 신발 id 모양 (2026-12-07) — auto.json 에만. 계약 파일 칸이 아니라 이 검사기 코드에 둔다(수집기와 맞추는 일은 다음 범위).
+ *
+ * 2026-12-06 수집기가 한글 모델명의 한글을 버리고 남은 글자로 id 를 만들었다(asics-2-2-2-2 · nike-4 · nike-acg · salomon-s-lab-3).
+ * 이 검사기는 [a-z0-9-] 만 봐서 26켤레를 통과시켰다(PR #62 에서 상품 코드 id 로 옮김, docs/운영/AGENTS_사례.md 12-04 「아직 열려 있는 구멍」).
+ * 아래 두 규칙은 그 26개를 모두 잡고, 2026-12-07 main 의 auto.json 72개·data.ts 109개 중 바른 id 는 하나도 잡지 않는 것만 골랐다.
+ *  ① 한글 모델명(끝 괄호 「(여성)」 등을 뺀 이름에 한글이 있음)인데 id 가 「브랜드-모델명에서 한글만 뺀 것」(+ -w · 겹침 꼬리 -2)과 같다
+ *     — asics-22602(젤 컨텐드 10) 같은 상품 코드 id 는 모델명 글자와 달라서 통과한다
+ *  ② 끝의 겹침 꼬리 -2 가 두 번 이상. 모델명이 「… 2」로 끝나고 -w 가 없으면 그 2 하나는 모델 번호로 본다
+ *     (on-cloudboom-strike-2-2 = 「Cloudboom Strike 2」 + 겹침 한 번은 통과)
+ * 넣지 않은 것: 「브랜드-숫자뿐」 모양만 보는 규칙은 상품 코드 id 10개(asics-20548 등)를 같이 잡는다. 숫자 자릿수로 가르는 것은
+ * 지금은 오탐 0 이지만 근거 없는 경계라 넣지 않았다(①이 같은 26개를 모델명 기준으로 잡는다).
+ */
+const slugOf = (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+function idShapeProblems(id, e) {
+  const out = [];
+  const bare = String(e.model ?? "").replace(/\s*\([^)]*\)\s*$/, "");
+  const prefix = `${slugOf(e.brand)}-`;
+  const lossy = slugOf(e.model);
+  if (/[\uac00-\ud7a3]/.test(bare) && id.startsWith(prefix)) {
+    const body = id.slice(prefix.length).replace(/(?:-2)+$/, "");
+    if (body === lossy || body.replace(/-w$/, "") === lossy)
+      out.push(`id 가 한글 모델명에서 한글만 뺀 모양 (${prefix}${lossy}) — 상품 코드 id 로`);
+  }
+  const tail = id.match(/(?:-2)+$/);
+  if (tail) {
+    let n = tail[0].length / 2;
+    if (!id.slice(0, -tail[0].length).endsWith("-w") && /(?:^|-)2$/.test(slugOf(bare))) n -= 1;
+    if (n >= 2) out.push(`id 끝 겹침 꼬리 -2 가 ${n}번 — 이름이 같은 자동 신발이 셋 이상`);
+  }
+  return out;
+}
+
 /** auto.json 한 줄 판정 — 어긋난 까닭 목록을 돌려준다(빈 목록 = 통과) */
 function checkAuto(id, e, { brandOf, modelsOf, auto, today }) {
   const out = [];
   const has = (k) => Object.prototype.hasOwnProperty.call(e, k);
   if (brandOf.has(id)) out.push("data.ts 와 id 가 겹침");
   if (!/^[a-z0-9-]+$/.test(id)) out.push("id 는 영문 소문자·숫자·- 만");
+  out.push(...idShapeProblems(id, e));
   for (const k of Object.keys(e)) if (!AUTO_FIELDS.has(k)) out.push(`알 수 없는 필드 ${k}`);
   // 필수 칸: required 는 늘, optionalForNewFamily 는 newFamily 가 아니면 필수
   const optionalForNew = e.kind === "newFamily";
@@ -175,14 +209,26 @@ const SELFTEST = [
   ["weightSource 모름", nf({ weightSource: "text" }), false],
   ["weightSource 만 있고 무게 없음", nf({ weightSource: "image" }, ["weightG"]), false],
   ["알 수 없는 칸", nf({ terrain: "trail" }), false],
+  // id 모양 (2026-12-07) — 네 번째 칸이 id. 깨진 쪽은 2026-12-06 실제로 들어갔던 id
+  ["한글 모델명 · 상품 코드 id", nf({ brand: "Asics", model: "젤 컨텐드 10" }), true, "asics-22602"],
+  ["한글 모델명 · 한글만 뺀 id", nf({ brand: "Asics", model: "젤 컨텐드 10" }), false, "asics-10"],
+  ["한글 모델명 · 한글만 뺀 id + 겹침", nf({ brand: "Asics", model: "젤 벤처 10" }), false, "asics-10-2"],
+  ["한글 모델명 · 영문 조각만 남은 id", nf({ brand: "Nike", model: "ACG 제가마 트레일" }), false, "nike-acg"],
+  ["한글 모델명 여성 · 상품 코드 id", nf({ brand: "Asics", model: "트라부코 14" }), true, "asics-21535-w"],
+  ["한글 모델명 여성 · 한글만 뺀 id", nf({ brand: "Asics", model: "트라부코 14" }), false, "asics-14-w"],
+  ["영문 모델명 + (여성) · 이름 id", nf({ brand: "Asics", model: "Gel-Kayano 33 (여성)" }), true, "asics-gel-kayano-33-w"],
+  ["모델명 끝 2 + 겹침 한 번", nf({ brand: "On", model: "Cloudboom Strike 2" }), true, "on-cloudboom-strike-2-2"],
+  ["모델명 끝 2 + 겹침 두 번", nf({ brand: "On", model: "Cloudboom Strike 2" }), false, "on-cloudboom-strike-2-2-2"],
+  ["겹침 한 번", nf({ brand: "Puma", model: "Magnify NITRO 3" }), true, "puma-magnify-nitro-3-2"],
+  ["겹침 두 번", nf({ brand: "Puma", model: "Magnify NITRO 3" }), false, "puma-magnify-nitro-3-2-2"],
 ];
 {
   const ctx = {
     brandOf: new Map([["selftest-base", "Mizuno"]]), modelsOf: new Set(), auto: {}, today: "2026-12-31",
   };
   const fails = [];
-  for (const [label, e, want] of SELFTEST) {
-    const got = checkAuto("selftest-x", e, ctx);
+  for (const [label, e, want, id = "selftest-x"] of SELFTEST) {
+    const got = checkAuto(id, e, ctx);
     if ((got.length === 0) !== want) fails.push(`${label}: 기대 ${want ? "통과" : "거절"} · 결과 ${got.length ? got.join(" / ") : "통과"}`);
   }
   if (fails.length) {
