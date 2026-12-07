@@ -1,9 +1,75 @@
 {
+  "asics-20548": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2025/1013A179_300_SL_LT_GLB.png",
+    "w": 593,
+    "h": 303,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-20687": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2025/1011B973_300_SL_LT_GLB.png",
+    "w": 592,
+    "h": 300,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-20743": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2025/1011B967_401_SL_LT_GLB.png",
+    "w": 592,
+    "h": 322,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-21213": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C156_300_SL_LT_GLB.png",
+    "w": 596,
+    "h": 308,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-21527": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C164_400_SL_LT_GLB.png",
+    "w": 592,
+    "h": 312,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-21535-w": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1012B938_500_SL_LT_GLB.png",
+    "w": 593,
+    "h": 323,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-22406": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1013A178_750_SL_LT_GLB.png",
+    "w": 593,
+    "h": 352,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-22447": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C244_100_SL_LT_GLB.png",
+    "w": 592,
+    "h": 315,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-22602": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C249_001_SL_LT_GLB.png",
+    "w": 593,
+    "h": 313,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-22784": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C311_800_SL_LT_GLB.png",
+    "w": 594,
+    "h": 330,
+    "checkedAt": "2026-12-07"
+  },
   "asics-gel-kayano-33": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C227_100_SL_LT_GLB.png",
     "w": 592,
     "h": 327,
     "checkedAt": "2026-11-10"
+  },
+  "asics-gel-kayano-33-w": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1012B992_001_SL_LT_GLB.png",
+    "w": 592,
+    "h": 322,
+    "checkedAt": "2026-12-07"
   },
   "asics-gel-nimbus-28": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C127_101_SL_LT_GLB.png",
@@ -40,6 +106,42 @@
     "w": 594,
     "h": 317,
     "checkedAt": "2026-11-10"
+  },
+  "asics-new-22114": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1013A202_001_SL_LT_GLB.png",
+    "w": 594,
+    "h": 300,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-new-22247": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1013A170_400_SL_LT_GLB.png",
+    "w": 593,
+    "h": 343,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-new-22517": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C276_001_SL_LT_GLB.png",
+    "w": 593,
+    "h": 309,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-new-22688": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1013A196_800_SL_LT_GLB.png",
+    "w": 594,
+    "h": 332,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-new-22691": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1013A187_250_SL_LT_GLB.png",
+    "w": 592,
+    "h": 319,
+    "checkedAt": "2026-12-07"
+  },
+  "asics-new-22785": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1013A199_800_SL_LT_GLB.png",
+    "w": 592,
+    "h": 347,
+    "checkedAt": "2026-12-07"
   },
   "asics-novablast-6": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C242_700_SL_LT_GLB.png",
