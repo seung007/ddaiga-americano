@@ -80,6 +80,8 @@ const CHECKS = [
   // 2026-10-06: 추천 엔진 출력 회귀 검사. 「가중치를 줄였다」는 주석과 실제 순위가 달랐던 사건에서 나왔다.
   // 체중 독립 불변식 + 대표 프로필 648개 상위 3개 스냅샷. 의도한 변경이면 npm run engine:snapshot.
   { name: "추천엔진", cmd: "node", args: ["scripts/check-engine.mjs"],                  net: false },
+  // 신발 검색 — 영문·한글·초성·한 글자 오타로 찾아야 하는 것과 나오면 안 되는 것 (lib/shoes/aliases.ts)
+  { name: "신발검색", cmd: "node", args: ["scripts/check-search.mjs"],                  net: false },
   // 2026-10-14: 루트·outputs/ 에 문서가 쌓이는 것을 막는다. 자리는 docs/README.md
   { name: "루트정리", cmd: "node", args: ["scripts/check-root.mjs"],                    net: false },
   // 2026-10-14: 사이트 주소를 lib/site.ts 한 곳으로 모았다. 다시 글자로 박히면 막는다 (도메인 교체 대비)

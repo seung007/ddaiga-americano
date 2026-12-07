@@ -122,16 +122,136 @@ export function nicknamesOf(model: string): string[] {
   return aliasesOf(model).flatMap((a) => (a.nick ?? []).map((n) => n.replace(/\(\d+\)$/, "")));
 }
 
-const norm = (s: string) => s.toLowerCase().replace(/[\s\-_.·]/g, "");
+/**
+ * 낱말 단위 영문 ↔ 한글 표기 (2026-12-07) — 검색 전용, 화면에 보이지 않는다.
+ *
+ * 왜: 자동 확인 신발이 들어오면서 위 ALIASES(계열 정규식)에 없는 이름이 65개 생겼다. 영문 이름(Cloudsoma)은 한글로,
+ * 한글 이름(에어로 블레이즈)은 영문으로 못 찾았다. 계열마다 정규식을 늘리는 대신 이름을 낱말로 나눠 서로 바꾼다.
+ * 한글은 공식몰이 쓰는 표기를 먼저 쓴다(푸마는 상품 주소의 한글, 아식스·살로몬·뉴발란스·나이키는 한국몰 상품명).
+ * 영문은 그 한글 이름의 브랜드 영문 표기. 둘 다 검색 열쇠일 뿐이라 틀려도 잘못된 정보가 화면에 나가지는 않는다 —
+ * 대신 찾아야 할 신발을 못 찾는다. 그래서 scripts/check-search.mjs 가 「찾아야 하는 것 / 나오면 안 되는 것」을 같이 본다.
+ */
+const WORDS: [string, string[]][] = [
+  // 미즈노
+  ["hyperwarp", ["하이퍼워프"]], ["maximizer", ["맥시마이저"]], ["neo", ["네오"]], ["accera", ["아세라"]],
+  ["cosmo", ["코스모"]], ["daichi", ["다이치"]], ["sky", ["스카이"]], ["prime", ["프라임"]], ["wave", ["웨이브"]],
+  ["horizon", ["호라이즌"]], ["prophecy", ["프로페시"]],
+  // 공통
+  ["elite", ["엘리트"]], ["pro", ["프로"]], ["pure", ["퓨어"]], ["max", ["맥스"]], ["ultra", ["울트라"]],
+  ["trail", ["트레일"]], ["trainer", ["트레이너"]], ["fly", ["플라이"]], ["zoom", ["줌"]], ["zoomx", ["줌x", "줌엑스"]],
+  // 뉴발란스
+  ["amaste", ["아마스테"]], ["hierro", ["이에로"]], ["ellipse", ["엘립스"]], ["sc", ["에스씨"]],
+  // 나이키
+  ["alphafly", ["알파플라이"]], ["rival", ["라이벌"]], ["ultrafly", ["울트라플라이"]], ["zegama", ["제가마"]],
+  ["pegasus", ["페가수스"]], ["quest", ["퀘스트"]], ["acg", ["에이씨지"]],
+  // 온
+  ["cloudsoma", ["클라우드소마"]], ["cloudultra", ["클라우드울트라"]], ["lightspray", ["라이트스프레이"]],
+  // 푸마(상품 주소의 한글 표기)
+  ["darter", ["다터"]], ["deviate", ["디비에이트"]], ["nitro", ["나이트로"]], ["rc", ["알씨"]], ["hello", ["헬로"]],
+  ["sunrise", ["선라이즈"]], ["fastfwd", ["패스트포워드"]], ["fastr", ["패스트알"]], ["fasttrac", ["패스트트랙"]],
+  ["magnify", ["매그니파이"]], ["voyage", ["보야지"]], ["foreverrun", ["포에버런"]],
+  // 써코니
+  ["endorphin", ["엔돌핀"]], ["omni", ["옴니"]], ["paramount", ["파라마운트"]], ["xodus", ["엑소더스"]],
+  // 아식스(한국몰 한글 상품명)
+  ["fujispeed", ["후지스피드"]], ["gel", ["젤"]], ["trabuco", ["트라부코"]], ["venture", ["벤처"]],
+  ["glideride", ["글라이드라이드"]], ["metafuji", ["메타후지"]], ["sonicblast", ["소닉블라스트"]], ["contend", ["컨텐드"]],
+  ["tenka", ["텐카"]], ["meta", ["메타"]], ["slick", ["슬릭"]], ["megablast", ["메가블라스트"]],
+  ["blazeblast", ["블레이즈블라스트"]], ["yogiri", ["요기리"]], ["speed", ["스피드"]], ["slowkushi", ["슬로우쿠시"]],
+  // 살로몬(한국몰 한글 상품명)
+  ["aero", ["에어로"]], ["blaze", ["블레이즈"]], ["glide", ["글라이드"]], ["gravel", ["그래블"]], ["grvl", ["그래블"]],
+  ["phantasm", ["판타즘"]], ["slab", ["에스랩"]],
+];
+const EN_TO_KO = new Map(WORDS);
+const KO_TO_EN = new Map<string, string[]>();
+for (const [en, kos] of WORDS) for (const k of kos) KO_TO_EN.set(k, [...(KO_TO_EN.get(k) ?? []), en]);
 
-/** 검색용 문자열 — 영문명 · 한글명 · 애칭 · 브랜드 한글명 */
-export function searchKeyOf(brand: string, model: string): string {
-  const parts = [brand, model, ...(BRAND_KO[brand] ?? []), ...aliasesOf(model).flatMap((a) => [...a.ko, ...(a.nick ?? [])])];
-  return norm(parts.join(" ").replace(/\(\d+\)/g, ""));
+const norm = (s: string) => s.toLowerCase().replace(/[\s\-_.·/()]/g, "");
+
+/** 이름을 낱말로 — 「Fast-FWD NITRO」 「S/LAB 판타즘」 처럼 붙임표·빗금으로 이어진 것은 붙인 낱말도 같이 본다 */
+function wordsOf(model: string): string[] {
+  const raw = model.split(/[\s()]+/).filter(Boolean);
+  return [...new Set([...raw.flatMap((w) => w.split(/[-/]/)), ...raw].map(norm).filter(Boolean))];
 }
 
-/** 검색어 매칭 — 공백으로 나눈 조각이 전부 들어 있어야 한다(「아식스 노블」 → 아식스 AND 노블) */
-export function matchesQuery(key: string, query: string): boolean {
-  const tokens = query.split(/\s+/).map(norm).filter(Boolean);
-  return tokens.every((t) => key.includes(t));
+/** 낱말 바꾸기로 만든 다른 표기 — 「Deviate NITRO 4」 → 「디비에이트나이트로4」, 「에어로 블레이즈 4」 → 「aeroblaze4」 */
+function translatedNames(model: string): string[] {
+  const parts = model.split(/[\s()]+/).filter(Boolean).map((w) => norm(w));
+  const pick = (w: string, dict: Map<string, string[]>) => dict.get(w)?.[0] ?? w;
+  return [...new Set([parts.map((w) => pick(w, EN_TO_KO)).join(""), parts.map((w) => pick(w, KO_TO_EN)).join("")])];
+}
+
+// 한글 초성 — 「ㅋㄹㅇㄷ」로 클라우드를 찾는다
+const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+function choOf(s: string): string {
+  let out = "";
+  for (const ch of s) {
+    const c = ch.charCodeAt(0) - 0xac00;
+    out += c >= 0 && c < 11172 ? CHO[Math.floor(c / 588)] : ch;
+  }
+  return out;
+}
+const isCho = (s: string) => /^[ㄱ-ㅎ]+$/.test(s);
+
+/** 검색용 문자열 — 영문명 · 한글명 · 낱말 바꾼 이름 · 애칭 · 브랜드 한글명 · 초성. 조각은 「|」로 나눈다 */
+export function searchKeyOf(brand: string, model: string): string {
+  const words = wordsOf(model);
+  const parts = [
+    brand, model, ...(BRAND_KO[brand] ?? []),
+    ...aliasesOf(model).flatMap((a) => [...a.ko, ...(a.nick ?? [])]),
+    ...translatedNames(model),
+    ...words.flatMap((w) => [...(EN_TO_KO.get(w) ?? []), ...(KO_TO_EN.get(w) ?? [])]),
+  ].map((p) => norm(p.replace(/\(\d+\)/g, ""))).filter(Boolean);
+  const uniq = [...new Set(parts)];
+  return [...uniq, ...uniq.filter((p) => /[가-힣]/.test(p)).map(choOf)].join("|");
+}
+
+/** 한 글자 차이(바꿈·빠짐·더함)까지 — 길이 5 이상 낱말만. 짧은 말은 오타 허용이 엉뚱한 신발을 끌어온다 */
+function nearOnce(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, diff = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++diff > 1) return false;
+    if (a.length > b.length) i++;
+    else if (a.length < b.length) j++;
+    else { i++; j++; }
+  }
+  return diff + (a.length - i) + (b.length - j) <= 1;
+}
+
+/** 검색어 조각 하나 — typo 가 true 면 한 글자 틀린 것까지 본다 */
+export type PreparedQuery = { t: string; typo: boolean }[];
+
+/**
+ * 검색어를 조각으로 나누고, 조각마다 오타 허용 여부를 정한다.
+ * 오타는 그 조각이 어느 신발에도 그대로 없을 때만 허용한다 — 「trail」을 쳤는데 Trainer 가, 「glide」를 쳤는데
+ * Guide 가 딸려 오지 않게(2026-12-07 검색 시험에서 실제로 나왔다). allKeys 를 안 주면 길이만 보고 허용한다.
+ */
+export function prepareQuery(query: string, allKeys?: Iterable<string>): PreparedQuery {
+  const keys = allKeys ? [...allKeys] : null;
+  return query.split(/\s+/).map(norm).filter(Boolean).map((t) => ({
+    t,
+    typo: !isCho(t) && t.length >= 5 && !(keys && keys.some((k) => k.includes(t))),
+  }));
+}
+
+function tokenMatches(key: string, { t, typo }: { t: string; typo: boolean }): boolean {
+  if (key.includes(t)) return true; // 부분 입력(「clo」「클라우」) · 붙여 쓴 이름 · 초성
+  if (!typo) return false;
+  // 오타 — 조각마다 같은 길이 ±1 구간과 비교
+  return key.split("|").some((p) => {
+    for (let len = t.length - 1; len <= t.length + 1; len++)
+      for (let s = 0; s + len <= p.length; s++) if (nearOnce(t, p.slice(s, s + len))) return true;
+    return false;
+  });
+}
+
+/** 준비한 검색어로 매칭 — 조각이 전부 맞아야 한다(「아식스 노블」 → 아식스 AND 노블) */
+export function matchesPrepared(key: string, pq: PreparedQuery): boolean {
+  return pq.every((tok) => tokenMatches(key, tok));
+}
+
+/** 검색어 매칭 — allKeys(전체 신발 검색 문자열)를 주면 오타 허용이 정확한 결과를 밀어내지 않는다 */
+export function matchesQuery(key: string, query: string, allKeys?: Iterable<string>): boolean {
+  return matchesPrepared(key, prepareQuery(query, allKeys));
 }

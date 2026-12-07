@@ -11,7 +11,7 @@ import { hasWide, USE_KO, won, SOFT_KO, SOFT_ORDER, THICK_KO, THICK_ORDER, thick
 import { describeSaved, profileFromSaved, readSavedProfile, type SavedProfile } from "@/lib/shoes/profileOptions";
 import { rankAllShoes } from "@/lib/shoes/recommend";
 import type { Shoe, ShoeUse } from "@/lib/shoes/types";
-import { matchesQuery, searchKeyOf } from "@/lib/shoes/aliases";
+import { matchesPrepared, prepareQuery, searchKeyOf } from "@/lib/shoes/aliases";
 import { Heart, SlidersHorizontal, X } from "lucide-react";
 import { autoImageSrc, photoOf } from "@/lib/shoes/photos";
 
@@ -27,6 +27,8 @@ const LIKE_KEY = "ddaiga:likedShoes";
  */
 type NewShoe = (typeof NEW_FAMILIES)[number];
 const NEW_SEARCH_KEY = new Map(NEW_FAMILIES.map((s) => [s.id, searchKeyOf(s.brand, s.model)]));
+/** 오타 허용 판단용 — 조각이 어느 신발에도 그대로 없을 때만 한 글자 틀린 것까지 찾는다 */
+const ALL_SEARCH_KEYS = [...SEARCH_KEY.values(), ...NEW_SEARCH_KEY.values()];
 
 const BRANDS = ["전체", ...Array.from(new Set([...SHOES, ...NEW_FAMILIES].map((s) => s.brand))).sort()];
 const USES = ["전체", "daily", "long", "tempo", "racing"] as const;
@@ -149,10 +151,12 @@ export default function ShoesBrowser() {
     return new Map(rankAllShoes(profile).map((r, i) => [r.id, { ...r, order: i }]));
   }, [mine, saved]);
 
+  const pq = useMemo(() => prepareQuery(query, ALL_SEARCH_KEYS), [query]);
+
   const shown = useMemo(() => {
     const list = SHOES.filter((s: Shoe) => {
       if (s.variantOf) return false; // 여성판은 공용판 카드 하나로 (2026-11-23)
-      if (query.trim() && !matchesQuery(SEARCH_KEY.get(s.id) ?? "", query)) return false;
+      if (pq.length && !matchesPrepared(SEARCH_KEY.get(s.id) ?? "", pq)) return false;
       if (brand !== "전체" && s.brand !== brand) return false;
       if (use !== "전체" && !s.uses.includes(use as ShoeUse)) return false;
       if (thick !== "전체") { const t = thicknessOf(s.stackHeightMm); if (!t || THICK_KO[t] !== thick) return false; }
@@ -178,7 +182,7 @@ export default function ShoesBrowser() {
       return list.sort((a, b) => rank(a) - rank(b) || a.weightG - b.weightG);
     }
     return list;
-  }, [query, brand, use, thick, soft, price, wide, stability, carbon, hideOld, likedOnly, liked, ranking, sort]);
+  }, [pq, brand, use, thick, soft, price, wide, stability, carbon, hideOld, likedOnly, liked, ranking, sort]);
 
   const firstMisfit = ranking && sort === "default" ? shown.findIndex((s) => !ranking.get(s.id)?.fits) : -1;
 
@@ -186,7 +190,7 @@ export default function ShoesBrowser() {
   const shownNew = useMemo<NewShoe[]>(() => {
     if (use !== "전체" || thick !== "전체" || soft !== "전체" || wide || stability || carbon || likedOnly || ranking) return [];
     return NEW_FAMILIES.filter((s) => {
-      if (query.trim() && !matchesQuery(NEW_SEARCH_KEY.get(s.id) ?? "", query)) return false;
+      if (pq.length && !matchesPrepared(NEW_SEARCH_KEY.get(s.id) ?? "", pq)) return false;
       if (brand !== "전체" && s.brand !== brand) return false;
       if (price !== "전체") {
         if (s.priceKrw === undefined) return false; // 가격을 모르면 가격 필터에서는 뺀다
@@ -196,7 +200,7 @@ export default function ShoesBrowser() {
       }
       return true;
     });
-  }, [query, brand, use, thick, soft, price, wide, stability, carbon, likedOnly, ranking]);
+  }, [pq, brand, use, thick, soft, price, wide, stability, carbon, likedOnly, ranking]);
 
   /**
    * 한 줄로 세운 목록. 가격순은 둘을 섞어 줄 세운다(가격을 모르는 신발은 맨 뒤).
