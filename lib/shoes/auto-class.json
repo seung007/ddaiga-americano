@@ -1,0 +1,1527 @@
+{
+  "about": {
+    "what": "분류 전 신발(lib/shoes/auto.ts NEW_FAMILIES 중 트레일이 아닌 것)을 기존 신발(data.ts sourceUrl)과 같은 출처인 RunRepeat 상품 페이지 표로 분류한 값",
+    "checkedAt": "2026-12-07",
+    "rules": [
+      "표의 칸 값만 받는다(Pace · Arch support · Widths available · Features · Terrain). 리뷰 본문은 읽지 않는다",
+      "같은 페이지를 15분 넘게 띄워 두 번 읽고, 두 번의 값이 같은 칸만 쓴다. 다르면 그 칸은 비운다",
+      "페이지의 모델명·숫자 버전이 우리 신발과 정확히 같을 때만 쓴다. 한국몰 이름이 한글이면 스타일 번호가 붙은 브랜드 주소로 영문명을 확인했다(sameModelBy)",
+      "Pace → uses: Daily running → daily · Tempo → tempo · Competition → racing. 다른 값은 대응시키지 않고 unmapped 로 남긴다. long 은 붙이지 않는다",
+      "Arch support → stability: Neutral → neutral · Stability → stability",
+      "Widths available → widthOptions: Narrow → B · Normal → D · Wide → 2E · X-Wide → 4E. Men/Women 이 따로 있으면 공용·남성판은 Men 줄, 여성판은 Women 줄",
+      "Features 에 「Carbon plate」 가 있을 때만 hasCarbon true. 없으면 비운다(false 로 적지 않는다)",
+      "Terrain 이 Road 가 아니면 뺀다",
+      "여성판은 공용판 값을 이어받는다(variantOf)",
+      "추천에 넣는 조건은 다음 세대 규칙과 같다 — 무게·가격·사진 있음 · 공식몰 주소 · 용도·안정성·발볼 확인 · Road"
+    ],
+    "ledgerDiffs": {
+      "note": "맞춤(2026-12-07)에서 기존 원장(data.ts)과 RunRepeat 표가 다른 곳. 원장은 고치지 않았다",
+      "rows": [
+        {
+          "id": "hoka-clifton-10",
+          "field": "uses",
+          "ledger": [
+            "daily",
+            "long"
+          ],
+          "runrepeat": "Daily running",
+          "url": "https://runrepeat.com/hoka-clifton-10"
+        },
+        {
+          "id": "hoka-clifton-10",
+          "field": "widthOptions",
+          "ledger": [
+            "D",
+            "2E",
+            "4E"
+          ],
+          "runrepeat": "Men: Narrow, Normal, Wide, X-Wide | Women: Normal, Wide, X-Wide",
+          "url": "https://runrepeat.com/hoka-clifton-10"
+        },
+        {
+          "id": "saucony-guide-19",
+          "field": "widthOptions",
+          "ledger": [
+            "B",
+            "D",
+            "2E",
+            "4E"
+          ],
+          "runrepeat": "Normal, Wide, X-Wide",
+          "url": "https://runrepeat.com/saucony-guide-19"
+        },
+        {
+          "id": "saucony-endorphin-pro-4",
+          "field": "uses",
+          "ledger": [
+            "racing",
+            "tempo"
+          ],
+          "runrepeat": "Competition",
+          "url": "https://runrepeat.com/saucony-endorphin-pro-4"
+        }
+      ]
+    },
+    "check": "scripts/check-auto-class.mjs (npm run check)"
+  },
+  "shoes": {
+    "asics-21213": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/asics-glideride-max-2",
+        "title": "ASICS Glideride Max 2 review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "스타일 번호 1011C156 — asics.com 사이트맵 주소 glideride-max-2/p/ANA_1011C156-300",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/asics-glideride-max-2",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "daily"
+        ],
+        "quote": "Daily running",
+        "url": "https://runrepeat.com/asics-glideride-max-2",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/asics-glideride-max-2",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D",
+          "2E"
+        ],
+        "quote": "Normal, Wide",
+        "url": "https://runrepeat.com/asics-glideride-max-2",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "Features 에 「Carbon plate」 없음"
+      }
+    },
+    "asics-22447": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/asics-sonicblast-2",
+        "title": "ASICS Sonicblast 2 review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "스타일 번호 1011C244 — asics.com/ca/en-ca/sonicblast-2-1011c244-100",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/asics-sonicblast-2",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "daily",
+          "tempo"
+        ],
+        "quote": "Tempo, Daily running",
+        "url": "https://runrepeat.com/asics-sonicblast-2",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/asics-sonicblast-2",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D"
+        ],
+        "quote": "Normal",
+        "url": "https://runrepeat.com/asics-sonicblast-2",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "Features 에 「Carbon plate」 없음"
+      }
+    },
+    "asics-22602": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Gel Contend 8 · 9 만 있음)",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Gel Contend 8 · 9 만 있음)"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Gel Contend 8 · 9 만 있음)"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Gel Contend 8 · 9 만 있음)"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Gel Contend 8 · 9 만 있음)"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Gel Contend 8 · 9 만 있음)"
+      }
+    },
+    "asics-22784": {
+      "runrepeat": null,
+      "why": "영문 모델명을 스타일 번호(1011C311)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음",
+      "terrain": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1011C311)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+      },
+      "uses": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1011C311)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+      },
+      "stability": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1011C311)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1011C311)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1011C311)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+      }
+    },
+    "asics-new-22114": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "asics-new-22247": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/asics-megablast",
+        "title": "ASICS Megablast review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "스타일 번호 1013A170 — asics.com/ca/en-ca/megablast-1013a170-101",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/asics-megablast",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "tempo",
+          "racing"
+        ],
+        "quote": "Tempo, Competition",
+        "url": "https://runrepeat.com/asics-megablast",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/asics-megablast",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D"
+        ],
+        "quote": "Normal",
+        "url": "https://runrepeat.com/asics-megablast",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "Features 에 「Carbon plate」 없음"
+      }
+    },
+    "asics-new-22688": {
+      "runrepeat": null,
+      "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)",
+      "terrain": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)"
+      },
+      "uses": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)"
+      },
+      "stability": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1013A196)로 확인 못 함 · RunRepeat 아식스 목록의 Yogiri 는 「ASICS S4+ Yogiri」뿐(다른 이름)"
+      }
+    },
+    "asics-new-22691": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "asics-new-22785": {
+      "runrepeat": null,
+      "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음",
+      "terrain": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+      },
+      "uses": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+      },
+      "stability": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "영문 모델명을 스타일 번호(1013A199)로 확인 못 함 · RunRepeat 아식스 목록에 Tenka 없음"
+      }
+    },
+    "mizuno-hyperwarp-elite": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "mizuno-hyperwarp-pro": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "mizuno-hyperwarp-pure": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "mizuno-maximizer-26": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "mizuno-neo-cosmo-2": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "mizuno-sky-prime": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "mizuno-wave-horizon-8": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "mizuno-wave-prophecy-15": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "new-balance-amaste-v1": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "new-balance-nbpfgf730k": {
+      "runrepeat": null,
+      "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 에는 「New Balance Ellipse」(https://runrepeat.com/new-balance-ellipse)만 있다 — 우리 신발은 엘립스 V1 이라 버전이 같은지 확인 못 함"
+      }
+    },
+    "new-balance-sc-rebel-v1": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "nike-fv6040": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "nike-im9291": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/nike-quest-7",
+        "title": "Nike Quest 7 review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "스타일 번호 IM9291 — nike.com/ie 퀘스트 7 페이지 글자에 IM9291",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/nike-quest-7",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "daily"
+        ],
+        "quote": "Daily running",
+        "url": "https://runrepeat.com/nike-quest-7",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/nike-quest-7",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D"
+        ],
+        "quote": "Normal",
+        "url": "https://runrepeat.com/nike-quest-7",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "Features 에 「Carbon plate」 없음"
+      }
+    },
+    "on-cloudboom-strike-2": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Cloudboom Strike 1세대와 LightSpray Cloudboom Strike 2 만 있음)"
+      }
+    },
+    "on-cloudboom-volt": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "on-lightspray-cloudboom-strike-2": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/on-light-spray-cloudboom-strike-2",
+        "title": "On LightSpray Cloudboom Strike 2 review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명 같음",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/on-light-spray-cloudboom-strike-2",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "racing"
+        ],
+        "quote": "Competition",
+        "url": "https://runrepeat.com/on-light-spray-cloudboom-strike-2",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/on-light-spray-cloudboom-strike-2",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D"
+        ],
+        "quote": "Normal",
+        "url": "https://runrepeat.com/on-light-spray-cloudboom-strike-2",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": true,
+        "quote": "Cushioned | Carbon plate | Rocker",
+        "url": "https://runrepeat.com/on-light-spray-cloudboom-strike-2",
+        "checkedAt": "2026-12-07"
+      }
+    },
+    "on-lightspray-cloudmonster-3-hyper": {
+      "runrepeat": null,
+      "why": "RunRepeat 에는 「On Cloudmonster 3 Hyper」(https://runrepeat.com/on-cloudmonster-3-hyper)만 있다 — LightSpray 판과 이름이 달라 쓰지 않음",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 에는 「On Cloudmonster 3 Hyper」(https://runrepeat.com/on-cloudmonster-3-hyper)만 있다 — LightSpray 판과 이름이 달라 쓰지 않음"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 에는 「On Cloudmonster 3 Hyper」(https://runrepeat.com/on-cloudmonster-3-hyper)만 있다 — LightSpray 판과 이름이 달라 쓰지 않음"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 에는 「On Cloudmonster 3 Hyper」(https://runrepeat.com/on-cloudmonster-3-hyper)만 있다 — LightSpray 판과 이름이 달라 쓰지 않음"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 에는 「On Cloudmonster 3 Hyper」(https://runrepeat.com/on-cloudmonster-3-hyper)만 있다 — LightSpray 판과 이름이 달라 쓰지 않음"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 에는 「On Cloudmonster 3 Hyper」(https://runrepeat.com/on-cloudmonster-3-hyper)만 있다 — LightSpray 판과 이름이 달라 쓰지 않음"
+      }
+    },
+    "puma-darter-pro-2": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "puma-deviate-nitro-4": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/puma-deviate-nitro-4",
+        "title": "PUMA Deviate Nitro 4 review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명 같음",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/puma-deviate-nitro-4",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "daily",
+          "tempo"
+        ],
+        "quote": "Tempo, Daily running",
+        "url": "https://runrepeat.com/puma-deviate-nitro-4",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/puma-deviate-nitro-4",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D",
+          "2E"
+        ],
+        "quote": "Normal, Wide",
+        "url": "https://runrepeat.com/puma-deviate-nitro-4",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": true,
+        "quote": "Orthotic friendly | Cushioned | Carbon plate | Removable insole",
+        "url": "https://runrepeat.com/puma-deviate-nitro-4",
+        "checkedAt": "2026-12-07"
+      }
+    },
+    "puma-deviate-nitro-4-rc": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro 4 는 있으나 RC 는 다른 이름)",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro 4 는 있으나 RC 는 다른 이름)"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro 4 는 있으나 RC 는 다른 이름)"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro 4 는 있으나 RC 는 다른 이름)"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro 4 는 있으나 RC 는 다른 이름)"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro 4 는 있으나 RC 는 다른 이름)"
+      }
+    },
+    "puma-deviate-nitro-elite-4": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/puma-deviate-nitro-elite-4",
+        "title": "PUMA Deviate Nitro Elite 4 review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명 같음",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/puma-deviate-nitro-elite-4",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "racing"
+        ],
+        "quote": "Competition",
+        "url": "https://runrepeat.com/puma-deviate-nitro-elite-4",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/puma-deviate-nitro-elite-4",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D"
+        ],
+        "quote": "Normal",
+        "url": "https://runrepeat.com/puma-deviate-nitro-elite-4",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": true,
+        "quote": "Orthotic friendly | Cushioned | Carbon plate | Removable insole | Rocker",
+        "url": "https://runrepeat.com/puma-deviate-nitro-elite-4",
+        "checkedAt": "2026-12-07"
+      }
+    },
+    "puma-deviate-nitro-elite-4-rc-w": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro Elite 4 는 있으나 RC 는 다른 이름)",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro Elite 4 는 있으나 RC 는 다른 이름)"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro Elite 4 는 있으나 RC 는 다른 이름)"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro Elite 4 는 있으나 RC 는 다른 이름)"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro Elite 4 는 있으나 RC 는 다른 이름)"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Deviate Nitro Elite 4 는 있으나 RC 는 다른 이름)"
+      }
+    },
+    "puma-deviate-pure-nitro": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/puma-deviate-pure-nitro",
+        "title": "PUMA Deviate Pure Nitro review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명 같음",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/puma-deviate-pure-nitro",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "daily",
+          "tempo"
+        ],
+        "quote": "Daily running, Tempo",
+        "url": "https://runrepeat.com/puma-deviate-pure-nitro",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/puma-deviate-pure-nitro",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D"
+        ],
+        "quote": "Men: Normal | Women: Normal, Wide",
+        "url": "https://runrepeat.com/puma-deviate-pure-nitro",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "Features 에 「Carbon plate」 없음"
+      }
+    },
+    "puma-deviate-pure-nitro-hello-sunrise": {
+      "runrepeat": null,
+      "why": "RunRepeat 에는 「PUMA Deviate Pure Nitro」만 있다 — Hello Sunrise 판과 이름이 달라 쓰지 않음",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 에는 「PUMA Deviate Pure Nitro」만 있다 — Hello Sunrise 판과 이름이 달라 쓰지 않음"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 에는 「PUMA Deviate Pure Nitro」만 있다 — Hello Sunrise 판과 이름이 달라 쓰지 않음"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 에는 「PUMA Deviate Pure Nitro」만 있다 — Hello Sunrise 판과 이름이 달라 쓰지 않음"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 에는 「PUMA Deviate Pure Nitro」만 있다 — Hello Sunrise 판과 이름이 달라 쓰지 않음"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 에는 「PUMA Deviate Pure Nitro」만 있다 — Hello Sunrise 판과 이름이 달라 쓰지 않음"
+      }
+    },
+    "puma-fast-fwd-nitro-elite-2": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "puma-fast-r-nitro-elite-3": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/puma-fast-r-nitro-elite-3",
+        "title": "PUMA Fast-R Nitro Elite 3 review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명 같음",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/puma-fast-r-nitro-elite-3",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "racing"
+        ],
+        "quote": "Competition",
+        "url": "https://runrepeat.com/puma-fast-r-nitro-elite-3",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/puma-fast-r-nitro-elite-3",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D"
+        ],
+        "quote": "Normal",
+        "url": "https://runrepeat.com/puma-fast-r-nitro-elite-3",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": true,
+        "quote": "Cushioned | Carbon plate | Rocker",
+        "url": "https://runrepeat.com/puma-fast-r-nitro-elite-3",
+        "checkedAt": "2026-12-07"
+      }
+    },
+    "puma-magnify-nitro-3": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/puma-magnify-nitro-3",
+        "title": "PUMA Magnify Nitro 3 review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명 같음",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/puma-magnify-nitro-3",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "daily"
+        ],
+        "quote": "Daily running",
+        "url": "https://runrepeat.com/puma-magnify-nitro-3",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/puma-magnify-nitro-3",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D",
+          "2E"
+        ],
+        "quote": "Men: Normal, Wide | Women: Normal",
+        "url": "https://runrepeat.com/puma-magnify-nitro-3",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "Features 에 「Carbon plate」 없음"
+      }
+    },
+    "puma-voyage-nitro-4": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    },
+    "salomon-l45397900": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Aero Blaze 4 GRVL 만 있음)",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Aero Blaze 4 GRVL 만 있음)"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Aero Blaze 4 GRVL 만 있음)"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Aero Blaze 4 GRVL 만 있음)"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Aero Blaze 4 GRVL 만 있음)"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Aero Blaze 4 GRVL 만 있음)"
+      }
+    },
+    "salomon-l45401900": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/salomon-aero-blaze-4-grvl",
+        "title": "Salomon Aero Blaze 4 GRVL review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "상품 코드 L45401900 — salomon.com 페이지 글자에 L45401900",
+      "terrain": {
+        "value": "trail",
+        "quote": "Trail",
+        "url": "https://runrepeat.com/salomon-aero-blaze-4-grvl",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": null,
+        "why": "Terrain 이 Road 가 아님(「Trail」) — 빼 둠"
+      },
+      "stability": {
+        "value": null,
+        "why": "Terrain 이 Road 가 아님(「Trail」) — 빼 둠"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "Terrain 이 Road 가 아님(「Trail」) — 빼 둠"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "Features 에 「Carbon plate」 없음"
+      }
+    },
+    "salomon-l45467200": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+      }
+    },
+    "salomon-l49161600": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(S/Lab Phantasm 2 만 있음)"
+      }
+    },
+    "salomon-l49175500": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/salomon-aero-glide-4-grvl",
+        "title": "Salomon Aero Glide 4 GRVL review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "상품 코드 L49175500 — salomon.com 페이지 글자에 L49175500",
+      "terrain": {
+        "value": "trail",
+        "quote": "Trail",
+        "url": "https://runrepeat.com/salomon-aero-glide-4-grvl",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": null,
+        "why": "Terrain 이 Road 가 아님(「Trail」) — 빼 둠"
+      },
+      "stability": {
+        "value": null,
+        "why": "Terrain 이 Road 가 아님(「Trail」) — 빼 둠"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "Terrain 이 Road 가 아님(「Trail」) — 빼 둠"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "Features 에 「Carbon plate」 없음"
+      }
+    },
+    "salomon-l49228800": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/salomon-aero-glide-4",
+        "title": "Salomon Aero Glide 4 review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "상품 코드 L49228800 — salomon.com/en-us/product/aero-glide-4-li9421/L49228800",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/salomon-aero-glide-4",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "daily",
+          "tempo"
+        ],
+        "quote": "Daily running, Tempo",
+        "url": "https://runrepeat.com/salomon-aero-glide-4",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/salomon-aero-glide-4",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D"
+        ],
+        "quote": "Normal",
+        "url": "https://runrepeat.com/salomon-aero-glide-4",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "Features 에 「Carbon plate」 없음"
+      }
+    },
+    "saucony-endorphin-trainer": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/saucony-endorphin-trainer",
+        "title": "Saucony Endorphin Trainer review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명 같음",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/saucony-endorphin-trainer",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "daily",
+          "tempo"
+        ],
+        "quote": "Daily running, Tempo",
+        "url": "https://runrepeat.com/saucony-endorphin-trainer",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/saucony-endorphin-trainer",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D"
+        ],
+        "quote": "Normal",
+        "url": "https://runrepeat.com/saucony-endorphin-trainer",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": true,
+        "quote": "Orthotic friendly | Cushioned | Carbon plate | Removable insole | Rocker",
+        "url": "https://runrepeat.com/saucony-endorphin-trainer",
+        "checkedAt": "2026-12-07"
+      }
+    },
+    "saucony-guide-19-w": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/saucony-guide-19",
+        "title": "Saucony Guide 19 review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "여성판 — 공용판 Guide 19 페이지 값을 이어받음",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/saucony-guide-19",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "daily"
+        ],
+        "quote": "Daily running",
+        "url": "https://runrepeat.com/saucony-guide-19",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "stability",
+        "quote": "Stability",
+        "url": "https://runrepeat.com/saucony-guide-19",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D",
+          "2E",
+          "4E"
+        ],
+        "quote": "Normal, Wide, X-Wide",
+        "url": "https://runrepeat.com/saucony-guide-19",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "Features 에 「Carbon plate」 없음"
+      },
+      "variantOf": "saucony-guide-19"
+    },
+    "saucony-omni-st-23": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다(Omni 22 · ProGrid Omni 9 만 있음)"
+      }
+    },
+    "saucony-paramount-max": {
+      "runrepeat": {
+        "url": "https://runrepeat.com/saucony-paramount-max",
+        "title": "Saucony Paramount Max review",
+        "reads": [
+          "2026-12-07 1차",
+          "2026-12-07T05:44Z 2차"
+        ]
+      },
+      "sameModelBy": "모델명 같음",
+      "terrain": {
+        "value": "road",
+        "quote": "Road",
+        "url": "https://runrepeat.com/saucony-paramount-max",
+        "checkedAt": "2026-12-07"
+      },
+      "uses": {
+        "value": [
+          "daily"
+        ],
+        "quote": "Daily running",
+        "url": "https://runrepeat.com/saucony-paramount-max",
+        "checkedAt": "2026-12-07"
+      },
+      "stability": {
+        "value": "neutral",
+        "quote": "Neutral",
+        "url": "https://runrepeat.com/saucony-paramount-max",
+        "checkedAt": "2026-12-07"
+      },
+      "widthOptions": {
+        "value": [
+          "D"
+        ],
+        "quote": "Normal",
+        "url": "https://runrepeat.com/saucony-paramount-max",
+        "checkedAt": "2026-12-07"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "Features 에 「Carbon plate」 없음"
+      }
+    },
+    "saucony-progrid-guide-7-w": {
+      "runrepeat": null,
+      "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다",
+      "terrain": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "uses": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "stability": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "widthOptions": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      },
+      "hasCarbon": {
+        "value": null,
+        "why": "RunRepeat 브랜드 목록(runrepeat.com/sitemap/<브랜드>)에 이 모델이 없다"
+      }
+    }
+  }
+}

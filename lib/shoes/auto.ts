@@ -1,5 +1,6 @@
 import AUTO_JSON from "./auto.json";
-import type { Shoe } from "./types";
+import AUTO_CLASS_JSON from "./auto-class.json";
+import type { Shoe, ShoeUse, StabilityType, WidthOption } from "./types";
 import { SPECS } from "./specs";
 
 /**
@@ -82,9 +83,51 @@ function recommendable(e: AutoEntry): boolean {
   );
 }
 
-/** 분류 전 신발 — 목록·상세·신발 수에만 보이고 추천에는 없다. newFamily + 추천에 못 넣는 nextGen */
+/**
+ * 분류 전 신발의 RunRepeat 분류 (2026-12-07, lib/shoes/auto-class.json — 머리말에 규칙·출처)
+ *
+ * 기존 신발(data.ts sourceUrl)과 같은 출처인 RunRepeat 상품 페이지 표에서 칸 값만 받았다.
+ *   Pace → uses(Daily running·Tempo·Competition 만) · Arch support → stability · Widths available → widthOptions ·
+ *   Features 의 「Carbon plate」 → hasCarbon(있을 때만 true) · Terrain 은 Road 만
+ * 칸마다 표의 값 그대로(quote)·주소·확인한 날이 있다. 못 찾은 칸은 value 가 null 이고 이유(why)가 있다.
+ * 검사: scripts/check-auto-class.mjs
+ */
+interface ClassField<T> {
+  value: T | null;
+  quote?: string;
+  url?: string;
+  checkedAt?: string;
+  why?: string;
+}
+export interface AutoClass {
+  runrepeat: { url: string; title: string; reads: string[] } | null;
+  why?: string;
+  terrain: ClassField<"road" | "trail">;
+  uses: ClassField<ShoeUse[]>;
+  stability: ClassField<StabilityType>;
+  widthOptions: ClassField<WidthOption[]>;
+  hasCarbon: ClassField<true>;
+  /** 여성판이면 같은 모델 공용판 id(brooks-ghost-17-w 와 같은 방식) */
+  variantOf?: string;
+}
+export const AUTO_CLASS: Record<string, AutoClass> = (AUTO_CLASS_JSON as unknown as { shoes: Record<string, AutoClass> }).shoes;
+
+/**
+ * 분류 전 신발 중 추천에 넣을 수 있나 — 다음 세대 규칙(recommendable)과 같은 조건(로드 · 무게·가격·사진 있음 · 공식몰 주소)
+ * + RunRepeat 에서 용도·안정성·발볼이 다 확인됐고 Terrain 이 Road. 하나라도 비면 「분류 전」 그대로
+ */
+function classOf(id: string, e: AutoEntry): AutoClass | undefined {
+  const c = AUTO_CLASS[id];
+  if (!c || recommendable(e) || isTrail(e) || isKream(e.url)) return undefined;
+  if (e.weightG === undefined || e.priceKrw === undefined || e.imageUrl === undefined) return undefined;
+  if (c.terrain.value !== "road" || !c.runrepeat) return undefined;
+  if (!c.uses.value?.length || !c.stability.value || !c.widthOptions.value?.length) return undefined;
+  return c;
+}
+
+/** 분류 전 신발 — 목록·상세·신발 수에만 보이고 추천에는 없다. newFamily + 추천에 못 넣는 nextGen (RunRepeat 로 분류된 것은 뺀다) */
 export const NEW_FAMILIES: (AutoEntry & { id: string })[] = Object.entries(AUTO)
-  .filter(([, e]) => !recommendable(e))
+  .filter(([id, e]) => !recommendable(e) && !classOf(id, e))
   .map(([id, e]) => ({ id, ...e }))
   .sort((a, b) => b.checkedAt.localeCompare(a.checkedAt) || a.brand.localeCompare(b.brand));
 
@@ -131,6 +174,46 @@ export function withAutoNextGen(manual: Shoe[]): Shoe[] {
       out.push(shoe);
       byId.set(id, shoe);
     }
+  }
+  // 2026-12-07: RunRepeat 로 분류된 새 신발(classOf). 다음 세대와 같은 틀 — 무게·굽 차이·가격·사진·구매처는 공식몰 값,
+  //   용도·안정성·발볼(+ 카본 플레이트)은 RunRepeat 표 값. 푹신함·밑창 두께는 스펙 원장(specs.json)에 있을 때만
+  for (const [id, e] of Object.entries(AUTO)) {
+    const c = classOf(id, e);
+    if (!c || byId.has(id)) continue;
+    const sp = SPECS[id];
+    // 여성판은 같은 모델 공용판이 목록에 있을 때만 잇는다(없으면 단독 — auto.json 의 gender 를 따른다)
+    const variantOf = c.variantOf && byId.has(c.variantOf) ? c.variantOf : undefined;
+    const shoe: Shoe = {
+      id,
+      brand: e.brand,
+      model: e.model,
+      imageUrl: e.imageUrl!,
+      colorways: [],
+      widthOptions: c.widthOptions.value!,
+      heelDropMm: sp?.drop?.mm ?? e.dropMm,
+      stackHeightMm: sp?.stack?.mm ?? undefined,
+      weightG: sp?.weight?.g ?? e.weightG!,
+      weightSizeMm: sp?.weight ? (sp.weight.sizeMm ?? undefined) : undefined,
+      softness: sp?.softness?.label ?? undefined,
+      // 정가는 수집기가 공식몰에서 읽은 날 — 화면이 「공식 정가 · 날짜 확인」으로 쓴다(USD 추산 문구는 안 쓴다)
+      priceCheckedAt: e.checkedAt,
+      // 달러 정가는 읽지 않았다. priceCheckedAt 이 있으면 화면에 쓰이지 않는다(app/shoe-finder/page.tsx)
+      priceUsd: Number.NaN,
+      priceKrw: e.priceKrw!,
+      krAvailability: "kr_official",
+      buyLinks: [{ label: `${BRAND_KO[e.brand] ?? e.brand} 공식몰`, url: e.url, isOfficial: true }],
+      gender: e.gender,
+      sourceUrl: c.runrepeat!.url,
+      stability: c.stability.value!,
+      uses: c.uses.value!,
+      ...(c.hasCarbon.value === true ? { hasCarbon: true } : {}),
+      blurb: "공식몰에서 자동으로 확인한 새 모델이에요. 용도·안정성·발볼은 RunRepeat 표 기준이에요.",
+      scienceBasis: "용도·안정성·발볼은 RunRepeat 상품 페이지 표의 값을 그대로 옮겼어요. 무게·굽 차이·가격은 공식몰 값이에요.",
+      youtubeReviews: [],
+      ...(variantOf ? { variantOf, genderFit: "womens_last" as const } : {}),
+    };
+    out.push(shoe);
+    byId.set(id, shoe);
   }
   return out;
 }

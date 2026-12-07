@@ -47,6 +47,7 @@
     "check:guide": "node scripts/check-guide-read.mjs",
     "check:races": "node scripts/check-races.mjs",
     "check:official": "node scripts/check-official.mjs",
+    "check:auto-class": "node scripts/check-auto-class.mjs --selftest",
     "merge:check": "node scripts/merge-check.mjs",
     "check:geo": "node scripts/check-geo.mjs",
     "check:content": "node scripts/check-content.mjs",
