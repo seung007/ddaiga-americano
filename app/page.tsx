@@ -155,8 +155,10 @@ export default function Home() {
    * 마감일은 사람이 놓치면 되돌릴 수 없는 정보라 **대회 날짜보다 먼저** 보여준다.
    * 정렬은 `registrationEnd` 순 — 급한 것부터.
    */
+  // 2026-12-08 hyun 님 「지금 신청 중인데 왜 두 개밖에 없나」 — 마감임박(7일 안)만 고르면 신청할 수 있는 대회가 16개여도 2개만 떴다.
+  //   지금 신청할 수 있는 대회(마감임박 + 접수중)를 마감 순으로 4개. 빨간 남은 날은 마감임박에만(아래 카드)
   const closingSoon = upcoming
-    .filter((r) => currentStatus(r) === "마감임박")
+    .filter((r) => currentStatus(r) === "마감임박" || currentStatus(r) === "접수중")
     .sort((a, b) => (a.registrationEnd ?? "").localeCompare(b.registrationEnd ?? ""))
     .slice(0, 4);
 
@@ -254,7 +256,7 @@ export default function Home() {
                         <span key={x + y} aria-hidden className={`absolute ${x} ${y} h-2 w-2 rounded-full border border-[#D5D8DD] bg-[#F4F5F7]`} />
                       ))}
                       <span className="text-center text-xs text-[#4B5059]">접수 마감까지</span>
-                      <span className="mt-1 text-center text-2xl font-bold leading-none tabular-nums text-[#C9313F]">
+                      <span className={`mt-1 text-center text-2xl font-bold leading-none tabular-nums ${currentStatus(r) === "마감임박" ? "text-[#C9313F]" : "text-[#111111]"}`}>
                         {left === null ? "임박" : left === 0 ? "오늘" : `D-${left}`}
                       </span>
                       <span className="mt-4 border-t border-dashed border-[#D5D8DD] pt-3 text-base font-semibold leading-snug [overflow-wrap:anywhere] break-keep">
