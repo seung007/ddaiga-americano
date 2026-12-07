@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import ShoeThumb from "@/components/ShoeThumb";
 import { finderEvent } from "@/lib/finderOptOut";
-import { SHOES, LISTED_SHOES } from "@/lib/shoes/data";
+import { SHOES, SHOE_COUNT } from "@/lib/shoes/data";
+import { NEW_FAMILIES, isTrail, sourceLabel } from "@/lib/shoes/auto";
 import { hasWide, USE_KO, won, SOFT_KO, SOFT_ORDER, THICK_KO, THICK_ORDER, thicknessOf, dropText, weightText, feelText } from "@/lib/shoes/labels";
 import { describeSaved, profileFromSaved, readSavedProfile, type SavedProfile } from "@/lib/shoes/profileOptions";
 import { rankAllShoes } from "@/lib/shoes/recommend";
@@ -19,7 +20,15 @@ const SEARCH_KEY = new Map(SHOES.map((s) => [s.id, searchKeyOf(s.brand, s.model)
 
 const LIKE_KEY = "ddaiga:likedShoes";
 
-const BRANDS = ["전체", ...Array.from(new Set(SHOES.map((s) => s.brand))).sort()];
+/**
+ * 분류 전 신발(공식몰·KREAM 에서 자동 확인, lib/shoes/auto.ts NEW_FAMILIES) — 2026-12-07 본 목록에 합쳤다.
+ * 그 전에는 목록 맨 아래 따로 있어서(103켤레를 다 내려야 보임) 개수에도 필터에도 안 잡혔다.
+ * 쿠션·안정성·용도·발볼 분류가 없다. 그래서 검색·브랜드·가격은 같이 걸리고, 분류가 필요한 필터를 켜면 빠진다. 추천에도 없다.
+ */
+type NewShoe = (typeof NEW_FAMILIES)[number];
+const NEW_SEARCH_KEY = new Map(NEW_FAMILIES.map((s) => [s.id, searchKeyOf(s.brand, s.model)]));
+
+const BRANDS = ["전체", ...Array.from(new Set([...SHOES, ...NEW_FAMILIES].map((s) => s.brand))).sort()];
 const USES = ["전체", "daily", "long", "tempo", "racing"] as const;
 // 2026-11-24: 쿠션 1~5 대신 밑창 두께 · 푹신함 두 줄(lib/shoes/labels.ts 의 말 그대로)
 const THICK = ["전체", ...THICK_ORDER.map((t) => THICK_KO[t])] as const;
@@ -172,6 +181,39 @@ export default function ShoesBrowser() {
   }, [query, brand, use, thick, soft, price, wide, stability, carbon, hideOld, likedOnly, liked, ranking, sort]);
 
   const firstMisfit = ranking && sort === "default" ? shown.findIndex((s) => !ranking.get(s.id)?.fits) : -1;
+
+  /** 분류 전 신발 — 분류가 필요한 필터(용도·두께·푹신함·와이드·안정화·카본·내 조건·찜)를 켜면 보이지 않는다 */
+  const shownNew = useMemo<NewShoe[]>(() => {
+    if (use !== "전체" || thick !== "전체" || soft !== "전체" || wide || stability || carbon || likedOnly || ranking) return [];
+    return NEW_FAMILIES.filter((s) => {
+      if (query.trim() && !matchesQuery(NEW_SEARCH_KEY.get(s.id) ?? "", query)) return false;
+      if (brand !== "전체" && s.brand !== brand) return false;
+      if (price !== "전체") {
+        if (s.priceKrw === undefined) return false; // 가격을 모르면 가격 필터에서는 뺀다
+        if (price === "15만원 이하" && s.priceKrw > 150_000) return false;
+        if (price === "15–20만원" && (s.priceKrw <= 150_000 || s.priceKrw > 200_000)) return false;
+        if (price === "20만원 초과" && s.priceKrw <= 200_000) return false;
+      }
+      return true;
+    });
+  }, [query, brand, use, thick, soft, price, wide, stability, carbon, likedOnly, ranking]);
+
+  /**
+   * 한 줄로 세운 목록. 가격순은 둘을 섞어 줄 세운다(가격을 모르는 신발은 맨 뒤).
+   * 기본순·가벼운순은 분류된 신발 뒤에 붙인다 — 분류 전 신발은 무게를 잰 사이즈를 몰라 같은 줄에 세울 수 없다.
+   */
+  const items = useMemo<({ t: "c"; s: Shoe } | { t: "n"; s: NewShoe })[]>(() => {
+    const c = shown.map((s) => ({ t: "c" as const, s }));
+    const n = shownNew.map((s) => ({ t: "n" as const, s }));
+    if (sort === "price_asc" || sort === "price_desc") {
+      const dir = sort === "price_asc" ? 1 : -1;
+      const known = [...c, ...n.filter((x) => x.s.priceKrw !== undefined)];
+      known.sort((a, b) => dir * ((a.s.priceKrw as number) - (b.s.priceKrw as number)));
+      return [...known, ...n.filter((x) => x.s.priceKrw === undefined)];
+    }
+    return [...c, ...n];
+  }, [shown, shownNew, sort]);
+  const firstNew = sort === "default" || sort === "light" ? shown.length : -1;
 
   /**
    * 2026-11-10 디자인 점검: 휴대폰에서 필터가 첫 화면을 다 차지해 신발이 830px 아래에서 시작했다.
@@ -337,7 +379,7 @@ export default function ShoesBrowser() {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-gray-600">
-          <strong>{shown.length}개</strong> / 전체 {LISTED_SHOES.length}개
+          <strong>{items.length}개</strong> / 전체 {SHOE_COUNT}개
         </p>
         <select
           value={sort}
@@ -353,13 +395,47 @@ export default function ShoesBrowser() {
         </select>
       </div>
 
-      {shown.length === 0 ? (
+      {items.length === 0 ? (
         <p className="mt-4 rounded-2xl border border-gray-200 bg-gray-50 p-6 text-sm text-gray-600">
           조건에 맞는 러닝화가 없어요. 필터를 하나 풀어 보세요.
         </p>
       ) : (
         <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {shown.map((s, i) => {
+          {items.map((it, i) => {
+            if (it.t === "n") {
+              const s = it.s;
+              return (
+                <li key={s.id} className="contents">
+                  {i === firstNew && shown.length > 0 && (
+                    <p className="col-span-full mt-4 border-t border-gray-200 pt-4 text-sm font-semibold text-gray-500">
+                      새로 확인한 신발 — 아직 쿠션·안정성·용도를 분류하지 않아 추천에는 넣지 않았어요
+                    </p>
+                  )}
+                  <div className="relative flex flex-col rounded-2xl border border-gray-200 p-3 transition-colors hover:border-emerald-400">
+                    <Link href={`/shoes/${s.id}`} className="flex flex-1 flex-col">
+                      <ShoeThumb src={s.imageUrl} alt={`${s.brand} ${s.model}`} model={s.model} className="aspect-square w-full" />
+                      <p className="mt-2 text-xs text-gray-500">{s.brand}</p>
+                      <p className="font-bold leading-snug text-gray-900">{s.model}</p>
+                      {s.priceKrw !== undefined && (
+                        <p className="mt-1 text-sm text-gray-800">
+                          {won(s.priceKrw)}{" "}
+                          <span className="text-xs text-gray-500">{sourceLabel(s) === "KREAM" ? "KREAM 표기 가격" : "공식몰 정가"}</span>
+                        </p>
+                      )}
+                      <p className="mt-1 text-xs text-gray-500">
+                        {s.weightG === undefined ? "무게 —" : `${s.weightG}g${s.weightBasis ? ` (${s.weightBasis})` : ""}`} · 앞뒤 굽 차이{" "}
+                        {s.dropMm === undefined ? "—" : `${s.dropMm}mm`}
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-1">
+                        <span className="rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600">분류 전</span>
+                        {isTrail(s) && <span className="rounded border border-gray-300 px-1.5 py-0.5 text-xs text-gray-700">트레일</span>}
+                      </div>
+                    </Link>
+                  </div>
+                </li>
+              );
+            }
+            const s = it.s;
             const r = ranking?.get(s.id);
             return (
               <li key={s.id} className="contents">

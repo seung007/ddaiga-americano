@@ -110,6 +110,7 @@ const BRAND_KO: Record<string, string[]> = {
   On: ["온러닝", "온"],
   Puma: ["푸마", "퓨마"],
   Decathlon: ["데카트론"],
+  Salomon: ["살로몬"], // 2026-12-07 자동 확인 신발로 들어온 브랜드(공식몰 salomon.co.kr 표기)
 };
 
 function aliasesOf(model: string): Alias[] {
