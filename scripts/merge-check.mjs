@@ -24,6 +24,10 @@
 import { spawnSync } from "node:child_process";
 
 const AMERICANO = "seung007/ddaiga-americano";
+const PIPELINE = "seung007/ddaiga-pipeline";
+// 수집 회차 — 도는 중에 머지하면 그 회차는 끝까지 옛 코드·옛 사이트 파일로 돈다
+// (2026-12-07 pipeline #28 머지 9분 전에 시작한 daily 가 옛 id 규칙으로 돌아 깨진 id 가 7 → 26켤레로 늘었다)
+const COLLECT_WORKFLOWS = ["daily.yml", "migrate-ids.yml"];
 
 /**
  * 다른 저장소가 읽는 americano 파일과, 그 쪽이 실제로 쓰는 판정.
@@ -103,7 +107,7 @@ export function readerBreaks(entry, mainText, headText) {
 }
 
 /** GitHub 응답 → 판정. 순수 함수라 시험한다 */
-export function judge({ pr, behindBy, files, breaks, overlaps = [] }) {
+export function judge({ pr, behindBy, files, breaks, overlaps = [], running = [], repo = AMERICANO }) {
   const block = [], warn = [];
   if (pr.merged) return { block, warn, info: ["이미 머지됨"] };
   if (pr.state !== "open") block.push(`PR 이 열려 있지 않음(${pr.state})`);
@@ -115,6 +119,10 @@ export function judge({ pr, behindBy, files, breaks, overlaps = [] }) {
   else if (ms === "behind") warn.push("main 보다 뒤(behind) — 머지는 되지만 main 의 최근 변경과 함께 돌려 본 적이 없음");
   if (behindBy > 0) warn.push(`main 보다 ${behindBy}커밋 뒤에서 갈라짐 — 그 사이 main 에 들어온 변경과 같은 파일을 고쳤는지 확인`);
   for (const b of breaks) block.push(`${b.file}: 머지하면 ${b.reader} 가 「${b.names.join("」「")}」을(를) 못 읽음 — 읽는 쪽을 먼저 고친 뒤 머지(순서 있음)`);
+  const touchesCollector = repo === PIPELINE || files.some((f) => READERS.some((r) => r.file === f));
+  if (touchesCollector)
+    for (const r of running)
+      warn.push(`수집 회차가 도는 중(${r.name} ${r.status}, ${r.id}) — 지금 머지해도 이 회차는 옛 코드로 끝까지 돈다. 끝난 뒤 머지하거나, 이 회차 결과를 따로 확인할 것`);
   for (const o of overlaps)
     warn.push(`열린 PR #${o.number} 도 같은 파일을 고침(${o.files.join(", ")}) — 하나를 넣으면 다른 쪽은 main 위로 다시 올리고 시험도 다시. 순서를 정해서 안내할 것`);
   const touched = files.filter((f) => READERS.some((r) => r.file === f));
@@ -163,7 +171,12 @@ async function run(repo, num) {
     const same = files.filter((f) => of.includes(f));
     if (same.length) overlaps.push({ number: o.number, files: same });
   }
-  const v = judge({ pr, behindBy: cmp.behind_by ?? 0, files, breaks, overlaps });
+  const running = [];
+  for (const wf of COLLECT_WORKFLOWS)
+    for (const st of ["in_progress", "queued", "waiting"])
+      for (const r of gh(`repos/${PIPELINE}/actions/workflows/${wf}/runs?status=${st}&per_page=5`).workflow_runs ?? [])
+        running.push({ id: r.id, name: wf, status: st });
+  const v = judge({ pr, behindBy: cmp.behind_by ?? 0, files, breaks, overlaps, running, repo });
   console.log(`${repo} #${num} 「${pr.title}」 (${pr.head.ref} ${pr.head.sha.slice(0, 7)} → ${base}, mergeable_state=${pr.mergeable_state})`);
   for (const s of v.info) console.log(`  · ${s}`);
   for (const s of v.block) console.log(`  ✗ ${s}`);
@@ -210,6 +223,9 @@ function selftest() {
     ["읽는 쪽 파일을 바꿨지만 판정은 그대로 → 경고(순서 상관없음 금지)", (() => { const v = j({ files: ["scripts/check-official.mjs"] }); return !v.block.length && v.warn.length === 1; })()],
     ["읽는 쪽이 못 읽음 → 막음", j({ files: ["scripts/check-official.mjs"], breaks: [{ file: "scripts/check-official.mjs", reader: "r", names: ["x"] }] }).block.length === 1],
     ["다른 열린 PR 과 같은 파일 → 경고", (() => { const v = judge({ pr: pr({}), behindBy: 0, files: ["a.py"], breaks: [], overlaps: [{ number: 9, files: ["a.py"] }] }); return !v.block.length && v.warn.length === 1; })()],
+    ["pipeline PR + 수집 도는 중 → 경고", judge({ pr: pr({}), behindBy: 0, files: ["pipeline/x.py"], breaks: [], running: [{ id: 1, name: "daily.yml", status: "in_progress" }], repo: PIPELINE }).warn.length === 1],
+    ["수집기가 읽는 사이트 파일 + 수집 도는 중 → 경고 둘(파일·회차)", judge({ pr: pr({}), behindBy: 0, files: ["lib/shoes/auto.json"], breaks: [], running: [{ id: 1, name: "daily.yml", status: "queued" }] }).warn.length === 2],
+    ["수집과 상관없는 americano PR + 수집 도는 중 → 경고 없음", judge({ pr: pr({}), behindBy: 0, files: ["app/page.tsx"], breaks: [], running: [{ id: 1, name: "daily.yml", status: "in_progress" }] }).warn.length === 0],
     ["이미 머지됨 → 막을 것 없음", j({ pr: { merged: true, state: "closed" } }).block.length === 0],
   );
   const bad = cases.filter(([, ok]) => !ok);
