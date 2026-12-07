@@ -9,6 +9,7 @@
  * 하는 일
  *   1. 고정 검색어마다 반드시 나와야 하는 신발(이름 일부)과 나오면 안 되는 신발을 확인한다
  *   2. 고정 목록의 신발이 자기 이름으로 검색되는지 확인한다. 실제 목록은 알림만 낸다(수집기 회차를 세우지 않게 — 아래 FIXED 주석)
+ *   3. (2026-12-07) 상세 제목·H1 의 한글 이름(koNameOf)을 고정 이름으로 확인한다. 실제 목록에서 한글 이름이 안 생기는 신발은 알림만
  *
  *   node scripts/check-search.mjs                 검사(npm run check 에 들어감)
  *   node scripts/check-search.mjs --probe 검색어…  검색 결과를 눈으로 볼 때
@@ -20,7 +21,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const jiti = createJiti(import.meta.url, { alias: { "@": ROOT } });
 const { SHOES } = await jiti.import(path.join(ROOT, "lib/shoes/data.ts"));
 const { NEW_FAMILIES } = await jiti.import(path.join(ROOT, "lib/shoes/auto.ts"));
-const { searchKeyOf, matchesQuery } = await jiti.import(path.join(ROOT, "lib/shoes/aliases.ts"));
+const { searchKeyOf, matchesQuery, koNameOf, koModelOf } = await jiti.import(path.join(ROOT, "lib/shoes/aliases.ts"));
 
 const LIVE = [...SHOES, ...NEW_FAMILIES].map((s) => ({ name: `${s.brand} ${s.model}`, key: searchKeyOf(s.brand, s.model) }));
 
@@ -89,7 +90,51 @@ const CASES = [
   ["novablst", ["Asics Novablast 5"], ["Superblast"]],
 ];
 
+// 한글 이름 — [브랜드, 모델, 기대값(null = 한글 이름 없음)]. 고정 이름이라 수집기가 신발을 내리거나 올려도 그대로다
+const KO_NAMES = [
+  ["Hoka", "Clifton 10", "호카 클리프톤 10"],
+  ["Puma", "Deviate NITRO 4", "푸마 디비에이트 나이트로 4"],
+  ["Salomon", "에어로 블레이즈 4", "살로몬 에어로 블레이즈 4"],          // 한국몰 한글 이름은 그대로
+  ["Salomon", "S/LAB 판타즘 3 SC", "살로몬 S/LAB 판타즘 3 SC"],         // 한글이 섞였으면 영문 낱말도 손대지 않는다
+  // 버전이 다른 모델과 섞이지 않는다 — 4 와 Elite 4, 버전이 박힌 별칭(Adios Pro 4)은 그 버전에만
+  ["Puma", "Deviate NITRO Elite 4", "푸마 디비에이트 나이트로 엘리트 4"],
+  ["Adidas", "Adizero Adios Pro 4", "아디다스 Adizero 아디오스 프로 4"],
+  ["Adidas", "Adizero Adios Pro 3", "아디다스 Adizero Adios 프로 3"],   // /Adios Pro 4/ 가 3 에 붙으면 안 된다
+  ["Nike", "ZoomX Alphafly 4", "나이키 줌x 알파플라이 4"],             // 별칭은 3 전용, 4 는 낱말 사전으로
+  ["Saucony", "Endorphin Pro 4", "써코니 엔돌핀 프로 4"],
+  ["Saucony", "Endorphin Elite 3", "써코니 엔돌핀 엘리트 3"],
+  // 긴 별칭이 먼저 — 「Wave Rider」가 「Ride」에 잘리지 않는다
+  ["Mizuno", "Wave Rider 29", "미즈노 웨이브 라이더 29"],
+  // 사전에 없는 낱말은 영문 그대로
+  ["Saucony", "ProGrid Guide 7", "써코니 ProGrid 가이드 7"],
+  ["On", "Cloudboom Strike 2", "온러닝 클라우드붐 Strike 2"],
+  // 괄호 안은 바꾸지 않는다
+  ["Hoka", "Bondi 9 (Wide)", "호카 본디 9 (Wide)"],
+  ["Brooks", "Ghost 17 (여성)", "브룩스 고스트 17 (여성)"],
+  // 낱말 중간에서 끊기는 별칭(/More v/ → 「More v6」의 v)은 쓰지 않는다. 한글이 하나도 안 생기면 null
+  ["New Balance", "Fresh Foam X More v6", null],
+  ["New Balance", "MT410CK5", null],
+  ["New Balance", "Fresh Foam X 1080 v15", null],                       // 별칭 ko 첫 값이 「1080」(한글 아님)
+  ["Nobrand", "Cloudsoma", "Nobrand 클라우드소마"],                     // 모르는 브랜드는 영문 그대로
+];
+
+// H1 용 — 브랜드를 뗀 이름. [브랜드, 모델, 기대값]
+const KO_MODELS = [
+  ["Hoka", "Clifton 10", "클리프톤 10"],
+  ["Salomon", "에어로 블레이즈 4", "에어로 블레이즈 4"],
+  ["Nobrand", "Cloudsoma", "클라우드소마"],                             // 모르는 브랜드(영문 그대로 붙은 것)도 뗀다
+  ["New Balance", "MT410CK5", null],
+];
+
 const fails = [];
+for (const [brand, model, want] of KO_MODELS) {
+  const got = koModelOf(brand, model);
+  if (got !== want) fails.push(`H1 이름 「${brand} ${model}」 → ${JSON.stringify(got)} (기대 ${JSON.stringify(want)})`);
+}
+for (const [brand, model, want] of KO_NAMES) {
+  const got = koNameOf(brand, model);
+  if (got !== want) fails.push(`한글 이름 「${brand} ${model}」 → ${JSON.stringify(got)} (기대 ${JSON.stringify(want)})`);
+}
 for (const [q, want, never] of CASES) {
   const hit = search(q);
   for (const w of want) if (!hit.some((n) => n.startsWith(w))) fails.push(`「${q}」에 ${w} 이(가) 안 나옴`);
@@ -105,6 +150,8 @@ for (const s of FIXED) {
 const LIVE_KEYS = LIVE.map((s) => s.key);
 const lost = LIVE.filter((s) => !matchesQuery(s.key, s.name, LIVE_KEYS)).map((s) => s.name);
 if (lost.length) console.log(`알림: 자기 이름으로 안 찾아지는 신발 ${lost.length}개 — ${lost.join(", ")}`);
+const noKo = [...SHOES, ...NEW_FAMILIES].filter((s) => !koNameOf(s.brand, s.model)).map((s) => `${s.brand} ${s.model}`);
+if (noKo.length) console.log(`알림: 한글 이름이 안 생기는 신발 ${noKo.length}개(제목은 영문 그대로) — ${noKo.join(", ")}`);
 for (const f of fails) console.error(`✗ ${f}`);
 if (fails.length) process.exit(1);
-console.log(`검색 시험 ${CASES.length}건 + 고정 신발 ${FIXED.length}개 자기 이름 통과 (실제 목록 ${LIVE.length}개는 알림만)`);
+console.log(`검색 시험 ${CASES.length}건 + 한글 이름 ${KO_NAMES.length + KO_MODELS.length}건 + 고정 신발 ${FIXED.length}개 자기 이름 통과 (실제 목록 ${LIVE.length}개는 알림만)`);

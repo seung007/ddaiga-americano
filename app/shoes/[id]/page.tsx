@@ -13,7 +13,8 @@ import { shoeFaq } from "@/lib/faq";
 import ShoeReactions from "@/components/ShoeReactions";
 import ShoeReviews from "@/components/ShoeReviews";
 import LikeButton from "@/components/LikeButton";
-import { nicknamesOf } from "@/lib/shoes/aliases";
+import { enNameOf, koNameOf, nicknamesOf } from "@/lib/shoes/aliases";
+import ShoeHeading from "@/components/ShoeHeading";
 import { rungOf } from "@/lib/shoes/tiers";
 import { predecessorOf, successorOf } from "@/lib/shoes/lineage";
 import { officialOf } from "@/lib/shoes/official";
@@ -42,6 +43,12 @@ export const dynamicParams = false;
 
 const PAGE = (id: string) => pageUrl(`/shoes/${id}`);
 
+/** 제목·설명 맨 앞 이름 (2026-12-07) — 「호카 클리프톤 10 (Hoka Clifton 10)」. 한글 이름이 없으면 지금처럼 영문 그대로 */
+function titleNameOf(brand: string, model: string): string {
+  const ko = koNameOf(brand, model);
+  return ko ? `${ko} (${enNameOf(brand, model)})` : `${brand} ${model}`;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const s = SHOES.find((x) => x.id === id);
@@ -57,14 +64,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       nf.dropMm !== undefined ? `앞뒤 굽 차이 ${nf.dropMm}mm` : null,
     ].filter(Boolean);
     return {
-      title: `${nf.brand} ${nf.model} 가격·무게 — ${src} ${nf.checkedAt} 확인 | 뛰다가 아메리카노`,
-      description: `${nf.brand} ${nf.model}${facts.length ? `: ${facts.join(" · ")}` : ""}. 쿠션·안정성·용도는 아직 분류하지 않았어요.`,
+      title: `${titleNameOf(nf.brand, nf.model)} 가격·무게 — ${src} ${nf.checkedAt} 확인 | 뛰다가 아메리카노`,
+      description: `${titleNameOf(nf.brand, nf.model)}${facts.length ? `: ${facts.join(" · ")}` : ""}. 쿠션·안정성·용도는 아직 분류하지 않았어요.`,
       alternates: { canonical: `/shoes/${nf.id}` },
     };
   }
   return {
-    title: `${s.brand} ${s.model} 스펙·가격 — 무게 ${weightText(s)} · 앞뒤 굽 차이 ${dropText(s)} | 뛰다가 아메리카노`,
-    description: `${s.brand} ${s.model}: ${s.blurb}`.slice(0, 155),
+    title: `${titleNameOf(s.brand, s.model)} 스펙·가격 — 무게 ${weightText(s)} · 앞뒤 굽 차이 ${dropText(s)} | 뛰다가 아메리카노`,
+    description: `${titleNameOf(s.brand, s.model)}: ${s.blurb}`.slice(0, 155),
     alternates: { canonical: `/shoes/${s.id}` },
   };
 }
@@ -195,7 +202,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
           })()}
           <div className="min-w-0">
             <p className="text-sm text-gray-500">{s.brand}</p>
-            <h1 className="text-[32px] md:text-[40px] font-bold leading-tight text-gray-900">{s.model}</h1>
+            <ShoeHeading brand={s.brand} model={s.model} />
             {nicknamesOf(s.model).length > 0 && (
               // 2026-09-26 — 러닝 오픈채팅에서 실제로 쓰인 애칭만 (lib/shoes/aliases.ts)
               <p className="mt-1 text-sm text-gray-500">

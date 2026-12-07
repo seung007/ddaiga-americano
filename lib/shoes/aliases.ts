@@ -255,3 +255,90 @@ export function matchesPrepared(key: string, pq: PreparedQuery): boolean {
 export function matchesQuery(key: string, query: string, allKeys?: Iterable<string>): boolean {
   return matchesPrepared(key, prepareQuery(query, allKeys));
 }
+
+/**
+ * 화면용 한글 이름 (2026-12-07) — 상세 페이지 title · H1 · description · 구조화 데이터 alternateName.
+ *
+ * 왜: 국내 검색은 네이버가 중심이고 사이트로 들어오는 검색어도 한글인데(app/sitemap.ts 「호카 브룩스 비교」 주석),
+ * 상세 페이지 제목은 영문뿐이었다. 검색(searchKeyOf)과 **같은 사전**을 쓴다 — 사전을 두 벌 두면 검색과 화면 표기가 어긋난다.
+ *
+ * 규칙
+ *   · 괄호 밖 모델명에 한글이 있으면(한국몰 이름) 모델명은 그대로
+ *   · 영문이면 ALIASES 의 ko 첫 값(낱말 경계에 맞을 때만 — 「More v6」의 /More v/ 처럼 낱말 중간에서 끊기면 쓰지 않는다),
+ *     남은 낱말은 WORDS. 사전에 없는 낱말은 영문 그대로(억지로 옮기지 않는다). 숫자·버전(4, v15, 5X)은 그대로
+ *   · 괄호 안((여성) (Wide))은 바꾸지 않는다
+ *   · 괄호 밖 모델명에 한글이 하나도 안 생기면 null(브랜드 한글만으로는 한글 이름으로 치지 않는다)
+ *   · 앞에 브랜드 한글(BRAND_KO 첫 값, 없으면 영문)
+ */
+const HANGUL = /[가-힣]/;
+const isAlnum = (ch: string | undefined) => !!ch && /[A-Za-z0-9]/.test(ch);
+
+function koWord(token: string): string {
+  if (HANGUL.test(token) || /^[vV]?\d/.test(token)) return token;
+  const whole = EN_TO_KO.get(norm(token))?.[0];
+  if (whole) return whole;
+  const parts = token.split(/([-/])/);
+  if (parts.length === 1) return token;
+  const done = parts.map((p, i) => (i % 2 ? p : EN_TO_KO.get(norm(p))?.[0] ?? p));
+  const allKo = done.every((p, i) => i % 2 === 1 || p !== parts[i]);
+  return allKo ? done.filter((_, i) => i % 2 === 0).join(" ") : done.join("");
+}
+
+export function koNameOf(brand: string, model: string): string | null {
+  const brandKo = BRAND_KO[brand]?.[0] ?? brand;
+  // 바꾸지 않을 구간: 괄호, 그리고 ALIASES 로 바꾼 자리
+  type Span = { s: number; e: number; out: string };
+  const fixed: Span[] = [];
+  for (const m of model.matchAll(/\([^)]*\)/g)) fixed.push({ s: m.index, e: m.index + m[0].length, out: m[0] });
+  const outside = model.replace(/\([^)]*\)/g, "");
+  if (HANGUL.test(outside)) return `${brandKo} ${model}`;
+
+  const overlaps = (s: number, e: number) => fixed.some((f) => s < f.e && e > f.s);
+  const hits: Span[] = [];
+  for (const a of ALIASES) {
+    const ko = a.ko[0];
+    if (!ko) continue;
+    for (const m of model.matchAll(new RegExp(a.match.source, "g"))) {
+      const s = m.index, e = s + m[0].length;
+      if (isAlnum(model[s]) && isAlnum(model[s - 1])) continue; // 낱말 중간에서 시작
+      if (isAlnum(model[e - 1]) && isAlnum(model[e])) continue; // 낱말 중간에서 끝남
+      const lead = m[0].match(/^\s*/)![0], tail = m[0].match(/\s*$/)![0];
+      hits.push({ s, e, out: `${lead}${ko}${tail}` });
+    }
+  }
+  // 긴 것부터 — 「Wave Rider」가 「Ride」보다 먼저
+  hits.sort((x, y) => y.e - y.s - (x.e - x.s) || x.s - y.s);
+  for (const h of hits) if (!overlaps(h.s, h.e)) fixed.push(h);
+  fixed.sort((x, y) => x.s - y.s);
+
+  let out = "", at = 0, gotKo = false;
+  const free = (text: string) => text.split(/(\s+)/).map((t) => (/^\s*$/.test(t) ? t : koWord(t))).join("");
+  for (const f of fixed) {
+    const piece = free(model.slice(at, f.s));
+    const isParen = f.out.startsWith("(");
+    if (HANGUL.test(piece) || (!isParen && HANGUL.test(f.out))) gotKo = true;
+    out += piece + f.out;
+    at = f.e;
+  }
+  const rest = free(model.slice(at));
+  if (HANGUL.test(rest)) gotKo = true;
+  out += rest;
+  return gotKo ? `${brandKo} ${out.replace(/\s+/g, " ").trim()}` : null;
+}
+
+/**
+ * 한글 이름 옆에 붙이는 영문 이름 — 괄호 밖 모델명만((여성) 같은 꼬리표는 한글 이름 쪽에 이미 있다).
+ * 모델명이 한국몰 한글 이름이면 브랜드 영문만 남는다(「살로몬 에어로 블레이즈 4 (Salomon)」).
+ */
+export function enNameOf(brand: string, model: string): string {
+  const bare = model.replace(/\s*\([^)]*\)/g, "").trim();
+  return HANGUL.test(bare) ? brand : `${brand} ${bare}`;
+}
+
+/** H1 용 — koNameOf 에서 앞의 브랜드 한글을 뗀 이름(「호카 클리프톤 10」 → 「클리프톤 10」). 브랜드는 H1 윗줄에 따로 있다 */
+export function koModelOf(brand: string, model: string): string | null {
+  const ko = koNameOf(brand, model);
+  if (!ko) return null;
+  const head = `${BRAND_KO[brand]?.[0] ?? brand} `;
+  return ko.startsWith(head) ? ko.slice(head.length) : ko;
+}

@@ -228,10 +228,10 @@ export function withAutoNextGen(manual: Shoe[]): Shoe[] {
       stability: c.stability.value!,
       uses: c.uses.value!,
       ...(c.hasCarbon.value === true ? { hasCarbon: true } : {}),
-      blurb: `공식몰에서 자동으로 확인한 새 모델이에요. 용도·안정성·발볼은 ${src.name} 기준이에요.`,
-      scienceBasis: sp
-        ? `용도·안정성·발볼은 ${src.name}의 값을 그대로 옮겼어요. 무게·두께·굽 차이는 스펙 원장에 적은 출처, 가격은 공식몰 값이에요.`
-        : `용도·안정성·발볼은 ${src.name}의 값을 그대로 옮겼어요. 무게·굽 차이·가격은 공식몰 값이에요.`,
+      // 2026-12-08 hyun 님 「RunRepeat 문구는 넣을 필요 없다」 — 화면에 출처 이름을 쓰지 않는다(출처는 auto-class.json · specs.json 에만).
+      //   설계 특징 칸은 비워 둔다(빈 문자열이면 상세·추천 화면이 칸을 그리지 않는다)
+      blurb: "공식몰에서 자동으로 확인한 새 모델이에요.",
+      scienceBasis: "",
       youtubeReviews: [],
       // genderFit 은 붙이지 않는다 — RunRepeat 표에 여성 전용 라스트 여부가 없다. 같은 모델의 여성판이라는 것만 잇는다
       ...(variantOf ? { variantOf } : {}),
