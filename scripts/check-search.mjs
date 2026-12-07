@@ -8,7 +8,7 @@
  *
  * 하는 일
  *   1. 고정 검색어마다 반드시 나와야 하는 신발(이름 일부)과 나오면 안 되는 신발을 확인한다
- *   2. 모든 신발이 자기 영문 이름 · 브랜드+모델로 검색되는지 확인한다(이름 바꾸기 사고 방지)
+ *   2. 고정 목록의 신발이 자기 이름으로 검색되는지 확인한다. 실제 목록은 알림만 낸다(수집기 회차를 세우지 않게 — 아래 FIXED 주석)
  *
  *   node scripts/check-search.mjs                 검사(npm run check 에 들어감)
  *   node scripts/check-search.mjs --probe 검색어…  검색 결과를 눈으로 볼 때
@@ -22,7 +22,28 @@ const { SHOES } = await jiti.import(path.join(ROOT, "lib/shoes/data.ts"));
 const { NEW_FAMILIES } = await jiti.import(path.join(ROOT, "lib/shoes/auto.ts"));
 const { searchKeyOf, matchesQuery } = await jiti.import(path.join(ROOT, "lib/shoes/aliases.ts"));
 
-const ALL = [...SHOES, ...NEW_FAMILIES].map((s) => ({ name: `${s.brand} ${s.model}`, key: searchKeyOf(s.brand, s.model) }));
+const LIVE = [...SHOES, ...NEW_FAMILIES].map((s) => ({ name: `${s.brand} ${s.model}`, key: searchKeyOf(s.brand, s.model) }));
+
+/**
+ * 고정 목록 — 시험은 이 목록으로만 판정한다(2026-12-07).
+ * 수집기가 auto.json 을 푸시하기 전에 npm run check 를 돌린다(ddaiga-pipeline daily.yml 7b). 실제 신발 목록으로 판정하면
+ * 수집기가 신발 하나를 내리거나 새로 올린 날 이 시험이 떨어져 그날 반영이 전부 멈춘다. 그래서 규칙은 고정 이름으로 시험하고,
+ * 실제 목록은 알림만 낸다(종료 코드에 영향 없음).
+ */
+const FIXED = [
+  ["On", "Cloudsoma"], ["On", "Cloudultra 3"], ["On", "Cloudmonster 2"], ["On", "Cloudsurfer 2"],
+  ["Puma", "Deviate NITRO 4"], ["Puma", "Magnify NITRO 3"], ["Puma", "Voyage NITRO 4"],
+  ["Salomon", "에어로 블레이즈 4 (그래블)"], ["Salomon", "에어로 글라이드 4 (그래블)"], ["Salomon", "S/LAB 판타즘 3 (SC)"],
+  ["Asics", "후지스피드 4"], ["Asics", "젤 트라부코 13"], ["Asics", "Gel-Kayano 32"], ["Asics", "Novablast 5"], ["Asics", "Superblast 2"],
+  ["Mizuno", "HYPERWARP ELITE"], ["Mizuno", "HYPERWARP PRO"],
+  ["Saucony", "Endorphin Trainer"], ["Saucony", "Xodus Ultra 4"], ["Saucony", "Paramount Max"], ["Saucony", "Guide 19"],
+  ["New Balance", "Amaste V1"],
+  ["Nike", "ZoomX Alphafly 4"], ["Nike", "ACG 제가마 트레일"], ["Nike", "Pegasus 41"],
+  ["Hoka", "Clifton 10"], ["Brooks", "Ghost 17"],
+].map(([brand, model]) => ({ name: `${brand} ${model}`, key: searchKeyOf(brand, model) }));
+
+const probe = process.argv.includes("--probe");
+const ALL = probe ? LIVE : FIXED;
 const KEYS = ALL.map((s) => s.key);
 const search = (q) => ALL.filter((s) => matchesQuery(s.key, q, KEYS)).map((s) => s.name); // 화면과 같은 방식(전체 열쇠를 넘김)
 
@@ -77,10 +98,13 @@ for (const [q, want, never] of CASES) {
     if (bad.length) fails.push(`「${q}」에 나오면 안 되는 ${bad.slice(0, 3).join(", ")}${bad.length > 3 ? ` 외 ${bad.length - 3}` : ""}`);
   }
 }
-// 모든 신발이 자기 이름으로 찾아지는지
-for (const s of ALL) {
+for (const s of FIXED) {
   if (!matchesQuery(s.key, s.name, KEYS)) fails.push(`「${s.name}」이 자기 이름으로 안 찾아짐`);
 }
+// 실제 목록 — 알림만(수집기 회차를 세우지 않는다)
+const LIVE_KEYS = LIVE.map((s) => s.key);
+const lost = LIVE.filter((s) => !matchesQuery(s.key, s.name, LIVE_KEYS)).map((s) => s.name);
+if (lost.length) console.log(`알림: 자기 이름으로 안 찾아지는 신발 ${lost.length}개 — ${lost.join(", ")}`);
 for (const f of fails) console.error(`✗ ${f}`);
 if (fails.length) process.exit(1);
-console.log(`검색 시험 ${CASES.length}건 + 신발 ${ALL.length}개 자기 이름 통과`);
+console.log(`검색 시험 ${CASES.length}건 + 고정 신발 ${FIXED.length}개 자기 이름 통과 (실제 목록 ${LIVE.length}개는 알림만)`);
