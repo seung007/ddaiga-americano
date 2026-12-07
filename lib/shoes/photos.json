@@ -155,6 +155,48 @@
     "h": 323,
     "checkedAt": "2026-11-10"
   },
+  "mizuno-hyperwarp-elite": {
+    "src": "https://kor.mizuno.com/web/product/big/202512/4379ceb077b8bd90ac498008dd3a37fd.jpg",
+    "w": 800,
+    "h": 415,
+    "checkedAt": "2026-12-07"
+  },
+  "mizuno-hyperwarp-pro": {
+    "src": "https://kor.mizuno.com/web/product/big/202512/e6001f33c1a41122a1ee152a9d13462d.jpg",
+    "w": 800,
+    "h": 425,
+    "checkedAt": "2026-12-07"
+  },
+  "mizuno-hyperwarp-pure": {
+    "src": "https://kor.mizuno.com/web/product/big/202512/d0320fba9fb8d972b9d6dfc883aff995.jpg",
+    "w": 800,
+    "h": 420,
+    "checkedAt": "2026-12-07"
+  },
+  "mizuno-maximizer-26": {
+    "src": "https://kor.mizuno.com/web/product/big/shop1_6efc87a2e8ce6395410350f112076339.jpg",
+    "w": 800,
+    "h": 424,
+    "checkedAt": "2026-12-07"
+  },
+  "mizuno-neo-accera": {
+    "src": "https://kor.mizuno.com/web/product/big/202512/8b1df72c9cf3c47d32204fad2d6cca14.jpg",
+    "w": 800,
+    "h": 413,
+    "checkedAt": "2026-12-07"
+  },
+  "mizuno-neo-cosmo-2": {
+    "src": "https://kor.mizuno.com/web/product/big/202607/139f1de18ed4eb04f178bc5be1a87906.jpg",
+    "w": 800,
+    "h": 392,
+    "checkedAt": "2026-12-07"
+  },
+  "mizuno-neo-daichi-10": {
+    "src": "https://kor.mizuno.com/web/product/big/202609/ff16030ec40d79347e98d666d42c1667.jpg",
+    "w": 800,
+    "h": 418,
+    "checkedAt": "2026-12-07"
+  },
   "mizuno-neo-vista-3": {
     "src": "https://kor.mizuno.com/web/product/big/202609/79002ee0ba00c3cf44880c9a0674e7eb.jpg",
     "w": 800,
@@ -167,11 +209,29 @@
     "h": 431,
     "checkedAt": "2026-11-10"
   },
+  "mizuno-sky-prime": {
+    "src": "https://kor.mizuno.com/web/product/big/202608/3c3b0c15fb7d4c3e3654558936b9b536.jpg",
+    "w": 800,
+    "h": 428,
+    "checkedAt": "2026-12-07"
+  },
+  "mizuno-wave-horizon-8": {
+    "src": "https://kor.mizuno.com/web/product/big/shop1_a540c050d4e9761eda5e8eba04277c54.jpg",
+    "w": 800,
+    "h": 419,
+    "checkedAt": "2026-12-07"
+  },
   "mizuno-wave-inspire-22": {
     "src": "https://kor.mizuno.com/web/product/big/202512/6bdd59ad3ce3fbefbc1dc89ea0b3a8e7.jpg",
     "w": 800,
     "h": 413,
     "checkedAt": "2026-11-10"
+  },
+  "mizuno-wave-prophecy-15": {
+    "src": "https://kor.mizuno.com/web/product/big/202604/24cf6bea9be113bd50e4606ec2c3279b.jpg",
+    "w": 800,
+    "h": 430,
+    "checkedAt": "2026-12-07"
   },
   "mizuno-wave-rebellion-flash-3": {
     "src": "https://kor.mizuno.com/web/product/big/shop1_9f5d4639b5329ba829ef7e1fbe618ee6.jpg",
@@ -203,6 +263,234 @@
     "h": 427,
     "checkedAt": "2026-11-10"
   },
+  "new-balance-mt410ck5": {
+    "src": "https://image.nbkorea.com/NBRB_Product/20260507/NB20260507132318011001.jpg",
+    "w": 800,
+    "h": 409,
+    "checkedAt": "2026-12-07"
+  },
+  "new-balance-mt410km5": {
+    "src": "https://image.nbkorea.com/NBRB_Product/20250808/NB20250808143041083001.jpg",
+    "w": 800,
+    "h": 414,
+    "checkedAt": "2026-12-07"
+  },
+  "new-balance-nbpfgf724e": {
+    "src": "https://image.nbkorea.com/NBRB_Product/20260729/NB20260729102747641001.jpg",
+    "w": 800,
+    "h": 423,
+    "checkedAt": "2026-12-07"
+  },
+  "new-balance-nbpfgf726i": {
+    "src": "https://image.nbkorea.com/NBRB_Product/20260723/NB20260723153753578001.jpg",
+    "w": 800,
+    "h": 409,
+    "checkedAt": "2026-12-07"
+  },
+  "new-balance-nbpfgf727i-w": {
+    "src": "https://image.nbkorea.com/NBRB_Product/20260714/NB20260714101447474001.jpg",
+    "w": 800,
+    "h": 439,
+    "checkedAt": "2026-12-07"
+  },
+  "new-balance-nbpfgf730k": {
+    "src": "https://image.nbkorea.com/NBRB_Product/20260723/NB20260723091315253001.jpg",
+    "w": 800,
+    "h": 450,
+    "checkedAt": "2026-12-07"
+  },
+  "new-balance-sc-rebel-v1": {
+    "src": "https://image.nbkorea.com/NBRB_Product/20260723/NB20260723111809206001.jpg",
+    "w": 800,
+    "h": 432,
+    "checkedAt": "2026-12-07"
+  },
+  "nike-alphafly-4": {
+    "src": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/caf7967c-6ee3-4907-88a5-58738f0eb2bb/AIR+ZOOM+ALPHAFLY+NEXT%25+4.png",
+    "w": 311,
+    "h": 171,
+    "checkedAt": "2026-12-07"
+  },
+  "nike-fv6040": {
+    "src": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/14dba090-4253-4051-b17b-2ce9a66fee48/NIKE+AIR+ZOOM+RIVAL+FLY+4.png",
+    "w": 312,
+    "h": 156,
+    "checkedAt": "2026-12-07"
+  },
+  "nike-hf5668": {
+    "src": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3f28e001-cce3-4993-b354-ebc9fd5c6d14/NIKE+ACG+ULTRAFLY+TRAIL.png",
+    "w": 312,
+    "h": 152,
+    "checkedAt": "2026-12-07"
+  },
+  "nike-hv8115": {
+    "src": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/f5cd0c1b-a806-4a0e-b114-3880f6b38162/W+NIKE+ACG+ZEGAMA+TRAIL.png",
+    "w": 312,
+    "h": 166,
+    "checkedAt": "2026-12-07"
+  },
+  "nike-hv8121": {
+    "src": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/16b09eb3-b675-4134-8d65-7dd783174482/W+NIKE+ACG+PEGASUS+TRAIL.png",
+    "w": 313,
+    "h": 155,
+    "checkedAt": "2026-12-07"
+  },
+  "nike-im9291": {
+    "src": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/971fb675-ff6f-47bd-bcbd-3ea1aadb8ce3/W+NIKE+QUEST+7.png",
+    "w": 313,
+    "h": 162,
+    "checkedAt": "2026-12-07"
+  },
+  "on-cloudboom-strike-2": {
+    "src": "https://images.ctfassets.net/hnk2vsx53n6l/4iTXLV476QCDizK6WtNwqO/9ee0a53b947a4a85aa9acd31a43eca6a/5f8432a41664b6c0fa43cff4fb7d27e017d9c2d0.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
+    "w": 640,
+    "h": 329,
+    "checkedAt": "2026-12-07"
+  },
+  "on-cloudboom-volt": {
+    "src": "https://images.ctfassets.net/hnk2vsx53n6l/3bs7NJUhYeD7vdDApOjhgW/bc7d092f2fe8fe75f4fb63eadc831109/51bbb2e079ffc43426a526a6ff0b6258fe5bdaff.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
+    "w": 641,
+    "h": 346,
+    "checkedAt": "2026-12-07"
+  },
+  "on-cloudsoma": {
+    "src": "https://images.ctfassets.net/hnk2vsx53n6l/7nYEaFBCCvHP1r4BktA3um/99ca034f1187a865586044ab82a9fe5c/421a343ad274590944dc3e4eef2b987d1761d93c.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
+    "w": 639,
+    "h": 329,
+    "checkedAt": "2026-12-07"
+  },
+  "on-cloudultra-3": {
+    "src": "https://images.ctfassets.net/hnk2vsx53n6l/2tfBMnbE2JpD98pqUgMEoj/9ee174b2758284f2b2fa3d445c315952/54451d22eb2822102e3993edf7df456a39043bc9.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
+    "w": 639,
+    "h": 326,
+    "checkedAt": "2026-12-07"
+  },
+  "on-cloudultra-pro": {
+    "src": "https://images.ctfassets.net/hnk2vsx53n6l/77isAFPy34fHOboXecjorx/b0c144ae1d2cf8dc6eb0515484dd3f4c/4e6fdee7be02085a5fa8d03863933eff827050a5.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
+    "w": 641,
+    "h": 337,
+    "checkedAt": "2026-12-07"
+  },
+  "on-lightspray-cloudboom-strike-2": {
+    "src": "https://images.ctfassets.net/hnk2vsx53n6l/Bw1ZVLnb57AZvQ43o8kgC/2095abe54d37d0e88497e70bc7538ae8/e58ff68cb8503ad505ddf81101e9909092189081.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
+    "w": 641,
+    "h": 323,
+    "checkedAt": "2026-12-07"
+  },
+  "on-lightspray-cloudmonster-3-hyper": {
+    "src": "https://images.ctfassets.net/hnk2vsx53n6l/3yuXe3G2fz3TYfLdzWa8ma/5d7a0aaf6233027bd1fd96f00243df5b/905ff6bf2bbc2e744c70d714913755af995692b9.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
+    "w": 641,
+    "h": 331,
+    "checkedAt": "2026-12-07"
+  },
+  "puma-darter-pro-2": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/312587/01/sv01/fnd/KOR/fmt/png/Darter-Pro-2",
+    "w": 451,
+    "h": 239,
+    "checkedAt": "2026-12-07"
+  },
+  "puma-deviate-nitro-4": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/312123/02/sv01/fnd/KOR/fmt/png/디비에이트-나이트로-4-brDeviate-NITRO-4",
+    "w": 460,
+    "h": 240,
+    "checkedAt": "2026-12-07"
+  },
+  "puma-deviate-nitro-4-rc": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/312903/01/sv01/fnd/KOR/fmt/png/디비에이트-나이트로-4-RC-brDeviate-NITRO-4-RC",
+    "w": 464,
+    "h": 241,
+    "checkedAt": "2026-12-07"
+  },
+  "puma-deviate-nitro-elite-4": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/312127/05/sv01/fnd/KOR/fmt/png/디비에이트-나이트로-엘리트-4-brDeviate-NITRO-Elite-4",
+    "w": 490,
+    "h": 253,
+    "checkedAt": "2026-12-07"
+  },
+  "puma-deviate-nitro-elite-4-rc-w": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/312908/01/sv01/fnd/KOR/fmt/png/디비에이트-나이트로-엘리트-4-RC-우먼스-brDeviate-NITRO-Elite-4-RC-Wns",
+    "w": 470,
+    "h": 246,
+    "checkedAt": "2026-12-07"
+  },
+  "puma-deviate-pure-nitro": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/313904/03/sv01/fnd/KOR/fmt/png/디비에이트-나이트로-퓨어-brDeviate-Pure-NITRO",
+    "w": 480,
+    "h": 227,
+    "checkedAt": "2026-12-07"
+  },
+  "puma-deviate-pure-nitro-hello-sunrise": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/314852/01/sv01/fnd/KOR/fmt/png/디비에이트-퓨어-나이트로-헬로-선라이즈-brDeviate-Pure-NITRO-Hello-Sunrise",
+    "w": 467,
+    "h": 256,
+    "checkedAt": "2026-12-07"
+  },
+  "puma-fast-fwd-nitro-elite-2": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/313692/02/sv01/fnd/KOR/fmt/png/패스트-포워드-나이트로-엘리트-2-brFast-FWD-NITRO-Elite-2",
+    "w": 454,
+    "h": 221,
+    "checkedAt": "2026-12-07"
+  },
+  "puma-fast-r-nitro-elite-3": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/312060/03/sv01/fnd/KOR/fmt/png/패스트알-나이트로-엘리트-3-brFAST-R-Nitro-Elite-3",
+    "w": 459,
+    "h": 248,
+    "checkedAt": "2026-12-07"
+  },
+  "puma-fast-trac-nitro-4-w": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/312135/09/sv01/fnd/KOR/fmt/png/패스트-트랙-나이트로-4-우먼스-brFast-Trac-NITRO-4-Wns",
+    "w": 456,
+    "h": 244,
+    "checkedAt": "2026-12-07"
+  },
+  "puma-magnify-nitro-3": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/311046/01/sv01/fnd/KOR/fmt/png/매그니파이-나이트로-3-brMagnify-NITRO-3",
+    "w": 469,
+    "h": 253,
+    "checkedAt": "2026-12-07"
+  },
+  "puma-voyage-nitro-4": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/311041/13/sv01/fnd/KOR/fmt/png/보야지-나이트로-4-brVoyage-NITRO-4",
+    "w": 469,
+    "h": 258,
+    "checkedAt": "2026-12-07"
+  },
+  "salomon-l45397900": {
+    "src": "https://salomon.co.kr/cdn/shop/files/L45398500_0_GHO_AEROBLAZE4_Black_White_SafetyYellow_1200x1200.png?v=1786683429",
+    "w": 800,
+    "h": 427,
+    "checkedAt": "2026-12-07"
+  },
+  "salomon-l45401900": {
+    "src": "https://salomon.co.kr/cdn/shop/files/L45400500_0_GHO_AEROBLAZE4GRVL_Burro_VanillaIce_Black_1200x1200.png?v=1785388031",
+    "w": 800,
+    "h": 419,
+    "checkedAt": "2026-12-07"
+  },
+  "salomon-l45467200": {
+    "src": "https://salomon.co.kr/cdn/shop/files/L45467200_0_GHO_S-LABPHANTASM3SC_White_FieryRed_FieryRed_1200x1200.png?v=1782715578",
+    "w": 800,
+    "h": 427,
+    "checkedAt": "2026-12-07"
+  },
+  "salomon-l49161600": {
+    "src": "https://salomon.co.kr/cdn/shop/files/L49161600_0_GHO_SLABPHANTASM3White_White_FieryRed_1200x1200.png?v=1767680811",
+    "w": 800,
+    "h": 506,
+    "checkedAt": "2026-12-07"
+  },
+  "salomon-l49175500": {
+    "src": "https://salomon.co.kr/cdn/shop/files/L49174900_0_GHO_AEROGLIDE4GRVLVanillaIce_Black_Iron_1200x1200.png?v=1770711024",
+    "w": 800,
+    "h": 421,
+    "checkedAt": "2026-12-07"
+  },
+  "salomon-l49228800": {
+    "src": "https://salomon.co.kr/cdn/shop/files/L49228600_0_GHO_AEROGLIDE4_GrayViolet_SafetyYellow_Black_1200x1200.png?v=1786683017",
+    "w": 800,
+    "h": 452,
+    "checkedAt": "2026-12-07"
+  },
   "saucony-endorphin-azura": {
     "src": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20260131/7d84ce5931c86528b73142f9cbdd1c23.jpg",
     "w": 800,
@@ -227,11 +515,23 @@
     "h": 419,
     "checkedAt": "2026-11-10"
   },
+  "saucony-endorphin-trainer": {
+    "src": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20251231/72b269e28005816d5658202d6d4e0cd9.jpg",
+    "w": 800,
+    "h": 446,
+    "checkedAt": "2026-12-07"
+  },
   "saucony-guide-19": {
     "src": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20260226/74589a20e8fc6d4f82495bc911492b26.jpg",
     "w": 800,
     "h": 418,
     "checkedAt": "2026-11-10"
+  },
+  "saucony-guide-19-w": {
+    "src": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20260226/add28556246b8d26643aa75a0e8d53e4.jpg",
+    "w": 800,
+    "h": 443,
+    "checkedAt": "2026-12-07"
   },
   "saucony-hurricane-26": {
     "src": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20260801/51b8b32cf8628dc9d3a2b0b0662c3863.jpg",
@@ -245,6 +545,24 @@
     "h": 422,
     "checkedAt": "2026-11-10"
   },
+  "saucony-omni-st-23": {
+    "src": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20260131/c5d13449d8903403d6c21b34130e8728.jpg",
+    "w": 800,
+    "h": 440,
+    "checkedAt": "2026-12-07"
+  },
+  "saucony-paramount-max": {
+    "src": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20260713/ef511851e231c57853f7bc5c110a8922.jpg",
+    "w": 800,
+    "h": 463,
+    "checkedAt": "2026-12-07"
+  },
+  "saucony-progrid-guide-7-w": {
+    "src": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20251217/e93239d2aa2bbc1b3fb710c5d3384ee5.jpg",
+    "w": 800,
+    "h": 437,
+    "checkedAt": "2026-12-07"
+  },
   "saucony-ride-19": {
     "src": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20251231/b2cfe787d25e67624cee10f3c8187866.jpg",
     "w": 800,
@@ -256,5 +574,11 @@
     "w": 800,
     "h": 459,
     "checkedAt": "2026-11-10"
+  },
+  "saucony-xodus-ultra-4": {
+    "src": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20260801/ca2ad329288754181e5cb7c0adea2727.jpg",
+    "w": 800,
+    "h": 449,
+    "checkedAt": "2026-12-07"
   }
 }

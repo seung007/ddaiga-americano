@@ -13,7 +13,11 @@
   · 신발 둘레를 잘라 내고 여백을 6% 둔다 — 신발이 그림 테두리에 닿으면 연두 바탕에서 잘린 줄이 보인다.
   · 가로 800px 까지만 줄인다(키우지 않는다). webp 품질 88.
 
-사용: python3 -I scripts/photos/import-official.py <묶음.json>... [--checked 2026-11-10]
+사용: python3 -I scripts/photos/import-official.py <묶음.json>... [--checked 2026-11-10] [--tol 4] [--skip id,id]
+  --tol: 지울 바탕의 밝기 여유(기본 4 = 251 이상만 바탕). 2026-12-07 바탕이 순백이 아닌 공식몰 사진 때문에 넣음 —
+         푸마 fafafa(250) → 8, 뉴발란스 f5f5f5(245) → 12, 나이키 회색 그라데이션(234~) → 24.
+         가장자리에서 이어진 밝은 색만 지우므로 신발 안의 흰 부분은 남는다. 올린 뒤에는 사진을 한 장씩 눈으로 본다
+  --skip: 묶음 안에서 넣지 않을 id(공식몰 대표 사진이 신발이 아닌 경우 등)
 """
 import base64
 import io
@@ -81,15 +85,24 @@ def main(argv: list[str]) -> None:
     checked = "2026-11-10"
     if "--checked" in argv:
         i = argv.index("--checked"); checked = argv[i + 1]; del argv[i:i + 2]
+    tol = 4
+    if "--tol" in argv:
+        i = argv.index("--tol"); tol = int(argv[i + 1]); del argv[i:i + 2]
+    skip: set[str] = set()
+    if "--skip" in argv:
+        i = argv.index("--skip"); skip = set(argv[i + 1].split(",")); del argv[i:i + 2]
     OUT.mkdir(parents=True, exist_ok=True)
     ledger = json.loads(LEDGER.read_text()) if LEDGER.exists() else {}
     for f in argv:
         bundle = json.loads(Path(f).read_text())
         for sid, v in bundle.items():
+            if sid in skip:
+                print(sid, "건너뜀(--skip)")
+                continue
             im = Image.open(io.BytesIO(base64.b64decode(v["b64"])))
             im.load()
             has_alpha = im.mode in ("RGBA", "LA") or "transparency" in im.info
-            im = im.convert("RGBA") if has_alpha else clear_white(im)
+            im = im.convert("RGBA") if has_alpha else clear_white(im, tol)
             im = tidy(im)
             im.save(OUT / f"{sid}.webp", "WEBP", quality=88, method=6)
             ledger[sid] = {"src": v["src"], "w": im.width, "h": im.height, "checkedAt": checked}
