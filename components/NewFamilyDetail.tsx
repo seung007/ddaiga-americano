@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ShoeThumb from "@/components/ShoeThumb";
+import ShoeHeading from "@/components/ShoeHeading";
 import { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
 import { isTrail, sourceLabel, type AutoEntry } from "@/lib/shoes/auto";
 import { won } from "@/lib/shoes/labels";
@@ -66,7 +67,7 @@ export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }
                 {s.brand}
                 {isTrail(s) && <TrailTag />}
               </p>
-              <h1 className="text-[32px] md:text-[40px] font-bold leading-tight text-gray-900">{s.model}</h1>
+              <ShoeHeading brand={s.brand} model={s.model} />
               {s.priceKrw !== undefined && (
                 <p className="mt-2 text-xl text-gray-800">
                   {won(s.priceKrw)}{" "}

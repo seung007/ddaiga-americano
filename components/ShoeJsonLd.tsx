@@ -1,6 +1,7 @@
 import type { Shoe } from "@/lib/shoes/types";
 import { SITE_URL } from "@/lib/site";
 import { SOFT_KO } from "@/lib/shoes/labels";
+import { koNameOf } from "@/lib/shoes/aliases";
 
 /**
  * 신발 구조화 데이터 — `ItemList` 안에 `Product` 를 담는다.
@@ -20,10 +21,12 @@ import { SOFT_KO } from "@/lib/shoes/labels";
  * ─────────────────────────────────────────────────────────────
  * 왜 `Product` 하나가 아니라 `ItemList` 인가
  *
- * 이 사이트에는 **신발 개별 페이지가 없다.** 신발은 `/compare/[slug]`(2종)와
- * `/shoe-finder`(추천 결과) 안에만 존재한다. schema.org 에서 한 페이지에
+ * 만들 당시(2026-09-12)에는 신발 개별 페이지가 없었다. 신발은 `/compare/[slug]`(2종)와
+ * `/shoe-finder`(추천 결과) 안에만 있었고, schema.org 에서 한 페이지에
  * 여러 상품이 있을 때 쓰는 형식이 `ItemList` 다. 개별 `Product` 를 여러 개
  * 병렬로 두면 구글이 "이 페이지의 주제 상품"을 못 고른다.
+ * 2026-09-16 부터 신발 상세(`/shoes/[id]`)가 생겼다. 상세도 이 컴포넌트를 한 켤레짜리 목록으로 쓴다
+ * (`shoes={[s]}`). 비교·계급도·가이드 글처럼 여러 켤레가 보이는 페이지는 지금도 `ItemList` 가 맞다.
  *
  * ─────────────────────────────────────────────────────────────
  * ⚠️ 지어내지 않은 것 — 이 목록이 이 파일의 핵심이다
@@ -35,8 +38,8 @@ import { SOFT_KO } from "@/lib/shoes/labels";
  *     지어내는 것**이고, 구글 구조화 데이터 정책 위반이다(수동 조치 대상).
  *     리치결과가 탐나서 넣고 싶어지는 자리라 여기 명시해 둔다.
  *   · `availability` — 재고를 추적하지 않는다. `InStock` 을 쓰면 거짓이 된다.
- *   · `url`(상품 페이지) — 개별 페이지가 없으므로 생략한다. 비교 페이지 URL 을
- *     상품 URL 로 쓰면 두 상품이 같은 주소를 가리켜 거짓이 된다.
+ *   · `url`(상품 페이지) — 만들 때는 개별 페이지가 없어서 생략했다. 비교 페이지 URL 을
+ *     상품 URL 로 쓰면 두 상품이 같은 주소를 가리켜 거짓이 된다. 상세가 생긴 뒤에도 아직 넣지 않았다.
  *   · `sku` · `gtin` — 없다.
  *
  * 스킬 문서도 같은 말을 한다: *"Never fabricate data"*, *"No empty string
@@ -64,6 +67,8 @@ function productOf(s: Shoe) {
   return {
     "@type": "Product",
     name: `${s.brand} ${s.model}`,
+    // 2026-12-07: 한글 이름(lib/shoes/aliases.ts koNameOf, 상세 H1 과 같은 값). 없으면 칸을 만들지 않는다
+    ...(koNameOf(s.brand, s.model) ? { alternateName: koNameOf(s.brand, s.model) } : {}),
     brand: { "@type": "Brand", name: s.brand },
     description: s.blurb,
     image: s.imageUrl,
