@@ -178,6 +178,9 @@ const SELFTEST = [
   ["새 계열 가격·사진·무게·드롭 칸 없음", nf({}, ["priceKrw", "imageUrl", "weightG", "dropMm"]), true],
   ["다음 세대 무게·드롭 칸 없음", ng({}, ["weightG", "dropMm"]), true],
   ["다음 세대 가격 칸 없음", ng({}, ["priceKrw"]), false],
+  // 2026-12-07 hyun 님: 새 계열도 브랜드 필수(계약 파일 required 로 옮김). 브랜드가 비면 사이트에 브랜드 없이 뜬다
+  ["새 계열 브랜드 칸 없음", nf({}, ["brand"]), false],
+  ["다음 세대 브랜드 칸 없음", ng({}, ["brand"]), false],
   ["다음 세대 사진 칸 없음", ng({}, ["imageUrl"]), false],
   ["가격 null", nf({ priceKrw: null }), false],
   ["사진 빈 문자열", nf({ imageUrl: "" }), false],
