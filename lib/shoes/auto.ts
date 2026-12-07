@@ -105,6 +105,8 @@ export interface AutoClass {
   gender: AutoEntry["gender"];
   runrepeat: { url: string; title: string; reads: string[] } | null;
   why?: string;
+  /** 2026-12-08 두 번째 출처 — RunRepeat 페이지가 없는 신발만. 신발 하나에 출처는 하나 */
+  runningwarehouse?: { url: string; title: string; modelNo: string; reads: string[] };
   terrain: ClassField<"road" | "trail">;
   uses: ClassField<ShoeUse[]>;
   stability: ClassField<StabilityType>;
@@ -117,21 +119,31 @@ export const AUTO_CLASS: Record<string, AutoClass> = (AUTO_CLASS_JSON as unknown
 
 /**
  * 분류 전 신발 중 추천에 넣을 수 있나 — 다음 세대 규칙(recommendable)과 같은 조건(로드 · 무게·가격·사진 있음 · 공식몰 주소)
- * + RunRepeat 에서 용도·안정성·발볼이 다 확인됐고 Terrain 이 Road. 하나라도 비면 「분류 전」 그대로
+ * + RunRepeat(없으면 Running Warehouse)에서 용도·안정성·발볼이 다 확인됐고 Terrain 이 Road. 하나라도 비면 「분류 전」 그대로
  * + 읽을 당시 적어 둔 model · gender 가 지금 auto.json 과 같다. 수집기가 바꿨으면 다시 분류할 때까지 「분류 전」
  *   (발볼 Men/Women 줄을 gender 로 골랐고, 이름이 바뀌면 같은 신발인지 다시 봐야 해서)
  */
+/** 분류에 쓴 출처 하나 — RunRepeat 가 있으면 RunRepeat, 없으면 Running Warehouse */
+function sourceOf(c: AutoClass): { url: string; name: string } | undefined {
+  if (c.runrepeat) return { url: c.runrepeat.url, name: "RunRepeat 표" };
+  if (c.runningwarehouse) return { url: c.runningwarehouse.url, name: "Running Warehouse 상품 페이지" };
+  return undefined;
+}
+
 function classOf(id: string, e: AutoEntry): AutoClass | undefined {
   const c = AUTO_CLASS[id];
   if (!c || recommendable(e) || isTrail(e) || isKream(e.url)) return undefined;
   if (c.model !== e.model || c.gender !== e.gender) return undefined;
-  if (e.weightG === undefined || e.priceKrw === undefined || e.imageUrl === undefined) return undefined;
-  if (c.terrain.value !== "road" || !c.runrepeat) return undefined;
-  if (!c.uses.value?.length || !c.stability.value || !c.widthOptions.value?.length) return undefined;
+  // 무게는 공식몰 값이 없으면 스펙 원장(specs.json — 판매처 표, 사이즈 기준 있음) 값
+  if ((e.weightG ?? SPECS[id]?.weight?.g) === undefined || e.priceKrw === undefined || e.imageUrl === undefined) return undefined;
+  if (c.terrain.value !== "road" || !sourceOf(c)) return undefined;
+  // 발볼은 비어도 된다(2026-12-08) — 출처에 폭 칸이 없다는 이유(why)가 있을 때만. 화면 「—」, 추천은 넓은 발볼에만 뺀다
+  if (!c.uses.value?.length || !c.stability.value) return undefined;
+  if (!c.widthOptions.value?.length && !(c.widthOptions.value === null && c.widthOptions.why)) return undefined;
   return c;
 }
 
-/** 분류 전 신발 — 목록·상세·신발 수에만 보이고 추천에는 없다. newFamily + 추천에 못 넣는 nextGen (RunRepeat 로 분류된 것은 뺀다) */
+/** 분류 전 신발 — 목록·상세·신발 수에만 보이고 추천에는 없다. newFamily + 추천에 못 넣는 nextGen (RunRepeat·Running Warehouse 로 분류된 것은 뺀다) */
 export const NEW_FAMILIES: (AutoEntry & { id: string })[] = Object.entries(AUTO)
   .filter(([id, e]) => !recommendable(e) && !classOf(id, e))
   .map(([id, e]) => ({ id, ...e }))
@@ -163,7 +175,7 @@ export function withAutoNextGen(manual: Shoe[]): Shoe[] {
         colorways: [],
         heelDropMm: sp?.drop?.mm ?? e.dropMm,
         stackHeightMm: sp?.stack?.mm ?? base.stackHeightMm,
-        weightG: sp?.weight?.g ?? e.weightG!,
+        weightG: sp?.weight?.g ?? e.weightG!, // classOf 가 둘 중 하나는 있는 것만 넘긴다
         weightSizeMm: sp?.weight ? (sp.weight.sizeMm ?? undefined) : undefined,
         softness: sp?.softness?.label ?? undefined,
         priceKrw: e.priceKrw!,
@@ -183,10 +195,12 @@ export function withAutoNextGen(manual: Shoe[]): Shoe[] {
   }
   // 2026-12-07: RunRepeat 로 분류된 새 신발(classOf). 다음 세대와 같은 틀 — 무게·굽 차이·가격·사진·구매처는 공식몰 값,
   //   용도·안정성·발볼(+ 카본 플레이트)은 RunRepeat 표 값. 푹신함·밑창 두께는 스펙 원장(specs.json)에 있을 때만
+  // 2026-12-08: RunRepeat 에 없는 신발은 Running Warehouse 상품 페이지 값(출처 하나). 공식몰 무게가 없으면 스펙 원장 무게
   for (const [id, e] of Object.entries(AUTO)) {
     const c = classOf(id, e);
     if (!c || byId.has(id)) continue;
     const sp = SPECS[id];
+    const src = sourceOf(c)!;
     // 여성판은 같은 모델 공용판이 목록에 있을 때만 잇는다(없으면 단독 — auto.json 의 gender 를 따른다)
     const variantOf = c.variantOf && byId.has(c.variantOf) ? c.variantOf : undefined;
     const shoe: Shoe = {
@@ -195,10 +209,11 @@ export function withAutoNextGen(manual: Shoe[]): Shoe[] {
       model: e.model,
       imageUrl: e.imageUrl!,
       colorways: [],
-      widthOptions: c.widthOptions.value!,
+      widthOptions: c.widthOptions.value ?? [],
+      ...(c.widthOptions.value === null ? { widthUnknown: true as const } : {}),
       heelDropMm: sp?.drop?.mm ?? e.dropMm,
       stackHeightMm: sp?.stack?.mm ?? undefined,
-      weightG: sp?.weight?.g ?? e.weightG!,
+      weightG: sp?.weight?.g ?? e.weightG!, // classOf 가 둘 중 하나는 있는 것만 넘긴다
       weightSizeMm: sp?.weight ? (sp.weight.sizeMm ?? undefined) : undefined,
       softness: sp?.softness?.label ?? undefined,
       // 정가는 수집기가 공식몰에서 읽은 날 — 화면이 「공식 정가 · 날짜 확인」으로 쓴다(USD 추산 문구는 안 쓴다)
@@ -209,12 +224,14 @@ export function withAutoNextGen(manual: Shoe[]): Shoe[] {
       krAvailability: "kr_official",
       buyLinks: [{ label: `${BRAND_KO[e.brand] ?? e.brand} 공식몰`, url: e.url, isOfficial: true }],
       gender: e.gender,
-      sourceUrl: c.runrepeat!.url,
+      sourceUrl: src.url,
       stability: c.stability.value!,
       uses: c.uses.value!,
       ...(c.hasCarbon.value === true ? { hasCarbon: true } : {}),
-      blurb: "공식몰에서 자동으로 확인한 새 모델이에요. 용도·안정성·발볼은 RunRepeat 표 기준이에요.",
-      scienceBasis: "용도·안정성·발볼은 RunRepeat 상품 페이지 표의 값을 그대로 옮겼어요. 무게·굽 차이·가격은 공식몰 값이에요.",
+      blurb: `공식몰에서 자동으로 확인한 새 모델이에요. 용도·안정성·발볼은 ${src.name} 기준이에요.`,
+      scienceBasis: sp
+        ? `용도·안정성·발볼은 ${src.name}의 값을 그대로 옮겼어요. 무게·두께·굽 차이는 스펙 원장에 적은 출처, 가격은 공식몰 값이에요.`
+        : `용도·안정성·발볼은 ${src.name}의 값을 그대로 옮겼어요. 무게·굽 차이·가격은 공식몰 값이에요.`,
       youtubeReviews: [],
       // genderFit 은 붙이지 않는다 — RunRepeat 표에 여성 전용 라스트 여부가 없다. 같은 모델의 여성판이라는 것만 잇는다
       ...(variantOf ? { variantOf } : {}),

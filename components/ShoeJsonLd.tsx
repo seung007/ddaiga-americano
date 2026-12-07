@@ -88,7 +88,7 @@ function productOf(s: Shoe) {
       ...(s.stackHeightMm != null ? [prop("밑창 두께", `${s.stackHeightMm}mm`)] : []),
       ...(s.softness ? [prop("푹신함", SOFT_KO[s.softness])] : []),
       prop("안정성 분류", STABILITY_KO[s.stability]),
-      prop("폭 옵션", s.widthOptions.join(" · ")),
+      ...(s.widthOptions.length ? [prop("폭 옵션", s.widthOptions.join(" · "))] : []),
       prop("카본 플레이트", s.hasCarbon ? "있음" : "없음"),
       // 후속 모델은 있을 때만. 구형임을 기계도 알 수 있어야 한다.
       prop("후속 모델", s.successor),

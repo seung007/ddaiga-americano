@@ -113,6 +113,11 @@ export interface Shoe {
   colorways: string[];
   widthOptions: WidthOption[];
   /**
+   * 발볼 폭을 출처에서 확인하지 못함(2026-12-08) — widthOptions 는 빈 배열. 자동 분류 신발 중 Running Warehouse 유니섹스
+   * 페이지처럼 폭 칸이 없는 경우. 추천기는 보통·좁은 발볼에는 넣고(폭 점수 0) 넓은 발볼에는 빼며, 화면에는 「—」
+   */
+  widthUnknown?: true;
+  /**
    * ── 스펙 4칸 (2026-11-24 한 기준으로) ─────────────────────────────
    * 값은 lib/shoes/specs.json 에만 있고 lib/shoes/specs.ts withSpecs() 가 채운다. data.ts 에 적지 않는다.
    * 출처 순서: 브랜드 공식 페이지 → RunRepeat 실측 → 공식 판매처. 칸마다 원문·주소·확인한 날이 specs.json 에 있다.
