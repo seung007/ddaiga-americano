@@ -26,8 +26,8 @@
     "kind", "brand", "model", "gender", "basedOn", "priceKrw", "url", "imageUrl", "weightG", "weightBasis",
     "dropMm", "category", "weightSource", "checkedAt", "checkedBy"
   ],
-  "required": ["kind", "model", "gender", "url", "checkedAt", "checkedBy"],
-  "optionalForNewFamily": ["brand", "basedOn", "priceKrw", "imageUrl"],
+  "required": ["kind", "brand", "model", "gender", "url", "checkedAt", "checkedBy"],
+  "optionalForNewFamily": ["basedOn", "priceKrw", "imageUrl"],
   "ranges": {
     "priceKrw": { "min": 10000, "max": 2000000, "integer": true },
     "weightG": { "min": 150, "max": 400, "integer": true },
