@@ -13,7 +13,7 @@ import { rankAllShoes } from "@/lib/shoes/recommend";
 import type { Shoe, ShoeUse } from "@/lib/shoes/types";
 import { matchesQuery, searchKeyOf } from "@/lib/shoes/aliases";
 import { Heart, SlidersHorizontal, X } from "lucide-react";
-import { photoOf } from "@/lib/shoes/photos";
+import { autoImageSrc, photoOf } from "@/lib/shoes/photos";
 
 /** 검색 키는 한 번만 만든다 — 52켤레라 싸지만 매 입력마다 다시 만들 이유가 없다 */
 const SEARCH_KEY = new Map(SHOES.map((s) => [s.id, searchKeyOf(s.brand, s.model)]));
@@ -413,7 +413,17 @@ export default function ShoesBrowser() {
                   )}
                   <div className="relative flex flex-col rounded-2xl border border-gray-200 p-3 transition-colors hover:border-emerald-400">
                     <Link href={`/shoes/${s.id}`} className="flex flex-1 flex-col">
-                      <ShoeThumb src={s.imageUrl} alt={`${s.brand} ${s.model}`} model={s.model} className="aspect-square w-full" />
+                      {(() => {
+                        const ph = photoOf(s.id);
+                        return ph ? (
+                          <span className="grid aspect-square w-full place-items-center">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={`/shoes/photo/${s.id}.webp`} alt={`${s.brand} ${s.model}`} width={ph.w} height={ph.h} loading="lazy" className="h-auto w-full" />
+                          </span>
+                        ) : (
+                          <ShoeThumb src={autoImageSrc(s.id, s.imageUrl)} alt={`${s.brand} ${s.model}`} model={s.model} className="aspect-square w-full" />
+                        );
+                      })()}
                       <p className="mt-2 text-xs text-gray-500">{s.brand}</p>
                       <p className="font-bold leading-snug text-gray-900">{s.model}</p>
                       {s.priceKrw !== undefined && (

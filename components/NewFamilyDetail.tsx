@@ -3,6 +3,7 @@ import ShoeThumb from "@/components/ShoeThumb";
 import { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
 import { isTrail, sourceLabel, type AutoEntry } from "@/lib/shoes/auto";
 import { won } from "@/lib/shoes/labels";
+import { autoImageSrc, photoOf } from "@/lib/shoes/photos";
 
 /**
  * 분류 전 새 계열 상세 (2026-12-02 hyun 님 결정: 목록·상세·신발 수에는 넣고 추천에서만 뺀다)
@@ -49,7 +50,16 @@ export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }
           </Link>
           <header className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
             <div className="grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden rounded-2xl bg-gray-50 p-6 md:w-[55%] md:p-10">
-              <ShoeThumb src={s.imageUrl} alt={name} model={s.model} className="h-full w-full" />
+              {/* 2026-12-07: 공식몰 옆모습 사진을 다듬어 둔 게 있으면 그것(목록·홈 사진과 같은 방식), 없으면 공식몰 주소 사진 */}
+              {(() => {
+                const ph = photoOf(s.id);
+                return ph ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={`/shoes/photo/${s.id}.webp`} alt={name} width={ph.w} height={ph.h} className="h-auto max-h-full w-full object-contain" />
+                ) : (
+                  <ShoeThumb src={autoImageSrc(s.id, s.imageUrl)} alt={name} model={s.model} className="h-full w-full" />
+                );
+              })()}
             </div>
             <div className="min-w-0">
               <p className="flex items-center gap-2 text-sm text-gray-500">
