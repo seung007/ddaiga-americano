@@ -9,13 +9,15 @@ import { enNameOf, koModelOf } from "@/lib/shoes/aliases";
  *
  * 글자 크기는 H1 글자 수(공백 포함)로 정한다 — 375px 폭에서 한 줄에 들어가게(2026-12-07 hyun 님).
  * 32px/40px 한 가지일 때 한글 이름이 2~3줄로 넘어갔다. 17자를 넘으면 18px 에 두 줄까지 둔다.
+ * 큰 글자는 lg(1024px)부터 — md(768px)에서는 사진이 55% 를 차지해 정보 칸이 약 284px 로 휴대폰(약 327px)보다 좁다.
+ *   md 부터 키우면 768px 에서 181개 중 11개가 두 줄이 됐다(lg 로 옮긴 뒤 2개, 둘 다 21자 · 18px). 2026-12-08
  */
 function sizeOf(name: string): string {
   const n = [...name].length;
-  if (n <= 11) return "text-[28px] md:text-[32px]";
-  if (n <= 14) return "text-[24px] md:text-[28px]";
-  if (n <= 17) return "text-[20px] md:text-[24px]";
-  return "text-[18px] md:text-[22px]";
+  if (n <= 11) return "text-[28px] lg:text-[32px]";
+  if (n <= 14) return "text-[24px] lg:text-[28px]";
+  if (n <= 17) return "text-[20px] lg:text-[24px]";
+  return "text-[18px] lg:text-[22px]";
 }
 
 export default function ShoeHeading({ brand, model }: { brand: string; model: string }) {
