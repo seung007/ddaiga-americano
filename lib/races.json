@@ -394,7 +394,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/2026-yonhap-news-hanam-international-trail-run-festival-44ea415725f745708495f2cc23bd8810",
     "officialUrl": "https://yhitf.co.kr",
     "factsFrom": "모음",
-    "checkedAt": "2026-11-21",
+    "checkedAt": "2026-12-07",
     "checkedBy": "수집기"
   },
   {
@@ -1294,6 +1294,561 @@
     "officialUrl": "https://jbrun31.com",
     "factsFrom": "모음",
     "checkedAt": "2026-12-03",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "daegwallyeong-series-winter-trail-run-trekking-at-2027",
+    "name": "2027 대관령 시리즈 겨울편 in 하늘목장 트레일런&트레킹",
+    "date": "2027-01-30",
+    "region": "강원",
+    "distancesKm": [
+      0.6,
+      1.2,
+      5,
+      10.7
+    ],
+    "status": "접수중",
+    "venue": "대관령 하늘목장 일대",
+    "registrationStart": "2026-11-23",
+    "registrationEnd": "2027-01-08",
+    "fees": [
+      {
+        "label": "0.6km",
+        "distanceKm": 0.6,
+        "krw": 30000
+      },
+      {
+        "label": "1.2km",
+        "distanceKm": 1.2,
+        "krw": 30000
+      },
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      }
+    ],
+    "organizer": "국대레포츠",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-daegwallyeong-series-winter-trail-run-trekking-at-sky-ranch-1281612390b148cf9a4f96a1cac3a23b",
+    "officialUrl": "https://order.doortoout.com/5/47/93",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "jirisan-traverse-utmb-index-itra-2027",
+    "name": "제39회 지리산 UTMB INDEX/ITRA 인증 대회",
+    "date": "2027-05-16",
+    "region": "전남",
+    "distancesKm": [
+      21,
+      34,
+      40,
+      48
+    ],
+    "status": "접수중",
+    "venue": "구례 화엄사·성삼재, 산청 중산리",
+    "registrationStart": "2026-05-25",
+    "registrationEnd": "2027-04-30",
+    "organizer": "사단법인 한국산악마라톤연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/39th-jirisan-traverse-utmb-index-itra-2a67a1239f1e43f2956da907fce15f43",
+    "officialUrl": "https://trail0948.mycafe24.com/home/main.php?link=event&einc=eapp&opp=20260512131700&csno=20150930092416#baseline",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "seoul-ultra-trail-17-summits-utmb-index-2027",
+    "name": "제6회 UTMB INDEX 17산 90KM 산불조심",
+    "date": "2027-04-18",
+    "region": "서울",
+    "distancesKm": [
+      38,
+      90
+    ],
+    "status": "접수중",
+    "venue": "수서역 6번 출구 광장",
+    "registrationStart": "2026-03-17",
+    "registrationEnd": "2027-02-28",
+    "organizer": "사단법인 한국산악마라톤연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/6th-seoul-ultra-trail-17-summits-utmb-index-4370b0b75ea64331930dac5ed1decd9a",
+    "officialUrl": "https://trail0948.mycafe24.com/home/main.php?link=event&einc=eapp&opp=20260317091239&csno=0317084044#baseline",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "jecheon-uirimji-samhan-green-trail-shirtless-marat-2027",
+    "name": "제19회 제천의림지삼한초록길 알몸마라톤대회",
+    "date": "2027-01-10",
+    "region": "충북",
+    "distancesKm": [
+      7
+    ],
+    "status": "접수중",
+    "venue": "의림지역사박물관",
+    "registrationStart": "2026-11-14",
+    "registrationEnd": "2026-12-31",
+    "organizer": "제천시육상연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/19th-jecheon-uirimji-samhan-green-trail-shirtless-marathon-4432b94a15934d22892f72ff33a7bb1a",
+    "officialUrl": "http://jcaaf.com/theme/jcaaf/html/participation/01.php",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "just-run10-sejong-2027",
+    "name": "JUST RUN10 세종 상반기",
+    "date": "2027-02-27",
+    "region": "세종",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "접수중",
+    "venue": "세종마루공원 밑 금강변 인근",
+    "registrationStart": "2026-11-24",
+    "registrationEnd": "2027-01-31",
+    "organizer": "(주)러닝브레이커 / 전국러닝협회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/just-run10-sejong-2027-5322b99312f042e786b0fb70faa81a4f",
+    "officialUrl": "https://runten.co.kr/competitions/a6d83a00-01d5-44f2-8bca-9449612e5c90?tab=register",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "young-race-2027",
+    "name": "제2회 청춘레이스",
+    "date": "2027-03-14",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "우이천 다목적광장",
+    "registrationStart": "2026-11-24",
+    "registrationEnd": "2027-03-07",
+    "organizer": "행복한가게",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2nd-young-race-59b1af3bc0384d90b59bc7392ce2384e",
+    "officialUrl": "https://youngrace.kr/join/register.asp",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "ulsan-maeil-taewha-river-international-marathon-2027",
+    "name": "제24회 태화강 국제마라톤",
+    "date": "2027-03-27",
+    "region": "울산",
+    "distancesKm": [
+      5,
+      10,
+      21.0975,
+      42.195
+    ],
+    "status": "접수예정",
+    "venue": "울산 태화강국가정원 야외공연장",
+    "registrationStart": "2027-01-01",
+    "registrationEnd": "2027-02-21",
+    "organizer": "울산매일신문사 (주최·주관)",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/the-24th-ulsan-maeil-taewha-river-international-marathon-738a21afca3543fcb1907e5c034950ff",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "korea-seoul-marathon-wildfire-prevention-2027",
+    "name": "제11회 산불조심 한국서울마라톤대회",
+    "date": "2027-02-28",
+    "region": "서울",
+    "distancesKm": [
+      6,
+      10,
+      21.0975,
+      42.195
+    ],
+    "status": "접수중",
+    "venue": "광평교 운동장 (송파둘레길 족구장)",
+    "registrationStart": "2026-11-09",
+    "registrationEnd": "2027-01-31",
+    "organizer": "한국트레일러너연맹 / (사)한국산악마라톤연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/11th-korea-seoul-marathon-wildfire-prevention-73aaf702ce59437392b2e7c0a5592e30",
+    "officialUrl": "https://www.nobulrun.com/event/entryform.html?formid=event_nclbs097&entryMode=entry",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "gangneung-okgye-heonhwaro-11k-run-2027",
+    "name": "2027 강릉 옥계헌화로11k RUN",
+    "date": "2027-04-24",
+    "region": "강원",
+    "distancesKm": [
+      11
+    ],
+    "status": "접수예정",
+    "venue": "강릉시 옥계면 금진솔밭길 104-29 (옥계해변)",
+    "registrationStart": "2027-01-11",
+    "organizer": "(주)강원도민일보",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-gangneung-okgye-heonhwaro-11k-run-7e104be6d15041dd914fda59fc31cee1",
+    "officialUrl": "https://www.xn--11k-9o7l940cuub9v9gd5a.com/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "kim-dae-jung-peace-marathon-2027",
+    "name": "제12회 김대중 평화 마라톤",
+    "date": "2027-03-27",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수예정",
+    "venue": "뚝섬한강공원 수변무대",
+    "registrationStart": "2027-03-21",
+    "organizer": "김대중재단 (주최), 김대중평화마라톤대회 조직위원회 (주관)",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/12th-kim-dae-jung-peace-marathon-7edcbcd19f474bef889bcae6a069ff42",
+    "officialUrl": "https://kdjrun.kr/join/register.asp",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "nanum-race-in-yongin-2027",
+    "name": "2027 나눔 레이스 인 용인",
+    "date": "2027-04-18",
+    "region": "경기",
+    "distancesKm": [
+      5,
+      10,
+      15
+    ],
+    "status": "접수예정",
+    "venue": "세리박 위드 용인 정문 앞 도로",
+    "registrationStart": "2026-12-15",
+    "fees": [
+      {
+        "label": "15km",
+        "distanceKm": 15,
+        "krw": 60000
+      }
+    ],
+    "organizer": "민주평화통일자문회의 경기 용인특례시협회·(사)한국장애인문화협회 용인시지부 (주최), ㈜제로빅엔터테인먼트·(사)대한직장인육상협회 (주관)",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-nanum-race-in-yongin-8059516c4c7e4aa288a06adedaea42be",
+    "officialUrl": "https://nanumrun.or.kr/sub/register.php",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "kim-wan-gi-cup-jirisan-traverse-utmb-index-2027",
+    "name": "제40회 김완기배 UTMB 지리산 종주",
+    "date": "2027-08-15",
+    "region": "전남",
+    "distancesKm": [
+      21,
+      34,
+      40,
+      48
+    ],
+    "status": "접수중",
+    "venue": "구례 화엄사 주차장·성삼재, 산청 중산리",
+    "registrationStart": "2026-08-16",
+    "registrationEnd": "2027-07-31",
+    "organizer": "한국트레일러너연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/40th-kim-wan-gi-cup-jirisan-traverse-utmb-index-8c52052c10e941458e9e20c2bfc9fbf7",
+    "officialUrl": "https://trail0948.mycafe24.com/home/main.php?link=event&einc=eapp&opp=20260805124231&csno=20191209143330#baseline",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "changnyeong-bugok-hot-springs-marathon-2027",
+    "name": "제21회 창녕부곡온천마라톤대회",
+    "date": "2027-03-13",
+    "region": "경남",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "마감",
+    "venue": "창녕스포츠파크 (창녕군 부곡면)",
+    "registrationStart": "2026-12-07",
+    "registrationEnd": "2026-12-07",
+    "organizer": "창녕군체육회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/21st-changnyeong-bugok-hot-springs-marathon-8c791184a616476d9c3f18d4ea2d0478",
+    "officialUrl": "https://www.cngmarathon.co.kr/ko/sub2_3.html",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "jeongeup-donghak-marathon-2027",
+    "name": "2027 정읍동학마라톤대회",
+    "date": "2027-02-28",
+    "region": "전북",
+    "distancesKm": [
+      5,
+      10,
+      30,
+      42.195
+    ],
+    "status": "접수중",
+    "venue": "정읍체육트레이닝센터",
+    "registrationStart": "2026-11-17",
+    "registrationEnd": "2027-01-20",
+    "organizer": "정읍시체육회 / 정읍시육상연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-jeongeup-donghak-marathon-952f62d1a3474c5f9af2d7a3978770ad",
+    "officialUrl": "http://jp.myrunup.kr/home/entry/participate/agree.ubs",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "geumgang-ultramarathon-gum-2027",
+    "name": "2027 금강울트라마라톤",
+    "date": "2027-05-22",
+    "region": "세종",
+    "distancesKm": [
+      50,
+      100
+    ],
+    "status": "접수예정",
+    "venue": "세종 금강보행교(이응다리) 남측수변광장",
+    "registrationStart": "2026-12-15",
+    "registrationEnd": "2027-04-30",
+    "fees": [
+      {
+        "label": "50km",
+        "distanceKm": 50,
+        "krw": 80000
+      },
+      {
+        "label": "100km",
+        "distanceKm": 100,
+        "krw": 120000
+      }
+    ],
+    "organizer": "금강울트라마라톤 운영본부",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-geumgang-ultramarathon-gum-2027-97660c34d4d746b99e1d8e81b3fd7f9c",
+    "officialUrl": "https://gultra100k.kr/entry1",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "icheon-ceramics-marathon-2027",
+    "name": "제28회 이천 도자기 마라톤대회",
+    "date": "2027-03-14",
+    "region": "경기",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "이천종합운동장",
+    "registrationStart": "2026-12-07",
+    "registrationEnd": "2027-02-28",
+    "organizer": "이천시체육회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/28th-icheon-ceramics-marathon-b351141bc95b45e386a72813679707bd",
+    "officialUrl": "https://mara1080.com/event/2b3a03c4-4fc6-4d34-8a33-2449fafcaa23/registration/apply",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "namsan-friendship-marathon-for-wildfire-prevention-2027",
+    "name": "제15회 산불예방 남산 우정마라톤대회",
+    "date": "2027-03-14",
+    "region": "서울",
+    "distancesKm": [
+      8,
+      15
+    ],
+    "status": "접수중",
+    "venue": "동대입구역 6번 출구(파출소 앞)",
+    "registrationStart": "2026-03-22",
+    "registrationEnd": "2027-03-10",
+    "organizer": "한국트레일러너연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/15th-namsan-friendship-marathon-for-wildfire-prevention-b6377352d460438794045f26192a4616",
+    "officialUrl": "https://trail0948.mycafe24.com/home/main.php?link=event&einc=eapp&opp=20260326180029&csno=20220129141659#baseline",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "hwaseong-race-2026",
+    "name": "화성레이스",
+    "date": "2026-12-12",
+    "region": "경기",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "마감",
+    "venue": "화성시 봉담읍 봉담생태체육공원",
+    "registrationStart": "2026-11-04",
+    "registrationEnd": "2026-11-14",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 40000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      }
+    ],
+    "organizer": "화성시러닝크루연맹 / 화성러닝크루",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/hwaseong-race-b82c8eed744545a487a4b74a0154e0d5",
+    "officialUrl": "https://hwaseongrace.com/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "goguryeo-marathon-2027",
+    "name": "2027 고구려마라톤 with XEXYMIX",
+    "date": "2027-02-21",
+    "region": "서울",
+    "distancesKm": [
+      10,
+      21.0975,
+      32,
+      42.195
+    ],
+    "status": "접수중",
+    "venue": "성북구 우이천 다목적광장 (서울 성북구 석관동 3)",
+    "registrationStart": "2026-12-08",
+    "registrationEnd": "2027-01-22",
+    "fees": [
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 60000
+      },
+      {
+        "label": "32km",
+        "distanceKm": 32,
+        "krw": 60000
+      },
+      {
+        "label": "풀코스",
+        "distanceKm": 42.195,
+        "krw": 60000
+      }
+    ],
+    "organizer": "러너블",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-goguryeo-marathon-d4d6ac9dde7049cba33f280735bbcaad",
+    "officialUrl": "https://runable.me/comp/21523",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "hapcheon-cherry-blossom-marathon-2027",
+    "name": "제26회 합천벚꽃마라톤",
+    "date": "2027-03-28",
+    "region": "경남",
+    "distancesKm": [
+      5,
+      10,
+      21.0975,
+      42.195
+    ],
+    "status": "마감",
+    "venue": "합천군 100리 벚꽃마라톤코스 일원 (집결: 합천공설운동장)",
+    "registrationStart": "2026-12-01",
+    "registrationEnd": "2026-12-02",
+    "organizer": "경상남도 합천군 (주최), 합천군체육회 (주관)",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/26th-hapcheon-cherry-blossom-marathon-d6c2405b191643d38661b96453e4c289",
+    "officialUrl": "https://www.hcmrt.or.kr/ko/sub2_3.html",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "seoul-citizens-marathon-for-childhood-cancer-patie-2027",
+    "name": "소아암 환우돕기 제24회 서울시민 마라톤대회",
+    "date": "2027-05-16",
+    "region": "서울",
+    "distancesKm": [
+      3,
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수예정",
+    "venue": "여의도 한강공원 물빛광장",
+    "registrationStart": "2027-01-18",
+    "registrationEnd": "2027-03-30",
+    "fees": [
+      {
+        "label": "3km",
+        "distanceKm": 3,
+        "krw": 40000
+      }
+    ],
+    "organizer": "소아암환우돕기 마라톤 조직위원회 · 아시아투데이",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/24th-seoul-citizens-marathon-for-childhood-cancer-patients-e5dd0726f2fa41beae429eb63943ba9c",
+    "officialUrl": "https://soaam.runningdr.co.kr/marathon/individual",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "busan-dadaepo-marathon-2027",
+    "name": "2027 부산 다대포 마라톤 대회",
+    "date": "2027-03-14",
+    "region": "부산",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "마감",
+    "venue": "부산 다대포해수욕장 일원",
+    "registrationStart": "2026-11-17",
+    "registrationEnd": "2026-12-06",
+    "organizer": "부산다대포마라톤 조직위원회, (사)미디어 부산, 아이디자인닷컴",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-busan-dadaepo-marathon-ed159a0454d54ac4b6b087d40ac3414e",
+    "officialUrl": "https://dadaeporun.kr/sub/register.php",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "masters-half-marathon-2027",
+    "name": "제4회 마스터즈 하프 마라톤",
+    "date": "2027-05-23",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수예정",
+    "venue": "뚝섬한강공원 수변무대",
+    "registrationStart": "2027-05-16",
+    "organizer": "(사)사회안전예방중앙회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/4th-masters-half-marathon-f2f709e11a6a4f97ad361dcd2971f70a",
+    "officialUrl": "https://mastershalf.kr/join/register.asp",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   }
 ]

@@ -341,6 +341,18 @@
     "checkedAt": "2026-12-05",
     "checkedBy": "수집기"
   },
+  "mizuno-wave-daichi-7-w": {
+    "kind": "newFamily",
+    "category": "trail",
+    "brand": "Mizuno",
+    "model": "WAVE DAICHI 7 (W)",
+    "gender": "unisex",
+    "priceKrw": 139000,
+    "url": "https://kor.mizuno.com/product/detail.html?product_no=8321",
+    "imageUrl": "https://kor.mizuno.com/web/product/big/shop1_04d0cd473f1fdb9e9ec1b97a8fe04c8d.jpg",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
   "mizuno-wave-horizon-8": {
     "kind": "newFamily",
     "category": "road",
@@ -351,6 +363,18 @@
     "url": "https://kor.mizuno.com/product/detail.html?product_no=10178",
     "imageUrl": "https://kor.mizuno.com/web/product/big/shop1_a540c050d4e9761eda5e8eba04277c54.jpg",
     "checkedAt": "2026-12-05",
+    "checkedBy": "수집기"
+  },
+  "mizuno-wave-mujin-10": {
+    "kind": "newFamily",
+    "category": "trail",
+    "brand": "Mizuno",
+    "model": "WAVE MUJIN 10",
+    "gender": "unisex",
+    "priceKrw": 169000,
+    "url": "https://kor.mizuno.com/product/detail.html?product_no=9892",
+    "imageUrl": "https://kor.mizuno.com/web/product/big/shop1_4dddefc770fd9e5406e46331605c9467.jpg",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "mizuno-wave-prophecy-15": {
@@ -821,6 +845,34 @@
     "checkedAt": "2026-12-04",
     "checkedBy": "수집기"
   },
+  "salomon-l45388500": {
+    "kind": "newFamily",
+    "category": "trail",
+    "brand": "Salomon",
+    "model": "제네시스 2",
+    "gender": "unisex",
+    "priceKrw": 250000,
+    "url": "https://salomon.co.kr/products/l45388500",
+    "imageUrl": "https://salomon.co.kr/cdn/shop/files/L45388500_0_GHO_GENESIS2WIDE_Black_Black_White_1200x1200.png?v=1785224621",
+    "weightG": 281,
+    "dropMm": 8,
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  "salomon-l45396000": {
+    "kind": "newFamily",
+    "category": "trail",
+    "brand": "Salomon",
+    "model": "울트라 글라이드 4",
+    "gender": "unisex",
+    "priceKrw": 230000,
+    "url": "https://salomon.co.kr/products/l45396200",
+    "imageUrl": "https://salomon.co.kr/cdn/shop/files/L45396000_0_GHO_ULTRAGLIDE4UrbanChic_1200x1200.png?v=1785388338",
+    "weightG": 285,
+    "dropMm": 6,
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
   "salomon-l45397900": {
     "kind": "newFamily",
     "category": "road",
@@ -863,6 +915,48 @@
     "checkedAt": "2026-12-05",
     "checkedBy": "수집기"
   },
+  "salomon-l45484100": {
+    "kind": "newFamily",
+    "category": "trail",
+    "brand": "Salomon",
+    "model": "S/LAB 울트라 글라이드 2",
+    "gender": "unisex",
+    "priceKrw": 380000,
+    "url": "https://salomon.co.kr/products/l45484100",
+    "imageUrl": "https://salomon.co.kr/cdn/shop/files/S260109QSQ01_RED_01_1200x1200.jpg?v=1770789851",
+    "weightG": 302,
+    "dropMm": 6,
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  "salomon-l47271800": {
+    "kind": "newFamily",
+    "category": "trail",
+    "brand": "Salomon",
+    "model": "XA 프로 3D V9",
+    "gender": "unisex",
+    "priceKrw": 220000,
+    "url": "https://salomon.co.kr/products/l47271800",
+    "imageUrl": "https://salomon.co.kr/cdn/shop/files/L47271800_0_GHO_XAPRO3DV9Black_Phantom_Pewter1_1200x1200.png?v=1714712783",
+    "weightG": 323,
+    "dropMm": 11,
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  "salomon-l47770300": {
+    "kind": "newFamily",
+    "category": "trail",
+    "brand": "Salomon",
+    "model": "S/LAB 펄사 4",
+    "gender": "unisex",
+    "priceKrw": 340000,
+    "url": "https://salomon.co.kr/products/l47770300",
+    "imageUrl": "https://salomon.co.kr/cdn/shop/files/L47770300_0_GHO_SLABPULSAR4FieryRed_Vanilla_Andorra_1200x1200.png?v=1749687781",
+    "weightG": 250,
+    "dropMm": 6,
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
   "salomon-l49161600": {
     "kind": "newFamily",
     "category": "road",
@@ -889,6 +983,20 @@
     "weightG": 270,
     "dropMm": 8,
     "checkedAt": "2026-12-05",
+    "checkedBy": "수집기"
+  },
+  "salomon-l49190100": {
+    "kind": "newFamily",
+    "category": "trail",
+    "brand": "Salomon",
+    "model": "S/LAB 제네시스 2",
+    "gender": "unisex",
+    "priceKrw": 340000,
+    "url": "https://salomon.co.kr/products/l49190100",
+    "imageUrl": "https://salomon.co.kr/cdn/shop/files/L49190100_0_GHO_S-LABGENESIS2_Iron_Black_FieryRed_81ea17e0-0b13-47b0-88c9-95f426c56b74_1200x1200.png?v=1785223186",
+    "weightG": 272,
+    "dropMm": 6,
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "salomon-l49228800": {
@@ -953,6 +1061,18 @@
     "url": "https://saucony.co.kr/product/detail.html?product_no=497",
     "imageUrl": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20260713/ef511851e231c57853f7bc5c110a8922.jpg",
     "checkedAt": "2026-12-05",
+    "checkedBy": "수집기"
+  },
+  "saucony-peregrine-16": {
+    "kind": "newFamily",
+    "category": "trail",
+    "brand": "Saucony",
+    "model": "Peregrine 16",
+    "gender": "unisex",
+    "priceKrw": 179000,
+    "url": "https://saucony.co.kr/product/detail.html?product_no=212",
+    "imageUrl": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20251231/ef7fabe7a63d6683212a586a23de19e0.jpg",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "saucony-progrid-guide-7-w": {
