@@ -34,24 +34,23 @@
     "brand": "Asics",
     "priceKrw": 199000,
     "listed": true,
-    "url": "https://www.asics.co.kr/goods/view?no=21902",
+    "url": "https://www.asics.co.kr/goods/view?no=21915",
     "widths": [
-      "2E",
       "4E"
     ],
-    "checkedAt": "2026-12-02",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "asics-gel-nimbus-27": {
     "brand": "Asics",
     "priceKrw": 189000,
     "listed": true,
-    "url": "https://www.asics.co.kr/goods/view?no=20343",
+    "url": "https://www.asics.co.kr/goods/view?no=19496",
     "widths": [
       "4E"
     ],
     "newerModel": "Gel-Nimbus 28",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "asics-gel-nimbus-28": {
@@ -60,10 +59,9 @@
     "listed": true,
     "url": "https://www.asics.co.kr/goods/view?no=20921",
     "widths": [
-      "2E",
       "4E"
     ],
-    "checkedAt": "2026-11-28",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "asics-gt-2000-14": {
@@ -101,16 +99,16 @@
     "brand": "Asics",
     "priceKrw": 329000,
     "listed": true,
-    "url": "https://www.asics.co.kr/goods/view?no=22015",
-    "checkedAt": "2026-12-04",
+    "url": "https://www.asics.co.kr/goods/view?no=20930",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "asics-metaspeed-ray": {
     "brand": "Asics",
     "priceKrw": 439000,
     "listed": true,
-    "url": "https://www.asics.co.kr/goods/view?no=22019",
-    "checkedAt": "2026-12-02",
+    "url": "https://www.asics.co.kr/goods/view?no=20135",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "asics-metaspeed-sky-plus": {
@@ -154,8 +152,8 @@
     "brand": "Asics",
     "priceKrw": 259000,
     "listed": true,
-    "url": "https://www.asics.co.kr/goods/view?no=21932",
-    "checkedAt": "2026-12-02",
+    "url": "https://www.asics.co.kr/goods/view?no=22461",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "brooks-ghost-18": {
@@ -269,7 +267,7 @@
       "2E",
       "4E"
     ],
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "nb-860-v15": {
@@ -311,12 +309,12 @@
     "brand": "New Balance",
     "priceKrw": 389000,
     "listed": true,
-    "url": "https://www.nbkorea.com/product/productDetail.action?styleCode=NBPFGF718J&colCode=45&cIdx=1288",
+    "url": "https://www.nbkorea.com/product/productDetail.action?styleCode=NBPFGF718N&colCode=39&cIdx=1288",
     "widths": [
       "2E",
       "D"
     ],
-    "checkedAt": "2026-12-02",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "nike-downshifter-14": {
@@ -339,8 +337,8 @@
     "brand": "Nike",
     "priceKrw": 169000,
     "listed": true,
-    "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4-42-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-XuHjeH83/IB1873-009",
-    "checkedAt": "2026-11-23",
+    "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4-42-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-RS3jVfV4/IB1873-014",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "nike-pegasus-42-w": {
@@ -363,8 +361,8 @@
     "brand": "Nike",
     "priceKrw": 289000,
     "listed": true,
-    "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-rqFZ3AUC/HQ2592-020",
-    "checkedAt": "2026-11-23",
+    "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-rqFZ3AUC/HQ2592-021",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "nike-revolution-8": {
@@ -411,24 +409,24 @@
     "brand": "Nike",
     "priceKrw": 189000,
     "listed": true,
-    "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%EB%B3%B4%EB%A9%94%EB%A1%9C-18-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-sUlilE2b/HM6803-101",
-    "checkedAt": "2026-11-28",
+    "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%EB%B3%B4%EB%A9%94%EB%A1%9C-18-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-sUlilE2b/IQ0458-001",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "nike-vomero-plus": {
     "brand": "Nike",
     "priceKrw": 219000,
     "listed": true,
-    "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%EB%B3%B4%EB%A9%94%EB%A1%9C-%ED%94%8C%EB%9F%AC%EC%8A%A4-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-SUmL0LYm/IQ6942-001",
-    "checkedAt": "2026-12-02",
+    "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%EB%B3%B4%EB%A9%94%EB%A1%9C-%ED%94%8C%EB%9F%AC%EC%8A%A4-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94%EC%99%80%EC%9D%B4%EB%93%9C-SUmL0LYm/IH3251-001",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "nike-vomero-premium": {
     "brand": "Nike",
     "priceKrw": 299000,
     "listed": true,
-    "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%EB%B3%B4%EB%A9%94%EB%A1%9C-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-Kz76Wr9V/IQ6943-001",
-    "checkedAt": "2026-11-23",
+    "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%EB%B3%B4%EB%A9%94%EB%A1%9C-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-Kz76Wr9V/HQ2050-004",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "nike-winflo-12": {
@@ -546,11 +544,8 @@
     "brand": "Puma",
     "priceKrw": 179000,
     "listed": true,
-    "url": "https://kr.puma.com/kr/ko/pd/%EB%B2%A8%EB%A1%9C%EC%8B%9C%ED%8B%B0-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-5-%EC%99%80%EC%9D%B4%EB%93%9C-%3Cbr%3Evelocity-nitro-5-wide/313690.html",
-    "widths": [
-      "WIDE"
-    ],
-    "checkedAt": "2026-11-23",
+    "url": "https://kr.puma.com/kr/ko/pd/%EB%B2%A8%EB%A1%9C%EC%8B%9C%ED%8B%B0-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-5-%3Cbr%3Evelocity-nitro-5/312944.html",
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "saucony-endorphin-azura": {

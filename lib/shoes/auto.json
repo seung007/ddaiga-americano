@@ -393,6 +393,18 @@
     "checkedAt": "2026-12-05",
     "checkedBy": "수집기"
   },
+  "new-balance-ac-runner-v1": {
+    "kind": "newFamily",
+    "category": "road",
+    "brand": "New Balance",
+    "model": "AC Runner V1",
+    "gender": "unisex",
+    "priceKrw": 219000,
+    "url": "https://www.nbkorea.com/product/productDetail.action?styleCode=NBPFGF707G&colCode=15&cIdx=1288",
+    "imageUrl": "https://image.nbkorea.com/NBRB_Product/20260723/NB20260723153632428001.jpg",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
   "new-balance-amaste-v1": {
     "kind": "newFamily",
     "category": "road",
@@ -651,6 +663,20 @@
     "weightG": 275,
     "dropMm": 6,
     "checkedAt": "2026-12-07",
+    "checkedBy": "수집기"
+  },
+  "on-cloudvista-3": {
+    "kind": "newFamily",
+    "category": "trail",
+    "brand": "On",
+    "model": "Cloudvista 3",
+    "gender": "unisex",
+    "priceKrw": 199000,
+    "url": "https://www.on.com/ko-kr/products/cloudvista-3-m-3mg3004/mens/brume-acacia-shoes-3MG30045305",
+    "imageUrl": "https://images.ctfassets.net/hnk2vsx53n6l/3fGTRlLa4QOiQ9Anaoc47H/e53a2d81cbe363f53ab9d79ab911cd2a/a6e932d65f2cb29224e56290851de2a2577caa75.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
+    "weightG": 298,
+    "dropMm": 5,
+    "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
   },
   "on-lightspray-cloudboom-strike-2": {
