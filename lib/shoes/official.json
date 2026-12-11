@@ -22,23 +22,23 @@
     "brand": "Asics",
     "priceKrw": 199000,
     "listed": true,
-    "url": "https://www.asics.co.kr/goods/view?no=21009",
+    "url": "https://www.asics.co.kr/goods/view?no=19974",
     "widths": [
       "D"
     ],
     "newerModel": "Gel-Kayano 33",
-    "checkedAt": "2026-12-07",
+    "checkedAt": "2026-12-11",
     "checkedBy": "수집기"
   },
   "asics-gel-kayano-33": {
     "brand": "Asics",
     "priceKrw": 199000,
     "listed": true,
-    "url": "https://www.asics.co.kr/goods/view?no=21915",
+    "url": "https://www.asics.co.kr/goods/view?no=21909",
     "widths": [
       "4E"
     ],
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-11",
     "checkedBy": "수집기"
   },
   "asics-gel-nimbus-27": {
@@ -127,19 +127,25 @@
   },
   "asics-novablast-5": {
     "brand": "Asics",
-    "listed": false,
-    "checkedAt": "2026-11-26",
+    "priceKrw": 169000,
+    "listed": true,
+    "url": "https://www.asics.co.kr/goods/view?no=21180",
+    "widths": [
+      "2E"
+    ],
+    "newerModel": "Novablast 6",
+    "checkedAt": "2026-12-11",
     "checkedBy": "수집기"
   },
   "asics-novablast-6": {
     "brand": "Asics",
     "priceKrw": 179000,
     "listed": true,
-    "url": "https://www.asics.co.kr/goods/view?no=22026",
+    "url": "https://www.asics.co.kr/goods/view?no=22025",
     "widths": [
       "2E"
     ],
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-11",
     "checkedBy": "수집기"
   },
   "asics-superblast-2": {
@@ -152,8 +158,8 @@
     "brand": "Asics",
     "priceKrw": 259000,
     "listed": true,
-    "url": "https://www.asics.co.kr/goods/view?no=22461",
-    "checkedAt": "2026-12-09",
+    "url": "https://www.asics.co.kr/goods/view?no=21548",
+    "checkedAt": "2026-12-11",
     "checkedBy": "수집기"
   },
   "brooks-ghost-18": {
@@ -296,7 +302,7 @@
     "widths": [
       "2E"
     ],
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "checkedBy": "수집기"
   },
   "nb-fuelcell-supercomp-elite-v4": {
@@ -346,7 +352,7 @@
     "priceKrw": 169000,
     "listed": true,
     "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4-42-%EC%97%AC%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-wsTF7yIV/IB1881-005",
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "checkedBy": "수집기"
   },
   "nike-pegasus-plus": {
@@ -464,7 +470,7 @@
     "priceKrw": 229000,
     "listed": true,
     "url": "https://www.on.com/ko-kr/products/cloudmonster-3-m-3mg1005/mens/black-ivory-shoes-3MG10051430",
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "checkedBy": "수집기"
   },
   "on-cloudmonster-3-hyper": {
@@ -479,8 +485,8 @@
     "brand": "On",
     "priceKrw": 199000,
     "listed": true,
-    "url": "https://www.on.com/ko-kr/products/cloudrunner-3-m-3mg1007/mens/platinum-squash-shoes-3MG10075244",
-    "checkedAt": "2026-12-07",
+    "url": "https://www.on.com/ko-kr/products/cloudrunner-3-m-3mg1007/mens/grain-saffron-shoes-3MG10075160",
+    "checkedAt": "2026-12-11",
     "checkedBy": "수집기"
   },
   "on-cloudrunner-3-max": {
@@ -488,7 +494,7 @@
     "priceKrw": 219000,
     "listed": true,
     "url": "https://www.on.com/ko-kr/products/cloudrunner-3-max-m-3mg3020/mens/white-verdite-shoes-3MG30205363",
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "checkedBy": "수집기"
   },
   "on-cloudsurfer-2": {
@@ -523,7 +529,7 @@
     "widths": [
       "WIDE"
     ],
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "checkedBy": "수집기"
   },
   "puma-magmax-nitro-2": {
