@@ -4410,5 +4410,426 @@
     "factsFrom": "모음",
     "checkedAt": "2026-11-25",
     "checkedBy": "수집기"
+  },
+  {
+    "id": "busan-bridge-2026",
+    "name": "2026 부산브릿지마라톤",
+    "date": "2026-12-06",
+    "region": "부산",
+    "distancesKm": [
+      10,
+      42.195
+    ],
+    "status": "마감",
+    "venue": "부산 벡스코 제1전시장",
+    "registrationStart": "2026-08-24",
+    "fees": [
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 60000
+      },
+      {
+        "label": "풀코스",
+        "distanceKm": 42.195,
+        "krw": 80000
+      }
+    ],
+    "cutoff": "풀코스 5시간 · 10km 1시간 30분",
+    "capacity": "총 12,000명 (풀코스 5,000 · 10km 7,000)",
+    "organizer": "부산광역시 · KNN · 대한육상연맹",
+    "sourceUrl": "https://busanmarathon.com/",
+    "officialUrl": "https://busanmarathon.com/",
+    "factsFrom": "공식",
+    "checkedAt": "2026-09-28",
+    "note": "8/24 10시 선착순 접수가 열렸고 같은 날 「선착순 조기 마감 안내」 공지가 올라왔습니다. 두 종목 모두 만 18세 이상, 풀코스는 4시간 30분 이내 완주 기록 증빙이 필요했습니다."
+  },
+  {
+    "id": "hwangyoungjo-road-2026",
+    "name": "2026 황영조 로드레이스",
+    "date": "2026-12-06",
+    "region": "인천",
+    "distancesKm": [
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "경인아라뱃길 여객터미널 아라타워 일원",
+    "startTime": "09:00",
+    "registrationEnd": "2026-10-30",
+    "fees": [
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "cutoff": "하프 3시간 · 10km 2시간",
+    "capacity": "선착순 5,000명",
+    "organizer": "인천광역시 육상연맹",
+    "sourceUrl": "https://roadracing.co.kr/outline.php",
+    "officialUrl": "https://roadracing.co.kr/",
+    "factsFrom": "공식",
+    "checkedAt": "2026-09-28",
+    "note": "접수는 10/30(금) 17시까지, 5,000명이 차면 먼저 마감됩니다. 하프는 만 18세 이상. 08:00 집결."
+  },
+  {
+    "id": "hwasun-dolmen-marathon-2026",
+    "name": "2026 화순고인돌마라톤대회",
+    "date": "2026-12-06",
+    "region": "전남",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "마감",
+    "venue": "화순공설운동장",
+    "registrationStart": "2026-10-20",
+    "registrationEnd": "2026-11-10",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 20000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 40000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 40000
+      }
+    ],
+    "organizer": "화순군체육회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-hwasun-dolmen-marathon-056fe86f722045a29882f0bce46ad72f",
+    "officialUrl": "https://www.xn--299a84k68cg1cr8pi6h5qsd0i.kr:9020/run/1100.asp?T=3&wgu=1",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-25",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "yangsan-national-half-marathon-2026",
+    "name": "제20회 양산전국하프마라톤대회",
+    "date": "2026-12-06",
+    "region": "경남",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "마감",
+    "venue": "양산종합운동장",
+    "registrationStart": "2026-10-01",
+    "registrationEnd": "2026-10-20",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 30000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 45000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 45000
+      }
+    ],
+    "organizer": "양산시체육회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/20th-yangsan-national-half-marathon",
+    "officialUrl": "https://ysmarathon.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-22",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "seongnam-heritage-run-2026",
+    "name": "2026 성남 헤리티지런",
+    "date": "2026-12-12",
+    "region": "경기",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "마감",
+    "venue": "탄천종합운동장 (경기 성남시 분당구 탄천로 215)",
+    "registrationStart": "2026-10-22",
+    "registrationEnd": "2026-12-05",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 40000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      }
+    ],
+    "organizer": "채널A",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-seongnam-heritage-run-2c45567a9e3d44eda24de02de2d8eb29",
+    "officialUrl": "https://charun.co.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-04",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "yonhap-news-hanam-international-trail-run-festival-2026",
+    "name": "2026 연합뉴스 하남 국제 트레일런 페스티벌",
+    "date": "2026-12-12",
+    "region": "경기",
+    "distancesKm": [
+      5,
+      10,
+      15,
+      28
+    ],
+    "status": "마감",
+    "venue": "미사경정공원 및 하남시 일대",
+    "registrationStart": "2026-11-17",
+    "registrationEnd": "2026-11-23",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-yonhap-news-hanam-international-trail-run-festival-44ea415725f745708495f2cc23bd8810",
+    "officialUrl": "https://yhitf.co.kr",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-07",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "positive-power-marathon-2026",
+    "name": "제3회 긍정의 힘 마라톤",
+    "date": "2026-12-12",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "마감",
+    "venue": "신정교 하부 영롱이 억새구장",
+    "registrationStart": "2026-08-01",
+    "registrationEnd": "2026-12-02",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "(사)한국유튜브방송협회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/3rd-positive-power-marathon",
+    "officialUrl": "https://www.powerrun.kr",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-02",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "pyeongchang-snow-run-2026",
+    "name": "2026 평창 스노우런",
+    "date": "2026-12-12",
+    "region": "강원",
+    "distancesKm": [
+      0.1,
+      7.5,
+      15
+    ],
+    "status": "마감",
+    "venue": "알펜시아 스키점프센터",
+    "registrationStart": "2026-10-24",
+    "registrationEnd": "2026-11-20",
+    "fees": [
+      {
+        "label": "0.1km",
+        "distanceKm": 0.1,
+        "krw": 15000
+      },
+      {
+        "label": "7.5km",
+        "distanceKm": 7.5,
+        "krw": 50000
+      },
+      {
+        "label": "15km",
+        "distanceKm": 15,
+        "krw": 70000
+      }
+    ],
+    "organizer": "(재)평창관광문화재단",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-pyeongchang-snow-run-6411481ca7cc47bd98ba976fda8088e5",
+    "officialUrl": "https://order.doortoout.com/12/8/78",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-04",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "support-run-for-child-heads-of-household-2026",
+    "name": "2026 소년소녀 가장 돕기 기부런",
+    "date": "2026-12-12",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "마감",
+    "venue": "월드컵공원 평화광장",
+    "registrationStart": "2026-07-01",
+    "registrationEnd": "2026-09-01",
+    "fees": [
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      }
+    ],
+    "organizer": "주식회사 소풍",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-support-run-for-child-heads-of-household",
+    "officialUrl": "https://gibukidsrun.kr",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-28",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "youth-run-2026",
+    "name": "2026 청춘런",
+    "date": "2026-12-06",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "마감",
+    "venue": "상암동 평화의공원 평화광장",
+    "registrationStart": "2026-09-01",
+    "registrationEnd": "2026-11-08",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      }
+    ],
+    "organizer": "RUN&RUN · 초록우산",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-youth-run",
+    "officialUrl": "https://www.youthrun.co.kr",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-22",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "jeongeup-hometown-love-marathon-2026",
+    "name": "제1회 정읍시 고향사랑기부마라톤대회",
+    "date": "2026-12-06",
+    "region": "전북",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "마감",
+    "venue": "정읍시 내장산 단풍생태공원 (전북특별자치도 정읍시 내장동364-2)",
+    "registrationStart": "2026-10-01",
+    "registrationEnd": "2026-11-20",
+    "organizer": "정읍시육상연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-jeongeup-hometown-love-marathon-5b10e501c99d484f8311dea3aec5e08e",
+    "officialUrl": "http://love.myrunup.kr/home/entry/participate/agree.ubs",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-03",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "one-more-run-2026",
+    "name": "2026 ONE MORE RUN",
+    "date": "2026-12-12",
+    "region": "인천",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "마감",
+    "venue": "영종구 씨사이드파크 하늘구름광장 야외무대 (인천 영종구 중산동1967-1)",
+    "registrationStart": "2026-09-14",
+    "registrationEnd": "2026-11-15",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "새마펄스",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-one-more-run-e2a056302708429c915aceb7c34e132b",
+    "officialUrl": "https://www.omrun.co.kr/register/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-01",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "hwaseong-race-2026",
+    "name": "화성레이스",
+    "date": "2026-12-12",
+    "region": "경기",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "마감",
+    "venue": "화성시 봉담읍 봉담생태체육공원",
+    "registrationStart": "2026-11-04",
+    "registrationEnd": "2026-11-14",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 40000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      }
+    ],
+    "organizer": "화성시러닝크루연맹 / 화성러닝크루",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/hwaseong-race-b82c8eed744545a487a4b74a0154e0d5",
+    "officialUrl": "https://hwaseongrace.com/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
   }
 ]
