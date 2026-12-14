@@ -9,11 +9,14 @@
  *
  * 분류 규칙은 새로 만들지 않는다 — scripts/check-auto-class.mjs 의 RW_USE · RW_STAB · RW_SURFACE · rwUsesOf · rwWidthsOf ·
  * rwCarbonOf 를 그대로 쓴다. 규칙에 없는 말이 나오면 그 신발은 「멈춤」으로 내고 종료 코드 2.
- * 안정성 칸은 WebFetch 글자로는 「Neutral」「Stable」 두 칸이 다 나오고 어느 칸인지 표시가 없다(2026-12-14 15켤레 전부) —
- * 표시(stabilityMarker)가 있거나 한 칸만 나올 때만 값을 쓰고, 아니면 「안 읽힘」.
+ * 안정성 칸은 WebFetch 글자로는 「Neutral」「Stable」 두 칸이 다 나오고 어느 칸인지 표시가 없다(2026-12-14 15켤레 전부).
+ * 그래서 WebFetch 로 읽지 않는다(2026-12-14 hyun 님) — 화면(hyun 님 크롬)에서 읽은 값을 따로 받는다(--stability 파일:
+ * { "<상품 주소>": { "quote": "Neutral" | "Stable", "readAt": "화면에서 읽음 · YYYY-MM-DD" } }). 없으면 그 칸은 「화면 확인 전」.
+ * 숫자 칸(2026-12-14 hyun 님): Weight 의 g 값 → weight.g(sizeMm 270, 남성판 기준) · Heel Stack → stack.mm · Heel-Toe Offset → drop.mm
+ *   (소수 그대로). Forefoot Stack 은 quote 에만. 판매가는 할인·CLEARANCE 표시가 없을 때만 priceUsd — 있으면 그 신발은 넣지 않는다.
  *
- *   node scripts/rw-draft.mjs --verify 1차.json 2차.json   auto-class.json 의 runningwarehouse 15켤레와 맞대기
- *   node scripts/rw-draft.mjs --draft 1차.json 2차.json    새 신발 초안(두 번 읽은 값이 같은 칸만) — 입력에 id·brand·model 을 적는다
+ *   node scripts/rw-draft.mjs --verify 1차.json 2차.json                     auto-class.json 의 runningwarehouse 15켤레와 맞대기
+ *   node scripts/rw-draft.mjs --draft 1차.json 2차.json [--stability 파일]   새 신발 초안(두 번 읽은 값이 같은 칸만). 입력에 id·brand·model
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -43,16 +46,20 @@ const specOf = (specs, label) => {
  * 한 페이지 → 칸 값. 칸마다 { value, quote } 또는 { value: null, why }. 모르는 말은 stop 에 모은다
  * 무게 사이즈: 페이지 「How We Measure」 문장 — 남성·공용은 남성 US 9, 여성은 여성 US 8. mm 는 specs.json 과 같은 짝(270 · 250)
  */
-export function readPage(p) {
+/** WebFetch 가 위쪽 칸을 「_Daily Trainers_Daily Trainers」처럼 두 번 붙여 내는 때가 있다(2026-12-14 새 신발 6켤레) → 한 번으로 */
+const unwrap = (xs) => (xs ?? []).map((x) => x.replace(/^_(.+)_\1$/, "$1"));
+
+export function readPage(p0) {
+  const p = { ...p0, bestUseTop: unwrap(p0.bestUseTop), surfaceTop: unwrap(p0.surfaceTop) };
   const stop = [];
   const out = {};
   const gender = genderOf(p.title ?? "");
   if (!gender) stop.push(`제목에서 성별을 못 읽음: ${JSON.stringify(p.title)}`);
 
   // Surface → terrain
-  if ((p.surfaceTop ?? []).length !== 1) out.terrain = { value: null, why: `Surface 칸이 한 줄이 아니다: ${JSON.stringify(p.surfaceTop)}` };
-  else if (!RW_SURFACE[p.surfaceTop[0]]) stop.push(`Surface 규칙에 없는 말: ${p.surfaceTop[0]}`);
-  else out.terrain = { value: RW_SURFACE[p.surfaceTop[0]], quote: p.surfaceTop[0] };
+  for (const x of p.surfaceTop) if (!RW_SURFACE[x]) stop.push(`Surface 규칙에 없는 말: ${x}`);
+  if (p.surfaceTop.length !== 1) out.terrain = { value: null, why: `Surface 칸이 한 줄이 아니다: ${JSON.stringify(p.surfaceTop)}` };
+  else if (RW_SURFACE[p.surfaceTop[0]]) out.terrain = { value: RW_SURFACE[p.surfaceTop[0]], quote: p.surfaceTop[0] };
 
   // Best Use → uses
   const useQuote = (p.bestUseTop ?? []).join(", ");
@@ -61,12 +68,8 @@ export function readPage(p) {
   else if (u.unknown.length) stop.push(`Best Use 규칙에 없는 말: ${u.unknown.join(", ")}`);
   else out.uses = { value: u.value, quote: useQuote };
 
-  // Stability → stability
-  const st = p.stabilityTop ?? [];
-  const stQuote = p.stabilityMarker ?? (st.length === 1 ? st[0] : null);
-  if (!stQuote) out.stability = { value: null, why: `안정성 눈금이 글자로 안 읽힘(${JSON.stringify(st)} — 어느 칸인지 표시 없음)` };
-  else if (!RW_STAB[stQuote]) stop.push(`Stability 규칙에 없는 말: ${stQuote}`);
-  else out.stability = { value: RW_STAB[stQuote], quote: stQuote };
+  // Stability → stability: WebFetch 로 읽지 않는다(머리 주석). 화면에서 읽은 값은 screenStability() 로 따로
+  out.stability = { value: null, why: "WebFetch 로는 안정성 눈금을 대조 못 함 — 화면에서 읽는다" };
 
   // Widths → widthOptions(「Men's Shoe Widths: D」 → 「Men's D」, check-auto-class 와 같은 quote 모양)
   const wParts = (p.widths ?? []).flatMap((w) => {
@@ -89,20 +92,24 @@ export function readPage(p) {
   // 숫자 칸 — specs.json 모양
   const wq = specOf(p.specs, "Weight");
   const g = gramsOf(wq);
+  // 남성판 기준 270mm(페이지 「Men's and unisex styles are based on a men's size 9」). 여성판은 이 틀로 넣지 않는다
+  if (gender === "female") stop.push("여성판 페이지 — 이 틀은 남성·공용판만 받는다");
   out.weight = g === null ? { value: null, why: `Weight 칸을 못 읽음: ${JSON.stringify(wq)}` }
-    : { value: { g, sizeMm: gender === "female" ? 250 : gender ? 270 : null }, quote: `Weight: ${wq}` };
+    : { value: { g, sizeMm: 270 }, quote: `Weight: ${wq}` };
   const hq = specOf(p.specs, "Heel Stack");
+  const fq0 = specOf(p.specs, "Forefoot Stack");
   const heel = mmOf(hq);
-  out.stack = heel === null ? { value: null, why: `Heel Stack 칸을 못 읽음: ${JSON.stringify(hq)}` } : { value: Math.round(heel), quote: `Heel Stack: ${hq}` };
+  out.stack = heel === null ? { value: null, why: `Heel Stack 칸을 못 읽음: ${JSON.stringify(hq)}` } : { value: heel, quote: `Heel Stack: ${hq}${fq0 ? ` · Forefoot Stack: ${fq0}` : ""}` };
   const oq = specOf(p.specs, "Heel-Toe Offset");
   const off = mmOf(oq);
-  out.drop = off === null ? { value: null, why: `Heel-Toe Offset 칸을 못 읽음: ${JSON.stringify(oq)}` } : { value: Math.round(off), quote: `Heel-Toe Offset: ${oq}` };
-  const fq = specOf(p.specs, "Forefoot Stack");
-  out.forefoot = mmOf(fq) === null ? { value: null, why: "Forefoot Stack 칸 없음" } : { value: mmOf(fq), quote: `Forefoot Stack: ${fq}` };
+  out.drop = off === null ? { value: null, why: `Heel-Toe Offset 칸을 못 읽음: ${JSON.stringify(oq)}` } : { value: off, quote: `Heel-Toe Offset: ${oq}` };
 
-  // 판매가 — 한 값이고 할인 표시가 없을 때만(정가가 아닐 수 있어 priceUsd 로는 쓰지 않는다 — 원문만 남긴다)
-  out.priceUsd = (p.prices ?? []).length === 1 && /^\$\d+(\.\d+)?$/.test(p.prices[0])
-    ? { value: Number(p.prices[0].slice(1)), quote: p.prices[0] } : { value: null, why: `판매가가 한 값이 아니다: ${JSON.stringify(p.prices)}` };
+  // 판매가 — 할인·CLEARANCE 표시가 없고 한 값일 때만. 표시가 있으면 그 신발은 넣지 않는다(discounted)
+  const tags = (p.discountTags ?? []).filter(Boolean);
+  out.discounted = tags.length > 0 ? tags : null;
+  out.priceUsd = tags.length ? { value: null, why: `할인 표시: ${tags.join(" · ")}` }
+    : (p.prices ?? []).length === 1 && /^\$\d+(\.\d+)?$/.test(p.prices[0])
+      ? { value: Number(p.prices[0].slice(1)), quote: `Price: ${p.prices[0]}` } : { value: null, why: `판매가가 한 값이 아니다: ${JSON.stringify(p.prices)}` };
 
   out.gender = gender;
   out.modelNumber = p.modelNumber ?? null;
@@ -113,7 +120,7 @@ export function readPage(p) {
 export function agree(a, b) {
   const r = {};
   for (const k of Object.keys(a)) {
-    if (k === "gender" || k === "modelNumber") { r[k] = same(a[k], b[k]) ? a[k] : null; continue; }
+    if (k === "gender" || k === "modelNumber" || k === "discounted") { r[k] = same(a[k], b[k]) ? a[k] : null; continue; }
     r[k] = same(a[k], b[k]) ? a[k] : { value: null, why: `두 번 읽은 값이 다르다: ${JSON.stringify(a[k])} / ${JSON.stringify(b[k])}` };
   }
   return r;
@@ -137,6 +144,7 @@ function verify(f1, f2) {
     const g = agree(a.out, b.out);
     if (!String(g.modelNumber ?? "").startsWith(w.modelNo)) { rows.push(`${id}: Model Number ${g.modelNumber} 가 적어 둔 ${w.modelNo} 로 시작하지 않는다`); diff++; }
     for (const f of CLASS_FIELDS) {
+      if (f === "stability") { rows.push(`${id}: stability — WebFetch 로는 대조 못 함 (적어 둔 값 ${JSON.stringify(c[f].value)})`); continue; }
       const mine = g[f], theirs = c[f];
       const tag = mine.value === null && theirs.value !== null ? "안 읽힘" : same(mine.value, theirs.value) ? "같음" : "다름";
       if (tag === "같음") continue;
@@ -149,8 +157,9 @@ function verify(f1, f2) {
   process.exit(diff || stopped ? 1 : 0);
 }
 
-function draft(f1, f2) {
+function draft(f1, f2, fs) {
   const r1 = readJson(f1), r2 = readJson(f2);
+  const stab = fs ? readJson(fs) : null;
   const { koNameOf } = loadAliases();
   const res = [];
   let stop = false;
@@ -159,7 +168,12 @@ function draft(f1, f2) {
     if (!p2) { console.error(`${p1.id}: 2차 읽기 없음`); stop = true; continue; }
     const a = readPage(p1), b = readPage(p2);
     if (a.stop.length || b.stop.length) { console.error(`${p1.id}: 멈춤 — ${[...a.stop, ...b.stop].join(" / ")}`); stop = true; continue; }
-    res.push({ id: p1.id, brand: p1.brand, model: p1.model, url: p1.url, title: p1.title, ko: koNameOf(p1.brand, p1.model), ...agree(a.out, b.out) });
+    const row = { id: p1.id, brand: p1.brand, model: p1.model, url: p1.url, title: p1.title, ko: koNameOf(p1.brand, p1.model), ...agree(a.out, b.out) };
+    const s = stab?.[p1.url];
+    if (!s) row.stability = { value: null, why: "화면 확인 전 — 안정성은 화면(hyun 님 크롬)에서 읽는다" };
+    else if (!RW_STAB[s.quote]) { console.error(`${p1.id}: 멈춤 — Stability 규칙에 없는 말: ${s.quote}`); stop = true; continue; }
+    else row.stability = { value: RW_STAB[s.quote], quote: s.quote, readAt: s.readAt };
+    res.push(row);
   }
   console.log(JSON.stringify(res, null, 1));
   process.exit(stop ? 2 : 0);
@@ -177,7 +191,8 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).
     const { createJiti } = await import("jiti");
     const jiti = createJiti(import.meta.url, { alias: { "@": ROOT } });
     aliases = await jiti.import(path.join(ROOT, "lib/shoes/aliases.ts"));
-    draft(f1, f2);
+    const i = process.argv.indexOf("--stability");
+    draft(f1, f2, i > 0 ? process.argv[i + 1] : null);
   } else {
     console.error("사용: node scripts/rw-draft.mjs --verify 1차.json 2차.json | --draft 1차.json 2차.json");
     process.exit(2);

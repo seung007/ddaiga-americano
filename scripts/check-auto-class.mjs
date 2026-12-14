@@ -81,8 +81,13 @@ export function rwWidthsOf(quote, gender) {
   const order = ["B", "D", "2E", "4E"];
   return { value: order.filter((w) => codes.some((c) => RW_WIDTH[c] === w)), unknown: parts.filter((p, i) => !codes[i] || !RW_WIDTH[codes[i]]) };
 }
-/** 상품 설명 문장에 carbon 과 plate 가 함께 있을 때만 */
-export const rwCarbonOf = (quote) => /carbon/i.test(quote) && /plate/i.test(quote) && !/often built with/i.test(quote);
+/**
+ * 상품 설명 문장에 carbon 과 plate 가 함께 있을 때만.
+ * 2026-12-14 hyun 님: 카본을 섞은 나일론 판(「carbon-infused nylon WAVE plate」 — Hyperwarp Pro)은 카본 플레이트로 세지 않는다
+ */
+export const rwCarbonOf = (quote) =>
+  /carbon/i.test(quote) && /plate/i.test(quote) && !/often built with/i.test(quote) &&
+  !(/carbon[- ](?:fiber[- ])?(?:infused|injected)/i.test(quote) && /nylon/i.test(quote));
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -191,6 +196,7 @@ function selftest(cls, dataTs) {
     same(rwWidthsOf("Men's D", "unisex").value, ["D"]) && rwWidthsOf("Women's B", "female").unknown.length === 1 &&
     rwWidthsOf("Women's B", "unisex").unknown.length === 1 &&
     rwCarbonOf("a carbon PWRPLATE keeps things efficient") && !rwCarbonOf("Often built with carbon-fiber plates and cutting-edge superfoams") &&
+    !rwCarbonOf("plus a carbon-infused nylon WAVE plate, the Pro encourages quick turnovers") &&
     RW_SURFACE["Rocky & Technical Trails"] === "trail";
   if (!rwRules) fail.push("Running Warehouse 변환 규칙(rwUsesOf · rwWidthsOf · rwCarbonOf · RW_SURFACE)");
 
