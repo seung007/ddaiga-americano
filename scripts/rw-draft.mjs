@@ -12,11 +12,16 @@
  * 안정성 칸은 WebFetch 글자로는 「Neutral」「Stable」 두 칸이 다 나오고 어느 칸인지 표시가 없다(2026-12-14 15켤레 전부).
  * 그래서 WebFetch 로 읽지 않는다(2026-12-14 hyun 님) — 화면(hyun 님 크롬)에서 읽은 값을 따로 받는다(--stability 파일:
  * { "<상품 주소>": { "quote": "Neutral" | "Stable", "readAt": "화면에서 읽음 · YYYY-MM-DD" } }). 없으면 그 칸은 「화면 확인 전」.
+ * 표시된 칸은 class pill active 로 읽는다. WebFetch 글자에는 class 가 없다.
  * 숫자 칸(2026-12-14 hyun 님): Weight 의 g 값 → weight.g(sizeMm 270, 남성판 기준) · Heel Stack → stack.mm · Heel-Toe Offset → drop.mm
  *   (소수 그대로). Forefoot Stack 은 quote 에만. 판매가는 할인·CLEARANCE 표시가 없을 때만 priceUsd — 있으면 그 신발은 넣지 않는다.
+ *   Weight · Heel Stack 은 Running Warehouse 가 잰 값이고(페이지 「We measure every shoe in-house …」) Heel-Toe Offset 은 브랜드 값이다
+ *   (「We use the number given to us by the brand.」) — quote 에 그대로 남긴다. 성능 % 값(충격 흡수·에너지 반환)은 받지 않는다.
+ *   --draft 는 specs.json 에 넣을 모양(from "retailer")도 같이 낸다 — 확인한 날은 --date YYYY-MM-DD
  *
  *   node scripts/rw-draft.mjs --verify 1차.json 2차.json                     auto-class.json 의 runningwarehouse 15켤레와 맞대기
- *   node scripts/rw-draft.mjs --draft 1차.json 2차.json [--stability 파일]   새 신발 초안(두 번 읽은 값이 같은 칸만). 입력에 id·brand·model
+ *   node scripts/rw-draft.mjs --draft 1차.json 2차.json --date YYYY-MM-DD [--stability 파일]
+ *                                                                             새 신발 초안(두 번 읽은 값이 같은 칸만). 입력에 id·brand·model
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -46,6 +51,10 @@ const specOf = (specs, label) => {
  * 한 페이지 → 칸 값. 칸마다 { value, quote } 또는 { value: null, why }. 모르는 말은 stop 에 모은다
  * 무게 사이즈: 페이지 「How We Measure」 문장 — 남성·공용은 남성 US 9, 여성은 여성 US 8. mm 는 specs.json 과 같은 짝(270 · 250)
  */
+// 페이지 「How We Measure Our Shoe Specs」 문장 그대로
+const MEASURED = "We measure every shoe in-house to provide accurate and consistent details.";
+const BRAND_OFFSET = "We use the number given to us by the brand.";
+
 /** WebFetch 가 위쪽 칸을 「_Daily Trainers_Daily Trainers」처럼 두 번 붙여 내는 때가 있다(2026-12-14 새 신발 6켤레) → 한 번으로 */
 const unwrap = (xs) => (xs ?? []).map((x) => x.replace(/^_(.+)_\1$/, "$1"));
 
@@ -95,14 +104,14 @@ export function readPage(p0) {
   // 남성판 기준 270mm(페이지 「Men's and unisex styles are based on a men's size 9」). 여성판은 이 틀로 넣지 않는다
   if (gender === "female") stop.push("여성판 페이지 — 이 틀은 남성·공용판만 받는다");
   out.weight = g === null ? { value: null, why: `Weight 칸을 못 읽음: ${JSON.stringify(wq)}` }
-    : { value: { g, sizeMm: 270 }, quote: `Weight: ${wq}` };
+    : { value: { g, sizeMm: 270 }, quote: `Weight: ${wq} (Men's and unisex styles are based on a men's size 9) · ${MEASURED}` };
   const hq = specOf(p.specs, "Heel Stack");
   const fq0 = specOf(p.specs, "Forefoot Stack");
   const heel = mmOf(hq);
-  out.stack = heel === null ? { value: null, why: `Heel Stack 칸을 못 읽음: ${JSON.stringify(hq)}` } : { value: heel, quote: `Heel Stack: ${hq}${fq0 ? ` · Forefoot Stack: ${fq0}` : ""}` };
+  out.stack = heel === null ? { value: null, why: `Heel Stack 칸을 못 읽음: ${JSON.stringify(hq)}` } : { value: heel, quote: `Heel Stack: ${hq}${fq0 ? ` · Forefoot Stack: ${fq0}` : ""} · ${MEASURED}` };
   const oq = specOf(p.specs, "Heel-Toe Offset");
   const off = mmOf(oq);
-  out.drop = off === null ? { value: null, why: `Heel-Toe Offset 칸을 못 읽음: ${JSON.stringify(oq)}` } : { value: off, quote: `Heel-Toe Offset: ${oq}` };
+  out.drop = off === null ? { value: null, why: `Heel-Toe Offset 칸을 못 읽음: ${JSON.stringify(oq)}` } : { value: off, quote: `Heel-Toe Offset: ${oq} · ${BRAND_OFFSET}` };
 
   // 판매가 — 할인·CLEARANCE 표시가 없고 한 값일 때만. 표시가 있으면 그 신발은 넣지 않는다(discounted)
   const tags = (p.discountTags ?? []).filter(Boolean);
@@ -168,7 +177,19 @@ function verify(f1, f2) {
   process.exit(diff || unread || stopped ? 1 : 0);
 }
 
-function draft(f1, f2, fs) {
+/** 초안 한 줄 → specs.json 한 칸(lib/shoes/specs.ts ShoeSpec 모양). 못 읽은 칸은 null, 푹신함은 이 출처에 없어 null */
+function specsOf(row, date) {
+  const src = (q) => ({ from: "retailer", url: row.url, quote: q, checkedAt: date });
+  return {
+    stack: row.stack.value === null ? null : { mm: row.stack.value, src: src(row.stack.quote) },
+    drop: row.drop.value === null ? null : { mm: row.drop.value, src: src(row.drop.quote) },
+    weight: row.weight.value === null ? null : { ...row.weight.value, src: src(row.weight.quote) },
+    softness: null,
+  };
+}
+
+function draft(f1, f2, fs, date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? "")) { console.error("--date YYYY-MM-DD 가 필요하다"); process.exit(2); }
   const r1 = readJson(f1), r2 = readJson(f2);
   const stab = fs ? readJson(fs) : null;
   const { koNameOf } = loadAliases();
@@ -186,7 +207,8 @@ function draft(f1, f2, fs) {
     else row.stability = { value: RW_STAB[s.quote], quote: s.quote, readAt: s.readAt };
     res.push(row);
   }
-  console.log(JSON.stringify(res, null, 1));
+  const specs = Object.fromEntries(res.map((r) => [r.id, specsOf(r, date)]));
+  console.log(JSON.stringify({ rows: res, specs }, null, 1));
   process.exit(stop ? 2 : 0);
 }
 
@@ -203,7 +225,8 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).
     const jiti = createJiti(import.meta.url, { alias: { "@": ROOT } });
     aliases = await jiti.import(path.join(ROOT, "lib/shoes/aliases.ts"));
     const i = process.argv.indexOf("--stability");
-    draft(f1, f2, i > 0 ? process.argv[i + 1] : null);
+    const d = process.argv.indexOf("--date");
+    draft(f1, f2, i > 0 ? process.argv[i + 1] : null, d > 0 ? process.argv[d + 1] : null);
   } else {
     console.error("사용: node scripts/rw-draft.mjs --verify 1차.json 2차.json | --draft 1차.json 2차.json");
     process.exit(2);
