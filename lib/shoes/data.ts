@@ -25,6 +25,7 @@ import { withSpecs, type ShoeEntry } from "./specs";
  * 아직 확인 못 한 것 8개 SKU: InfinityRN 4, Revolution 7, Adrenaline GTS 25(남·여),
  *   Cloudrunner 3, 520 v9, KIPRUN KS500 2, Vaporfly 4.
  *   Adrenaline GTS 26은 "2026 Q3 예정"까지만 확인돼 채우지 않았다 — 예정은 출시가 아니다.
+ *   → 2026-12-14 Running Warehouse 상품 페이지에서 판매(가격·사이즈 표시)를 확인해 GTS 25 의 후속으로 채웠다.
  *
  * 2026-09-03: **미확인 8개를 브랜드 공식 도메인으로 전수 확인했다. 남은 미확인 0.**
  *   Revolution 7 → **Revolution 8 (출시 확정)** — nike.com에 정식 제품 페이지·SKU·리뷰·파생 모델
@@ -539,6 +540,7 @@ const ENTRIES: ShoeEntry[] = [
     id: "brooks-adrenaline-gts-25",
     brand: "Brooks",
     model: "Adrenaline GTS 25",
+    successor: "Adrenaline GTS 26", // 2026-12-14 판매 확인 — https://www.runningwarehouse.com/Brooks_Adrenaline_GTS_26/descpage-BA26M01.html
     imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40955/brooks-adrenaline-gts-25-24879218-720.jpg",
     colorways: ["블루/화이트", "블랙/화이트"],
     widthOptions: ["B", "D", "2E", "4E"],
@@ -1364,6 +1366,7 @@ const ENTRIES: ShoeEntry[] = [
     variantOf: "brooks-adrenaline-gts-25",
     brand: "Brooks",
     model: "Adrenaline GTS 25 (여성)",
+    successor: "Adrenaline GTS 26", // 2026-12-14 판매 확인(남성판 상품 페이지) — https://www.runningwarehouse.com/Brooks_Adrenaline_GTS_26/descpage-BA26M01.html
     imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40955/brooks-adrenaline-gts-25-24879218-720.jpg",
     colorways: ["블루/코랄", "그레이/민트"],
     widthOptions: ["B", "D", "2E"],
@@ -2067,6 +2070,7 @@ const ENTRIES: ShoeEntry[] = [
     id: "adidas-adizero-evo-sl",
     brand: "Adidas",
     model: "Adizero Evo SL",
+    successor: "Adizero Evo SL 2", // 2026-12-14 판매 확인 — https://www.runningwarehouse.com/adidas_adizero_Evo_SL_2/descpage-A2ESM04.html
     imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40586/adidas-adizero-evo-sl-22256345-720.jpg",
     colorways: [],
     widthOptions: ["D", "2E"],
@@ -3705,6 +3709,152 @@ const ENTRIES: ShoeEntry[] = [
     youtubeReviews: [
       { label: "Glycerin GTS 23 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+glycerin+gts+23+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+글리세린+GTS+23+리뷰" },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────
+  // 2026-12-14 추가 5종 — Running Warehouse 상품 페이지(scripts/rw-draft.mjs 로 두 번 읽어 같은 값만, 1차 13:54Z · 2차 14:14Z)
+  //   · 용도·발볼·판매가·성별: 상품 페이지 원문(줄 끝 주석). 안정성: hyun 님 크롬 화면의 Support 줄(class pill active)
+  //   · 무게·밑창 두께·앞뒤 굽 차이: lib/shoes/specs.json(from "retailer") — 무게·두께는 Running Warehouse 가 잰 값, 굽 차이는 브랜드 값
+  //   · priceKrw · krAvailability 비움 = 「국내 정가 미확인」 → 목록·상세에는 나오고 추천 후보에서는 빠진다(types.ts priceKrw 머리말).
+  //     정가가 들어오면 따로 켜는 것 없이 후보가 된다. 환율로 바꿔 채우지 않는다
+  //   · imageUrl 비움 — Running Warehouse·RunRepeat 사진은 쓰지 않는다(화면은 ShoeThumb 의 사진 없음 그림)
+  //   · 한글 이름: 아디다스 2켤레는 adizero · adios 한글 표기 근거를 못 찾아 영문 그대로(lib/shoes/aliases.ts)
+  //   · colorways · 판단 필드(footTypes 등)는 비움. 설계 특징(scienceBasis)도 비움
+  // ─────────────────────────────────────────────────────────────
+  {
+    id: "hoka-clifton-11",
+    brand: "Hoka",
+    model: "Clifton 11",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 호카 클리프톤 11", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%2011", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%2011", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Clifton%2011", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Clifton%2011", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Clifton 11 Men's Shoes Varsity Navy/Faded Navy」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Clifton_11/descpage-HCL11M7.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-14 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Clifton 11 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+clifton+11+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+클리프톤+11+리뷰" },
+      { label: "Clifton 11 vs 10 비교 검색", url: "https://www.youtube.com/results?search_query=clifton+11+vs+clifton+10" },
+    ],
+  },
+  {
+    id: "brooks-adrenaline-gts-26",
+    brand: "Brooks",
+    model: "Adrenaline GTS 26",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D", "2E", "4E"], // 「Men's D, Men's 2E, Men's 4E」
+    priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 브룩스 아드레날린 GTS 26", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2026", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2026", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Adrenaline%20GTS%2026", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Adrenaline%20GTS%2026", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Brooks Adrenaline GTS 26 Men's Shoes Black/Ebony」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Adrenaline_GTS_26/descpage-BA26M01.html",
+    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-14 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adrenaline GTS 26 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+adrenaline+gts+26+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+아드레날린+GTS+26+리뷰" },
+      { label: "GTS 26 vs 25 비교 검색", url: "https://www.youtube.com/results?search_query=adrenaline+gts+26+vs+gts+25" },
+    ],
+  },
+  {
+    id: "adidas-adizero-adios-pro-5",
+    brand: "Adidas",
+    model: "Adizero Adios Pro 5",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Adizero Adios Pro 5", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%20Pro%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Adios%20Pro%205", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「adidas adizero Adios Pro 5 Men's Shoes Turbo/Black/Red」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Adios_Pro_5/descpage-A5AAPM1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-14 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    // hasCarbon 비움 — 상품 설명 「Carbon-infused ENERGYRIM is a full-length, U-shaped, perimeter stiffening element, eliminating the need
+    //   for rods or a broad plate」(판이 없다고 말한다). 「Unlike other carbon-plated running shoes …」는 다른 신발과 견주는 문장이다
+    blurb: "대회용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adios Pro 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+pro+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+pro+5+리뷰" },
+      { label: "Adios Pro 5 vs 4 비교 검색", url: "https://www.youtube.com/results?search_query=adios+pro+5+vs+adios+pro+4" },
+    ],
+  },
+  {
+    id: "saucony-endorphin-speed-6",
+    brand: "Saucony",
+    model: "Endorphin Speed 6",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 써코니 엔돌핀 스피드 6", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%206", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%206", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Endorphin%20Speed%206", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Endorphin%20Speed%206", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Saucony Endorphin Speed 6 Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/Saucony_Endorphin_Speed_6/descpage-SESP6M0.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-14 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "빠른 훈련용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Endorphin Speed 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+endorphin+speed+6+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+엔돌핀+스피드+6+리뷰" },
+      { label: "Endorphin Speed 6 vs 5 비교 검색", url: "https://www.youtube.com/results?search_query=endorphin+speed+6+vs+endorphin+speed+5" },
+    ],
+  },
+  {
+    id: "adidas-adizero-evo-sl-2",
+    brand: "Adidas",
+    model: "Adizero Evo SL 2",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Adizero Evo SL 2", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Evo%20SL%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Evo%20SL%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Evo%20SL%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Evo%20SL%202", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「adidas adizero Evo SL 2 Men's Shoes Black/White/Black」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Evo_SL_2/descpage-A2ESM04.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-14 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "빠른 훈련용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Evo SL 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+evo+sl+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+evo+sl+2+리뷰" },
+      { label: "Evo SL 2 vs Evo SL 비교 검색", url: "https://www.youtube.com/results?search_query=adizero+evo+sl+2+vs+evo+sl" },
     ],
   },
 ];
