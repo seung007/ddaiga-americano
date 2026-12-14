@@ -116,12 +116,23 @@ export function readPage(p0) {
   return { out, stop };
 }
 
-/** 두 번 읽은 값이 같은 칸만 남긴다 */
+/**
+ * 두 번 읽은 값이 같은 칸만 남긴다. 값은 그대로 맞대고, 원문 한 줄은 읽을 때마다 발췌 길이가 다를 수 있어
+ * (2026-12-14 15켤레 2차: 같은 문장을 「…」로 잘라 옴 5건) 한쪽이 다른 쪽 안에 들어 있으면 같은 문장으로 본다 — 긴 쪽을 남긴다
+ */
+const clip = (q) => String(q ?? "").replace(/…/g, "").replace(/\s+/g, " ").trim();
+const sameQuote = (x, y) => clip(x).includes(clip(y)) || clip(y).includes(clip(x));
 export function agree(a, b) {
   const r = {};
   for (const k of Object.keys(a)) {
     if (k === "gender" || k === "modelNumber" || k === "discounted") { r[k] = same(a[k], b[k]) ? a[k] : null; continue; }
-    r[k] = same(a[k], b[k]) ? a[k] : { value: null, why: `두 번 읽은 값이 다르다: ${JSON.stringify(a[k])} / ${JSON.stringify(b[k])}` };
+    const x = a[k], y = b[k];
+    if (same(x, y)) { r[k] = x; continue; }
+    if (x?.value != null && same(x.value, y?.value) && x.quote && y?.quote && sameQuote(x.quote, y.quote)) {
+      r[k] = { ...x, quote: clip(x.quote).length >= clip(y.quote).length ? clip(x.quote) : clip(y.quote) };
+      continue;
+    }
+    r[k] = { value: null, why: `두 번 읽은 값이 다르다: ${JSON.stringify(x)} / ${JSON.stringify(y)}` };
   }
   return r;
 }
@@ -154,7 +165,7 @@ function verify(f1, f2) {
   }
   for (const r of rows) console.log(r);
   console.log(`Running Warehouse 15켤레 맞대기: 다름 ${diff} · 안 읽힘 ${unread} · 멈춤 ${stopped}`);
-  process.exit(diff || stopped ? 1 : 0);
+  process.exit(diff || unread || stopped ? 1 : 0);
 }
 
 function draft(f1, f2, fs) {
