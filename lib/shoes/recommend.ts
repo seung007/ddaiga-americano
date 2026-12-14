@@ -480,7 +480,7 @@ const isStable = (x: Shoe) => x.stability !== "neutral";
 const LEVEL_NAME: Record<string, string> = { beginner: "막 시작한 단계", intermediate: "하프를 뛰어 본 단계", advanced: "기록을 줄이는 단계" };
 
 /** 평발 줄 — 안정화 신발이 몇 켤레 들었는지에 따라 문장이 갈린다. 0켤레면 왜 없는지(용도·예산·자리)를 데이터에서 찾아 말한다 */
-function flatFinding(profile: RunnerProfile, picks: Shoe[], everyone: Shoe[]): Finding {
+function flatFinding(profile: RunnerProfile, picks: Shoe[], everyone: RecommendableShoe[]): Finding {
   const k = picks.filter(isStable).length;
   const n = picks.length;
   if (k > 0) {
@@ -515,7 +515,7 @@ function flatFinding(profile: RunnerProfile, picks: Shoe[], everyone: Shoe[]): F
   return { pick: `이번 ${n}켤레는 발을 잡아 주는 기능이 없는 신발이에요. 그 기능(안정화)을 원하시면 ${name}도 신어 보세요.`, src: [], link };
 }
 
-function buildProfileComment(profile: RunnerProfile, considered: number, picks: Shoe[], everyone: Shoe[]): Analysis {
+function buildProfileComment(profile: RunnerProfile, considered: number, picks: Shoe[], everyone: RecommendableShoe[]): Analysis {
   const picked = picks.length;
   const count = (f: (x: Shoe) => boolean) => picks.filter(f).length;
   // 고른 답 — 결과를 바꾸는 답만 적는다. 발볼·발 모양을 안 고르면 엔진이 「보통」으로 받으므로 「보통」은 적지 않는다(고른 것인지 알 수 없다)

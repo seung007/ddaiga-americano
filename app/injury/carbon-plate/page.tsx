@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { dropText, weightText } from "@/lib/shoes/labels";
+import { byPrice, dropText, KRW_UNKNOWN, weightText } from "@/lib/shoes/labels";
 import { SHOES } from "@/lib/shoes/data";
 import FinderCta from "@/components/FinderCta";
 import FaqSection, { type FaqItem } from "@/components/FaqSection";
@@ -89,11 +89,13 @@ const NON_CARBON = SHOES.filter((s) => !s.hasCarbon && s.gender !== "female");
 // 2026-11-24: 무게 평균은 270mm 로 잰 신발끼리만(잰 사이즈가 다른 무게를 섞지 않는다)
 const at270 = (s: (typeof SHOES)[number]) => s.weightSizeMm === 270;
 
-const won = (n: number) => n.toLocaleString() + "원";
+// 국내 정가를 모르는 신발(2026-12-14)은 가격 범위 계산에서 빼고, 목록에는 「국내 정가 미확인」
+const won = (n: number | undefined) => (n === undefined ? KRW_UNKNOWN : n.toLocaleString() + "원");
+const NOW_PRICES = CARBON_NOW.flatMap((s) => (s.priceKrw === undefined ? [] : [s.priceKrw]));
 const avg = (ns: number[]) => (ns.length ? ns.reduce((a, b) => a + b, 0) / ns.length : 0);
 
-const NOW_MIN = Math.min(...CARBON_NOW.map((s) => s.priceKrw));
-const NOW_MAX = Math.max(...CARBON_NOW.map((s) => s.priceKrw));
+const NOW_MIN = Math.min(...NOW_PRICES);
+const NOW_MAX = Math.max(...NOW_PRICES);
 const CARBON_W = avg(CARBON_NOW.filter(at270).map((s) => s.weightG));
 const NORMAL_W = avg(NON_CARBON.filter(at270).map((s) => s.weightG));
 // 본문에 넣는 값은 소문자 이름으로 — check:geo 가 화면 글자 조각 속 대문자 2~5자(NOW·MIN)를 약어로 읽는다.
@@ -235,7 +237,7 @@ export default function CarbonPlatePage() {
           270mm 로 잰 무게끼리 보면 카본화 평균은 {carbonG}g으로, 카본 판이 없는 러닝화 평균 {normalG}g보다 {weightWord} 목록의 드롭은 뒤꿈치와 앞꿈치의 밑창 높이 차이예요.
         </P>
         <ul className="mt-4 space-y-1.5">
-          {CARBON_NOW.sort((a, b) => a.priceKrw - b.priceKrw).map((s) => (
+          {CARBON_NOW.sort(byPrice(1)).map((s) => (
             <li key={s.id} className="break-keep text-base">
               <span className="font-medium text-gray-900">
                 {s.brand} {s.model}
@@ -253,7 +255,7 @@ export default function CarbonPlatePage() {
             </summary>
             <ul className="mt-2 space-y-1.5">
               {CARBON.filter((s) => s.successor)
-                .sort((a, b) => a.priceKrw - b.priceKrw)
+                .sort(byPrice(1))
                 .map((s) => (
                   <li key={s.id} className="text-sm text-gray-500">
                     {s.brand} {s.model}

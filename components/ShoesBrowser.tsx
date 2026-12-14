@@ -7,7 +7,7 @@ import ShoeThumb from "@/components/ShoeThumb";
 import { finderEvent } from "@/lib/finderOptOut";
 import { SHOES, SHOE_COUNT } from "@/lib/shoes/data";
 import { NEW_FAMILIES, isTrail, sourceLabel } from "@/lib/shoes/auto";
-import { hasWide, USE_KO, won, SOFT_KO, SOFT_ORDER, THICK_KO, THICK_ORDER, thicknessOf, dropText, weightText, feelText } from "@/lib/shoes/labels";
+import { byPrice, hasWide, KRW_UNKNOWN, USE_KO, won, SOFT_KO, SOFT_ORDER, THICK_KO, THICK_ORDER, thicknessOf, dropText, weightText, feelText } from "@/lib/shoes/labels";
 import { describeSaved, profileFromSaved, readSavedProfile, type SavedProfile } from "@/lib/shoes/profileOptions";
 import { rankAllShoes } from "@/lib/shoes/recommend";
 import type { Shoe, ShoeUse } from "@/lib/shoes/types";
@@ -161,9 +161,10 @@ export default function ShoesBrowser() {
       if (use !== "전체" && !s.uses.includes(use as ShoeUse)) return false;
       if (thick !== "전체") { const t = thicknessOf(s.stackHeightMm); if (!t || THICK_KO[t] !== thick) return false; }
       if (soft !== "전체" && (!s.softness || SOFT_KO[s.softness] !== soft)) return false;
-      if (price === "15만원 이하" && s.priceKrw > 150_000) return false;
-      if (price === "15–20만원" && (s.priceKrw <= 150_000 || s.priceKrw > 200_000)) return false;
-      if (price === "20만원 초과" && s.priceKrw <= 200_000) return false;
+      if (price !== "전체" && s.priceKrw === undefined) return false; // 국내 정가 미확인(2026-12-14)은 가격 필터에서 뺀다
+      if (price === "15만원 이하" && s.priceKrw! > 150_000) return false;
+      if (price === "15–20만원" && (s.priceKrw! <= 150_000 || s.priceKrw! > 200_000)) return false;
+      if (price === "20만원 초과" && s.priceKrw! <= 200_000) return false;
       if (wide && !hasWide(s)) return false;
       if (stability && s.stability === "neutral") return false;
       if (carbon && !s.hasCarbon) return false;
@@ -173,8 +174,8 @@ export default function ShoesBrowser() {
       return true;
     });
     if (ranking && sort === "default") return list.sort((a, b) => ranking.get(a.id)!.order - ranking.get(b.id)!.order);
-    if (sort === "price_asc") return list.sort((a, b) => a.priceKrw - b.priceKrw);
-    if (sort === "price_desc") return list.sort((a, b) => b.priceKrw - a.priceKrw);
+    if (sort === "price_asc") return list.sort(byPrice(1));
+    if (sort === "price_desc") return list.sort(byPrice(-1));
     // 2026-11-24: 무게는 잰 사이즈(mm)가 같은 것끼리만 비교한다 — 270mm 로 잰 신발을 먼저 가벼운 순으로,
     //   다른 사이즈로 잰 신발은 사이즈별로 묶어 그 뒤에, 사이즈를 모르는 신발은 맨 뒤에
     if (sort === "light") {
@@ -214,9 +215,11 @@ export default function ShoesBrowser() {
     const n: Item[] = shownNew.map((s) => ({ t: "n" as const, s }));
     if (sort === "price_asc" || sort === "price_desc") {
       const dir = sort === "price_asc" ? 1 : -1;
-      const known = [...c, ...n.filter((x) => x.s.priceKrw !== undefined)];
+      // 2026-12-14: 분류된 신발도 국내 정가 미확인이 있다 — 둘 다 값이 있는 것만 줄 세우고 나머지는 맨 뒤
+      const all = [...c, ...n];
+      const known = all.filter((x) => x.s.priceKrw !== undefined);
       known.sort((a, b) => dir * ((a.s.priceKrw as number) - (b.s.priceKrw as number)));
-      return [...known, ...n.filter((x) => x.s.priceKrw === undefined)];
+      return [...known, ...all.filter((x) => x.s.priceKrw === undefined)];
     }
     if (sort === "light") {
       const sized = c.filter((x) => (x.s as Shoe).weightSizeMm != null);
@@ -504,8 +507,10 @@ export default function ShoesBrowser() {
                       const o = officialOf(s.id);
                       return o?.listed && o.priceKrw ? (
                         <p className="mt-1 text-sm text-gray-800">{won(o.priceKrw)} <span className="text-xs text-gray-500">공식몰 정가</span></p>
-                      ) : (
+                      ) : s.priceKrw !== undefined ? (
                         <p className="mt-1 text-sm text-gray-800">약 {won(s.priceKrw)}</p>
+                      ) : (
+                        <p className="mt-1 text-sm text-gray-600">{KRW_UNKNOWN}</p>
                       );
                     })()}
                     <p className="mt-1 text-xs text-gray-500">

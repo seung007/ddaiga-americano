@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { finderEvent } from "@/lib/finderOptOut";
+import { KRW_UNKNOWN } from "@/lib/shoes/labels";
 
 /**
  * 홈 첫 화면 — 추천기 입구 (2026-11-05 「H01 수정안」 → 2026-11-10 디자인 A안)
@@ -28,8 +29,8 @@ export type FinderShoe = {
   widthOptions: string[];
   /** 공식몰 자동 확인 정가 — 없으면 undefined */
   officialPrice?: number;
-  /** data.ts 권장소비자가 추산 */
-  priceKrw: number;
+  /** data.ts 권장소비자가 추산 — 비어 있으면 「국내 정가 미확인」(2026-12-14) */
+  priceKrw?: number;
 };
 
 type UseKey = "daily" | "long" | "racing";
@@ -214,10 +215,12 @@ export default function HomeFinderCard({ shoes, count }: { shoes: FinderShoe[]; 
                     <span className="text-base font-bold tabular-nums">
                       {s.officialPrice.toLocaleString()}원 <span className="text-xs font-normal text-[#4B5059]">공식몰 정가</span>
                     </span>
-                  ) : (
+                  ) : s.priceKrw !== undefined ? (
                     <span className="text-base font-bold tabular-nums">
                       약 {s.priceKrw.toLocaleString()}원 <span className="text-xs font-normal text-[#4B5059]">권장가 추산</span>
                     </span>
+                  ) : (
+                    <span className="text-sm text-[#4B5059]">{KRW_UNKNOWN}</span>
                   )}
                 </Link>
               );

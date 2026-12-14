@@ -30,6 +30,8 @@ const jiti = createJiti(import.meta.url);
 // 2026-11-10: 사람 원장(data.ts)만으로 잰다 — 수집기가 자동 추가하는 신발(lib/shoes/auto.json)이 스냅샷을 흔들지 않게
 process.env.ENGINE_MANUAL_ONLY = "1";
 const { recommendShoes } = await jiti.import(path.join(ROOT, "lib/shoes/recommend.ts"));
+const { MANUAL_SHOES } = await jiti.import(path.join(ROOT, "lib/shoes/data.ts"));
+const { isRecommendable, withFootTypes } = await jiti.import(path.join(ROOT, "lib/shoes/types.ts"));
 
 const HEIGHTS = [158, 170, 182];
 const WEIGHTS = [48, 68, 92];
@@ -67,6 +69,15 @@ for (const p of profiles) {
   }
 }
 
+// 2. 불변식 — 국내 정가를 모르는 신발(priceKrw 비어 있음, 2026-12-14)은 추천에 안 나오고, 정가가 들어오면 따로 켜지 않아도 후보가 된다
+const noPrice = MANUAL_SHOES.filter((s) => s.priceKrw === undefined);
+for (const s of noPrice) {
+  const hit = Object.entries(out).find(([, ids]) => ids.includes(s.id));
+  if (hit) problems.push(`국내 정가 미확인인데 추천에 나옴: ${s.id} (${hit[0]})`);
+  if (isRecommendable(withFootTypes(s))) problems.push(`국내 정가 미확인인데 추천 후보: ${s.id}`);
+  if (!isRecommendable(withFootTypes({ ...s, priceKrw: 1 }))) problems.push(`정가를 넣어도 추천 후보가 안 됨: ${s.id}`);
+}
+
 if (process.argv.includes("--write")) {
   if (problems.length) {
     console.error(`불변식 실패 ${problems.length}건 — 스냅샷을 쓰지 않음\n  ` + problems.slice(0, 5).join("\n  "));
@@ -90,4 +101,4 @@ else {
 }
 
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
-console.log(`추천 엔진 ${Object.keys(out).length}개 프로필 — 체중 독립 · 스냅샷 일치`);
+console.log(`추천 엔진 ${Object.keys(out).length}개 프로필 — 체중 독립 · 국내 정가 미확인 ${noPrice.length}켤레 제외 · 스냅샷 일치`);

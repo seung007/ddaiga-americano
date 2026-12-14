@@ -153,7 +153,7 @@ export function shoeFaq(s: Shoe, official: OfficialCheck | null, specCheckedAt: 
       q: `${name} 가격은 얼마인가요?`,
       a: `한국 공식몰 정가는 ${official.priceKrw.toLocaleString("ko-KR")}원이에요(${official.checkedAt} 자동 확인). 할인·쿠폰가는 넣지 않았어요.`,
     });
-  } else if (s.priceCheckedAt) {
+  } else if (s.priceCheckedAt && s.priceKrw !== undefined) {
     items.push({
       q: `${name} 가격은 얼마인가요?`,
       a: `브랜드 공식 판매처 정가는 ${s.priceKrw.toLocaleString("ko-KR")}원이에요(${s.priceCheckedAt} 확인). 할인·쿠폰가는 넣지 않았어요.`,

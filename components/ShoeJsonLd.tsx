@@ -71,14 +71,12 @@ function productOf(s: Shoe) {
     ...(koNameOf(s.brand, s.model) ? { alternateName: koNameOf(s.brand, s.model) } : {}),
     brand: { "@type": "Brand", name: s.brand },
     description: s.blurb,
-    image: s.imageUrl,
+    // 2026-12-14: 사진이 없는 신발(imageUrl "")은 칸을 만들지 않는다
+    ...(s.imageUrl ? { image: s.imageUrl } : {}),
     category: "러닝화",
     // 가격은 실제 한국 권장소비자가다. 재고·평점은 모르므로 넣지 않는다(위 주석 참고).
-    offers: {
-      "@type": "Offer",
-      price: s.priceKrw,
-      priceCurrency: "KRW",
-    },
+    // 2026-12-14: 국내 정가 미확인(priceKrw 비어 있음)이면 offers 를 만들지 않는다
+    ...(s.priceKrw !== undefined ? { offers: { "@type": "Offer", price: s.priceKrw, priceCurrency: "KRW" } } : {}),
     weight: {
       "@type": "QuantitativeValue",
       value: s.weightG,
@@ -94,7 +92,8 @@ function productOf(s: Shoe) {
       ...(s.softness ? [prop("푹신함", SOFT_KO[s.softness])] : []),
       prop("안정성 분류", STABILITY_KO[s.stability]),
       ...(s.widthOptions.length ? [prop("폭 옵션", s.widthOptions.join(" · "))] : []),
-      prop("카본 플레이트", s.hasCarbon ? "있음" : "없음"),
+      // 2026-12-14: 카본 여부를 확인 못 한 신발(hasCarbon 비어 있음)은 「없음」으로 내보내지 않는다
+      prop("카본 플레이트", s.hasCarbon === undefined ? undefined : s.hasCarbon ? "있음" : "없음"),
       // 후속 모델은 있을 때만. 구형임을 기계도 알 수 있어야 한다.
       prop("후속 모델", s.successor),
     ].filter(Boolean),

@@ -21,7 +21,7 @@ import {
   type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP } from "@/lib/shoes/profileOptions";
 import FeedbackForm from "@/components/FeedbackForm";
 import { finderEvent, knownShoeIds, sendFinderAction, sendFinderRun, setStatsOff, statsOff } from "@/lib/finderStats";
-import { stackText, dropText, weightText, feelText, SOFT_KO, NONE } from "@/lib/shoes/labels";
+import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, wonOr } from "@/lib/shoes/labels";
 
 // 옵션표·저장 프로필·GA 헬퍼는 `/shoes`(내 조건으로 보기)와 같이 쓰려고 lib 로 옮겼다 (2026-09-16).
 
@@ -1107,12 +1107,14 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                     후속 {shoe.successor} 출시됨
                   </span>
                 )}
+                {shoe.krAvailability && (
                 <span className={`text-xs font-medium px-2 py-0.5 rounded-full ml-auto
                   ${shoe.krAvailability === "kr_official" ? "bg-emerald-100 text-emerald-700" :
                     shoe.krAvailability === "kr_parallel" ? "bg-blue-100 text-blue-700" :
                     "bg-orange-100 text-orange-700"}`}>
                   {KR_AVAILABILITY_LABEL[shoe.krAvailability]}
                 </span>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -1360,7 +1362,7 @@ function SharedResult({ ids, use, onStart }: { ids: string[]; use: ShoeUse | "";
             <div className="min-w-0">
               <p className="text-xs text-gray-500">{s.brand}</p>
               <p className="truncate font-semibold text-gray-900">{s.model}</p>
-              <p className="text-sm text-gray-600">{s.priceKrw.toLocaleString()}원</p>
+              <p className="text-sm text-gray-600">{wonOr(s.priceKrw)}</p>
             </div>
             <Link href={`/shoes/${s.id}`}
               className="flex min-h-11 shrink-0 items-center rounded-lg border border-gray-200 px-3 text-sm font-medium text-gray-700 hover:border-emerald-400 hover:text-emerald-700">
