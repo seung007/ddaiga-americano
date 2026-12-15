@@ -3784,7 +3784,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 339000, // 아디다스 공식몰 아디제로 목록 상품 KI8294 「Price 339,000 원 아디제로 아디오스 프로 5 러닝화 Men」(할인 표시 없음) · 2026-12-15 국내 공식몰에서 직접 읽음(할인가 아님)
+    krAvailability: "kr_official",
     buyLinks: [
+      { label: "아디다스 공식몰 — 아디제로 아디오스 프로 5", url: "https://www.adidas.co.kr/%EC%95%84%EB%94%94%EC%A0%9C%EB%A1%9C-%EC%95%84%EB%94%94%EC%98%A4%EC%8A%A4-%ED%94%84%EB%A1%9C-5-%EB%9F%AC%EB%8B%9D%ED%99%94/KI8294.html", isOfficial: true },
       { label: "무신사 — Adizero Adios Pro 5", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%205", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%205", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%20Pro%205", isOfficial: false },
@@ -3839,7 +3843,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // 아디다스 공식몰 아디제로 목록 상품 LB0593 「Price 209,000 원 아디제로 EVO SL 2 Men」(할인 표시 없음) · 2026-12-15 국내 공식몰에서 직접 읽음(할인가 아님)
+    krAvailability: "kr_official",
     buyLinks: [
+      { label: "아디다스 공식몰 — 아디제로 EVO SL 2", url: "https://www.adidas.co.kr/%EC%95%84%EB%94%94%EC%A0%9C%EB%A1%9C-evo-sl-2/LB0593.html", isOfficial: true },
       { label: "무신사 — Adizero Evo SL 2", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Evo%20SL%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Evo%20SL%202", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Evo%20SL%202", isOfficial: false },
@@ -3865,6 +3873,8 @@ const ENTRIES: ShoeEntry[] = [
   //   · 같은 틀로 읽은 기존 20켤레(자동 분류 15 + 12-14 5종)와 값이 모두 같은 것을 확인한 뒤 넣었다(scripts 밖 대조, PR 본문)
   //   · 안정성: Support 줄의 class pill active 칸을 화면 DOM 에서 읽음
   //   · priceKrw 비움 = 「국내 정가 미확인」. imageUrl 비움. 판단 필드·scienceBasis 비움
+  //   · 같은 날 국내 공식몰에서 정가를 직접 읽은 신발(아디다스 2 · 나이키 1 · 온 1)은 priceKrw · priceCheckedAt · 공식몰 상품 링크를 채움.
+  //     12-14 5종 중 아디다스 2켤레도 같은 방법으로 채움. 나머지는 국내 공식몰에 없거나(호카는 공식몰이 닫힘) 몰에 닿지 못함 — PR 본문
   //   · 한글 이름: 기존 별칭에 있는 낱말만. 영문 낱말이 남는 신발은 구매 링크 글을 영문 그대로(Altra 는 브랜드 한글 표기 근거 없음)
   //   · 비교 검색 링크는 같은 이름의 숫자 하나 앞 세대가 있을 때만
   // ─────────────────────────────────────────────────────────────
@@ -4092,7 +4102,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 249000, // 아디다스 공식몰 상품 KI0358 「하이퍼부스트 엣지 러닝화 … 가격 249,000 원」 · 2026-12-15 국내 공식몰에서 직접 읽음(할인가 아님)
+    krAvailability: "kr_official",
     buyLinks: [
+      { label: "아디다스 공식몰 — 하이퍼부스트 엣지", url: "https://www.adidas.co.kr/%ED%95%98%EC%9D%B4%ED%8D%BC%EB%B6%80%EC%8A%A4%ED%8A%B8-%EC%97%A3%EC%A7%80-%EB%9F%AC%EB%8B%9D%ED%99%94/KI0358.html", isOfficial: true },
       { label: "무신사 — Hyperboost Edge", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Hyperboost%20Edge", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Hyperboost%20Edge", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Hyperboost%20Edge", isOfficial: false },
@@ -4118,7 +4132,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 219000, // 아디다스 공식몰 상품 KK2010 「하이퍼부스트 런 … 가격 219,000 원」 · 2026-12-15 국내 공식몰에서 직접 읽음(할인가 아님)
+    krAvailability: "kr_official",
     buyLinks: [
+      { label: "아디다스 공식몰 — 하이퍼부스트 런", url: "https://www.adidas.co.kr/%ED%95%98%EC%9D%B4%ED%8D%BC%EB%B6%80%EC%8A%A4%ED%8A%B8-%EB%9F%B0/KK2010.html", isOfficial: true },
       { label: "무신사 — Hyperboost Run", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Hyperboost%20Run", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Hyperboost%20Run", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Hyperboost%20Run", isOfficial: false },
@@ -4415,7 +4433,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 219000, // 나이키 공식몰 상품 IM2541-002 「나이키 페가수스 플러스 2 남성 로드 러닝화 219,000 원」 · 2026-12-15 국내 공식몰에서 직접 읽음(할인가 아님)
+    krAvailability: "kr_official",
     buyLinks: [
+      { label: "나이키 공식몰 — 페가수스 플러스 2", url: "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4-%ED%94%8C%EB%9F%AC%EC%8A%A4-2-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-k7TxLWJb/IM2541-002", isOfficial: true },
       { label: "무신사 — Pegasus Plus 2", url: "https://www.musinsa.com/search/goods?keyword=Nike%20Pegasus%20Plus%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Nike%20Pegasus%20Plus%202", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Pegasus%20Plus%202", isOfficial: false },
@@ -4496,7 +4518,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // On 공식몰(ko-kr) 상품 3MG30081043 「남성 Cloud X 5 Black | Black ₩209,000」 · 2026-12-15 국내 공식몰에서 직접 읽음(할인가 아님)
+    krAvailability: "kr_official",
     buyLinks: [
+      { label: "온 공식몰 — 클라우드 X 5", url: "https://www.on.com/ko-kr/products/cloud-x-5-m-3mg3008/mens/black-black-shoes-3MG30081043", isOfficial: true },
       { label: "무신사 — Cloud X 5", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloud%20X%205", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloud%20X%205", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloud%20X%205", isOfficial: false },
