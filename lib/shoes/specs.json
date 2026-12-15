@@ -8316,5 +8316,253 @@
       }
     },
     "softness": null
+  },
+  "mizuno-wave-rider-28": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-rider-28",
+        "quote": "Heel stack 39.3 mm (lab) · Forefoot stack 24.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 15,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-rider-28",
+        "quote": "Drop 14.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 276,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-rider-28",
+        "quote": "Weight 9.7 oz (276g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "mizuno-wave-inspire-21": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-inspire-21",
+        "quote": "Heel stack 38.0 mm (lab) · Forefoot stack 25.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 13,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-inspire-21",
+        "quote": "Drop 12.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 286,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-inspire-21",
+        "quote": "Weight 10.1 oz (286g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "mizuno-wave-sky-8": {
+    "stack": {
+      "mm": 41,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-sky-8",
+        "quote": "Heel stack 40.7 mm (lab) · Forefoot stack 30.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-sky-8",
+        "quote": "Drop 10.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 271,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-sky-8",
+        "quote": "Weight 9.6 oz (271g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "mizuno-neo-vista-2": {
+    "stack": {
+      "mm": 46,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-neo-vista-2",
+        "quote": "Heel stack 46.0 mm (lab) · Forefoot stack 37.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 9,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-neo-vista-2",
+        "quote": "Drop 8.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 264,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-neo-vista-2",
+        "quote": "Weight 9.3 oz (264g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "mizuno-wave-rebellion-pro-2": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-rebellion-pro-2",
+        "quote": "Heel stack 37.9 mm (lab) · Forefoot stack 35.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 2,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-rebellion-pro-2",
+        "quote": "Drop 2.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 209,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-rebellion-pro-2",
+        "quote": "Weight 7.4 oz (209g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "mizuno-wave-rebellion-flash-2": {
+    "stack": {
+      "mm": 35,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-rebellion-flash-2",
+        "quote": "Heel stack 35.2 mm (lab) · Forefoot stack 32.3 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 3,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-rebellion-flash-2",
+        "quote": "Drop 2.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 239,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-rebellion-flash-2",
+        "quote": "Weight 8.4 oz (239g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "mizuno-neo-zen": {
+    "stack": {
+      "mm": 41,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-neo-zen",
+        "quote": "Heel stack 41.0 mm (lab) · Forefoot stack 34.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 7,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-neo-zen",
+        "quote": "Drop 7.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 234,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-neo-zen",
+        "quote": "Weight 8.3 oz (234g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "mizuno-wave-rider-27": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-rider-27",
+        "quote": "Heel stack 38.3 mm (lab) · Forefoot stack 25.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 13,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-rider-27",
+        "quote": "Drop 13.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 279,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/mizuno-wave-rider-27",
+        "quote": "Weight 9.8 oz (279g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
   }
 }

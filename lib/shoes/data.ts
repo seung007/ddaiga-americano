@@ -6787,6 +6787,230 @@ const ENTRIES: ShoeEntry[] = [
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+아드레날린+gts+23+리뷰" },
     ],
   },
+  {
+    id: "mizuno-wave-rider-28",
+    brand: "Mizuno",
+    model: "Wave Rider 28",
+    successor: "Wave Rider 29", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 미즈노 웨이브 라이더 28", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2028", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2028", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Rider%2028", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Rider%2028", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Wave Rider 28」
+    sourceUrl: "https://runrepeat.com/mizuno-wave-rider-28",
+    stability: "neutral", // 같은 계열 mizuno-wave-rider-29 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 mizuno-wave-rider-29 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 276g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 15mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Rider 28 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+rider+28+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+웨이브+라이더+28+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-wave-inspire-21",
+    brand: "Mizuno",
+    model: "Wave Inspire 21",
+    successor: "Wave Inspire 22", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 미즈노 웨이브 인스파이어 21", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%2021", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%2021", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Inspire%2021", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Inspire%2021", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Wave Inspire 21」
+    sourceUrl: "https://runrepeat.com/mizuno-wave-inspire-21",
+    stability: "stability", // 같은 계열 mizuno-wave-inspire-22 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 mizuno-wave-inspire-22 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 286g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 13mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Inspire 21 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+inspire+21+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+웨이브+인스파이어+21+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-wave-sky-8",
+    brand: "Mizuno",
+    model: "Wave Sky 8",
+    successor: "Wave Sky 9", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 170, // RunRepeat Specs 「Price $170」
+    buyLinks: [
+      { label: "무신사 — 미즈노 웨이브 스카이 8", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%208", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%208", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Sky%208", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Sky%208", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Wave Sky 8」
+    sourceUrl: "https://runrepeat.com/mizuno-wave-sky-8",
+    stability: "neutral", // 같은 계열 mizuno-wave-sky-9 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 mizuno-wave-sky-9 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 271g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 10mm예요. 밑창은 두꺼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Sky 8 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+sky+8+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+웨이브+스카이+8+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-neo-vista-2",
+    brand: "Mizuno",
+    model: "Neo Vista 2",
+    successor: "Neo Vista 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 200, // RunRepeat Specs 「Price $200」
+    buyLinks: [
+      { label: "무신사 — 미즈노 네오 비스타 2", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EB%B9%84%EC%8A%A4%ED%83%80%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EB%B9%84%EC%8A%A4%ED%83%80%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Neo%20Vista%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Neo%20Vista%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Neo Vista 2」
+    sourceUrl: "https://runrepeat.com/mizuno-neo-vista-2",
+    stability: "neutral", // 같은 계열 mizuno-neo-vista-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","tempo"], // 같은 계열 mizuno-neo-vista-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·빠른 훈련용 중립 신발이에요. 무게 264g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 9mm예요. 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Neo Vista 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+neo+vista+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+네오+비스타+2+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-wave-rebellion-pro-2",
+    brand: "Mizuno",
+    model: "Wave Rebellion Pro 2",
+    successor: "Wave Rebellion Pro 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 250, // RunRepeat Specs 「Price $250」
+    buyLinks: [
+      { label: "무신사 — 미즈노 웨이브 리벨리온 프로 2", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%A6%AC%EB%B2%A8%EB%A6%AC%EC%98%A8%20%ED%94%84%EB%A1%9C%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%A6%AC%EB%B2%A8%EB%A6%AC%EC%98%A8%20%ED%94%84%EB%A1%9C%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Rebellion%20Pro%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Rebellion%20Pro%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Wave Rebellion Pro 2」
+    sourceUrl: "https://runrepeat.com/mizuno-wave-rebellion-pro-2",
+    stability: "neutral", // 같은 계열 mizuno-wave-rebellion-pro-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 mizuno-wave-rebellion-pro-3 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 209g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 2mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Rebellion Pro 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+rebellion+pro+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+웨이브+리벨리온+프로+2+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-wave-rebellion-flash-2",
+    brand: "Mizuno",
+    model: "Wave Rebellion Flash 2",
+    successor: "Wave Rebellion Flash 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 170, // RunRepeat Specs 「Price $170」
+    buyLinks: [
+      { label: "무신사 — Wave Rebellion Flash 2", url: "https://www.musinsa.com/search/goods?keyword=Mizuno%20Wave%20Rebellion%20Flash%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Mizuno%20Wave%20Rebellion%20Flash%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Rebellion%20Flash%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Rebellion%20Flash%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Wave Rebellion Flash 2」
+    sourceUrl: "https://runrepeat.com/mizuno-wave-rebellion-flash-2",
+    stability: "neutral", // 같은 계열 mizuno-wave-rebellion-flash-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo"], // 같은 계열 mizuno-wave-rebellion-flash-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 239g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 3mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Rebellion Flash 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+rebellion+flash+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+rebellion+flash+2+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-neo-zen",
+    brand: "Mizuno",
+    model: "Neo Zen",
+    successor: "Neo Zen 2", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 150, // RunRepeat Specs 「Price $150」
+    buyLinks: [
+      { label: "무신사 — 미즈노 네오 젠", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EC%A0%A0", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EC%A0%A0", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Neo%20Zen", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Neo%20Zen", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Neo Zen」
+    sourceUrl: "https://runrepeat.com/mizuno-neo-zen",
+    stability: "neutral", // 같은 계열 mizuno-neo-zen-2 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 mizuno-neo-zen-2 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 234g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Neo Zen 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+neo+zen+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+네오+젠+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-wave-rider-27",
+    brand: "Mizuno",
+    model: "Wave Rider 27",
+    successor: "Wave Rider 28", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 미즈노 웨이브 라이더 27", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2027", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2027", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Rider%2027", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Rider%2027", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Wave Rider 27」
+    sourceUrl: "https://runrepeat.com/mizuno-wave-rider-27",
+    stability: "neutral", // 같은 계열 mizuno-wave-rider-29 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 mizuno-wave-rider-29 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 279g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 13mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Rider 27 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+rider+27+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+웨이브+라이더+27+리뷰" },
+    ],
+  },
 ];
 
 /** 사람 원장 + 스펙 원장(lib/shoes/specs.json) — 2026-11-24 스펙 칸은 specs.json 에서만 온다 */
