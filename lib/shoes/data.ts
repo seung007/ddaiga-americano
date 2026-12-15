@@ -5716,7 +5716,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 같은 계열 nike-vomero-18 에서 물려받음 (RunRepeat Arch support 「Neutral」)
     uses: ["daily","long"], // 같은 계열 nike-vomero-18 에서 물려받음
     // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
-    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 282g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 282g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 8mm예요. 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Vomero 17 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+vomero+17+review" },
@@ -5861,6 +5861,90 @@ const ENTRIES: ShoeEntry[] = [
     youtubeReviews: [
       { label: "Cloud X 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+4+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+4+리뷰" },
+    ],
+  },
+  {
+    id: "new-balance-fresh-foam-x-1080-v14",
+    brand: "New Balance",
+    model: "Fresh Foam X 1080 v14",
+    successor: "Fresh Foam X 1080 v15", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 165, // RunRepeat Specs 「Price $165」
+    buyLinks: [
+      { label: "무신사 — Fresh Foam X 1080 v14", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%201080%20v14", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%201080%20v14", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=New%20Balance%20Fresh%20Foam%20X%201080%20v14", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=New%20Balance%20Fresh%20Foam%20X%201080%20v14", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「New Balance Fresh Foam X 1080 v14」
+    sourceUrl: "https://runrepeat.com/new-balance-fresh-foam-x-1080-v14",
+    stability: "neutral", // 같은 계열 nb-1080-v15 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 nb-1080-v15 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 285g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 4mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Fresh Foam X 1080 v14 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+1080+v14+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+1080+v14+리뷰" },
+    ],
+  },
+  {
+    id: "new-balance-fresh-foam-x-860-v14",
+    brand: "New Balance",
+    model: "Fresh Foam X 860 v14",
+    successor: "860 v15", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — Fresh Foam X 860 v14", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%20860%20v14", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%20860%20v14", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=New%20Balance%20Fresh%20Foam%20X%20860%20v14", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=New%20Balance%20Fresh%20Foam%20X%20860%20v14", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「New Balance Fresh Foam X 860 v14」
+    sourceUrl: "https://runrepeat.com/new-balance-fresh-foam-x-860-v14",
+    stability: "stability", // 같은 계열 nb-860-v15 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 nb-860-v15 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 295g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Fresh Foam X 860 v14 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+860+v14+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+860+v14+리뷰" },
+    ],
+  },
+  {
+    id: "new-balance-fresh-foam-x-more-v5",
+    brand: "New Balance",
+    model: "Fresh Foam X More v5",
+    successor: "Fresh Foam X More v6", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 155, // RunRepeat Specs 「Price $155」
+    buyLinks: [
+      { label: "무신사 — Fresh Foam X More v5", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%20More%20v5", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%20More%20v5", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=New%20Balance%20Fresh%20Foam%20X%20More%20v5", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=New%20Balance%20Fresh%20Foam%20X%20More%20v5", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「New Balance Fresh Foam X More v5」
+    sourceUrl: "https://runrepeat.com/new-balance-fresh-foam-x-more-v5",
+    stability: "neutral", // 같은 계열 nb-fresh-foam-x-more-v6 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 nb-fresh-foam-x-more-v6 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 308g(270mm 사이즈), 밑창 42mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Fresh Foam X More v5 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+more+v5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+more+v5+리뷰" },
     ],
   },
 ];

@@ -7293,5 +7293,98 @@
       }
     },
     "softness": null
+  },
+  "new-balance-fresh-foam-x-1080-v14": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/new-balance-fresh-foam-x-1080-v14",
+        "quote": "Heel stack 37.0 mm (lab) · Forefoot stack 32.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 4,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/new-balance-fresh-foam-x-1080-v14",
+        "quote": "Drop 4.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 285,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/new-balance-fresh-foam-x-1080-v14",
+        "quote": "Weight 10.1 oz (285g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "new-balance-fresh-foam-x-860-v14": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/new-balance-fresh-foam-x-860-v14",
+        "quote": "Heel stack 36.8 mm (lab) · Forefoot stack 27.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 9,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/new-balance-fresh-foam-x-860-v14",
+        "quote": "Drop 9.3 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 295,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/new-balance-fresh-foam-x-860-v14",
+        "quote": "Weight 10.4 oz (295g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "new-balance-fresh-foam-x-more-v5": {
+    "stack": {
+      "mm": 42,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/new-balance-fresh-foam-x-more-v5",
+        "quote": "Heel stack 42.1 mm (lab) · Forefoot stack 34.3 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/new-balance-fresh-foam-x-more-v5",
+        "quote": "Drop 7.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 308,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/new-balance-fresh-foam-x-more-v5",
+        "quote": "Weight 10.9 oz (308g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
   }
 }
