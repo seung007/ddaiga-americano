@@ -7386,5 +7386,160 @@
       }
     },
     "softness": null
+  },
+  "adidas-adizero-adios-pro-3": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-adios-pro-3",
+        "quote": "Heel stack 37.8 mm (lab) · Forefoot stack 29.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-adios-pro-3",
+        "quote": "Drop 8.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 218,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-adios-pro-3",
+        "quote": "Weight 7.7 oz (218g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "adidas-supernova-rise-2": {
+    "stack": {
+      "mm": 34,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-supernova-rise-2",
+        "quote": "Heel stack 33.5 mm (lab) · Forefoot stack 24.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-supernova-rise-2",
+        "quote": "Drop 9.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 257,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-supernova-rise-2",
+        "quote": "Weight 9.1 oz (257g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "adidas-supernova-prima-2": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-supernova-prima-2",
+        "quote": "Heel stack 36.7 mm (lab) · Forefoot stack 28.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-supernova-prima-2",
+        "quote": "Drop 8.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 264,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-supernova-prima-2",
+        "quote": "Weight 9.3 oz (264g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "adidas-adizero-adios-8": {
+    "stack": {
+      "mm": 28,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-adios-8",
+        "quote": "Heel stack 28.0 mm (lab) · Forefoot stack 20.4 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-adios-8",
+        "quote": "Drop 7.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 210,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-adios-8",
+        "quote": "Weight 7.4 oz (210g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "adidas-adizero-takumi-sen-10": {
+    "stack": {
+      "mm": 31,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-takumi-sen-10",
+        "quote": "Heel stack 30.6 mm (lab) · Forefoot stack 22.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-takumi-sen-10",
+        "quote": "Drop 7.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 200,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-takumi-sen-10",
+        "quote": "Weight 7.1 oz (200g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
   }
 }

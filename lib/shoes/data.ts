@@ -5716,7 +5716,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 같은 계열 nike-vomero-18 에서 물려받음 (RunRepeat Arch support 「Neutral」)
     uses: ["daily","long"], // 같은 계열 nike-vomero-18 에서 물려받음
     // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
-    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 282g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 8mm예요. 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 282g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Vomero 17 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+vomero+17+review" },
@@ -5945,6 +5945,146 @@ const ENTRIES: ShoeEntry[] = [
     youtubeReviews: [
       { label: "Fresh Foam X More v5 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+more+v5+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+more+v5+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-adizero-adios-pro-3",
+    brand: "Adidas",
+    model: "Adizero Adios Pro 3",
+    successor: "Adizero Adios Pro 4", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 250, // RunRepeat Specs 「Price $250」
+    buyLinks: [
+      { label: "무신사 — Adizero Adios Pro 3", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%20Pro%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Adios%20Pro%203", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「adidas Adizero Adios Pro 3」
+    sourceUrl: "https://runrepeat.com/adidas-adizero-adios-pro-3",
+    stability: "neutral", // 같은 계열 adidas-adizero-adios-pro-4 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 adidas-adizero-adios-pro-4 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 218g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 8mm예요. 무게는 가벼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Adios Pro 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+pro+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+pro+3+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-supernova-rise-2",
+    brand: "Adidas",
+    model: "Supernova Rise 2",
+    successor: "Supernova Rise 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 아디다스 슈퍼노바 라이즈 2", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%EB%9D%BC%EC%9D%B4%EC%A6%88%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%EB%9D%BC%EC%9D%B4%EC%A6%88%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Supernova%20Rise%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Supernova%20Rise%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「adidas Supernova Rise 2」
+    sourceUrl: "https://runrepeat.com/adidas-supernova-rise-2",
+    stability: "neutral", // 같은 계열 adidas-supernova-rise-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 adidas-supernova-rise-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 257g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 10mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Supernova Rise 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+supernova+rise+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아디다스+슈퍼노바+라이즈+2+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-supernova-prima-2",
+    brand: "Adidas",
+    model: "Supernova Prima 2",
+    successor: "Supernova Prima 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 아디다스 슈퍼노바 프리마 2", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%ED%94%84%EB%A6%AC%EB%A7%88%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%ED%94%84%EB%A6%AC%EB%A7%88%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Supernova%20Prima%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Supernova%20Prima%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「adidas Supernova Prima 2」
+    sourceUrl: "https://runrepeat.com/adidas-supernova-prima-2",
+    stability: "neutral", // 같은 계열 adidas-supernova-prima-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 adidas-supernova-prima-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 264g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 8mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Supernova Prima 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+supernova+prima+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아디다스+슈퍼노바+프리마+2+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-adizero-adios-8",
+    brand: "Adidas",
+    model: "Adizero Adios 8",
+    successor: "Adizero Adios 9", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 130, // RunRepeat Specs 「Price $130」
+    buyLinks: [
+      { label: "무신사 — Adizero Adios 8", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%208", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%208", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%208", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Adios%208", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「adidas Adizero Adios 8」
+    sourceUrl: "https://runrepeat.com/adidas-adizero-adios-8",
+    stability: "neutral", // 같은 계열 adidas-adizero-adios-9 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 adidas-adizero-adios-9 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "대회용 중립 신발이에요. 무게 210g(270mm 사이즈), 밑창 28mm, 앞뒤 굽 차이 8mm예요. 무게는 가벼운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Adios 8 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+8+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+8+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-adizero-takumi-sen-10",
+    brand: "Adidas",
+    model: "Adizero Takumi Sen 10",
+    successor: "Adizero Takumi Sen 11", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 180, // RunRepeat Specs 「Price $180」
+    buyLinks: [
+      { label: "무신사 — Adizero Takumi Sen 10", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Takumi%20Sen%2010", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Takumi%20Sen%2010", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Takumi%20Sen%2010", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Takumi%20Sen%2010", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「adidas Adizero Takumi Sen 10」
+    sourceUrl: "https://runrepeat.com/adidas-adizero-takumi-sen-10",
+    stability: "neutral", // 같은 계열 adidas-adizero-takumi-sen-11 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 adidas-adizero-takumi-sen-11 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "대회용 중립 신발이에요. 무게 200g(270mm 사이즈), 밑창 31mm, 앞뒤 굽 차이 8mm예요. 무게는 가벼운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Takumi Sen 10 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+takumi+sen+10+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+takumi+sen+10+리뷰" },
     ],
   },
 ];
