@@ -6456,5 +6456,222 @@
       }
     },
     "softness": null
+  },
+  "hoka-clifton-9": {
+    "stack": {
+      "mm": 33,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-clifton-9",
+        "quote": "Heel stack 32.7 mm (lab) · Forefoot stack 26.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-clifton-9",
+        "quote": "Drop 6.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 249,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-clifton-9",
+        "quote": "Weight 8.8 oz (249g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-bondi-8": {
+    "stack": {
+      "mm": 36,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-bondi-8",
+        "quote": "Heel stack 36.2 mm (lab) · Forefoot stack 30.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-bondi-8",
+        "quote": "Drop 6.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 311,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-bondi-8",
+        "quote": "Weight 11.0 oz (311g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-mach-5": {
+    "stack": {
+      "mm": 31,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-mach-5",
+        "quote": "Heel stack 30.7 mm (lab) · Forefoot stack 25.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-mach-5",
+        "quote": "Drop 5.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 225,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-mach-5",
+        "quote": "Weight 7.9 oz (225g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-arahi-7": {
+    "stack": {
+      "mm": 34,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-arahi-7",
+        "quote": "Heel stack 34.2 mm (lab) · Forefoot stack 27.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-arahi-7",
+        "quote": "Drop 6.3 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 266,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-arahi-7",
+        "quote": "Weight 9.4 oz (266g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-gaviota-5": {
+    "stack": {
+      "mm": 35,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-gaviota-5",
+        "quote": "Heel stack 34.9 mm (lab) · Forefoot stack 32.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 2,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-gaviota-5",
+        "quote": "Drop 2.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 299,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-gaviota-5",
+        "quote": "Weight 10.5 oz (299g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-mach-x-2": {
+    "stack": {
+      "mm": 45,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-mach-x-2",
+        "quote": "Heel stack 44.6 mm (lab) · Forefoot stack 33.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 11,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-mach-x-2",
+        "quote": "Drop 10.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 247,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-mach-x-2",
+        "quote": "Weight 8.7 oz (247g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-skyward-x": {
+    "stack": {
+      "mm": 46,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-skyward-x",
+        "quote": "Heel stack 46.3 mm (lab) · Forefoot stack 37.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 9,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-skyward-x",
+        "quote": "Drop 9.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 315,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-skyward-x",
+        "quote": "Weight 11.1 oz (315g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
   }
 }

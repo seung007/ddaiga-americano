@@ -3925,7 +3925,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     hasCarbon: true, // 「Aggressive carbon fiber plate with enhanced toe rocker.」
-    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 198g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 198g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Cielo X1 3.0 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+cielo+x1+3.0+review" },
@@ -3953,7 +3953,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     hasCarbon: true, // 「The HOKA Rocket X 3 is a responsive carbon-plated racing shoe built to blend race-day propulsion with comfort and control from the 5k to the marathon.」
-    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 210g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 210g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Rocket X 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+rocket+x+3+review" },
@@ -4229,7 +4229,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["tempo"], // Best Use 「Performance Trainers」
     hasCarbon: true, // 「Full-length carbon fiber plate is top-loaded for stability, foam loading, and rigid snappiness.」
-    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 286g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 7mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 286g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 7mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Adizero Prime X3 Strung 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+prime+x3+strung+review" },
@@ -4313,7 +4313,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     hasCarbon: true, // 「Carbon fiber SpeedVault+ plate has a refined shape and steeper angle to optimize force production and aggressive propulsion.」
-    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 193g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 193g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Hyperion Elite 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+6+review" },
@@ -4948,7 +4948,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "대회용 중립 신발이에요. 무게 184g(270mm 사이즈), 밑창 31mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "대회용 중립 신발이에요. 무게 184g(270mm 사이즈), 밑창 31mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Adizero Takumi Sen 11 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+takumi+sen+11+review" },
@@ -5088,6 +5088,203 @@ const ENTRIES: ShoeEntry[] = [
     youtubeReviews: [
       { label: "Deviate NITRO 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+deviate+nitro+3+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+디비에이트+나이트로+3+리뷰" },
+    ],
+  },
+  // ── 2026-12-15 300켤레 채우기 B — 같은 계열 물려받기. 용도·안정성은 사이트의 다음 세대 값, 무게·굽·드롭은 RunRepeat 실측
+  {
+    id: "hoka-clifton-9",
+    brand: "Hoka",
+    model: "Clifton 9",
+    successor: "Clifton 10", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 145, // RunRepeat Specs 「Price $145」
+    buyLinks: [
+      { label: "무신사 — 호카 클리프톤 9", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%209", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%209", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Clifton%209", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Clifton%209", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Clifton 9」
+    sourceUrl: "https://runrepeat.com/hoka-clifton-9",
+    stability: "neutral", // 같은 계열 hoka-clifton-10 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 hoka-clifton-10 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 249g(270mm 사이즈), 밑창 33mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Clifton 9 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+clifton+9+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+클리프톤+9+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-bondi-8",
+    brand: "Hoka",
+    model: "Bondi 8",
+    successor: "Bondi 9", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 165, // RunRepeat Specs 「Price $165」
+    buyLinks: [
+      { label: "무신사 — 호카 본디 8", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%B3%B8%EB%94%94%208", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%B3%B8%EB%94%94%208", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Bondi%208", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Bondi%208", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Bondi 8」
+    sourceUrl: "https://runrepeat.com/hoka-bondi-8",
+    stability: "neutral", // 같은 계열 hoka-bondi-9 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 hoka-bondi-9 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 311g(270mm 사이즈), 밑창 36mm, 앞뒤 굽 차이 6mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Bondi 8 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+bondi+8+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+본디+8+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-mach-5",
+    brand: "Hoka",
+    model: "Mach 5",
+    successor: "Mach 6", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 호카 마하 5", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mach%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Mach%205", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Mach 5」
+    sourceUrl: "https://runrepeat.com/hoka-mach-5",
+    stability: "neutral", // 같은 계열 hoka-mach-6 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo","daily"], // 같은 계열 hoka-mach-6 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "빠른 훈련·일상 달리기용 중립 신발이에요. 무게 225g(270mm 사이즈), 밑창 31mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Mach 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mach+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+마하+5+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-arahi-7",
+    brand: "Hoka",
+    model: "Arahi 7",
+    successor: "Arahi 8", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 145, // RunRepeat Specs 「Price $145」
+    buyLinks: [
+      { label: "무신사 — 호카 아라히 7", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%207", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%207", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Arahi%207", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Arahi%207", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Arahi 7」
+    sourceUrl: "https://runrepeat.com/hoka-arahi-7",
+    stability: "stability", // 같은 계열 hoka-arahi-8 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily","long"], // 같은 계열 hoka-arahi-8 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 안정화 신발이에요. 무게 266g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 6mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Arahi 7 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+arahi+7+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+아라히+7+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-gaviota-5",
+    brand: "Hoka",
+    model: "Gaviota 5",
+    successor: "Gaviota 6", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 175, // RunRepeat Specs 「Price $175」
+    buyLinks: [
+      { label: "무신사 — Gaviota 5", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Gaviota%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Gaviota%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Gaviota%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Gaviota%205", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Gaviota 5」
+    sourceUrl: "https://runrepeat.com/hoka-gaviota-5",
+    stability: "stability", // 같은 계열 hoka-gaviota-6 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 hoka-gaviota-6 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 299g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 2mm예요. 무게는 무거운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gaviota 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+gaviota+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+gaviota+5+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-mach-x-2",
+    brand: "Hoka",
+    model: "Mach X 2",
+    successor: "Mach X 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 190, // RunRepeat Specs 「Price $190」
+    buyLinks: [
+      { label: "무신사 — 호카 마하 X 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mach%20X%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Mach%20X%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Mach X 2」
+    sourceUrl: "https://runrepeat.com/hoka-mach-x-2",
+    stability: "neutral", // 같은 계열 hoka-mach-x-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo"], // 같은 계열 hoka-mach-x-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 247g(270mm 사이즈), 밑창 45mm, 앞뒤 굽 차이 11mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Mach X 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mach+x+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+마하+x+2+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-skyward-x",
+    brand: "Hoka",
+    model: "Skyward X",
+    successor: "Skyward X 2", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 225, // RunRepeat Specs 「Price $225」
+    buyLinks: [
+      { label: "무신사 — Skyward X", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Skyward%20X", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Skyward%20X", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Skyward%20X", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Skyward%20X", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Skyward X」
+    sourceUrl: "https://runrepeat.com/hoka-skyward-x",
+    stability: "neutral", // 같은 계열 hoka-skyward-x-2 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo"], // 같은 계열 hoka-skyward-x-2 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 315g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Skyward X 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+skyward+x+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+skyward+x+리뷰" },
     ],
   },
 ];
