@@ -6673,5 +6673,408 @@
       }
     },
     "softness": null
+  },
+  "asics-gel-nimbus-26": {
+    "stack": {
+      "mm": 40,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-nimbus-26",
+        "quote": "Heel stack 40.4 mm (lab) · Forefoot stack 32.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-nimbus-26",
+        "quote": "Drop 8.4 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 303,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-nimbus-26",
+        "quote": "Weight 10.7 oz (303g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-gel-kayano-31": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-kayano-31",
+        "quote": "Heel stack 39.3 mm (lab) · Forefoot stack 27.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 12,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-kayano-31",
+        "quote": "Drop 11.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 295,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-kayano-31",
+        "quote": "Weight 10.4 oz (295g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-magic-speed-4": {
+    "stack": {
+      "mm": 43,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-magic-speed-4",
+        "quote": "Heel stack 42.5 mm (lab) · Forefoot stack 32.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-magic-speed-4",
+        "quote": "Drop 9.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 237,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-magic-speed-4",
+        "quote": "Weight 8.4 oz (237g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-sonicblast": {
+    "stack": {
+      "mm": 45,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-sonicblast",
+        "quote": "Heel stack 45.4 mm (lab) · Forefoot stack 36.4 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 9,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-sonicblast",
+        "quote": "Drop 9.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 255,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-sonicblast",
+        "quote": "Weight 9.0 oz (255g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-novablast-4": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-novablast-4",
+        "quote": "Heel stack 39.2 mm (lab) · Forefoot stack 30.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 9,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-novablast-4",
+        "quote": "Drop 9.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 259,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-novablast-4",
+        "quote": "Weight 9.1 oz (259g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-gt-2000-13": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gt-2000-13",
+        "quote": "Heel stack 36.6 mm (lab) · Forefoot stack 27.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 9,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gt-2000-13",
+        "quote": "Drop 9.4 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 264,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gt-2000-13",
+        "quote": "Weight 9.3 oz (264g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-gel-cumulus-26": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-cumulus-26",
+        "quote": "Heel stack 36.8 mm (lab) · Forefoot stack 28.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-cumulus-26",
+        "quote": "Drop 8.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 259,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-cumulus-26",
+        "quote": "Weight 9.1 oz (259g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-superblast": {
+    "stack": {
+      "mm": 43,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-superblast",
+        "quote": "Heel stack 42.7 mm (lab) · Forefoot stack 34.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-superblast",
+        "quote": "Drop 7.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 244,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-superblast",
+        "quote": "Weight 8.6 oz (244g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-dynablast-5": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-dynablast-5",
+        "quote": "Heel stack 39.4 mm (lab) · Forefoot stack 31.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-dynablast-5",
+        "quote": "Drop 7.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 264,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-dynablast-5",
+        "quote": "Weight 9.3 oz (264g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-gt-1000-14": {
+    "stack": {
+      "mm": 35,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gt-1000-14",
+        "quote": "Heel stack 35.4 mm (lab) · Forefoot stack 25.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gt-1000-14",
+        "quote": "Drop 9.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 272,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gt-1000-14",
+        "quote": "Weight 9.6 oz (272g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-gel-kayano-30": {
+    "stack": {
+      "mm": 40,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-kayano-30",
+        "quote": "Heel stack 39.7 mm (lab) · Forefoot stack 27.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 12,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-kayano-30",
+        "quote": "Drop 12.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 303,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-kayano-30",
+        "quote": "Weight 10.7 oz (303g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-gel-nimbus-25": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-nimbus-25",
+        "quote": "Heel stack 38.0 mm (lab) · Forefoot stack 30.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-nimbus-25",
+        "quote": "Drop 7.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 289,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-nimbus-25",
+        "quote": "Weight 10.2 oz (289g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-novablast-3": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-novablast-3",
+        "quote": "Heel stack 37.2 mm (lab) · Forefoot stack 30.4 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 7,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-novablast-3",
+        "quote": "Drop 6.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 242,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-novablast-3",
+        "quote": "Weight 8.5 oz (242g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
   }
 }

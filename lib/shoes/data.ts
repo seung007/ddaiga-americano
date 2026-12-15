@@ -3925,7 +3925,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     hasCarbon: true, // 「Aggressive carbon fiber plate with enhanced toe rocker.」
-    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 198g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 198g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Cielo X1 3.0 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+cielo+x1+3.0+review" },
@@ -3953,7 +3953,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     hasCarbon: true, // 「The HOKA Rocket X 3 is a responsive carbon-plated racing shoe built to blend race-day propulsion with comfort and control from the 5k to the marathon.」
-    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 210g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 210g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Rocket X 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+rocket+x+3+review" },
@@ -4229,7 +4229,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["tempo"], // Best Use 「Performance Trainers」
     hasCarbon: true, // 「Full-length carbon fiber plate is top-loaded for stability, foam loading, and rigid snappiness.」
-    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 286g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 7mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 286g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 7mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Adizero Prime X3 Strung 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+prime+x3+strung+review" },
@@ -4255,7 +4255,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 6mm예요. 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Ghost AMP 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+amp+review" },
@@ -4313,7 +4313,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     hasCarbon: true, // 「Carbon fiber SpeedVault+ plate has a refined shape and steeper angle to optimize force production and aggressive propulsion.」
-    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 193g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 193g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Hyperion Elite 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+6+review" },
@@ -4452,7 +4452,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 10mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 10mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Pegasus Plus 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+pegasus+plus+2+review" },
@@ -4948,7 +4948,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "대회용 중립 신발이에요. 무게 184g(270mm 사이즈), 밑창 31mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "대회용 중립 신발이에요. 무게 184g(270mm 사이즈), 밑창 31mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Adizero Takumi Sen 11 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+takumi+sen+11+review" },
@@ -5285,6 +5285,386 @@ const ENTRIES: ShoeEntry[] = [
     youtubeReviews: [
       { label: "Skyward X 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+skyward+x+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+skyward+x+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gel-nimbus-26",
+    brand: "Asics",
+    model: "Gel-Nimbus 26",
+    successor: "Gel-Nimbus 27", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // 아식스 공식몰 상품 페이지 「189,000원 스타일 # 1011B794.301」(할인 표시 없음) — https://www.asics.co.kr/p/AKR_112430206-301
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "아식스 공식몰 — 아식스 젤님버스 26", url: "https://www.asics.co.kr/goods/search?search_text=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2026", isOfficial: true },
+      { label: "무신사 — 아식스 젤님버스 26", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2026", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2026", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Nimbus%2026", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Nimbus%2026", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Gel Nimbus 26」
+    sourceUrl: "https://runrepeat.com/asics-gel-nimbus-26",
+    stability: "neutral", // 같은 계열 asics-gel-nimbus-27 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 asics-gel-nimbus-27 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 303g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Nimbus 26 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-nimbus+26+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤님버스+26+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gel-kayano-31",
+    brand: "Asics",
+    model: "Gel-Kayano 31",
+    successor: "Gel-Kayano 32", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 165, // RunRepeat Specs 「Price $165」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // 아식스 공식몰 상품 페이지 「189,000원 151,200원 20%」— 정상가 칸(할인가는 쓰지 않음) — https://www.asics.co.kr/p/AKR_112510101-102
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "아식스 공식몰 — 아식스 젤카야노 31", url: "https://www.asics.co.kr/goods/search?search_text=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2031", isOfficial: true },
+      { label: "무신사 — 아식스 젤카야노 31", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2031", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2031", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Kayano%2031", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Kayano%2031", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Gel Kayano 31」
+    sourceUrl: "https://runrepeat.com/asics-gel-kayano-31",
+    stability: "stability", // 같은 계열 asics-gel-kayano-32 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 asics-gel-kayano-32 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 295g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 12mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Kayano 31 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-kayano+31+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤카야노+31+리뷰" },
+    ],
+  },
+  {
+    id: "asics-magic-speed-4",
+    brand: "Asics",
+    model: "Magic Speed 4",
+    successor: "Magic Speed 5", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 170, // RunRepeat Specs 「Price $170」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // 아식스 공식몰 상품 페이지 「199,000원 159,200원 20%」— 정상가 칸(할인가는 쓰지 않음) — https://www.asics.co.kr/p/AKR_112511102-751
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "아식스 공식몰 — 아식스 매직스피드 4", url: "https://www.asics.co.kr/goods/search?search_text=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%A7%A4%EC%A7%81%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: true },
+      { label: "무신사 — 아식스 매직스피드 4", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%A7%A4%EC%A7%81%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%A7%A4%EC%A7%81%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Magic%20Speed%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Magic%20Speed%204", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Magic Speed 4」
+    sourceUrl: "https://runrepeat.com/asics-magic-speed-4",
+    stability: "neutral", // 같은 계열 asics-magic-speed-5 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo","racing"], // 같은 계열 asics-magic-speed-5 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "빠른 훈련·대회용 카본 플레이트가 든 중립 신발이에요. 무게 237g(270mm 사이즈), 밑창 43mm, 앞뒤 굽 차이 10mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Magic Speed 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+magic+speed+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+매직스피드+4+리뷰" },
+    ],
+  },
+  {
+    id: "asics-sonicblast",
+    brand: "Asics",
+    model: "Sonicblast",
+    successor: "소닉블라스트 2", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 180, // RunRepeat Specs 「Price $180」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 229000, // 아식스 공식몰 상품 페이지 「229,000원 스타일 # 1011C083.100」(할인 표시 없음) — https://www.asics.co.kr/p/AKR_112530237-100
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "아식스 공식몰 — 아식스 소닉블라스트", url: "https://www.asics.co.kr/goods/search?search_text=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%86%8C%EB%8B%89%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8", isOfficial: true },
+      { label: "무신사 — 아식스 소닉블라스트", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%86%8C%EB%8B%89%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%86%8C%EB%8B%89%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Sonicblast", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Sonicblast", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Sonicblast」
+    sourceUrl: "https://runrepeat.com/asics-sonicblast",
+    stability: "neutral", // 같은 계열 asics-22447 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","tempo"], // 같은 계열 asics-22447 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·빠른 훈련용 중립 신발이에요. 무게 255g(270mm 사이즈), 밑창 45mm, 앞뒤 굽 차이 9mm예요. 밑창은 두꺼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Sonicblast 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+sonicblast+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+소닉블라스트+리뷰" },
+    ],
+  },
+  {
+    id: "asics-novablast-4",
+    brand: "Asics",
+    model: "Novablast 4",
+    successor: "Novablast 5", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 아식스 노바블라스트 4", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Novablast%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Novablast%204", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Novablast 4」
+    sourceUrl: "https://runrepeat.com/asics-novablast-4",
+    stability: "neutral", // 같은 계열 asics-novablast-5 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long","tempo"], // 같은 계열 asics-novablast-5 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리·빠른 훈련용 중립 신발이에요. 무게 259g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 9mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Novablast 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+novablast+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+노바블라스트+4+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gt-2000-13",
+    brand: "Asics",
+    model: "GT-2000 13",
+    successor: "GT-2000 14", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — GT-2000 13", url: "https://www.musinsa.com/search/goods?keyword=Asics%20GT-2000%2013", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Asics%20GT-2000%2013", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20GT-2000%2013", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20GT-2000%2013", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS GT 2000 13」
+    sourceUrl: "https://runrepeat.com/asics-gt-2000-13",
+    stability: "stability", // 같은 계열 asics-gt-2000-14 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 asics-gt-2000-14 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 264g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 9mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "GT-2000 13 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gt-2000+13+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gt-2000+13+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gel-cumulus-26",
+    brand: "Asics",
+    model: "Gel-Cumulus 26",
+    successor: "Gel-Cumulus 27", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 아식스 젤큐뮬러스 26", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%ED%81%90%EB%AE%AC%EB%9F%AC%EC%8A%A4%2026", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%ED%81%90%EB%AE%AC%EB%9F%AC%EC%8A%A4%2026", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Cumulus%2026", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Cumulus%2026", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Gel Cumulus 26」
+    sourceUrl: "https://runrepeat.com/asics-gel-cumulus-26",
+    stability: "neutral", // 같은 계열 asics-gel-cumulus-27 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 asics-gel-cumulus-27 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 259g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 8mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Cumulus 26 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-cumulus+26+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤큐뮬러스+26+리뷰" },
+    ],
+  },
+  {
+    id: "asics-superblast",
+    brand: "Asics",
+    model: "Superblast",
+    successor: "Superblast 2", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 200, // RunRepeat Specs 「Price $200」
+    buyLinks: [
+      { label: "무신사 — 아식스 슈퍼블라스트", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Superblast", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Superblast", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Superblast」
+    sourceUrl: "https://runrepeat.com/asics-superblast",
+    stability: "neutral", // 같은 계열 asics-superblast-2 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long","racing"], // 같은 계열 asics-superblast-2 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리·대회용 중립 신발이에요. 무게 244g(270mm 사이즈), 밑창 43mm, 앞뒤 굽 차이 8mm예요. 무게는 가벼운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Superblast 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+superblast+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+슈퍼블라스트+리뷰" },
+    ],
+  },
+  {
+    id: "asics-dynablast-5",
+    brand: "Asics",
+    model: "Dynablast 5",
+    successor: "Dynablast 6", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 120, // RunRepeat Specs 「Price $120」
+    buyLinks: [
+      { label: "무신사 — Dynablast 5", url: "https://www.musinsa.com/search/goods?keyword=Asics%20Dynablast%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Asics%20Dynablast%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Dynablast%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Dynablast%205", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Dynablast 5」
+    sourceUrl: "https://runrepeat.com/asics-dynablast-5",
+    stability: "neutral", // 같은 계열 asics-dynablast-6 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 asics-dynablast-6 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 264g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 8mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Dynablast 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+dynablast+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+dynablast+5+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gt-1000-14",
+    brand: "Asics",
+    model: "GT-1000 14",
+    successor: "GT-1000 15", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 110, // RunRepeat Specs 「Price $110」
+    buyLinks: [
+      { label: "무신사 — GT-1000 14", url: "https://www.musinsa.com/search/goods?keyword=Asics%20GT-1000%2014", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Asics%20GT-1000%2014", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20GT-1000%2014", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20GT-1000%2014", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS GT 1000 14」
+    sourceUrl: "https://runrepeat.com/asics-gt-1000-14",
+    stability: "stability", // 같은 계열 asics-gt-1000-15 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 asics-gt-1000-15 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 272g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 10mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "GT-1000 14 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gt-1000+14+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gt-1000+14+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gel-kayano-30",
+    brand: "Asics",
+    model: "Gel-Kayano 30",
+    successor: "Gel-Kayano 31", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 아식스 젤카야노 30", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2030", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2030", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Kayano%2030", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Kayano%2030", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Gel Kayano 30」
+    sourceUrl: "https://runrepeat.com/asics-gel-kayano-30",
+    stability: "stability", // 같은 계열 asics-gel-kayano-32 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 asics-gel-kayano-32 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 303g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 12mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Kayano 30 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-kayano+30+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤카야노+30+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gel-nimbus-25",
+    brand: "Asics",
+    model: "Gel-Nimbus 25",
+    successor: "Gel-Nimbus 26", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 아식스 젤님버스 25", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2025", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2025", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Nimbus%2025", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Nimbus%2025", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Gel Nimbus 25」
+    sourceUrl: "https://runrepeat.com/asics-gel-nimbus-25",
+    stability: "neutral", // 같은 계열 asics-gel-nimbus-27 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 asics-gel-nimbus-27 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 289g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Nimbus 25 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-nimbus+25+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤님버스+25+리뷰" },
+    ],
+  },
+  {
+    id: "asics-novablast-3",
+    brand: "Asics",
+    model: "Novablast 3",
+    successor: "Novablast 4", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 아식스 노바블라스트 3", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Novablast%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Novablast%203", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Novablast 3」
+    sourceUrl: "https://runrepeat.com/asics-novablast-3",
+    stability: "neutral", // 같은 계열 asics-novablast-5 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long","tempo"], // 같은 계열 asics-novablast-5 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리·빠른 훈련용 중립 신발이에요. 무게 242g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Novablast 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+novablast+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+노바블라스트+3+리뷰" },
     ],
   },
 ];
