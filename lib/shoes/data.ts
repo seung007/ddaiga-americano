@@ -4420,6 +4420,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 259000, // KREAM 상품 「Asics S4+ Yogiri Flash Red Carrier Grey」 · 모델번호 1013A158-600 · 「발매가 259,000원」 — https://kream.co.kr/products/582759
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 아식스 S4+ 요기리", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20S4%2B%20%EC%9A%94%EA%B8%B0%EB%A6%AC", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20S4%2B%20%EC%9A%94%EA%B8%B0%EB%A6%AC", isOfficial: false },
@@ -5440,6 +5443,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「아식스 노바블라스트 4 블랙 그래파이트 그레이」 · 모델번호 1011B693-002 · 「발매가 159,000원」 — https://kream.co.kr/products/289973
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 아식스 노바블라스트 4", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%204", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%204", isOfficial: false },
@@ -5608,6 +5614,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「Asics Gel-Kayano 30 Deep Ocean White」 · 모델번호 1011B548-402 · 「발매가 189,000원」 — https://kream.co.kr/products/268907
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 아식스 젤카야노 30", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2030", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2030", isOfficial: false },
@@ -5664,6 +5673,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 149000, // KREAM 상품 「Asics Novablast 3 Ocean Haze Black」 · 모델번호 1011B458-404 · 「발매가 149,000원」 — https://kream.co.kr/products/213705
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 아식스 노바블라스트 3", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%203", isOfficial: false },
