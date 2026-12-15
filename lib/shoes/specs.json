@@ -7541,5 +7541,253 @@
       }
     },
     "softness": null
+  },
+  "saucony-kinvara-15": {
+    "stack": {
+      "mm": 28,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-kinvara-15",
+        "quote": "Heel stack 27.9 mm (lab) · Forefoot stack 23.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 4,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-kinvara-15",
+        "quote": "Drop 4.4 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 194,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-kinvara-15",
+        "quote": "Weight 6.8 oz (194g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "saucony-ride-17": {
+    "stack": {
+      "mm": 35,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-ride-17",
+        "quote": "Heel stack 35.1 mm (lab) · Forefoot stack 26.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 9,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-ride-17",
+        "quote": "Drop 8.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 288,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-ride-17",
+        "quote": "Weight 10.2 oz (288g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "saucony-triumph-22": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-triumph-22",
+        "quote": "Heel stack 38.6 mm (lab) · Forefoot stack 28.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-triumph-22",
+        "quote": "Drop 9.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 286,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-triumph-22",
+        "quote": "Weight 10.1 oz (286g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "saucony-guide-17": {
+    "stack": {
+      "mm": 35,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-guide-17",
+        "quote": "Heel stack 34.9 mm (lab) · Forefoot stack 27.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 7,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-guide-17",
+        "quote": "Drop 7.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 275,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-guide-17",
+        "quote": "Weight 9.7 oz (275g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "saucony-endorphin-speed-4": {
+    "stack": {
+      "mm": 36,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-endorphin-speed-4",
+        "quote": "Heel stack 36.2 mm (lab) · Forefoot stack 27.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 9,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-endorphin-speed-4",
+        "quote": "Drop 8.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 237,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-endorphin-speed-4",
+        "quote": "Weight 8.4 oz (237g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "saucony-endorphin-elite": {
+    "stack": {
+      "mm": 40,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-endorphin-elite",
+        "quote": "Heel stack 39.9 mm (lab) · Forefoot stack 31.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-endorphin-elite",
+        "quote": "Drop 8.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 203,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-endorphin-elite",
+        "quote": "Weight 7.2 oz (203g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "saucony-kinvara-14": {
+    "stack": {
+      "mm": 30,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-kinvara-14",
+        "quote": "Heel stack 30.3 mm (lab) · Forefoot stack 26.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 4,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-kinvara-14",
+        "quote": "Drop 4.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 194,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-kinvara-14",
+        "quote": "Weight 6.8 oz (194g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "saucony-triumph-21": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-triumph-21",
+        "quote": "Heel stack 39.1 mm (lab) · Forefoot stack 28.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 11,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-triumph-21",
+        "quote": "Drop 10.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 282,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-triumph-21",
+        "quote": "Weight 9.9 oz (282g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
   }
 }

@@ -6087,6 +6087,230 @@ const ENTRIES: ShoeEntry[] = [
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+takumi+sen+10+리뷰" },
     ],
   },
+  {
+    id: "saucony-kinvara-15",
+    brand: "Saucony",
+    model: "Kinvara 15",
+    successor: "Kinvara 16", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 120, // RunRepeat Specs 「Price $120」
+    buyLinks: [
+      { label: "무신사 — 써코니 킨바라 15", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2015", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2015", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Kinvara%2015", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Kinvara%2015", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Kinvara 15」
+    sourceUrl: "https://runrepeat.com/saucony-kinvara-15",
+    stability: "neutral", // 같은 계열 saucony-kinvara-16 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","tempo"], // 같은 계열 saucony-kinvara-16 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·빠른 훈련용 중립 신발이에요. 무게 194g(270mm 사이즈), 밑창 28mm, 앞뒤 굽 차이 4mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Kinvara 15 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+kinvara+15+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+킨바라+15+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-ride-17",
+    brand: "Saucony",
+    model: "Ride 17",
+    successor: "Ride 18", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 써코니 라이드 17", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EB%9D%BC%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EB%9D%BC%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Ride%2017", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Ride%2017", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Ride 17」
+    sourceUrl: "https://runrepeat.com/saucony-ride-17",
+    stability: "neutral", // 같은 계열 saucony-ride-18 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 saucony-ride-18 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 288g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Ride 17 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+ride+17+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+라이드+17+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-triumph-22",
+    brand: "Saucony",
+    model: "Triumph 22",
+    successor: "Triumph 23", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 써코니 트라이엄프 22", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2022", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2022", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Triumph%2022", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Triumph%2022", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Triumph 22」
+    sourceUrl: "https://runrepeat.com/saucony-triumph-22",
+    stability: "neutral", // 같은 계열 saucony-triumph-23 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 saucony-triumph-23 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 286g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 10mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Triumph 22 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+triumph+22+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+트라이엄프+22+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-guide-17",
+    brand: "Saucony",
+    model: "Guide 17",
+    successor: "Guide 18", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 써코니 가이드 17", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Guide%2017", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Guide%2017", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Guide 17」
+    sourceUrl: "https://runrepeat.com/saucony-guide-17",
+    stability: "stability", // 같은 계열 saucony-guide-18 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 saucony-guide-18 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 275g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 7mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Guide 17 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+guide+17+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+가이드+17+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-endorphin-speed-4",
+    brand: "Saucony",
+    model: "Endorphin Speed 4",
+    successor: "Endorphin Speed 5", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 170, // RunRepeat Specs 「Price $170」
+    buyLinks: [
+      { label: "무신사 — 써코니 엔돌핀 스피드 4", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Endorphin%20Speed%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Endorphin%20Speed%204", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Endorphin Speed 4」
+    sourceUrl: "https://runrepeat.com/saucony-endorphin-speed-4",
+    stability: "neutral", // 같은 계열 saucony-endorphin-speed-5 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo","racing","daily"], // 같은 계열 saucony-endorphin-speed-5 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "빠른 훈련·대회·일상 달리기용 중립 신발이에요. 무게 237g(270mm 사이즈), 밑창 36mm, 앞뒤 굽 차이 9mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Endorphin Speed 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+endorphin+speed+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+엔돌핀+스피드+4+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-endorphin-elite",
+    brand: "Saucony",
+    model: "Endorphin Elite",
+    successor: "Endorphin Elite 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 275, // RunRepeat Specs 「Price $275」
+    buyLinks: [
+      { label: "무신사 — 써코니 엔돌핀 엘리트", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%97%98%EB%A6%AC%ED%8A%B8", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%97%98%EB%A6%AC%ED%8A%B8", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Endorphin%20Elite", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Endorphin%20Elite", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Endorphin Elite」
+    sourceUrl: "https://runrepeat.com/saucony-endorphin-elite",
+    stability: "neutral", // 같은 계열 saucony-endorphin-elite-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 saucony-endorphin-elite-3 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 203g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 8mm예요. 무게는 가벼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Endorphin Elite 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+endorphin+elite+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+엔돌핀+엘리트+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-kinvara-14",
+    brand: "Saucony",
+    model: "Kinvara 14",
+    successor: "Kinvara 15", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 120, // RunRepeat Specs 「Price $120」
+    buyLinks: [
+      { label: "무신사 — 써코니 킨바라 14", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2014", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2014", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Kinvara%2014", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Kinvara%2014", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Kinvara 14」
+    sourceUrl: "https://runrepeat.com/saucony-kinvara-14",
+    stability: "neutral", // 같은 계열 saucony-kinvara-16 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","tempo"], // 같은 계열 saucony-kinvara-16 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·빠른 훈련용 중립 신발이에요. 무게 194g(270mm 사이즈), 밑창 30mm, 앞뒤 굽 차이 4mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Kinvara 14 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+kinvara+14+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+킨바라+14+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-triumph-21",
+    brand: "Saucony",
+    model: "Triumph 21",
+    successor: "Triumph 22", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 써코니 트라이엄프 21", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2021", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2021", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Triumph%2021", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Triumph%2021", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Triumph 21」
+    sourceUrl: "https://runrepeat.com/saucony-triumph-21",
+    stability: "neutral", // 같은 계열 saucony-triumph-23 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 saucony-triumph-23 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 282g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 11mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Triumph 21 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+triumph+21+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+트라이엄프+21+리뷰" },
+    ],
+  },
 ];
 
 /** 사람 원장 + 스펙 원장(lib/shoes/specs.json) — 2026-11-24 스펙 칸은 specs.json 에서만 온다 */
