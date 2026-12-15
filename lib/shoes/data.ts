@@ -3730,9 +3730,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Clifton_11/descpage-HCL11M7.html", isOfficial: false },
       { label: "무신사 — 호카 클리프톤 11", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%2011", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%2011", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Clifton%2011", isOfficial: false },
@@ -3759,9 +3757,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E", "4E"], // 「Men's D, Men's 2E, Men's 4E」
     priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Brooks_Adrenaline_GTS_26/descpage-BA26M01.html", isOfficial: false },
       { label: "무신사 — 브룩스 아드레날린 GTS 26", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2026", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2026", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Adrenaline%20GTS%2026", isOfficial: false },
@@ -3820,9 +3816,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Saucony_Endorphin_Speed_6/descpage-SESP6M0.html", isOfficial: false },
       { label: "무신사 — 써코니 엔돌핀 스피드 6", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%206", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%206", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Endorphin%20Speed%206", isOfficial: false },
@@ -3892,9 +3886,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Mach_7/descpage-HM7M02.html", isOfficial: false },
       { label: "무신사 — 호카 마하 7", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%207", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%207", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mach%207", isOfficial: false },
@@ -3922,9 +3914,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Cielo_X1_30/descpage-HCX13U1.html", isOfficial: false },
       { label: "무신사 — Cielo X1 3.0", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Cielo%20X1%203.0", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Cielo%20X1%203.0", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Cielo%20X1%203.0", isOfficial: false },
@@ -3952,9 +3942,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 249.95, // 「Price: $249.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Rocket_X_3/descpage-HRX3U4A.html", isOfficial: false },
       { label: "무신사 — 호카 로켓X 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A1%9C%EC%BC%93X%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A1%9C%EC%BC%93X%203", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Rocket%20X%203", isOfficial: false },
@@ -3981,9 +3969,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 164.95, // 「Price: $164.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Clifton_PRO/descpage-HCPROM2.html", isOfficial: false },
       { label: "무신사 — 호카 클리프톤 프로", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%20%ED%94%84%EB%A1%9C", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%20%ED%94%84%EB%A1%9C", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Clifton%20PRO", isOfficial: false },
@@ -4009,9 +3995,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 189.95, // 「Price: $189.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Mach_X_3/descpage-HMX3M04.html", isOfficial: false },
       { label: "무신사 — 호카 마하 X 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%203", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mach%20X%203", isOfficial: false },
@@ -4038,9 +4022,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Arahi_9/descpage-HARI9M4.html", isOfficial: false },
       { label: "무신사 — 호카 아라히 9", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%209", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%209", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Arahi%209", isOfficial: false },
@@ -4067,9 +4049,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Gaviota_6/descpage-HGAVM2.html", isOfficial: false },
       { label: "무신사 — Gaviota 6", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Gaviota%206", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Gaviota%206", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Gaviota%206", isOfficial: false },
@@ -4096,9 +4076,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 224.95, // 「Price: $224.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Skyward_X_2/descpage-HSKY2M4.html", isOfficial: false },
       { label: "무신사 — Skyward X 2", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Skyward%20X%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Skyward%20X%202", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Skyward%20X%202", isOfficial: false },
@@ -4185,9 +4163,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/adidas_adizero_Adios_Pro_Evo_3/descpage-AAPE3.html", isOfficial: false },
       { label: "무신사 — Adizero Adios Pro Evo 3", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
@@ -4215,9 +4191,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/adidas_adizero_Prime_X_Evo/descpage-AAPXE.html", isOfficial: false },
       { label: "무신사 — Adizero Prime X Evo", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
@@ -4244,9 +4218,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 304.95, // 「Price: $304.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/adidas_adizero_Prime_X3_Strung/descpage-APX3U2.html", isOfficial: false },
       { label: "무신사 — Adizero Prime X3 Strung", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
@@ -4272,9 +4244,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Brooks_Ghost_AMP/descpage-BGAMPM4.html", isOfficial: false },
       { label: "무신사 — 브룩스 고스트 AMP", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20AMP", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20AMP", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Ghost%20AMP", isOfficial: false },
@@ -4300,9 +4270,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Brooks_Glycerin_Max_3/descpage-BGMX3M4.html", isOfficial: false },
       { label: "무신사 — 브룩스 글리세린 맥스 3", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Glycerin%20Max%203", isOfficial: false },
@@ -4361,9 +4329,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Brooks_Hyperion_Max_4/descpage-B4HYXM1.html", isOfficial: false },
       { label: "무신사 — Hyperion Max 4", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%204", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%204", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Max%204", isOfficial: false },
@@ -4390,9 +4356,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E", "4E"], // 「Men's D, Men's 2E, Men's 4E」
     priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Brooks_Beast_GTS_26/descpage-B26BEM0.html", isOfficial: false },
       { label: "무신사 — 브룩스 비스트 GTS 26", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EB%B9%84%EC%8A%A4%ED%8A%B8%20GTS%2026", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EB%B9%84%EC%8A%A4%ED%8A%B8%20GTS%2026", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Beast%20GTS%2026", isOfficial: false },
@@ -4419,9 +4383,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/ASICS_Gel_Nimbus_29/descpage-AN29M5.html", isOfficial: false },
       { label: "무신사 — 아식스 젤님버스 29", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2029", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2029", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Nimbus%2029", isOfficial: false },
@@ -4449,9 +4411,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/ASICS_S4_Yogiri/descpage-AS4Y1U2.html", isOfficial: false },
       { label: "무신사 — 아식스 S4+ 요기리", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20S4%2B%20%EC%9A%94%EA%B8%B0%EB%A6%AC", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20S4%2B%20%EC%9A%94%EA%B8%B0%EB%A6%AC", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20S4%2B%20Yogiri", isOfficial: false },
@@ -4508,9 +4468,7 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Mizuno_Wave_Horizon_9/descpage-MHZONM1.html", isOfficial: false },
       { label: "무신사 — 미즈노 웨이브 호라이즌 9", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%ED%98%B8%EB%9D%BC%EC%9D%B4%EC%A6%8C%209", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%ED%98%B8%EB%9D%BC%EC%9D%B4%EC%A6%8C%209", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Horizon%209", isOfficial: false },
@@ -4538,9 +4496,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 329.95, // 「Price: $329.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/On_Cloudboom_Strike_LS/descpage-OCSLSU1.html", isOfficial: false },
       { label: "무신사 — Cloudboom Strike LS", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudboom%20Strike%20LS", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudboom%20Strike%20LS", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloudboom%20Strike%20LS", isOfficial: false },
@@ -4587,617 +4543,6 @@ const ENTRIES: ShoeEntry[] = [
       { label: "Cloud X 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+5+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+5+리뷰" },
       { label: "Cloud X 5 vs Cloud X 4 비교 검색", url: "https://www.youtube.com/results?search_query=cloud+x+5+vs+cloud+x+4" },
-    ],
-  },
-  {
-    id: "altra-escalante-5",
-    brand: "Altra",
-    model: "Escalante 5",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
-    priceUsd: 139.95, // 「Price: $139.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
-    buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Escalante_5/descpage-AESC5M5.html", isOfficial: false },
-      { label: "무신사 — Escalante 5", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Escalante%205", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Escalante%205", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Escalante%205", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Escalante%205", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Altra Escalante 5 Men's Shoes Black/White/Black」
-    sourceUrl: "https://www.runningwarehouse.com/Altra_Escalante_5/descpage-AESC5M5.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Escalante 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+escalante+5+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+escalante+5+리뷰" },
-      { label: "Escalante 5 vs Escalante 4 비교 검색", url: "https://www.youtube.com/results?search_query=escalante+5+vs+escalante+4" },
-    ],
-  },
-  {
-    id: "altra-torin-9",
-    brand: "Altra",
-    model: "Torin 9",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
-    buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Torin_9/descpage-ATOR9M3.html", isOfficial: false },
-      { label: "무신사 — Torin 9", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Torin%209", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Torin%209", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Torin%209", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Torin%209", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Altra Torin 9 Men's Shoes Black/Orange/Coral」
-    sourceUrl: "https://www.runningwarehouse.com/Altra_Torin_9/descpage-ATOR9M3.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Torin 9 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+torin+9+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+torin+9+리뷰" },
-      { label: "Torin 9 vs Torin 8 비교 검색", url: "https://www.youtube.com/results?search_query=torin+9+vs+torin+8" },
-    ],
-  },
-  {
-    id: "altra-vanish-carbon-3",
-    brand: "Altra",
-    model: "Vanish Carbon 3",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 239.95, // 「Price: $239.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
-    buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Vanish_Carbon_3/descpage-AMVC300.html", isOfficial: false },
-      { label: "무신사 — Vanish Carbon 3", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Vanish%20Carbon%203", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Vanish%20Carbon%203", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Vanish%20Carbon%203", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Vanish%20Carbon%203", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Altra Vanish Carbon 3 Men's Shoes White/Silver/White」
-    sourceUrl: "https://www.runningwarehouse.com/Altra_Vanish_Carbon_3/descpage-AMVC300.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["racing"], // Best Use 「Race Super Shoes」
-    hasCarbon: true, // 「Full PEBA superfoam + carbon-plated speed.」
-    blurb: "대회용 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Vanish Carbon 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+vanish+carbon+3+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+vanish+carbon+3+리뷰" },
-      { label: "Vanish Carbon 3 vs Vanish Carbon 2 비교 검색", url: "https://www.youtube.com/results?search_query=vanish+carbon+3+vs+vanish+carbon+2" },
-    ],
-  },
-  {
-    id: "altra-vanish-tempo-2",
-    brand: "Altra",
-    model: "Vanish Tempo 2",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
-    buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Vanish_Tempo_2/descpage-ALVT2M4.html", isOfficial: false },
-      { label: "무신사 — Vanish Tempo 2", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Vanish%20Tempo%202", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Vanish%20Tempo%202", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Vanish%20Tempo%202", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Vanish%20Tempo%202", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Altra Vanish Tempo 2 Men's Shoes White/Blue」
-    sourceUrl: "https://www.runningwarehouse.com/Altra_Vanish_Tempo_2/descpage-ALVT2M4.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["tempo"], // Best Use 「Performance Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "빠른 훈련용 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Vanish Tempo 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+vanish+tempo+2+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+vanish+tempo+2+리뷰" },
-    ],
-  },
-  {
-    id: "altra-vanish-pulse",
-    brand: "Altra",
-    model: "Vanish Pulse",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
-    buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Vanish_Pulse/descpage-AVPULM3.html", isOfficial: false },
-      { label: "무신사 — Vanish Pulse", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Vanish%20Pulse", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Vanish%20Pulse", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Vanish%20Pulse", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Vanish%20Pulse", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Altra Vanish Pulse Men's Shoes Black/Silver/Orange Pop」
-    sourceUrl: "https://www.runningwarehouse.com/Altra_Vanish_Pulse/descpage-AVPULM3.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["tempo"], // Best Use 「Performance Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "빠른 훈련용 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Vanish Pulse 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+vanish+pulse+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+vanish+pulse+리뷰" },
-    ],
-  },
-  {
-    id: "altra-experience-flow-3",
-    brand: "Altra",
-    model: "Experience Flow 3",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
-    buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Experience_Flow_3/descpage-AEF3M03.html", isOfficial: false },
-      { label: "무신사 — Experience Flow 3", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Experience%20Flow%203", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Experience%20Flow%203", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Experience%20Flow%203", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Experience%20Flow%203", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Altra Experience Flow 3 Men's Shoes Black/White」
-    sourceUrl: "https://www.runningwarehouse.com/Altra_Experience_Flow_3/descpage-AEF3M03.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Experience Flow 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+experience+flow+3+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+experience+flow+3+리뷰" },
-      { label: "Experience Flow 3 vs Experience Flow 2 비교 검색", url: "https://www.youtube.com/results?search_query=experience+flow+3+vs+experience+flow+2" },
-    ],
-  },
-  {
-    id: "altra-experience-flow-st",
-    brand: "Altra",
-    model: "Experience Flow ST",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
-    buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Experience_Flow_ST/descpage-AEFSTM5.html", isOfficial: false },
-      { label: "무신사 — Experience Flow ST", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Experience%20Flow%20ST", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Experience%20Flow%20ST", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Experience%20Flow%20ST", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Experience%20Flow%20ST", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Altra Experience Flow ST Men's Shoes Black/White」
-    sourceUrl: "https://www.runningwarehouse.com/Altra_Experience_Flow_ST/descpage-AEFSTM5.html",
-    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Experience Flow ST 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+experience+flow+st+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+experience+flow+st+리뷰" },
-    ],
-  },
-  {
-    id: "altra-torin-st",
-    brand: "Altra",
-    model: "Torin ST",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
-    priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
-    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
-    buyLinks: [
-      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Torin_ST/descpage-ATRSTM5.html", isOfficial: false },
-      { label: "무신사 — Torin ST", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Torin%20ST", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Torin%20ST", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Torin%20ST", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Torin%20ST", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Altra Torin ST Men's Shoes Black/Black/White」
-    sourceUrl: "https://www.runningwarehouse.com/Altra_Torin_ST/descpage-ATRSTM5.html",
-    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Torin ST 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+torin+st+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+torin+st+리뷰" },
-    ],
-  },
-  // ─────────────────────────────────────────────────────────────
-  // 2026-12-15 추가 19종 (2차) — Running Warehouse 상품 페이지, 크롬(Claude in Chrome)에서 한 페이지씩 요청 사이 5초 이상
-  //   · 같은 틀(scripts/rw-draft.mjs readPage). 새 브랜드 도로 신발(Skechers · Topo Athletic · Diadora · Mount to Coast · rabbit · Tracksmith)
-  //     + 할인 중인 이전 세대 도로 신발(Brooks 2 · Asics 3)
-  //   · 할인 중인 신발의 priceUsd 는 판매가가 아니라 페이지의 정가 칸(data-list-price) 값 — 줄 끝 주석에 둘 다 적음
-  //   · adizero Evo SL EXO · Woven 은 사이트의 Evo SL 과 스펙이 같은 갑피 변형이라 넣지 않음
-  //   · priceKrw 비움(국내 정가 미확인). 한글 이름: 기존 별칭 낱말만, 새 브랜드는 영문 그대로
-  // ─────────────────────────────────────────────────────────────
-  {
-    id: "skechers-aero-elite",
-    brand: "Skechers",
-    model: "Aero Elite",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 224.95, // 「Price: $224.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Aero Elite", url: "https://www.musinsa.com/search/goods?keyword=Skechers%20Aero%20Elite", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Skechers%20Aero%20Elite", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Skechers%20Aero%20Elite", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Skechers%20Aero%20Elite", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Skechers Aero Elite Men's Shoes White/Multi」
-    sourceUrl: "https://www.runningwarehouse.com/Skechers_Aero_Elite/descpage-SKXAEMA.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["racing"], // Best Use 「Race Super Shoes」
-    // hasCarbon 비움 — 상품 설명의 판은 「carbon-infused TPU Quantum Plate」(카본을 섞은 TPU 판)라 카본 플레이트로 적지 않는다
-    blurb: "대회용 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Aero Elite 리뷰 검색", url: "https://www.youtube.com/results?search_query=skechers+aero+elite+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=skechers+aero+elite+리뷰" },
-    ],
-  },
-  {
-    id: "topo-athletic-specter-3",
-    brand: "Topo Athletic",
-    model: "Specter 3",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Specter 3", url: "https://www.musinsa.com/search/goods?keyword=Topo%20Athletic%20Specter%203", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Topo%20Athletic%20Specter%203", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Topo%20Athletic%20Specter%203", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Topo%20Athletic%20Specter%203", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Topo Athletic Specter 3 Men's Shoes Black/Blue」
-    sourceUrl: "https://www.runningwarehouse.com/Topo_Athletic_Specter_3/descpage-TO3SPMB.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["tempo"], // Best Use 「Performance Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "빠른 훈련용 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Specter 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+specter+3+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+specter+3+리뷰" },
-      { label: "Specter 3 vs Specter 2 비교 검색", url: "https://www.youtube.com/results?search_query=specter+3+vs+specter+2" },
-    ],
-  },
-  {
-    id: "topo-athletic-magnifly-6",
-    brand: "Topo Athletic",
-    model: "Magnifly 6",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 139.95, // 「Price: $139.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Magnifly 6", url: "https://www.musinsa.com/search/goods?keyword=Topo%20Athletic%20Magnifly%206", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Topo%20Athletic%20Magnifly%206", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Topo%20Athletic%20Magnifly%206", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Topo%20Athletic%20Magnifly%206", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Topo Athletic Magnifly 6 Men's Shoes Blue/Grey」
-    sourceUrl: "https://www.runningwarehouse.com/Topo_Athletic_Magnifly_6/descpage-TAM6M3.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Magnifly 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+magnifly+6+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+magnifly+6+리뷰" },
-      { label: "Magnifly 6 vs Magnifly 5 비교 검색", url: "https://www.youtube.com/results?search_query=magnifly+6+vs+magnifly+5" },
-    ],
-  },
-  {
-    id: "topo-athletic-aura-2",
-    brand: "Topo Athletic",
-    model: "Aura 2",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 174.95, // 「Price: $174.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Aura 2", url: "https://www.musinsa.com/search/goods?keyword=Topo%20Athletic%20Aura%202", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Topo%20Athletic%20Aura%202", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Topo%20Athletic%20Aura%202", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Topo%20Athletic%20Aura%202", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Topo Athletic Aura 2 Men's Shoes Navy/White」
-    sourceUrl: "https://www.runningwarehouse.com/Topo_Athletic_Aura_2/descpage-TOAU2M1.html",
-    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Aura 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+aura+2+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+aura+2+리뷰" },
-    ],
-  },
-  {
-    id: "topo-athletic-ultrafly-6",
-    brand: "Topo Athletic",
-    model: "Ultrafly 6",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Ultrafly 6", url: "https://www.musinsa.com/search/goods?keyword=Topo%20Athletic%20Ultrafly%206", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Topo%20Athletic%20Ultrafly%206", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Topo%20Athletic%20Ultrafly%206", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Topo%20Athletic%20Ultrafly%206", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Topo Athletic Ultrafly 6 Men's Shoes Black/White」
-    sourceUrl: "https://www.runningwarehouse.com/Topo_Athletic_Ultrafly_6/descpage-TO6UFMB.html",
-    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Ultrafly 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+ultrafly+6+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+ultrafly+6+리뷰" },
-      { label: "Ultrafly 6 vs Ultrafly 5 비교 검색", url: "https://www.youtube.com/results?search_query=ultrafly+6+vs+ultrafly+5" },
-    ],
-  },
-  {
-    id: "topo-athletic-st-6",
-    brand: "Topo Athletic",
-    model: "ST-6",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 124.95, // 「Price: $124.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — ST-6", url: "https://www.musinsa.com/search/goods?keyword=Topo%20Athletic%20ST-6", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Topo%20Athletic%20ST-6", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Topo%20Athletic%20ST-6", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Topo%20Athletic%20ST-6", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Topo Athletic ST-6 Men's Shoes Black/Charcoal」
-    sourceUrl: "https://www.runningwarehouse.com/Topo_Athletic_ST-6/descpage-TO6STM0.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "ST-6 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+st-6+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+st-6+리뷰" },
-      { label: "ST-6 vs ST-5 비교 검색", url: "https://www.youtube.com/results?search_query=st-6+vs+st-5" },
-    ],
-  },
-  {
-    id: "diadora-corsa",
-    brand: "Diadora",
-    model: "Corsa",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Corsa", url: "https://www.musinsa.com/search/goods?keyword=Diadora%20Corsa", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Diadora%20Corsa", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Diadora%20Corsa", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Diadora%20Corsa", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Diadora Corsa Men's Shoes Black/Mirage Gray」
-    sourceUrl: "https://www.runningwarehouse.com/Diadora_Corsa/descpage-DICM2.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Corsa 리뷰 검색", url: "https://www.youtube.com/results?search_query=diadora+corsa+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=diadora+corsa+리뷰" },
-    ],
-  },
-  {
-    id: "diadora-nucleo-3",
-    brand: "Diadora",
-    model: "Nucleo 3",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Nucleo 3", url: "https://www.musinsa.com/search/goods?keyword=Diadora%20Nucleo%203", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Diadora%20Nucleo%203", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Diadora%20Nucleo%203", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Diadora%20Nucleo%203", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Diadora Nucleo 3 Men's Shoes Blue Corsair/White」
-    sourceUrl: "https://www.runningwarehouse.com/Diadora_Nucleo_3/descpage-DIAN3MA.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Nucleo 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=diadora+nucleo+3+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=diadora+nucleo+3+리뷰" },
-      { label: "Nucleo 3 vs Nucleo 2 비교 검색", url: "https://www.youtube.com/results?search_query=nucleo+3+vs+nucleo+2" },
-    ],
-  },
-  {
-    id: "diadora-gara-carbon-3",
-    brand: "Diadora",
-    model: "Gara Carbon 3",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: [],
-    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
-    priceUsd: 319.95, // 「Price: $319.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Gara Carbon 3", url: "https://www.musinsa.com/search/goods?keyword=Diadora%20Gara%20Carbon%203", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Diadora%20Gara%20Carbon%203", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Diadora%20Gara%20Carbon%203", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Diadora%20Gara%20Carbon%203", isOfficial: false },
-    ],
-    gender: "unisex", // 페이지 제목 「Diadora Gara Carbon 3 Unisex Shoes Denim/Sulphur」
-    sourceUrl: "https://www.runningwarehouse.com/Diadora_Gara_Carbon_3/descpage-DIAGC30.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["racing"], // Best Use 「Race Super Shoes」
-    hasCarbon: true, // 「Aggressive carbon plate for effortless forward propulsion.」
-    blurb: "대회용 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Gara Carbon 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=diadora+gara+carbon+3+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=diadora+gara+carbon+3+리뷰" },
-      { label: "Gara Carbon 3 vs Gara Carbon 2 비교 검색", url: "https://www.youtube.com/results?search_query=gara+carbon+3+vs+gara+carbon+2" },
-    ],
-  },
-  {
-    id: "mount-to-coast-c1",
-    brand: "Mount to Coast",
-    model: "C1",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — C1", url: "https://www.musinsa.com/search/goods?keyword=Mount%20to%20Coast%20C1", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Mount%20to%20Coast%20C1", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mount%20to%20Coast%20C1", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mount%20to%20Coast%20C1", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「Mount to Coast C1 Men's Shoes Pulse」
-    sourceUrl: "https://www.runningwarehouse.com/Mount_to_Coast_C1/descpage-MTCMC1A.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "C1 리뷰 검색", url: "https://www.youtube.com/results?search_query=mount+to+coast+c1+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=mount+to+coast+c1+리뷰" },
-    ],
-  },
-  {
-    id: "rabbit-ez-chaser",
-    brand: "rabbit",
-    model: "EZ Chaser",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: [],
-    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
-    priceUsd: 160, // 「Price: $160.00」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — EZ Chaser", url: "https://www.musinsa.com/search/goods?keyword=rabbit%20EZ%20Chaser", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=rabbit%20EZ%20Chaser", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=rabbit%20EZ%20Chaser", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=rabbit%20EZ%20Chaser", isOfficial: false },
-    ],
-    gender: "unisex", // 페이지 제목 「rabbit EZ Chaser Unisex Shoes Black Multi」
-    sourceUrl: "https://www.runningwarehouse.com/rabbit_EZ_Chaser/descpage-RA1ECU2.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "EZ Chaser 리뷰 검색", url: "https://www.youtube.com/results?search_query=rabbit+ez+chaser+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=rabbit+ez+chaser+리뷰" },
-    ],
-  },
-  {
-    id: "rabbit-pace-chaser",
-    brand: "rabbit",
-    model: "Pace Chaser",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: [],
-    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
-    priceUsd: 200, // 「Price: $200.00」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Pace Chaser", url: "https://www.musinsa.com/search/goods?keyword=rabbit%20Pace%20Chaser", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=rabbit%20Pace%20Chaser", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=rabbit%20Pace%20Chaser", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=rabbit%20Pace%20Chaser", isOfficial: false },
-    ],
-    gender: "unisex", // 페이지 제목 「rabbit Pace Chaser Unisex Shoes Safety Yellow」
-    sourceUrl: "https://www.runningwarehouse.com/rabbit_Pace_Chaser/descpage-RA1PCU1.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["tempo"], // Best Use 「Performance Trainers」
-    hasCarbon: true, // 「Parallel carbon plates for efficiency and propulsion.」
-    blurb: "빠른 훈련용 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Pace Chaser 리뷰 검색", url: "https://www.youtube.com/results?search_query=rabbit+pace+chaser+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=rabbit+pace+chaser+리뷰" },
-    ],
-  },
-  {
-    id: "tracksmith-eliot-ryder",
-    brand: "Tracksmith",
-    model: "Eliot Ryder",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: [],
-    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
-    priceUsd: 220, // 「Price: $220.00」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Eliot Ryder", url: "https://www.musinsa.com/search/goods?keyword=Tracksmith%20Eliot%20Ryder", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Tracksmith%20Eliot%20Ryder", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Tracksmith%20Eliot%20Ryder", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Tracksmith%20Eliot%20Ryder", isOfficial: false },
-    ],
-    gender: "unisex", // 페이지 제목 「Tracksmith Eliot Ryder Unisex Shoes Black」
-    sourceUrl: "https://www.runningwarehouse.com/Tracksmith_Eliot_Ryder/descpage-TRRY1E.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["daily"], // Best Use 「Daily Trainers」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Eliot Ryder 리뷰 검색", url: "https://www.youtube.com/results?search_query=tracksmith+eliot+ryder+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=tracksmith+eliot+ryder+리뷰" },
-    ],
-  },
-  {
-    id: "tracksmith-eliot-racer",
-    brand: "Tracksmith",
-    model: "Eliot Racer",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: [],
-    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
-    priceUsd: 280, // 「Price: $280.00」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Eliot Racer", url: "https://www.musinsa.com/search/goods?keyword=Tracksmith%20Eliot%20Racer", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Tracksmith%20Eliot%20Racer", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Tracksmith%20Eliot%20Racer", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Tracksmith%20Eliot%20Racer", isOfficial: false },
-    ],
-    gender: "unisex", // 페이지 제목 「Tracksmith Eliot Racer Unisex Shoes Ivory/Gold」
-    sourceUrl: "https://www.runningwarehouse.com/Tracksmith_Eliot_Racer/descpage-TRRA1A.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    uses: ["racing"], // Best Use 「Race Super Shoes」
-    hasCarbon: true, // 「Drop-in midsole and carbon plate for a unique midsole construction.」
-    blurb: "대회용 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Eliot Racer 리뷰 검색", url: "https://www.youtube.com/results?search_query=tracksmith+eliot+racer+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=tracksmith+eliot+racer+리뷰" },
     ],
   },
   {
@@ -5336,203 +4681,6 @@ const ENTRIES: ShoeEntry[] = [
       { label: "GT-1000 15 vs GT-1000 14 비교 검색", url: "https://www.youtube.com/results?search_query=gt-1000+15+vs+gt-1000+14" },
     ],
   },
-  // ─────────────────────────────────────────────────────────────
-  // 2026-12-15 추가 31종 (트레일·그래블) — Running Warehouse 상품 페이지(크롬 13 · 내장 브라우저 18), 같은 readPage 틀로 숫자·폭·가격·카본
-  //   · terrain "trail"(types.ts 머리말): 목록·상세에 「트레일」, 신발 찾기 추천에서는 뺀다
-  //   · uses 비움 — 판매처 Best Use 가 트레일 용도(Max Cushion Trail 등)라 도로 용도 칸에 옮기지 않는다. 원문은 terrain 줄 주석
-  //   · 할인 중이면 priceUsd 는 정가 칸 값. 이미 사이트에 있는 Salomon 트레일 6켤레는 뺌
-  //   · Support 칸이 비어 있던 Altra Lone Peak 9+ · Experience Wild 3 · Timp 6 등은 넣지 않음(안정성 필수)
-  // ─────────────────────────────────────────────────────────────
-  {
-    id: "salomon-grvl-concept",
-    brand: "Salomon",
-    model: "GRVL Concept",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: [],
-    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
-    priceUsd: 249.95, // 「Price: $249.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — GRVL Concept", url: "https://www.musinsa.com/search/goods?keyword=Salomon%20GRVL%20Concept", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Salomon%20GRVL%20Concept", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Salomon%20GRVL%20Concept", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Salomon%20GRVL%20Concept", isOfficial: false },
-    ],
-    gender: "unisex", // 페이지 제목 「… Unisex Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/Salomon_GRVL_Concept/descpage-SGRVLM2.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Roads & Pavement + Smooth Trails & Fireroads」 · Best Use 「Gravel」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Gravel」
-    hasCarbon: true, // 「All-new 2-layer superfoam with full-length carbon plate for speed on varied surfaces.」
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "GRVL Concept 리뷰 검색", url: "https://www.youtube.com/results?search_query=salomon+grvl+concept+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=salomon+grvl+concept+리뷰" },
-    ],
-  },
-  {
-    id: "topo-athletic-pursuit-3",
-    brand: "Topo Athletic",
-    model: "Pursuit 3",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Pursuit 3", url: "https://www.musinsa.com/search/goods?keyword=Topo%20Athletic%20Pursuit%203", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Topo%20Athletic%20Pursuit%203", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Topo%20Athletic%20Pursuit%203", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Topo%20Athletic%20Pursuit%203", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/Topo_Athletic_Pursuit_3/descpage-TO3PUM1.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Daily Trainer Trail」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Daily Trainer Trail」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Pursuit 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+pursuit+3+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+pursuit+3+리뷰" },
-    ],
-  },
-  {
-    id: "topo-athletic-traverse-2",
-    brand: "Topo Athletic",
-    model: "Traverse 2",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Traverse 2", url: "https://www.musinsa.com/search/goods?keyword=Topo%20Athletic%20Traverse%202", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Topo%20Athletic%20Traverse%202", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Topo%20Athletic%20Traverse%202", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Topo%20Athletic%20Traverse%202", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/Topo_Athletic_Traverse_2/descpage-TO2TRM1.html",
-    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Daily Trainer Trail」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Daily Trainer Trail」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "안정화 트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Traverse 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+traverse+2+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+traverse+2+리뷰" },
-    ],
-  },
-  {
-    id: "topo-athletic-ultraventure-5",
-    brand: "Topo Athletic",
-    model: "Ultraventure 5",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Ultraventure 5", url: "https://www.musinsa.com/search/goods?keyword=Topo%20Athletic%20Ultraventure%205", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Topo%20Athletic%20Ultraventure%205", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Topo%20Athletic%20Ultraventure%205", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Topo%20Athletic%20Ultraventure%205", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/Topo_Athletic_Ultraventure_5/descpage-TO5UVMA.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Smooth Trails & Fireroads」 · Best Use 「Daily Trainer Trail」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Daily Trainer Trail」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Ultraventure 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+ultraventure+5+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=topo+athletic+ultraventure+5+리뷰" },
-    ],
-  },
-  {
-    id: "mount-to-coast-h1",
-    brand: "Mount to Coast",
-    model: "H1",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — H1", url: "https://www.musinsa.com/search/goods?keyword=Mount%20to%20Coast%20H1", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Mount%20to%20Coast%20H1", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mount%20to%20Coast%20H1", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mount%20to%20Coast%20H1", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/Mount_to_Coast_H1/descpage-MTCH1M2.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Roads & Pavement + Smooth Trails & Fireroads」 · Best Use 「Gravel」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Gravel」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "H1 리뷰 검색", url: "https://www.youtube.com/results?search_query=mount+to+coast+h1+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=mount+to+coast+h1+리뷰" },
-    ],
-  },
-  {
-    id: "mount-to-coast-m1",
-    brand: "Mount to Coast",
-    model: "M1",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 194.95, // 「Price: $194.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — M1", url: "https://www.musinsa.com/search/goods?keyword=Mount%20to%20Coast%20M1", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Mount%20to%20Coast%20M1", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mount%20to%20Coast%20M1", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mount%20to%20Coast%20M1", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/Mount_to_Coast_M1/descpage-MTCM1M3.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Super Trail | Race Ultra」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Super Trail | Race Ultra」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "M1 리뷰 검색", url: "https://www.youtube.com/results?search_query=mount+to+coast+m1+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=mount+to+coast+m1+리뷰" },
-    ],
-  },
-  {
-    id: "adidas-adizero-evo-sl-atr",
-    brand: "Adidas",
-    model: "Adizero Evo SL ATR",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 160, // 「정가 칸 $160.00 · 판매가 $127.88 할인 중(판매가는 쓰지 않음)」
-    buyLinks: [
-      { label: "무신사 — Adizero Evo SL ATR", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Evo%20SL%20ATR", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Evo%20SL%20ATR", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Evo%20SL%20ATR", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Evo%20SL%20ATR", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Evo_SL_ATR/descpage-ADESMA1.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Roads & Pavement + Smooth Trails & Fireroads」 · Best Use 「Gravel」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Gravel」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Adizero Evo SL ATR 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+evo+sl+atr+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+evo+sl+atr+리뷰" },
-    ],
-  },
   {
     id: "adidas-terrex-agravic-speed-ultra-2",
     brand: "Adidas",
@@ -5561,61 +4709,6 @@ const ENTRIES: ShoeEntry[] = [
     ],
   },
   {
-    id: "adidas-terrex-agravic-4",
-    brand: "Adidas",
-    model: "Terrex Agravic 4",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 145, // 「정가 칸 $145.00 · 판매가 $99.88 할인 중(판매가는 쓰지 않음)」
-    buyLinks: [
-      { label: "무신사 — Terrex Agravic 4", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Terrex%20Agravic%204", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Terrex%20Agravic%204", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Terrex%20Agravic%204", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Terrex%20Agravic%204", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/adidas_Terrex_Agravic_4/descpage-ATA4M2.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Rocky & Technical Trails + Soft & Muddy Trails」 · Best Use 「Daily Trainer Trail」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Daily Trainer Trail」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Terrex Agravic 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+terrex+agravic+4+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+terrex+agravic+4+리뷰" },
-    ],
-  },
-  {
-    id: "brooks-ghost-trail",
-    brand: "Brooks",
-    model: "Ghost Trail",
-    successor: "Ghost Trail 2", // 2026-12-15 판매 확인 — https://www.runningwarehouse.com/Brooks_Ghost_Trail_2/descpage-BGTR2M0.html
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 150, // 「정가 칸 $150.00 · 판매가 $119.96 할인 중(판매가는 쓰지 않음)」
-    buyLinks: [
-      { label: "무신사 — 브룩스 고스트 트레일", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%ED%8A%B8%EB%A0%88%EC%9D%BC", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%ED%8A%B8%EB%A0%88%EC%9D%BC", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Ghost%20Trail", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Ghost%20Trail", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/Brooks_Ghost_Trail/descpage-BGTRLM3.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Roads & Pavement + Smooth Trails & Fireroads」 · Best Use 「Gravel」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Gravel」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Ghost Trail 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+trail+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+고스트+트레일+리뷰" },
-    ],
-  },
-  {
     id: "new-balance-fresh-foam-x-hierro-v9",
     brand: "New Balance",
     model: "Fresh Foam X Hierro v9",
@@ -5640,60 +4733,6 @@ const ENTRIES: ShoeEntry[] = [
     youtubeReviews: [
       { label: "Fresh Foam X Hierro v9 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+hierro+v9+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+hierro+v9+리뷰" },
-    ],
-  },
-  {
-    id: "new-balance-fuelcell-supercomp-trail-v2",
-    brand: "New Balance",
-    model: "FuelCell SuperComp Trail v2",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 219.99, // 「정가 칸 $219.99 · 판매가 $169.88 할인 중(판매가는 쓰지 않음)」
-    buyLinks: [
-      { label: "무신사 — FuelCell SuperComp Trail v2", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20FuelCell%20SuperComp%20Trail%20v2", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20FuelCell%20SuperComp%20Trail%20v2", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=New%20Balance%20FuelCell%20SuperComp%20Trail%20v2", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=New%20Balance%20FuelCell%20SuperComp%20Trail%20v2", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/New_Balance_FuelCell_SuperComp_Trail_v2/descpage-N2SCTM0.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Super Trail | Race Ultra」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Super Trail | Race Ultra」
-    hasCarbon: true, // 「The SuperComp Trail v2 is New Balance's carbon-plated trail racing super shoe, updated for even greater speed and grip on any terrain.」
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "FuelCell SuperComp Trail v2 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fuelcell+supercomp+trail+v2+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fuelcell+supercomp+trail+v2+리뷰" },
-    ],
-  },
-  {
-    id: "new-balance-fuelcell-rebel-trail",
-    brand: "New Balance",
-    model: "FuelCell Rebel Trail",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 149.99, // 「정가 칸 $149.99 · 판매가 $109.88 할인 중(판매가는 쓰지 않음)」
-    buyLinks: [
-      { label: "무신사 — FuelCell Rebel Trail", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20FuelCell%20Rebel%20Trail", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20FuelCell%20Rebel%20Trail", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=New%20Balance%20FuelCell%20Rebel%20Trail", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=New%20Balance%20FuelCell%20Rebel%20Trail", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/New_Balance_FuelCell_Rebel_Trail/descpage-NBRTM0.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Daily Trainer Trail」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Daily Trainer Trail」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "FuelCell Rebel Trail 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fuelcell+rebel+trail+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fuelcell+rebel+trail+리뷰" },
     ],
   },
   {
@@ -5778,196 +4817,6 @@ const ENTRIES: ShoeEntry[] = [
     ],
   },
   {
-    id: "hoka-stinson-8",
-    brand: "Hoka",
-    model: "Stinson 8",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Stinson 8", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Stinson%208", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Stinson%208", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Stinson%208", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Stinson%208", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/HOKA_Stinson_8/descpage-HST8M01.html",
-    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Smooth Trails & Fireroads」 · Best Use 「Max Cushion Trail」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Max Cushion Trail」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "안정화 트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Stinson 8 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+stinson+8+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+stinson+8+리뷰" },
-    ],
-  },
-  {
-    id: "hoka-torrent-5",
-    brand: "Hoka",
-    model: "Torrent 5",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 129.95, // 「Price: $129.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Torrent 5", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Torrent%205", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Torrent%205", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Torrent%205", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Torrent%205", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/HOKA_Torrent_5/descpage-HTO5M02.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Rocky & Technical Trails + Soft & Muddy Trails」 · Best Use 「Daily Trainer Trail」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Daily Trainer Trail」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Torrent 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+torrent+5+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+torrent+5+리뷰" },
-    ],
-  },
-  {
-    id: "hoka-zinal-3",
-    brand: "Hoka",
-    model: "Zinal 3",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Zinal 3", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Zinal%203", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Zinal%203", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Zinal%203", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Zinal%203", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/HOKA_Zinal_3/descpage-HZIN3MA.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Smooth Trails & Fireroads + Rocky & Technical Trails」 · Best Use 「Performance Trail | Sub-Ultra」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Performance Trail | Sub-Ultra」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Zinal 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+zinal+3+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+zinal+3+리뷰" },
-    ],
-  },
-  {
-    id: "adidas-terrex-agravic-sl",
-    brand: "Adidas",
-    model: "Terrex Agravic SL",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Terrex Agravic SL", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Terrex%20Agravic%20SL", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Terrex%20Agravic%20SL", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Terrex%20Agravic%20SL", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Terrex%20Agravic%20SL", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/adidas_Terrex_Agravic_SL/descpage-AAGSLM1.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Performance Trail | Sub-Ultra」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Performance Trail | Sub-Ultra」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Terrex Agravic SL 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+terrex+agravic+sl+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+terrex+agravic+sl+리뷰" },
-    ],
-  },
-  {
-    id: "adidas-terrex-agravic-speed-ultra-evo",
-    brand: "Adidas",
-    model: "Terrex Agravic Speed Ultra Evo",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: [],
-    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
-    priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Terrex Agravic Speed Ultra Evo", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Terrex%20Agravic%20Speed%20Ultra%20Evo", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Terrex%20Agravic%20Speed%20Ultra%20Evo", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Terrex%20Agravic%20Speed%20Ultra%20Evo", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Terrex%20Agravic%20Speed%20Ultra%20Evo", isOfficial: false },
-    ],
-    gender: "unisex", // 페이지 제목 「… Unisex Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/adidas_Terrex_Agravic_Speed_Ultra_Evo/descpage-AASUEVO.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Smooth Trails & Fireroads」 · Best Use 「Super Trail | Race Ultra」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Super Trail | Race Ultra」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Terrex Agravic Speed Ultra Evo 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+terrex+agravic+speed+ultra+evo+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+terrex+agravic+speed+ultra+evo+리뷰" },
-    ],
-  },
-  {
-    id: "adidas-terrex-agravic-tt",
-    brand: "Adidas",
-    model: "Terrex Agravic TT",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 184.95, // 「Price: $184.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Terrex Agravic TT", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Terrex%20Agravic%20TT", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Terrex%20Agravic%20TT", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Terrex%20Agravic%20TT", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Terrex%20Agravic%20TT", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/adidas_Terrex_Agravic_TT/descpage-AAGTTM5.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Super Trail | Race Ultra」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Super Trail | Race Ultra」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Terrex Agravic TT 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+terrex+agravic+tt+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+terrex+agravic+tt+리뷰" },
-    ],
-  },
-  {
-    id: "brooks-ghost-trail-2",
-    brand: "Brooks",
-    model: "Ghost Trail 2",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — 브룩스 고스트 트레일 2", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%ED%8A%B8%EB%A0%88%EC%9D%BC%202", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%ED%8A%B8%EB%A0%88%EC%9D%BC%202", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Ghost%20Trail%202", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Ghost%20Trail%202", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/Brooks_Ghost_Trail_2/descpage-BGTR2M0.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Roads & Pavement + Smooth Trails & Fireroads」 · Best Use 「Gravel」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Gravel」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Ghost Trail 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+trail+2+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+고스트+트레일+2+리뷰" },
-    ],
-  },
-  {
     id: "brooks-cascadia-20",
     brand: "Brooks",
     model: "Cascadia 20",
@@ -5992,34 +4841,6 @@ const ENTRIES: ShoeEntry[] = [
     youtubeReviews: [
       { label: "Cascadia 20 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+cascadia+20+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+cascadia+20+리뷰" },
-    ],
-  },
-  {
-    id: "brooks-cascadia-elite",
-    brand: "Brooks",
-    model: "Cascadia Elite",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: [],
-    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
-    priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Cascadia Elite", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Cascadia%20Elite", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Cascadia%20Elite", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Cascadia%20Elite", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Cascadia%20Elite", isOfficial: false },
-    ],
-    gender: "unisex", // 페이지 제목 「… Unisex Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/Brooks_Cascadia_Elite/descpage-BRCAEU1.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Smooth Trails & Fireroads」 · Best Use 「Super Trail | Race Ultra」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Super Trail | Race Ultra」
-    hasCarbon: true, // 「The Brooks Cascadia Elite is a carbon-plated trail racing shoe designed to blend responsiveness and protection for trail races up to ultramarathon distances.」
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Cascadia Elite 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+cascadia+elite+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+cascadia+elite+리뷰" },
     ],
   },
   {
@@ -6074,114 +4895,6 @@ const ENTRIES: ShoeEntry[] = [
     youtubeReviews: [
       { label: "Ride TR3 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+ride+tr3+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+라이드+tr3+리뷰" },
-    ],
-  },
-  {
-    id: "puma-velocity-nitro-trail",
-    brand: "Puma",
-    model: "Velocity NITRO Trail",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 139.95, // 「Price: $139.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — 푸마 벨로시티 나이트로 트레일", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%B2%A8%EB%A1%9C%EC%8B%9C%ED%8B%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%ED%8A%B8%EB%A0%88%EC%9D%BC", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%B2%A8%EB%A1%9C%EC%8B%9C%ED%8B%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%ED%8A%B8%EB%A0%88%EC%9D%BC", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Velocity%20NITRO%20Trail", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Velocity%20NITRO%20Trail", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/PUMA_Velocity_Nitro_Trail/descpage-PUVT1MA.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Roads & Pavement + Smooth Trails & Fireroads」 · Best Use 「Gravel」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Gravel」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Velocity NITRO Trail 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+velocity+nitro+trail+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+벨로시티+나이트로+트레일+리뷰" },
-    ],
-  },
-  {
-    id: "altra-experience-wild-3-plus",
-    brand: "Altra",
-    model: "Experience Wild 3+",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 164.95, // 「Price: $164.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Experience Wild 3+", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Experience%20Wild%203%2B", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Experience%20Wild%203%2B", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Experience%20Wild%203%2B", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Experience%20Wild%203%2B", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/Altra_Experience_Wild_3/descpage-AMEW301.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Smooth Trails & Fireroads」 · Best Use 「Daily Trainer Trail」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Daily Trainer Trail」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Experience Wild 3+ 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+experience+wild+3++review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+experience+wild+3++리뷰" },
-    ],
-  },
-  {
-    id: "altra-olympus-7",
-    brand: "Altra",
-    model: "Olympus 7",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 194.95, // 「Price: $194.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Olympus 7", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Olympus%207", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Olympus%207", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Olympus%207", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Olympus%207", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/Altra_Olympus_7/descpage-AL7OLM2.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Max Cushion Trail」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Max Cushion Trail」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Olympus 7 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+olympus+7+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+olympus+7+리뷰" },
-    ],
-  },
-  {
-    id: "altra-olympus-275-hilo",
-    brand: "Altra",
-    model: "Olympus 275 HiLo",
-    imageUrl: "",
-    colorways: [],
-    widthOptions: ["D"], // 「Men's D」
-    priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
-    buyLinks: [
-      { label: "무신사 — Olympus 275 HiLo", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Olympus%20275%20HiLo", isOfficial: false },
-      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Olympus%20275%20HiLo", isOfficial: false },
-      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Olympus%20275%20HiLo", isOfficial: false },
-      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Olympus%20275%20HiLo", isOfficial: false },
-    ],
-    gender: "male", // 페이지 제목 「… Men's Shoes …」
-    sourceUrl: "https://www.runningwarehouse.com/Altra_Olympus_275_HiLo/descpage-AMO275C.html",
-    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
-    terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Max Cushion Trail」
-    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Max Cushion Trail」
-    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
-    scienceBasis: "",
-    youtubeReviews: [
-      { label: "Olympus 275 HiLo 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+olympus+275+hilo+review" },
-      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+olympus+275+hilo+리뷰" },
     ],
   },
 ];

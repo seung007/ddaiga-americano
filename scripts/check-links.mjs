@@ -117,9 +117,6 @@ const VERIFIED = {
   "saucony.co.kr":        { date: "2026-09-28", shape: /\/product\/search\.html\?category_no=42&keyword=/, nature: "대체됨",   note: "가이드 18 → 결과가 전부 가이드 19. 트라이엄프 23 은 아직 남아 있음" },
   // 2026-09-27 추가(크롬으로 직접 열어 봄). 뉴발란스 한국몰은 WebFetch 로는 403 이라 크롬에서만 확인된다.
   "nbkorea.com":          { date: "2026-09-27", shape: /\/product\/searchResult\.action\?schWord=/, nature: "남아있음", note: "1080·860·모어·레벨·SC 검색 결과에 정가 표시. 1080 은 v15 가 폭(D·2E·4E)마다 값이 다르게 걸려 있다" },
-  // 2026-12-15 추가. 국내 공식 판매처에서 못 찾은 신발의 해외 직구 링크. 상품 페이지만(검색 결과 아님) — 30켤레 모두 200·판매가 표시,
-  //   해외 배송 제한 표시 없음(판매처 안내: 제한 브랜드는 상품 페이지에 적는다). 관세·배송비는 판매처 안내 페이지 /SupportCenter/International/
-  "runningwarehouse.com": { date: "2026-12-15", shape: /\/[A-Za-z0-9_+-]+\/descpage-[A-Z0-9]+\.html$/, nature: "해당없음", note: "상품 페이지 직링크. 국제 배송은 World Mail·USPS·UPS, 관세·세금은 받는 사람 부담(판매처 안내)" },
   "on.com":               { date: "2026-11-10", shape: /\/ko-kr\/(shop\/mens\/shoes|products\/[a-z0-9-]+\/mens\/[a-z0-9-]+)/,   nature: "해당없음", note: "2026-11-10 상품 페이지 형태(/ko-kr/products/모델/mens/색상) 추가 — 크롬에서 클라우드러너 3·클라우드몬스터 3 열림 확인. 검색 URL 형태는 여전히 못 찾았다. 남성 신발 전체 목록(59개)으로 건다 — 모델과 무관" },
 };
 
