@@ -4578,6 +4578,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 200, // 「정가 칸 $200.00 · 판매가 $124.88 할인 중(판매가는 쓰지 않음)」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 219000, // KREAM 상품 「Brooks Running Hyperion Max 3 Coconut - D Medium」 · 모델번호 1104671D182 · 「발매가 219,000원」 — https://kream.co.kr/products/572389
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Hyperion Max 3", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%203", isOfficial: false },
@@ -6615,6 +6618,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 169000, // KREAM 상품 「브룩스 러닝 고스트 16 블랙 에보니 - D 미디움」 · 모델번호 1104181D020 · 「발매가 169,000원」 — https://kream.co.kr/products/562233
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 고스트 16", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%2016", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%2016", isOfficial: false },
@@ -6643,6 +6649,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // KREAM 상품 「Brooks Running Glycerin 21 Khaki - D Medium」 · 모델번호 1104191D293 · 「발매가 199,000원」 — https://kream.co.kr/products/289551
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 글리세린 21", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2021", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2021", isOfficial: false },
@@ -6671,6 +6680,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「Brooks Running Adrenaline GTS 24 Black - D Medium」 · 모델번호 1104371D020 · 「발매가 189,000원」 — https://kream.co.kr/products/519194
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 아드레날린 GTS 24", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2024", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2024", isOfficial: false },
@@ -6727,6 +6739,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 180, // RunRepeat Specs 「Price $180」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 219000, // KREAM 상품 「Brooks Running Hyperion Max 2 Cobalt Green Gecko - D Medium」 · 모델번호 1104341D492 · 「발매가 219,000원」 — https://kream.co.kr/products/464237
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Hyperion Max 2", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%202", isOfficial: false },
@@ -6755,6 +6770,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 179000, // KREAM 상품 「Brooks Running Ghost Max 3 White - D Medium」 · 모델번호 1104641D162 · 「발매가 179,000원」 — https://kream.co.kr/products/916105
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 고스트 맥스 3", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
@@ -6783,6 +6801,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 165, // RunRepeat Specs 「Price $165」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // KREAM 상품 「Brooks Running Glycerin GTS 22 Black - D Medium」 · 모델번호 1104461D020 · 「발매가 209,000원」 — https://kream.co.kr/products/519164
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 글리세린 GTS 22", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20GTS%2022", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20GTS%2022", isOfficial: false },
@@ -6811,6 +6832,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 250, // RunRepeat Specs 「Price $250」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 279000, // KREAM 상품 「Brooks Running Hyperion Elite 4 Blue Wash - D Medium」 · 모델번호 1000531D134 · 「발매가 279,000원」 — https://kream.co.kr/products/473140
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Hyperion Elite 4", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Elite%204", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Elite%204", isOfficial: false },
@@ -6867,6 +6891,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // KREAM 상품 「Brooks Running Glycerin 20 Black - D Medium」 · 모델번호 1103821D020 · 「발매가 199,000원」 — https://kream.co.kr/products/289571
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 글리세린 20", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2020", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2020", isOfficial: false },
@@ -6895,6 +6922,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「Brooks Running Adrenaline GTS 23 Black - D Medium」 · 모델번호 1103911D020 · 「발매가 189,000원」 — https://kream.co.kr/products/289562
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 아드레날린 GTS 23", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2023", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2023", isOfficial: false },
