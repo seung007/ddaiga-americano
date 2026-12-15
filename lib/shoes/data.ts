@@ -5704,6 +5704,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「나이키 에어 줌 페가수스 41 블랙 앤트러사이트」 · 모델번호 FD2722-002 · 「발매가 159,000원」 — https://kream.co.kr/products/335638
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 나이키 페가수스 41", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2041", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2041", isOfficial: false },
@@ -5732,6 +5735,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「Nike Vomero 17 White Pure Platinum」 · 모델번호 FB1309-104 · 「발매가 189,000원」 — https://kream.co.kr/products/387734
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 나이키 보메로 17", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EB%B3%B4%EB%A9%94%EB%A1%9C%2017", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EB%B3%B4%EB%A9%94%EB%A1%9C%2017", isOfficial: false },
@@ -5760,6 +5766,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 149000, // KREAM 상품 「Nike Structure 25 Black Iron Grey」 · 모델번호 DJ7883-002 · 「발매가 149,000원」 — https://kream.co.kr/products/187885
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 나이키 스트럭처 25", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%8A%A4%ED%8A%B8%EB%9F%AD%EC%B2%98%2025", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%8A%A4%ED%8A%B8%EB%9F%AD%EC%B2%98%2025", isOfficial: false },
@@ -5788,6 +5797,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 105, // RunRepeat Specs 「Price $105」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 119000, // KREAM 상품 「Nike Winflo 11 Black Anthracite」 · 모델번호 FJ9509-002 · 「발매가 119,000원」 — https://kream.co.kr/products/385655
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 나이키 윈플로 11", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%9C%88%ED%94%8C%EB%A1%9C%2011", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%9C%88%ED%94%8C%EB%A1%9C%2011", isOfficial: false },
@@ -5816,6 +5828,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 130, // RunRepeat Specs 「Price $130」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 149000, // KREAM 상품 「Nike Air Zoom Pegasus 40 Black Iron Grey」 · 모델번호 DV3853-001 · 「발매가 149,000원」 — https://kream.co.kr/products/126545
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 나이키 페가수스 40", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2040", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2040", isOfficial: false },
