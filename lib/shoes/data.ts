@@ -6405,6 +6405,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 150, // RunRepeat Specs 「Price $150」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // 푸마 공식몰 상품 페이지 「111,440 원 가격인하 199,000 원」 — 할인 중이라 정상가 칸 199,000원 — https://kr.puma.com/kr/ko/pd/%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-2-%3Cbr%3Eforeverrun-nitro-2/310109.html
+    krAvailability: "kr_official",
     buyLinks: [
       { label: "무신사 — 푸마 포에버런 나이트로 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
