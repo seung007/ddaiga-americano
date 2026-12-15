@@ -49,6 +49,8 @@ const CHECKS = [
   { name: "타입",     cmd: "npx",  args: ["tsc", "--noEmit"],                          net: false },
   { name: "인용",     cmd: "node", args: ["scripts/verify-citations.mjs", "--dry"],    net: false },
   { name: "신발",     cmd: "node", args: ["scripts/shoe-freshness.mjs"],               net: false },
+  // 2026-12-15 틀 문장 blurb — 「가벼운 편」 같은 위치 말은 신발이 늘면 바뀐다. 저장된 문장이 지금 원장 값과 맞는지 (scripts/shoe-blurb.mjs)
+  { name: "신발문장", cmd: "node", args: ["scripts/shoe-blurb.mjs"],                    net: false },
   { name: "그림",     cmd: "node", args: ["scripts/check-figures.mjs"],                net: false },
   { name: "구매링크", cmd: "node", args: ["scripts/check-links.mjs", "--plan"],        net: false },
   { name: "사진출처", cmd: "node", args: ["scripts/check-images.mjs", "--plan"],       net: false },

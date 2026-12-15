@@ -24,7 +24,7 @@ import { affiliateFor } from "@/lib/shoes/affiliate";
 import { SHOES, LISTED_SHOES } from "@/lib/shoes/data";
 import { NEW_FAMILIES, sourceLabel } from "@/lib/shoes/auto";
 import NewFamilyDetail from "@/components/NewFamilyDetail";
-import { hasWide, KRW_UNKNOWN, STABILITY_KO, USE_KO, verifiedAt, won, stackText, dropText, weightText, feelText, SOFT_KO, NONE } from "@/lib/shoes/labels";
+import { hasWide, KRW_UNKNOWN, STABILITY_KO, USE_KO, verifiedAt, won, stackText, dropText, weightText, feelText, SOFT_KO, NONE, positionOf } from "@/lib/shoes/labels";
 import { GENDER_FIT_LABEL, KR_AVAILABILITY_LABEL, withFootTypes } from "@/lib/shoes/types";
 import { pageUrl } from "@/lib/site";
 
@@ -132,22 +132,19 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
  * 무게는 남성 US9 끼리만 비교한다(여성 US8 값과 섞지 않는다).
  */
 function Position({ value, all, unit, low, high }: { value: number; all: number[]; unit: string; low: string; high: string }) {
-  // 0 은 빈 값이 아니다 — 앞뒤 굽 차이 0mm(제로 드롭) 신발이 있다(2026-12-15 Altra). 빈 값은 부르는 쪽에서 이미 뺀다
-  const xs = all.filter((v) => Number.isFinite(v) && v >= 0);
-  if (xs.length < 10) return null;
-  const min = Math.min(...xs);
-  const max = Math.max(...xs);
-  const below = xs.filter((v) => v < value).length;
-  const pct = Math.round((below / xs.length) * 100);
+  // 위치 계산은 lib/shoes/labels.ts positionOf 하나 — 신발 소개 틀 문장(scripts/shoe-blurb.mjs)의 「가벼운 편」과 같은 기준 (2026-12-15)
+  const p = positionOf(value, all);
+  if (!p) return null;
+  const { n, min, max } = p;
   const pos = max === min ? 50 : ((value - min) / (max - min)) * 100;
-  const where = pct <= 33 ? `${low} 편` : pct >= 67 ? `${high} 편` : "중간쯤";
+  const where = p.side === "low" ? `${low} 편` : p.side === "high" ? `${high} 편` : "중간쯤";
   return (
     <span className="mt-1 block">
       <span className="relative block h-1.5 rounded-full bg-gray-100" aria-hidden>
         <span className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-emerald-600" style={{ left: `${pos}%` }} />
       </span>
       <span className="mt-1 block text-xs text-gray-500">
-        {xs.length}켤레 중 {where} · 범위 {min}~{max}
+        {n}켤레 중 {where} · 범위 {min}~{max}
         {unit}
       </span>
     </span>

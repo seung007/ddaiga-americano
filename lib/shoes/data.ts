@@ -3897,7 +3897,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
+    blurb: "일상 달리기용 중립 신발이에요. 무게 241g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 5mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Mach 7 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mach+7+review" },
@@ -3925,7 +3925,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     hasCarbon: true, // 「Aggressive carbon fiber plate with enhanced toe rocker.」
-    blurb: "대회용 신발이에요.",
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 198g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Cielo X1 3.0 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+cielo+x1+3.0+review" },
@@ -3953,7 +3953,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     hasCarbon: true, // 「The HOKA Rocket X 3 is a responsive carbon-plated racing shoe built to blend race-day propulsion with comfort and control from the 5k to the marathon.」
-    blurb: "대회용 신발이에요.",
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 210g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Rocket X 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+rocket+x+3+review" },
@@ -3980,7 +3980,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
+    blurb: "일상 달리기용 중립 신발이에요. 무게 266g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 8mm예요. 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Clifton PRO 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+clifton+pro+review" },
@@ -4006,7 +4006,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["tempo"], // Best Use 「Performance Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "빠른 훈련용 신발이에요.",
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 266g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 5mm예요. 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Mach X 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mach+x+3+review" },
@@ -4033,7 +4033,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 275g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 8mm예요. 밑창은 두꺼운 편이에요. 발볼이 넓은 2E 모델도 있어요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Arahi 9 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+arahi+9+review" },
@@ -4060,7 +4060,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 283g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 6mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 낮은 편이에요. 발볼이 넓은 2E 모델도 있어요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Gaviota 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+gaviota+6+review" },
@@ -4087,7 +4087,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["tempo"], // Best Use 「Performance Trainers」
     hasCarbon: true, // 「Revolutionary convex carbon fiber plate for compression and spring-back energy.」
-    blurb: "빠른 훈련용 신발이에요.",
+    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 283g(270mm 사이즈), 밑창 49mm, 앞뒤 굽 차이 5mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Skyward X 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+skyward+x+2+review" },
@@ -4117,7 +4117,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["tempo"], // Best Use 「Performance Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "빠른 훈련용 신발이에요.",
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 247g(270mm 사이즈), 밑창 44mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Hyperboost Edge 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+hyperboost+edge+review" },
@@ -4147,7 +4147,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
+    blurb: "일상 달리기용 중립 신발이에요. 무게 247g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Hyperboost Run 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+hyperboost+run+review" },
@@ -4174,7 +4174,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "대회용 신발이에요.",
+    blurb: "대회용 중립 신발이에요. 무게 95g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 3mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Adizero Adios Pro Evo 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+pro+evo+3+review" },
@@ -4202,7 +4202,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "대회용 신발이에요.",
+    blurb: "대회용 중립 신발이에요. 무게 153g(270mm 사이즈), 밑창 50mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Adizero Prime X Evo 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+prime+x+evo+review" },
@@ -4229,7 +4229,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["tempo"], // Best Use 「Performance Trainers」
     hasCarbon: true, // 「Full-length carbon fiber plate is top-loaded for stability, foam loading, and rigid snappiness.」
-    blurb: "빠른 훈련용 신발이에요.",
+    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 286g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 7mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Adizero Prime X3 Strung 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+prime+x3+strung+review" },
@@ -4255,7 +4255,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
+    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Ghost AMP 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+amp+review" },
@@ -4281,7 +4281,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
+    blurb: "일상 달리기용 중립 신발이에요. 무게 306g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 6mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Glycerin Max 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+glycerin+max+3+review" },
@@ -4313,7 +4313,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     hasCarbon: true, // 「Carbon fiber SpeedVault+ plate has a refined shape and steeper angle to optimize force production and aggressive propulsion.」
-    blurb: "대회용 신발이에요.",
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 193g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Hyperion Elite 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+6+review" },
@@ -4340,7 +4340,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["tempo"], // Best Use 「Performance Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "빠른 훈련용 신발이에요.",
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 295g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Hyperion Max 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+max+4+review" },
@@ -4367,7 +4367,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 357g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 10mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요. 발볼이 넓은 2E·4E 모델도 있어요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Beast GTS 26 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+beast+gts+26+review" },
@@ -4394,7 +4394,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
+    blurb: "일상 달리기용 중립 신발이에요. 무게 272g(270mm 사이즈), 밑창 44mm, 앞뒤 굽 차이 8mm예요. 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Gel-Nimbus 29 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-nimbus+29+review" },
@@ -4422,7 +4422,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     hasCarbon: true, // 「This long-distance road racing shoe gifts us top-tier superfoam with a carbon fiber plate, thoughtfully tuned for all of us "normal" runners.」
-    blurb: "대회용 신발이에요.",
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 235g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "S4+ Yogiri 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+s4++yogiri+review" },
@@ -4452,7 +4452,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
+    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 10mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Pegasus Plus 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+pegasus+plus+2+review" },
@@ -4479,7 +4479,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 309g(270mm 사이즈), 밑창 42mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Wave Horizon 9 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+horizon+9+review" },
@@ -4507,7 +4507,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["racing"], // Best Use 「Race Super Shoes」
     hasCarbon: true, // 「On's lightest-ever racing shoe with a game-changing upper, the Cloudboom Strike LS is a carbon-plated super shoe for peak performance in races from the 5K to full marathon.」
-    blurb: "대회용 신발이에요.",
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 184g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 4mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Cloudboom Strike LS 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudboom+strike+ls+review" },
@@ -4537,7 +4537,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
+    blurb: "일상 달리기용 중립 신발이에요. 무게 286g(270mm 사이즈), 밑창 32mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Cloud X 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+5+review" },
@@ -4565,7 +4565,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["tempo"], // Best Use 「Performance Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "빠른 훈련용 신발이에요.",
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 289g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Hyperion Max 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+max+3+review" },
@@ -4592,7 +4592,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
+    blurb: "일상 달리기용 중립 신발이에요. 무게 247g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 8mm예요. 무게는 가벼운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Launch 12 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+launch+12+review" },
@@ -4619,7 +4619,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
+    blurb: "일상 달리기용 중립 신발이에요. 무게 255g(270mm 사이즈), 밑창 42mm, 앞뒤 굽 차이 8mm예요. 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Gel-Cumulus 28 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-cumulus+28+review" },
@@ -4646,7 +4646,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기 신발이에요.",
+    blurb: "일상 달리기용 중립 신발이에요. 무게 275g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 8mm예요. 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Dynablast 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+dynablast+6+review" },
@@ -4673,7 +4673,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 269g(270mm 사이즈), 밑창 36mm, 앞뒤 굽 차이 8mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "GT-1000 15 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gt-1000+15+review" },
@@ -4701,7 +4701,7 @@ const ENTRIES: ShoeEntry[] = [
     terrain: "trail", // Surface 「Smooth Trails & Fireroads」 · Best Use 「Super Trail | Race Ultra」
     uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Super Trail | Race Ultra」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
+    blurb: "트레일 신발이에요. 무게 269g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 8mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Terrex Agravic Speed Ultra 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+terrex+agravic+speed+ultra+2+review" },
@@ -4728,7 +4728,7 @@ const ENTRIES: ShoeEntry[] = [
     terrain: "trail", // Surface 「Smooth Trails & Fireroads + Rocky & Technical Trails」 · Best Use 「Max Cushion Trail」
     uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Max Cushion Trail」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
+    blurb: "트레일 신발이에요. 무게 306g(270mm 사이즈), 밑창 42mm, 앞뒤 굽 차이 4mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Fresh Foam X Hierro v9 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+hierro+v9+review" },
@@ -4755,7 +4755,7 @@ const ENTRIES: ShoeEntry[] = [
     terrain: "trail", // Surface 「Smooth Trails & Fireroads + Rocky & Technical Trails」 · Best Use 「Max Cushion Trail」
     uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Max Cushion Trail」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
+    blurb: "트레일 신발이에요. 무게 272g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 5mm예요. 앞뒤 굽 차이는 낮은 편이에요. 발볼이 넓은 2E 모델도 있어요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Speedgoat 7 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+speedgoat+7+review" },
@@ -4782,7 +4782,7 @@ const ENTRIES: ShoeEntry[] = [
     terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Super Trail | Race Ultra」
     uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Super Trail | Race Ultra」
     hasCarbon: true, // 「The HOKA Tecton X 4 is a premium carbon-plated trail racing shoe with lightweight, responsive foam to tackle ultramarathons, set records, and chase PRs on technical terrain.」
-    blurb: "트레일 신발이에요.",
+    blurb: "카본 플레이트가 든 트레일 신발이에요. 무게 261g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 5mm예요. 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Tecton X 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+tecton+x+4+review" },
@@ -4809,7 +4809,7 @@ const ENTRIES: ShoeEntry[] = [
     terrain: "trail", // Surface 「Smooth Trails & Fireroads」 · Best Use 「Max Cushion Trail」
     uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Max Cushion Trail」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
+    blurb: "트레일 신발이에요. 무게 315g(270mm 사이즈), 밑창 44mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Mafate 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mafate+5+review" },
@@ -4836,7 +4836,7 @@ const ENTRIES: ShoeEntry[] = [
     terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Daily Trainer Trail」
     uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Daily Trainer Trail」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
+    blurb: "트레일 신발이에요. 무게 298g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 6mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Cascadia 20 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+cascadia+20+review" },
@@ -4863,7 +4863,7 @@ const ENTRIES: ShoeEntry[] = [
     terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Daily Trainer Trail」
     uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Daily Trainer Trail」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
+    blurb: "트레일 신발이에요. 무게 281g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 8mm예요. 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Trabuco 15 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+trabuco+15+review" },
@@ -4890,7 +4890,7 @@ const ENTRIES: ShoeEntry[] = [
     terrain: "trail", // Surface 「Roads & Pavement + Smooth Trails & Fireroads」 · Best Use 「Gravel」
     uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Gravel」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "트레일 신발이에요.",
+    blurb: "트레일 신발이에요. 무게 286g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Ride TR3 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+ride+tr3+review" },
