@@ -6884,6 +6884,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 200, // RunRepeat Specs 「Price $200」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // 미즈노 공식몰 상품 페이지 「소비자가 209,000원 · 판매가 167,200원」(J1GC2539 남성) — 소비자가 — https://kor.mizuno.com/product/detail.html?product_no=11329
+    krAvailability: "kr_official",
     buyLinks: [
       { label: "무신사 — 미즈노 네오 비스타 2", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EB%B9%84%EC%8A%A4%ED%83%80%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EB%B9%84%EC%8A%A4%ED%83%80%202", isOfficial: false },
@@ -6940,6 +6943,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 170, // RunRepeat Specs 「Price $170」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // 미즈노 공식몰 상품 페이지 「소비자가 189,000원 · 판매가 151,200원」(J1GC2435 남성) — 소비자가 — https://kor.mizuno.com/product/detail.html?product_no=9777
+    krAvailability: "kr_official",
     buyLinks: [
       { label: "무신사 — Wave Rebellion Flash 2", url: "https://www.musinsa.com/search/goods?keyword=Mizuno%20Wave%20Rebellion%20Flash%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Mizuno%20Wave%20Rebellion%20Flash%202", isOfficial: false },
