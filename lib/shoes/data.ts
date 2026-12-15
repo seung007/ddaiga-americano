@@ -6311,6 +6311,174 @@ const ENTRIES: ShoeEntry[] = [
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+트라이엄프+21+리뷰" },
     ],
   },
+  {
+    id: "puma-velocity-nitro-4",
+    brand: "Puma",
+    model: "Velocity NITRO 4",
+    successor: "Velocity NITRO 5", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 푸마 벨로시티 나이트로 4", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%B2%A8%EB%A1%9C%EC%8B%9C%ED%8B%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%B2%A8%EB%A1%9C%EC%8B%9C%ED%8B%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Velocity%20NITRO%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Velocity%20NITRO%204", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「PUMA Velocity Nitro 4」
+    sourceUrl: "https://runrepeat.com/puma-velocity-nitro-4",
+    stability: "neutral", // 같은 계열 puma-velocity-nitro-5 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 puma-velocity-nitro-5 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 224g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 10mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Velocity NITRO 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+velocity+nitro+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+벨로시티+나이트로+4+리뷰" },
+    ],
+  },
+  {
+    id: "puma-deviate-nitro-2",
+    brand: "Puma",
+    model: "Deviate NITRO 2",
+    successor: "Deviate NITRO 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 푸마 디비에이트 나이트로 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Deviate%20NITRO%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Deviate%20NITRO%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「PUMA Deviate Nitro 2」
+    sourceUrl: "https://runrepeat.com/puma-deviate-nitro-2",
+    stability: "neutral", // 같은 계열 puma-deviate-nitro-4 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","tempo"], // 같은 계열 puma-deviate-nitro-4 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "일상 달리기·빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 257g(270mm 사이즈), 밑창 32mm, 앞뒤 굽 차이 6mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Deviate NITRO 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+deviate+nitro+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+디비에이트+나이트로+2+리뷰" },
+    ],
+  },
+  {
+    id: "puma-magnify-nitro-2",
+    brand: "Puma",
+    model: "Magnify NITRO 2",
+    successor: "Magnify NITRO 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 150, // RunRepeat Specs 「Price $150」
+    buyLinks: [
+      { label: "무신사 — 푸마 매그니파이 나이트로 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A4%EA%B7%B8%EB%8B%88%ED%8C%8C%EC%9D%B4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A4%EA%B7%B8%EB%8B%88%ED%8C%8C%EC%9D%B4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Magnify%20NITRO%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Magnify%20NITRO%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「PUMA Magnify Nitro 2」
+    sourceUrl: "https://runrepeat.com/puma-magnify-nitro-2",
+    stability: "neutral", // 같은 계열 puma-magnify-nitro-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 puma-magnify-nitro-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 281g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 9mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Magnify NITRO 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+magnify+nitro+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+매그니파이+나이트로+2+리뷰" },
+    ],
+  },
+  {
+    id: "puma-foreverrun-nitro-2",
+    brand: "Puma",
+    model: "ForeverRun NITRO 2",
+    successor: "ForeverRun NITRO 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 150, // RunRepeat Specs 「Price $150」
+    buyLinks: [
+      { label: "무신사 — 푸마 포에버런 나이트로 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20ForeverRun%20NITRO%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20ForeverRun%20NITRO%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「PUMA ForeverRun Nitro 2」
+    sourceUrl: "https://runrepeat.com/puma-foreverrun-nitro-2",
+    stability: "stability", // 같은 계열 puma-foreverrun-nitro-3 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 puma-foreverrun-nitro-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 291g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "ForeverRun NITRO 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+foreverrun+nitro+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+포에버런+나이트로+2+리뷰" },
+    ],
+  },
+  {
+    id: "puma-deviate-nitro-elite-3",
+    brand: "Puma",
+    model: "Deviate NITRO Elite 3",
+    successor: "Deviate NITRO Elite 4", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 230, // RunRepeat Specs 「Price $230」
+    buyLinks: [
+      { label: "무신사 — 푸마 디비에이트 나이트로 엘리트 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Deviate%20NITRO%20Elite%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Deviate%20NITRO%20Elite%203", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「PUMA Deviate Nitro Elite 3」
+    sourceUrl: "https://runrepeat.com/puma-deviate-nitro-elite-3",
+    stability: "neutral", // 같은 계열 puma-deviate-nitro-elite-4 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 puma-deviate-nitro-elite-4 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 204g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 11mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Deviate NITRO Elite 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+deviate+nitro+elite+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+디비에이트+나이트로+엘리트+3+리뷰" },
+    ],
+  },
+  {
+    id: "puma-fast-r-nitro-elite-2",
+    brand: "Puma",
+    model: "Fast-R NITRO Elite 2",
+    successor: "FAST-R Nitro Elite 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 260, // RunRepeat Specs 「Price $260」
+    buyLinks: [
+      { label: "무신사 — 푸마 패스트알 나이트로 엘리트 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Fast-R%20NITRO%20Elite%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Fast-R%20NITRO%20Elite%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「PUMA Fast-R Nitro Elite 2」
+    sourceUrl: "https://runrepeat.com/puma-fast-r-nitro-elite-2",
+    stability: "neutral", // 같은 계열 puma-fast-r-nitro-elite-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 puma-fast-r-nitro-elite-3 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 264g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 8mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Fast-R NITRO Elite 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+fast-r+nitro+elite+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+패스트알+나이트로+엘리트+2+리뷰" },
+    ],
+  },
 ];
 
 /** 사람 원장 + 스펙 원장(lib/shoes/specs.json) — 2026-11-24 스펙 칸은 specs.json 에서만 온다 */

@@ -7789,5 +7789,191 @@
       }
     },
     "softness": null
+  },
+  "puma-velocity-nitro-4": {
+    "stack": {
+      "mm": 34,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-velocity-nitro-4",
+        "quote": "Heel stack 33.7 mm (lab) · Forefoot stack 24.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-velocity-nitro-4",
+        "quote": "Drop 9.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 224,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-velocity-nitro-4",
+        "quote": "Weight 7.9 oz (224g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "puma-deviate-nitro-2": {
+    "stack": {
+      "mm": 32,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-deviate-nitro-2",
+        "quote": "Heel stack 31.7 mm (lab) · Forefoot stack 26.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-deviate-nitro-2",
+        "quote": "Drop 5.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 257,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-deviate-nitro-2",
+        "quote": "Weight 9.1 oz (257g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "puma-magnify-nitro-2": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-magnify-nitro-2",
+        "quote": "Heel stack 37.1 mm (lab) · Forefoot stack 27.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 9,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-magnify-nitro-2",
+        "quote": "Drop 9.3 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 281,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-magnify-nitro-2",
+        "quote": "Weight 9.9 oz (281g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "puma-foreverrun-nitro-2": {
+    "stack": {
+      "mm": 35,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-foreverrun-nitro-2",
+        "quote": "Heel stack 35.3 mm (lab) · Forefoot stack 26.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 9,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-foreverrun-nitro-2",
+        "quote": "Drop 8.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 291,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-foreverrun-nitro-2",
+        "quote": "Weight 10.3 oz (291g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "puma-deviate-nitro-elite-3": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-deviate-nitro-elite-3",
+        "quote": "Heel stack 39.2 mm (lab) · Forefoot stack 28.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 11,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-deviate-nitro-elite-3",
+        "quote": "Drop 10.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 204,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-deviate-nitro-elite-3",
+        "quote": "Weight 7.2 oz (204g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "puma-fast-r-nitro-elite-2": {
+    "stack": {
+      "mm": 40,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-fast-r-nitro-elite-2",
+        "quote": "Heel stack 39.7 mm (lab) · Forefoot stack 31.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-fast-r-nitro-elite-2",
+        "quote": "Drop 7.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 264,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-fast-r-nitro-elite-2",
+        "quote": "Weight 9.3 oz (264g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
   }
 }
