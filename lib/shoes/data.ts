@@ -4172,6 +4172,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 599000, // KREAM 상품 「Adidas Adizero Adios Pro EVO 3 Cloud White Core Black」 · 모델번호 KH7678 · 「발매가 599,000원」 — https://kream.co.kr/products/894858
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Adios Pro Evo 3", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
@@ -4200,6 +4203,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 599000, // KREAM 상품 「Adidas Adizero Prime x EVO Cloud White Core Black」 · 모델번호 KH7677 · 「발매가 599,000원」 — https://kream.co.kr/products/741433
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Prime X Evo", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
@@ -4227,6 +4233,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 304.95, // 「Price: $304.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 349000, // KREAM 상품 「Adidas Adizero Prime X3 Strung Blue Cloud White」 · 모델번호 JQ0614 · 「발매가 349,000원」 — https://kream.co.kr/products/941513
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Prime X3 Strung", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
@@ -4926,6 +4935,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 139.95, // 「Price: $139.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 169000, // KREAM 상품 「Adidas Adizero Adios 9 Solar Turbo Core Black」 · 모델번호 KI5699 · 「발매가 169,000원」 — https://kream.co.kr/products/1090444
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Adios 9", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%209", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%209", isOfficial: false },
@@ -4952,6 +4964,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 184.95, // 「Price: $184.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 219000, // KREAM 상품 「Adidas Adizero Takumi Sen 11 Solar Turbo Core Black」 · 모델번호 KI5711 · 「발매가 219,000원」 — https://kream.co.kr/products/1077950
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Takumi Sen 11", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Takumi%20Sen%2011", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Takumi%20Sen%2011", isOfficial: false },
@@ -6023,6 +6038,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 250, // RunRepeat Specs 「Price $250」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 279000, // KREAM 상품 「Adidas Adizero Adios Pro 3 Ivory Crystal Sand」 · 모델번호 IG6442 · 「발매가 279,000원」 — https://kream.co.kr/products/268638
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Adios Pro 3", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%203", isOfficial: false },
@@ -6051,6 +6069,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「Adidas Supernova Rise 2 Core Black Carbon」 · 모델번호 JS0493 · 「발매가 159,000원」 — https://kream.co.kr/products/557557
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 아디다스 슈퍼노바 라이즈 2", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%EB%9D%BC%EC%9D%B4%EC%A6%88%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%EB%9D%BC%EC%9D%B4%EC%A6%88%202", isOfficial: false },
@@ -6107,6 +6128,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 130, // RunRepeat Specs 「Price $130」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「Adidas Adizero Adios 8 Spark Core Black」 · 모델번호 IG5646 · 「발매가 159,000원」 — https://kream.co.kr/products/346379
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Adios 8", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%208", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%208", isOfficial: false },
@@ -6135,6 +6159,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 180, // RunRepeat Specs 「Price $180」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // KREAM 상품 「Adidas Adizero Takumi Sen 10 Cloud White Core Black」 · 모델번호 IH5712 · 「발매가 209,000원」 — https://kream.co.kr/products/428624
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Takumi Sen 10", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Takumi%20Sen%2010", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Takumi%20Sen%2010", isOfficial: false },
