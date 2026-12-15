@@ -151,5 +151,6 @@ export const SPEC_HELP = {
   width: "D 보통 · 2E 넓음 · 4E 아주 넓음",
   priceEstimated: "달러 정가로 추산",
   priceOfficial: "한국 공식몰 정가",
+  priceRelease: "국내 판매처에 적힌 발매가",
 } as const;
 
