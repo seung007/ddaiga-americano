@@ -4508,6 +4508,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 329.95, // 「Price: $329.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 409000, // KREAM 상품 「On Running Cloudboom Strike LS White Black」 · 모델번호 3UE30010462 · 「발매가 409,000원」 — https://kream.co.kr/products/813186
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Cloudboom Strike LS", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudboom%20Strike%20LS", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudboom%20Strike%20LS", isOfficial: false },
@@ -5004,6 +5007,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 280, // 「정가 칸 $280.00 · 판매가 $139.88 할인 중(판매가는 쓰지 않음)」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 329000, // KREAM 상품 「On Running Cloudboom Strike Juniper Limelight」 · 모델번호 3ME30484834 · 「발매가 329,000원」 — https://kream.co.kr/products/820718
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Cloudboom Strike", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudboom%20Strike", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudboom%20Strike", isOfficial: false },
@@ -5030,6 +5036,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 180, // 「정가 칸 $180.00 · 판매가 $124.96 할인 중(판매가는 쓰지 않음)」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 219000, // KREAM 상품 「On Running Cloudflow 5 Black」 · 모델번호 3MF10111043 · 「발매가 219,000원」 — https://kream.co.kr/products/560840
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Cloudflow 5", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudflow%205", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudflow%205", isOfficial: false },
@@ -5859,6 +5868,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 150, // RunRepeat Specs 「Price $150」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「On Running Cloudrunner 2 Frost White」 · 모델번호 3ME10140622 · 「발매가 189,000원」 — https://kream.co.kr/products/290947
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 온러닝 클라우드러너 2", url: "https://www.musinsa.com/search/goods?keyword=%EC%98%A8%EB%9F%AC%EB%8B%9D%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EB%9F%AC%EB%84%88%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%98%A8%EB%9F%AC%EB%8B%9D%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EB%9F%AC%EB%84%88%202", isOfficial: false },
@@ -5887,6 +5899,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 150, // RunRepeat Specs 「Price $150」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「On Running Cloud X 4 Ivory Black」 · 모델번호 3ME30040791 · 「발매가 189,000원」 — https://kream.co.kr/products/324046
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Cloud X 4", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloud%20X%204", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloud%20X%204", isOfficial: false },
