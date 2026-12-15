@@ -5930,6 +5930,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 165, // RunRepeat Specs 「Price $165」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // KREAM 상품 「New Balance Fresh Foam X 1080v14 Black Black Metallic - D Standard」 · 모델번호 M1080K14 · 「발매가 199,000원」 — https://kream.co.kr/products/418767
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Fresh Foam X 1080 v14", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%201080%20v14", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%201080%20v14", isOfficial: false },
@@ -5958,6 +5961,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 179000, // KREAM 상품 「New Balance Fresh Foam X 860v14 Olivine Silver Metallic - D Standard」 · 모델번호 M860H14 · 「발매가 179,000원」 — https://kream.co.kr/products/480873
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Fresh Foam X 860 v14", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%20860%20v14", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%20860%20v14", isOfficial: false },
@@ -5986,6 +5992,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 155, // RunRepeat Specs 「Price $155」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // KREAM 상품 「New Balance Fresh Foam X More v5 Black Cement Sea Salt - D Standard」 · 모델번호 MMORCD5 · 「발매가 209,000원」 — https://kream.co.kr/products/643245
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Fresh Foam X More v5", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%20More%20v5", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%20More%20v5", isOfficial: false },
