@@ -4255,7 +4255,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 6mm예요. 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Ghost AMP 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+amp+review" },
@@ -4452,7 +4452,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 10mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 10mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Pegasus Plus 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+pegasus+plus+2+review" },
@@ -4895,6 +4895,199 @@ const ENTRIES: ShoeEntry[] = [
     youtubeReviews: [
       { label: "Ride TR3 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+ride+tr3+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+라이드+tr3+리뷰" },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────
+  // 2026-12-15 300켤레 채우기 A — 7종. Running Warehouse 에 스펙 칸이 비어 있던 도로 신발
+  //   · 분류(용도·안정성)·판매가·폭·카본: Running Warehouse 상품 페이지(크롬 · 내장 브라우저)
+  //   · 무게·밑창 두께·앞뒤 굽 차이: RunRepeat 상품 페이지 「Lab test <모델> Average」 표의 이 신발 칸(specs.json from "runrepeat")
+  //   · 할인 중이면 priceUsd 는 정가 칸. priceKrw 비움(국내 정가 미확인). blurb 는 scripts/shoe-blurb.mjs 틀 문장
+  // ─────────────────────────────────────────────────────────────
+  {
+    id: "adidas-adizero-adios-9",
+    brand: "Adidas",
+    model: "Adizero Adios 9",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 139.95, // 「Price: $139.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Adizero Adios 9", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%209", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%209", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%209", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Adios%209", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「adidas adizero Adios 9 Men's Shoes Turbo/Black/Red」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Adios_9/descpage-AD9AAM2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "대회용 중립 신발이에요. 무게 176g(270mm 사이즈), 밑창 25mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Adios 9 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+9+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+9+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-adizero-takumi-sen-11",
+    brand: "Adidas",
+    model: "Adizero Takumi Sen 11",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 184.95, // 「Price: $184.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Adizero Takumi Sen 11", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Takumi%20Sen%2011", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Takumi%20Sen%2011", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Takumi%20Sen%2011", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Takumi%20Sen%2011", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「adidas adizero Takumi Sen 11 Men's Shoes Purple/Green」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Takumi_Sen_11/descpage-A11TSM5.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "대회용 중립 신발이에요. 무게 184g(270mm 사이즈), 밑창 31mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Takumi Sen 11 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+takumi+sen+11+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+takumi+sen+11+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-hyperion-elite-5",
+    brand: "Brooks",
+    model: "Hyperion Elite 5",
+    successor: "Hyperion Elite 6", // 2026-12-15 판매 확인 — https://www.runningwarehouse.com/Brooks_Hyperion_Elite_6/descpage-B6HYEM1.html
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 275, // 「정가 칸 $275.00 · 판매가 $179.88 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — Hyperion Elite 5", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Elite%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Elite%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Elite%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Hyperion%20Elite%205", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「Brooks Hyperion Elite 5 Unisex Shoes Luminary/Yel/Gray」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Hyperion_Elite_5/descpage-B5HYEM9.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「A custom-sized SpeedVault+ carbon plate is integrated into each shoe for optimal stiffness and propulsion.」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 204g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 11mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperion Elite 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+5+리뷰" },
+    ],
+  },
+  {
+    id: "on-cloudboom-strike",
+    brand: "On",
+    model: "Cloudboom Strike",
+    successor: "Cloudboom Strike 2", // 2026-12-15 판매 확인 — https://www.runningwarehouse.com/On_Cloudboom_Strike_2/descpage-OCBS2U2.html
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 280, // 「정가 칸 $280.00 · 판매가 $139.88 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — Cloudboom Strike", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudboom%20Strike", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudboom%20Strike", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloudboom%20Strike", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=On%20Cloudboom%20Strike", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「On Cloudboom Strike Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/On_Cloudboom_Strike/descpage-O1CBSM4.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「The On Cloudboom Strike is a lightweight carbon-plated super shoe built to help runners achieve peak performance in races from the 5K to full marathon.」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 201g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 3mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cloudboom Strike 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudboom+strike+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudboom+strike+리뷰" },
+    ],
+  },
+  {
+    id: "on-cloudflow-5",
+    brand: "On",
+    model: "Cloudflow 5",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 180, // 「정가 칸 $180.00 · 판매가 $124.96 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — Cloudflow 5", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudflow%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudflow%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloudflow%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=On%20Cloudflow%205", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「On Cloudflow 5 Men's Shoes Alloy/Rock」
+    sourceUrl: "https://www.runningwarehouse.com/On_Cloudflow_5/descpage-ON5CFM2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 271g(270mm 사이즈), 밑창 33mm, 앞뒤 굽 차이 4mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cloudflow 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudflow+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudflow+5+리뷰" },
+    ],
+  },
+  {
+    id: "puma-magmax-nitro",
+    brand: "Puma",
+    model: "MagMax NITRO",
+    successor: "MagMax NITRO 2", // 2026-12-15 판매 확인 — https://www.runningwarehouse.com/PUMA_MagMax_Nitro_2/descpage-PMMN1MG.html
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 180, // 「정가 칸 $180.00 · 판매가 $99.88 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — 푸마 맥맥스 나이트로", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A5%EB%A7%A5%EC%8A%A4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A5%EB%A7%A5%EC%8A%A4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20MagMax%20NITRO", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20MagMax%20NITRO", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「PUMA MagMax Nitro Men's Shoes Speed Blue/Mint Melt」
+    sourceUrl: "https://www.runningwarehouse.com/PUMA_MagMax_Nitro/descpage-PMMN1M2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 291g(270mm 사이즈), 밑창 43mm, 앞뒤 굽 차이 10mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "MagMax NITRO 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+magmax+nitro+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+맥맥스+나이트로+리뷰" },
+    ],
+  },
+  {
+    id: "puma-deviate-nitro-3",
+    brand: "Puma",
+    model: "Deviate NITRO 3",
+    successor: "Deviate NITRO 4", // 2026-12-15 판매 확인 — https://www.runningwarehouse.com/PUMA_Deviate_Nitro_4/descpage-PU4DNMA.html
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 160, // 「정가 칸 $160.00 · 판매가 $84.88 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — 푸마 디비에이트 나이트로 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Deviate%20NITRO%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Deviate%20NITRO%203", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「PUMA Deviate Nitro 3 Men's Shoes Gray Echo/Speed Blue」
+    sourceUrl: "https://www.runningwarehouse.com/PUMA_Deviate_Nitro_3/descpage-PUDN3M1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    hasCarbon: true, // 「The PUMA Deviate Nitro 3 is a neutral carbon-plated running shoe designed with utmost versatility for uptempo runs and long training sessions.」
+    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 268g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 10mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Deviate NITRO 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+deviate+nitro+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+디비에이트+나이트로+3+리뷰" },
     ],
   },
 ];

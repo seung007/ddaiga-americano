@@ -6239,5 +6239,222 @@
       }
     },
     "softness": null
+  },
+  "adidas-adizero-adios-9": {
+    "stack": {
+      "mm": 25,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-adios-9",
+        "quote": "Heel stack 25.0 mm (lab) · Forefoot stack 18.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-adios-9",
+        "quote": "Drop 6.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 176,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-adios-9",
+        "quote": "Weight 6.2 oz (176g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "adidas-adizero-takumi-sen-11": {
+    "stack": {
+      "mm": 31,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-takumi-sen-11",
+        "quote": "Heel stack 30.6 mm (lab) · Forefoot stack 23.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 7,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-takumi-sen-11",
+        "quote": "Drop 6.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 184,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-takumi-sen-11",
+        "quote": "Weight 6.5 oz (184g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-hyperion-elite-5": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-hyperion-elite-5",
+        "quote": "Heel stack 37.6 mm (lab) · Forefoot stack 26.4 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 11,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-hyperion-elite-5",
+        "quote": "Drop 11.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 204,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-hyperion-elite-5",
+        "quote": "Weight 7.2 oz (204g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "on-cloudboom-strike": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloudboom-strike",
+        "quote": "Heel stack 38.1 mm (lab) · Forefoot stack 34.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 3,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloudboom-strike",
+        "quote": "Drop 3.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 201,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloudboom-strike",
+        "quote": "Weight 7.1 oz (201g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "on-cloudflow-5": {
+    "stack": {
+      "mm": 33,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloudflow-5",
+        "quote": "Heel stack 32.8 mm (lab) · Forefoot stack 28.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 4,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloudflow-5",
+        "quote": "Drop 4.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 271,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloudflow-5",
+        "quote": "Weight 9.6 oz (271g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "puma-magmax-nitro": {
+    "stack": {
+      "mm": 43,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-magmax-nitro",
+        "quote": "Heel stack 42.9 mm (lab) · Forefoot stack 33.3 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-magmax-nitro",
+        "quote": "Drop 9.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 291,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-magmax-nitro",
+        "quote": "Weight 10.3 oz (291g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "puma-deviate-nitro-3": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-deviate-nitro-3",
+        "quote": "Heel stack 37.4 mm (lab) · Forefoot stack 27.3 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-deviate-nitro-3",
+        "quote": "Drop 10.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 268,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-deviate-nitro-3",
+        "quote": "Weight 9.5 oz (268g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
   }
 }
