@@ -3730,7 +3730,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Clifton_11/descpage-HCL11M7.html", isOfficial: false },
       { label: "무신사 — 호카 클리프톤 11", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%2011", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%2011", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Clifton%2011", isOfficial: false },
@@ -3757,7 +3759,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E", "4E"], // 「Men's D, Men's 2E, Men's 4E」
     priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Brooks_Adrenaline_GTS_26/descpage-BA26M01.html", isOfficial: false },
       { label: "무신사 — 브룩스 아드레날린 GTS 26", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2026", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2026", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Adrenaline%20GTS%2026", isOfficial: false },
@@ -3816,7 +3820,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Saucony_Endorphin_Speed_6/descpage-SESP6M0.html", isOfficial: false },
       { label: "무신사 — 써코니 엔돌핀 스피드 6", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%206", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%206", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Endorphin%20Speed%206", isOfficial: false },
@@ -3886,7 +3892,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Mach_7/descpage-HM7M02.html", isOfficial: false },
       { label: "무신사 — 호카 마하 7", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%207", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%207", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mach%207", isOfficial: false },
@@ -3914,7 +3922,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Cielo_X1_30/descpage-HCX13U1.html", isOfficial: false },
       { label: "무신사 — Cielo X1 3.0", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Cielo%20X1%203.0", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Cielo%20X1%203.0", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Cielo%20X1%203.0", isOfficial: false },
@@ -3942,7 +3952,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 249.95, // 「Price: $249.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Rocket_X_3/descpage-HRX3U4A.html", isOfficial: false },
       { label: "무신사 — 호카 로켓X 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A1%9C%EC%BC%93X%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A1%9C%EC%BC%93X%203", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Rocket%20X%203", isOfficial: false },
@@ -3969,7 +3981,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 164.95, // 「Price: $164.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Clifton_PRO/descpage-HCPROM2.html", isOfficial: false },
       { label: "무신사 — 호카 클리프톤 프로", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%20%ED%94%84%EB%A1%9C", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%20%ED%94%84%EB%A1%9C", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Clifton%20PRO", isOfficial: false },
@@ -3995,7 +4009,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 189.95, // 「Price: $189.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Mach_X_3/descpage-HMX3M04.html", isOfficial: false },
       { label: "무신사 — 호카 마하 X 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%203", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mach%20X%203", isOfficial: false },
@@ -4022,7 +4038,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Arahi_9/descpage-HARI9M4.html", isOfficial: false },
       { label: "무신사 — 호카 아라히 9", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%209", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%209", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Arahi%209", isOfficial: false },
@@ -4049,7 +4067,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Gaviota_6/descpage-HGAVM2.html", isOfficial: false },
       { label: "무신사 — Gaviota 6", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Gaviota%206", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Gaviota%206", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Gaviota%206", isOfficial: false },
@@ -4076,7 +4096,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 224.95, // 「Price: $224.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/HOKA_Skyward_X_2/descpage-HSKY2M4.html", isOfficial: false },
       { label: "무신사 — Skyward X 2", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Skyward%20X%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Skyward%20X%202", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Skyward%20X%202", isOfficial: false },
@@ -4163,7 +4185,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/adidas_adizero_Adios_Pro_Evo_3/descpage-AAPE3.html", isOfficial: false },
       { label: "무신사 — Adizero Adios Pro Evo 3", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
@@ -4191,7 +4215,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/adidas_adizero_Prime_X_Evo/descpage-AAPXE.html", isOfficial: false },
       { label: "무신사 — Adizero Prime X Evo", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
@@ -4218,7 +4244,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 304.95, // 「Price: $304.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/adidas_adizero_Prime_X3_Strung/descpage-APX3U2.html", isOfficial: false },
       { label: "무신사 — Adizero Prime X3 Strung", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
@@ -4244,7 +4272,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Brooks_Ghost_AMP/descpage-BGAMPM4.html", isOfficial: false },
       { label: "무신사 — 브룩스 고스트 AMP", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20AMP", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20AMP", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Ghost%20AMP", isOfficial: false },
@@ -4270,7 +4300,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Brooks_Glycerin_Max_3/descpage-BGMX3M4.html", isOfficial: false },
       { label: "무신사 — 브룩스 글리세린 맥스 3", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Glycerin%20Max%203", isOfficial: false },
@@ -4329,7 +4361,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Brooks_Hyperion_Max_4/descpage-B4HYXM1.html", isOfficial: false },
       { label: "무신사 — Hyperion Max 4", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%204", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%204", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Max%204", isOfficial: false },
@@ -4356,7 +4390,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E", "4E"], // 「Men's D, Men's 2E, Men's 4E」
     priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Brooks_Beast_GTS_26/descpage-B26BEM0.html", isOfficial: false },
       { label: "무신사 — 브룩스 비스트 GTS 26", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EB%B9%84%EC%8A%A4%ED%8A%B8%20GTS%2026", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EB%B9%84%EC%8A%A4%ED%8A%B8%20GTS%2026", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Beast%20GTS%2026", isOfficial: false },
@@ -4383,7 +4419,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/ASICS_Gel_Nimbus_29/descpage-AN29M5.html", isOfficial: false },
       { label: "무신사 — 아식스 젤님버스 29", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2029", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2029", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Nimbus%2029", isOfficial: false },
@@ -4411,7 +4449,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/ASICS_S4_Yogiri/descpage-AS4Y1U2.html", isOfficial: false },
       { label: "무신사 — 아식스 S4+ 요기리", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20S4%2B%20%EC%9A%94%EA%B8%B0%EB%A6%AC", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20S4%2B%20%EC%9A%94%EA%B8%B0%EB%A6%AC", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20S4%2B%20Yogiri", isOfficial: false },
@@ -4468,7 +4508,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Mizuno_Wave_Horizon_9/descpage-MHZONM1.html", isOfficial: false },
       { label: "무신사 — 미즈노 웨이브 호라이즌 9", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%ED%98%B8%EB%9D%BC%EC%9D%B4%EC%A6%8C%209", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%ED%98%B8%EB%9D%BC%EC%9D%B4%EC%A6%8C%209", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Horizon%209", isOfficial: false },
@@ -4496,7 +4538,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 329.95, // 「Price: $329.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/On_Cloudboom_Strike_LS/descpage-OCSLSU1.html", isOfficial: false },
       { label: "무신사 — Cloudboom Strike LS", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudboom%20Strike%20LS", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudboom%20Strike%20LS", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloudboom%20Strike%20LS", isOfficial: false },
@@ -4553,7 +4597,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceUsd: 139.95, // 「Price: $139.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Escalante_5/descpage-AESC5M5.html", isOfficial: false },
       { label: "무신사 — Escalante 5", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Escalante%205", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Escalante%205", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Escalante%205", isOfficial: false },
@@ -4580,7 +4626,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Torin_9/descpage-ATOR9M3.html", isOfficial: false },
       { label: "무신사 — Torin 9", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Torin%209", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Torin%209", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Torin%209", isOfficial: false },
@@ -4607,7 +4655,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 239.95, // 「Price: $239.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Vanish_Carbon_3/descpage-AMVC300.html", isOfficial: false },
       { label: "무신사 — Vanish Carbon 3", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Vanish%20Carbon%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Vanish%20Carbon%203", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Vanish%20Carbon%203", isOfficial: false },
@@ -4634,7 +4684,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Vanish_Tempo_2/descpage-ALVT2M4.html", isOfficial: false },
       { label: "무신사 — Vanish Tempo 2", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Vanish%20Tempo%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Vanish%20Tempo%202", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Vanish%20Tempo%202", isOfficial: false },
@@ -4660,7 +4712,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Vanish_Pulse/descpage-AVPULM3.html", isOfficial: false },
       { label: "무신사 — Vanish Pulse", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Vanish%20Pulse", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Vanish%20Pulse", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Vanish%20Pulse", isOfficial: false },
@@ -4686,7 +4740,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Experience_Flow_3/descpage-AEF3M03.html", isOfficial: false },
       { label: "무신사 — Experience Flow 3", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Experience%20Flow%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Experience%20Flow%203", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Experience%20Flow%203", isOfficial: false },
@@ -4713,7 +4769,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Experience_Flow_ST/descpage-AEFSTM5.html", isOfficial: false },
       { label: "무신사 — Experience Flow ST", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Experience%20Flow%20ST", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Experience%20Flow%20ST", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Experience%20Flow%20ST", isOfficial: false },
@@ -4739,7 +4797,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
+    krAvailability: "direct_import", // 2026-12-15 국내 공식 판매처에서 이 모델을 찾지 못함(PR #77 본문) — 판매처 국제 배송 안내 /SupportCenter/International/, 상품 페이지에 해외 배송 제한 표시 없음
     buyLinks: [
+      { label: "Running Warehouse — 해외 직구(미국)", url: "https://www.runningwarehouse.com/Altra_Torin_ST/descpage-ATRSTM5.html", isOfficial: false },
       { label: "무신사 — Torin ST", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Torin%20ST", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Torin%20ST", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Torin%20ST", isOfficial: false },
