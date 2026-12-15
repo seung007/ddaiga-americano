@@ -2417,6 +2417,7 @@ const ENTRIES: ShoeEntry[] = [
     id: "brooks-glycerin-max-2",
     brand: "Brooks",
     model: "Glycerin Max 2",
+    successor: "Glycerin Max 3", // 2026-12-15 판매 확인 — https://www.runningwarehouse.com/Brooks_Glycerin_Max_3/descpage-BGMX3M4.html
     imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/41211/brooks-glycerin-max-2-25017004-720.jpg",
     colorways: [],
     widthOptions: ["B", "D", "2E"],
@@ -3783,7 +3784,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 339000, // 아디다스 공식몰 아디제로 목록 상품 KI8294 「Price 339,000 원 아디제로 아디오스 프로 5 러닝화 Men」(할인 표시 없음) · 2026-12-15 국내 공식몰에서 직접 읽음(할인가 아님)
+    krAvailability: "kr_official",
     buyLinks: [
+      { label: "아디다스 공식몰 — 아디제로 아디오스 프로 5", url: "https://www.adidas.co.kr/%EC%95%84%EB%94%94%EC%A0%9C%EB%A1%9C-%EC%95%84%EB%94%94%EC%98%A4%EC%8A%A4-%ED%94%84%EB%A1%9C-5-%EB%9F%AC%EB%8B%9D%ED%99%94/KI8294.html", isOfficial: true },
       { label: "무신사 — Adizero Adios Pro 5", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%205", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%205", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%20Pro%205", isOfficial: false },
@@ -3838,7 +3843,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // 아디다스 공식몰 아디제로 목록 상품 LB0593 「Price 209,000 원 아디제로 EVO SL 2 Men」(할인 표시 없음) · 2026-12-15 국내 공식몰에서 직접 읽음(할인가 아님)
+    krAvailability: "kr_official",
     buyLinks: [
+      { label: "아디다스 공식몰 — 아디제로 EVO SL 2", url: "https://www.adidas.co.kr/%EC%95%84%EB%94%94%EC%A0%9C%EB%A1%9C-evo-sl-2/LB0593.html", isOfficial: true },
       { label: "무신사 — Adizero Evo SL 2", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Evo%20SL%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Evo%20SL%202", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Evo%20SL%202", isOfficial: false },
@@ -3855,6 +3864,3151 @@ const ENTRIES: ShoeEntry[] = [
       { label: "Evo SL 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+evo+sl+2+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+evo+sl+2+리뷰" },
       { label: "Evo SL 2 vs Evo SL 비교 검색", url: "https://www.youtube.com/results?search_query=adizero+evo+sl+2+vs+evo+sl" },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────
+  // 2026-12-15 추가 32종 — Running Warehouse 상품 페이지(내장 브라우저로 한 페이지씩, 요청 사이 5초 이상 두고 읽음 · 2026-12-15)
+  //   · 2026-12-14 5종과 같은 틀(scripts/rw-draft.mjs readPage 규칙). 고른 기준: Surface 「Roads & Pavement」 한 줄 + Best Use 가 규칙 안
+  //     + 무게·밑창 두께·앞뒤 굽 차이·판매가가 모두 있고 할인 표시 없음. 이 기준에 못 든 도로 신발 7켤레와 트레일 32켤레는 넣지 않았다
+  //   · 같은 틀로 읽은 기존 20켤레(자동 분류 15 + 12-14 5종)와 값이 모두 같은 것을 확인한 뒤 넣었다(scripts 밖 대조, PR 본문)
+  //   · 안정성: Support 줄의 class pill active 칸을 화면 DOM 에서 읽음
+  //   · priceKrw 비움 = 「국내 정가 미확인」. imageUrl 비움. 판단 필드·scienceBasis 비움
+  //   · 같은 날 국내 공식몰에서 정가를 직접 읽은 신발(아디다스 2 · 나이키 1 · 온 1 · 브룩스 1 — 브룩스는 KREAM 공식 브랜드샵)은 priceKrw · priceCheckedAt · 공식몰 상품 링크를 채움.
+  //     12-14 5종 중 아디다스 2켤레도 같은 방법으로 채움. 나머지는 국내 공식몰에 없거나(호카는 공식몰이 닫힘) 몰에 닿지 못함 — PR 본문
+  //   · 한글 이름: 기존 별칭에 있는 낱말만. 영문 낱말이 남는 신발은 구매 링크 글을 영문 그대로(Altra 는 브랜드 한글 표기 근거 없음)
+  //   · 비교 검색 링크는 같은 이름의 숫자 하나 앞 세대가 있을 때만
+  // ─────────────────────────────────────────────────────────────
+  {
+    id: "hoka-mach-7",
+    brand: "Hoka",
+    model: "Mach 7",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 호카 마하 7", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%207", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%207", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mach%207", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Mach%207", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Mach 7 Men's Shoes Frost/Neon Yuzu」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Mach_7/descpage-HM7M02.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 241g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 5mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Mach 7 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mach+7+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+마하+7+리뷰" },
+      { label: "Mach 7 vs Mach 6 비교 검색", url: "https://www.youtube.com/results?search_query=mach+7+vs+mach+6" },
+    ],
+  },
+  {
+    id: "hoka-cielo-x1-3-0",
+    brand: "Hoka",
+    model: "Cielo X1 3.0",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Cielo X1 3.0", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Cielo%20X1%203.0", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Cielo%20X1%203.0", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Cielo%20X1%203.0", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Cielo%20X1%203.0", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「HOKA Cielo X1 3.0 Unisex Shoes Neon Yuzu/Thyme」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Cielo_X1_30/descpage-HCX13U1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「Aggressive carbon fiber plate with enhanced toe rocker.」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 198g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cielo X1 3.0 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+cielo+x1+3.0+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+cielo+x1+3.0+리뷰" },
+      { label: "Cielo X1 3.0 vs Cielo X1 2.0 비교 검색", url: "https://www.youtube.com/results?search_query=cielo+x1+3.0+vs+cielo+x1+2.0" },
+    ],
+  },
+  {
+    id: "hoka-rocket-x-3",
+    brand: "Hoka",
+    model: "Rocket X 3",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 249.95, // 「Price: $249.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 호카 로켓X 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A1%9C%EC%BC%93X%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A1%9C%EC%BC%93X%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Rocket%20X%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Rocket%20X%203", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「HOKA Rocket X 3 Unisex Shoes Alabaster/Frost」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Rocket_X_3/descpage-HRX3U4A.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「The HOKA Rocket X 3 is a responsive carbon-plated racing shoe built to blend race-day propulsion with comfort and control from the 5k to the marathon.」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 210g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Rocket X 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+rocket+x+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+로켓x+3+리뷰" },
+      { label: "Rocket X 3 vs Rocket X 2 비교 검색", url: "https://www.youtube.com/results?search_query=rocket+x+3+vs+rocket+x+2" },
+    ],
+  },
+  {
+    id: "hoka-clifton-pro",
+    brand: "Hoka",
+    model: "Clifton PRO",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 164.95, // 「Price: $164.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 호카 클리프톤 프로", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%20%ED%94%84%EB%A1%9C", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%20%ED%94%84%EB%A1%9C", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Clifton%20PRO", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Clifton%20PRO", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Clifton PRO Men's Shoes Black/Grey」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Clifton_PRO/descpage-HCPROM2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 266g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 8mm예요. 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Clifton PRO 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+clifton+pro+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+클리프톤+프로+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-mach-x-3",
+    brand: "Hoka",
+    model: "Mach X 3",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 189.95, // 「Price: $189.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 호카 마하 X 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mach%20X%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Mach%20X%203", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Mach X 3 Men's Shoes Black/Neon Nebula」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Mach_X_3/descpage-HMX3M04.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 266g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 5mm예요. 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Mach X 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mach+x+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+마하+x+3+리뷰" },
+      { label: "Mach X 3 vs Mach X 2 비교 검색", url: "https://www.youtube.com/results?search_query=mach+x+3+vs+mach+x+2" },
+    ],
+  },
+  {
+    id: "hoka-arahi-9",
+    brand: "Hoka",
+    model: "Arahi 9",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 호카 아라히 9", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%209", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%209", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Arahi%209", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Arahi%209", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Arahi 9 Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Arahi_9/descpage-HARI9M4.html",
+    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 275g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 8mm예요. 밑창은 두꺼운 편이에요. 발볼이 넓은 2E 모델도 있어요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Arahi 9 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+arahi+9+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+아라히+9+리뷰" },
+      { label: "Arahi 9 vs Arahi 8 비교 검색", url: "https://www.youtube.com/results?search_query=arahi+9+vs+arahi+8" },
+    ],
+  },
+  {
+    id: "hoka-gaviota-6",
+    brand: "Hoka",
+    model: "Gaviota 6",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Gaviota 6", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Gaviota%206", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Gaviota%206", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Gaviota%206", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Gaviota%206", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Gaviota 6 Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Gaviota_6/descpage-HGAVM2.html",
+    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 283g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 6mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 낮은 편이에요. 발볼이 넓은 2E 모델도 있어요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gaviota 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+gaviota+6+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+gaviota+6+리뷰" },
+      { label: "Gaviota 6 vs Gaviota 5 비교 검색", url: "https://www.youtube.com/results?search_query=gaviota+6+vs+gaviota+5" },
+    ],
+  },
+  {
+    id: "hoka-skyward-x-2",
+    brand: "Hoka",
+    model: "Skyward X 2",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 224.95, // 「Price: $224.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Skyward X 2", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Skyward%20X%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Skyward%20X%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Skyward%20X%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Skyward%20X%202", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Skyward X 2 Men's Shoes Carbon Black/Neon Nebula」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Skyward_X_2/descpage-HSKY2M4.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    hasCarbon: true, // 「Revolutionary convex carbon fiber plate for compression and spring-back energy.」
+    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 283g(270mm 사이즈), 밑창 49mm, 앞뒤 굽 차이 5mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Skyward X 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+skyward+x+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+skyward+x+2+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-hyperboost-edge",
+    brand: "Adidas",
+    model: "Hyperboost Edge",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 249000, // 아디다스 공식몰 상품 KI0358 「하이퍼부스트 엣지 러닝화 … 가격 249,000 원」 · 2026-12-15 국내 공식몰에서 직접 읽음(할인가 아님)
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "아디다스 공식몰 — 하이퍼부스트 엣지", url: "https://www.adidas.co.kr/%ED%95%98%EC%9D%B4%ED%8D%BC%EB%B6%80%EC%8A%A4%ED%8A%B8-%EC%97%A3%EC%A7%80-%EB%9F%AC%EB%8B%9D%ED%99%94/KI0358.html", isOfficial: true },
+      { label: "무신사 — Hyperboost Edge", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Hyperboost%20Edge", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Hyperboost%20Edge", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Hyperboost%20Edge", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Hyperboost%20Edge", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「adidas Hyperboost Edge Men's Shoes Black/Carbon」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_Hyperboost_Edge/descpage-ADHBME9.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 247g(270mm 사이즈), 밑창 44mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperboost Edge 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+hyperboost+edge+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+hyperboost+edge+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-hyperboost-run",
+    brand: "Adidas",
+    model: "Hyperboost Run",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 219000, // 아디다스 공식몰 상품 KK2010 「하이퍼부스트 런 … 가격 219,000 원」 · 2026-12-15 국내 공식몰에서 직접 읽음(할인가 아님)
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "아디다스 공식몰 — 하이퍼부스트 런", url: "https://www.adidas.co.kr/%ED%95%98%EC%9D%B4%ED%8D%BC%EB%B6%80%EC%8A%A4%ED%8A%B8-%EB%9F%B0/KK2010.html", isOfficial: true },
+      { label: "무신사 — Hyperboost Run", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Hyperboost%20Run", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Hyperboost%20Run", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Hyperboost%20Run", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Hyperboost%20Run", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「adidas Hyperboost Run Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_Hyperboost_Run/descpage-ADHBRM1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 247g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperboost Run 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+hyperboost+run+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+hyperboost+run+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-adizero-adios-pro-evo-3",
+    brand: "Adidas",
+    model: "Adizero Adios Pro Evo 3",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Adizero Adios Pro Evo 3", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「adidas adizero Adios Pro Evo 3 Unisex Shoes White/Black」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Adios_Pro_Evo_3/descpage-AAPE3.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "대회용 중립 신발이에요. 무게 95g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 3mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Adios Pro Evo 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+pro+evo+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+pro+evo+3+리뷰" },
+      { label: "Adizero Adios Pro Evo 3 vs Adios Pro Evo 2 비교 검색", url: "https://www.youtube.com/results?search_query=adizero+adios+pro+evo+3+vs+adios+pro+evo+2" },
+    ],
+  },
+  {
+    id: "adidas-adizero-prime-x-evo",
+    brand: "Adidas",
+    model: "Adizero Prime X Evo",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Adizero Prime X Evo", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「adidas adizero Prime X Evo Unisex Shoes White/Black/Red」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Prime_X_Evo/descpage-AAPXE.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "대회용 중립 신발이에요. 무게 153g(270mm 사이즈), 밑창 50mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Prime X Evo 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+prime+x+evo+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+prime+x+evo+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-adizero-prime-x3-strung",
+    brand: "Adidas",
+    model: "Adizero Prime X3 Strung",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 304.95, // 「Price: $304.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Adizero Prime X3 Strung", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「adidas adizero Prime X3 Strung Unisex Shoes Purple/Gree」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Prime_X3_Strung/descpage-APX3U2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    hasCarbon: true, // 「Full-length carbon fiber plate is top-loaded for stability, foam loading, and rigid snappiness.」
+    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 286g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 7mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Prime X3 Strung 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+prime+x3+strung+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+prime+x3+strung+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-ghost-amp",
+    brand: "Brooks",
+    model: "Ghost AMP",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 브룩스 고스트 AMP", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20AMP", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20AMP", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Ghost%20AMP", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Ghost%20AMP", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Brooks Ghost AMP Men's Shoes Black/Grey/Purple Hebe」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Ghost_AMP/descpage-BGAMPM4.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Ghost AMP 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+amp+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+고스트+amp+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-glycerin-max-3",
+    brand: "Brooks",
+    model: "Glycerin Max 3",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 브룩스 글리세린 맥스 3", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Glycerin%20Max%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Glycerin%20Max%203", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Brooks Glycerin Max 3 Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Glycerin_Max_3/descpage-BGMX3M4.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 306g(270mm 사이즈), 밑창 48mm, 앞뒤 굽 차이 6mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Glycerin Max 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+glycerin+max+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+글리세린+맥스+3+리뷰" },
+      { label: "Glycerin Max 3 vs Glycerin Max 2 비교 검색", url: "https://www.youtube.com/results?search_query=glycerin+max+3+vs+glycerin+max+2" },
+    ],
+  },
+  {
+    id: "brooks-hyperion-elite-6",
+    brand: "Brooks",
+    model: "Hyperion Elite 6",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 319000, // KREAM 「브룩스 러닝 공식 브랜드샵」 상품 1094382 「319,000원 30% 223,300원 … 브랜드에서 직접 택배 발송」 — 정가 칸(할인 전) · 2026-12-15 크롬에서 읽음
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "브룩스 러닝 공식 브랜드샵(KREAM) — 하이페리온 엘리트 6", url: "https://kream.co.kr/products/1094382", isOfficial: true },
+      { label: "무신사 — Hyperion Elite 6", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Elite%206", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Elite%206", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Elite%206", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Hyperion%20Elite%206", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「Brooks Hyperion Elite 6 Unisex Shoes Grey/Yellow/Black」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Hyperion_Elite_6/descpage-B6HYEM1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「Carbon fiber SpeedVault+ plate has a refined shape and steeper angle to optimize force production and aggressive propulsion.」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 193g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperion Elite 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+6+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+6+리뷰" },
+      { label: "Hyperion Elite 6 vs Hyperion Elite 5 비교 검색", url: "https://www.youtube.com/results?search_query=hyperion+elite+6+vs+hyperion+elite+5" },
+    ],
+  },
+  {
+    id: "brooks-hyperion-max-4",
+    brand: "Brooks",
+    model: "Hyperion Max 4",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Hyperion Max 4", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Max%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Hyperion%20Max%204", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Brooks Hyperion Max 4 Men's Shoes Grey/Black/Purple He」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Hyperion_Max_4/descpage-B4HYXM1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 295g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperion Max 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+max+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+max+4+리뷰" },
+      { label: "Hyperion Max 4 vs Hyperion Max 3 비교 검색", url: "https://www.youtube.com/results?search_query=hyperion+max+4+vs+hyperion+max+3" },
+    ],
+  },
+  {
+    id: "brooks-beast-gts-26",
+    brand: "Brooks",
+    model: "Beast GTS 26",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D", "2E", "4E"], // 「Men's D, Men's 2E, Men's 4E」
+    priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 브룩스 비스트 GTS 26", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EB%B9%84%EC%8A%A4%ED%8A%B8%20GTS%2026", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EB%B9%84%EC%8A%A4%ED%8A%B8%20GTS%2026", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Beast%20GTS%2026", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Beast%20GTS%2026", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Brooks Beast GTS 26 Men's Shoes Gray/Gray/Black Pearl」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Beast_GTS_26/descpage-B26BEM0.html",
+    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 357g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 10mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요. 발볼이 넓은 2E·4E 모델도 있어요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Beast GTS 26 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+beast+gts+26+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+비스트+gts+26+리뷰" },
+      { label: "Beast GTS 26 vs Beast 24 비교 검색", url: "https://www.youtube.com/results?search_query=beast+gts+26+vs+beast+24" },
+    ],
+  },
+  {
+    id: "asics-gel-nimbus-29",
+    brand: "Asics",
+    model: "Gel-Nimbus 29",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 아식스 젤님버스 29", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2029", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2029", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Nimbus%2029", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Nimbus%2029", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「ASICS Gel Nimbus 29 Men's Shoes Amazonite/Blue Wave」
+    sourceUrl: "https://www.runningwarehouse.com/ASICS_Gel_Nimbus_29/descpage-AN29M5.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 272g(270mm 사이즈), 밑창 44mm, 앞뒤 굽 차이 8mm예요. 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Nimbus 29 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-nimbus+29+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤님버스+29+리뷰" },
+      { label: "Gel-Nimbus 29 vs Gel-Nimbus 28 비교 검색", url: "https://www.youtube.com/results?search_query=gel-nimbus+29+vs+gel-nimbus+28" },
+    ],
+  },
+  {
+    id: "asics-s4-yogiri",
+    brand: "Asics",
+    model: "S4+ Yogiri",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 아식스 S4+ 요기리", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20S4%2B%20%EC%9A%94%EA%B8%B0%EB%A6%AC", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20S4%2B%20%EC%9A%94%EA%B8%B0%EB%A6%AC", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20S4%2B%20Yogiri", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20S4%2B%20Yogiri", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「ASICS S4+ Yogiri Unisex Shoes Vital Green/Black」
+    sourceUrl: "https://www.runningwarehouse.com/ASICS_S4_Yogiri/descpage-AS4Y1U2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「This long-distance road racing shoe gifts us top-tier superfoam with a carbon fiber plate, thoughtfully tuned for all of us "normal" runners.」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 235g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "S4+ Yogiri 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+s4++yogiri+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+s4++요기리+리뷰" },
+    ],
+  },
+  {
+    id: "nike-pegasus-plus-2",
+    brand: "Nike",
+    model: "Pegasus Plus 2",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 219000, // 나이키 공식몰 상품 IM2541-002 「나이키 페가수스 플러스 2 남성 로드 러닝화 219,000 원」 · 2026-12-15 국내 공식몰에서 직접 읽음(할인가 아님)
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "나이키 공식몰 — 페가수스 플러스 2", url: "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4-%ED%94%8C%EB%9F%AC%EC%8A%A4-2-%EB%82%A8%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-k7TxLWJb/IM2541-002", isOfficial: true },
+      { label: "무신사 — Pegasus Plus 2", url: "https://www.musinsa.com/search/goods?keyword=Nike%20Pegasus%20Plus%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Nike%20Pegasus%20Plus%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Pegasus%20Plus%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Nike%20Pegasus%20Plus%202", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Nike Pegasus Plus 2 Men's Shoes Black/White/Smoke Grey」
+    sourceUrl: "https://www.runningwarehouse.com/Nike_Pegasus_Plus_2/descpage-NMPPSM8.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 10mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Pegasus Plus 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+pegasus+plus+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+pegasus+plus+2+리뷰" },
+      { label: "Pegasus Plus 2 vs Pegasus Plus 비교 검색", url: "https://www.youtube.com/results?search_query=pegasus+plus+2+vs+pegasus+plus" },
+    ],
+  },
+  {
+    id: "mizuno-wave-horizon-9",
+    brand: "Mizuno",
+    model: "Wave Horizon 9",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 미즈노 웨이브 호라이즌 9", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%ED%98%B8%EB%9D%BC%EC%9D%B4%EC%A6%8C%209", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%ED%98%B8%EB%9D%BC%EC%9D%B4%EC%A6%8C%209", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Horizon%209", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Horizon%209", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Mizuno Wave Horizon 9 Men's Shoes Foggy Dew/Dark Slate」
+    sourceUrl: "https://www.runningwarehouse.com/Mizuno_Wave_Horizon_9/descpage-MHZONM1.html",
+    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 309g(270mm 사이즈), 밑창 42mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Horizon 9 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+horizon+9+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+웨이브+호라이즌+9+리뷰" },
+      { label: "Wave Horizon 9 vs Wave Horizon 8 비교 검색", url: "https://www.youtube.com/results?search_query=wave+horizon+9+vs+wave+horizon+8" },
+    ],
+  },
+  {
+    id: "on-cloudboom-strike-ls",
+    brand: "On",
+    model: "Cloudboom Strike LS",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 329.95, // 「Price: $329.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Cloudboom Strike LS", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudboom%20Strike%20LS", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudboom%20Strike%20LS", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloudboom%20Strike%20LS", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=On%20Cloudboom%20Strike%20LS", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「On Cloudboom Strike LS Unisex Shoes White/Black」
+    sourceUrl: "https://www.runningwarehouse.com/On_Cloudboom_Strike_LS/descpage-OCSLSU1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「On's lightest-ever racing shoe with a game-changing upper, the Cloudboom Strike LS is a carbon-plated super shoe for peak performance in races from the 5K to full marathon.」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 184g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 4mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cloudboom Strike LS 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudboom+strike+ls+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudboom+strike+ls+리뷰" },
+    ],
+  },
+  {
+    id: "on-cloud-x-5",
+    brand: "On",
+    model: "Cloud X 5",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // On 공식몰(ko-kr) 상품 3MG30081043 「남성 Cloud X 5 Black | Black ₩209,000」 · 2026-12-15 국내 공식몰에서 직접 읽음(할인가 아님)
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "온 공식몰 — 클라우드 X 5", url: "https://www.on.com/ko-kr/products/cloud-x-5-m-3mg3008/mens/black-black-shoes-3MG30081043", isOfficial: true },
+      { label: "무신사 — Cloud X 5", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloud%20X%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloud%20X%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloud%20X%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=On%20Cloud%20X%205", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「On Cloud X 5 Men's Shoes Eclipse/Black」
+    sourceUrl: "https://www.runningwarehouse.com/On_Cloud_X_5/descpage-ONCX5M1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 286g(270mm 사이즈), 밑창 32mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cloud X 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+5+리뷰" },
+      { label: "Cloud X 5 vs Cloud X 4 비교 검색", url: "https://www.youtube.com/results?search_query=cloud+x+5+vs+cloud+x+4" },
+    ],
+  },
+  {
+    id: "brooks-hyperion-max-3",
+    brand: "Brooks",
+    model: "Hyperion Max 3",
+    successor: "Hyperion Max 4", // 2026-12-15 판매 확인 — https://www.runningwarehouse.com/Brooks_Hyperion_Max_4/descpage-B4HYXM1.html
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 200, // 「정가 칸 $200.00 · 판매가 $124.88 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — Hyperion Max 3", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Max%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Hyperion%20Max%203", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Brooks Hyperion Max 3 Men's Shoes Luminary/Yellow/Black」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Hyperion_Max_3/descpage-B3HYXM8.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 289g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperion Max 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+max+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+max+3+리뷰" },
+      { label: "Hyperion Max 3 vs Hyperion Max 2 비교 검색", url: "https://www.youtube.com/results?search_query=hyperion+max+3+vs+hyperion+max+2" },
+    ],
+  },
+  {
+    id: "brooks-launch-12",
+    brand: "Brooks",
+    model: "Launch 12",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 120, // 「정가 칸 $120.00 · 판매가 $99.96 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — Launch 12", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Launch%2012", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Launch%2012", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Launch%2012", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Launch%2012", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Brooks Launch 12 Men's Shoes Black/Grey/White」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Launch_12/descpage-B12LAM2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 247g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 8mm예요. 무게는 가벼운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Launch 12 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+launch+12+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+launch+12+리뷰" },
+      { label: "Launch 12 vs Launch 11 비교 검색", url: "https://www.youtube.com/results?search_query=launch+12+vs+launch+11" },
+    ],
+  },
+  {
+    id: "asics-gel-cumulus-28",
+    brand: "Asics",
+    model: "Gel-Cumulus 28",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 145, // 「정가 칸 $145.00 · 판매가 $109.96 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — 아식스 젤큐뮬러스 28", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%ED%81%90%EB%AE%AC%EB%9F%AC%EC%8A%A4%2028", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%ED%81%90%EB%AE%AC%EB%9F%AC%EC%8A%A4%2028", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Cumulus%2028", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Cumulus%2028", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「ASICS Gel Cumulus 28 Men's Shoes Arctic Blue/Aegean Blu」
+    sourceUrl: "https://www.runningwarehouse.com/ASICS_Gel_Cumulus_28/descpage-AGC28M2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 255g(270mm 사이즈), 밑창 42mm, 앞뒤 굽 차이 8mm예요. 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Cumulus 28 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-cumulus+28+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤큐뮬러스+28+리뷰" },
+      { label: "Gel-Cumulus 28 vs Gel-Cumulus 27 비교 검색", url: "https://www.youtube.com/results?search_query=gel-cumulus+28+vs+gel-cumulus+27" },
+    ],
+  },
+  {
+    id: "asics-dynablast-6",
+    brand: "Asics",
+    model: "Dynablast 6",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 120, // 「정가 칸 $120.00 · 판매가 $99.95 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — Dynablast 6", url: "https://www.musinsa.com/search/goods?keyword=Asics%20Dynablast%206", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Asics%20Dynablast%206", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Dynablast%206", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Dynablast%206", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「ASICS Dynablast 6 Men's Shoes Blue/Cherry Tomato」
+    sourceUrl: "https://www.runningwarehouse.com/ASICS_Dynablast_6/descpage-AS6DYM1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 275g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 8mm예요. 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Dynablast 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+dynablast+6+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+dynablast+6+리뷰" },
+      { label: "Dynablast 6 vs Dynablast 5 비교 검색", url: "https://www.youtube.com/results?search_query=dynablast+6+vs+dynablast+5" },
+    ],
+  },
+  {
+    id: "asics-gt-1000-15",
+    brand: "Asics",
+    model: "GT-1000 15",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 115, // 「정가 칸 $115.00 · 판매가 $99.95 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — GT-1000 15", url: "https://www.musinsa.com/search/goods?keyword=Asics%20GT-1000%2015", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Asics%20GT-1000%2015", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20GT-1000%2015", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20GT-1000%2015", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「ASICS GT 1000 15 Men's Shoes Black/Illuminate Yellow」
+    sourceUrl: "https://www.runningwarehouse.com/ASICS_GT_1000_15/descpage-AG15M0.html",
+    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 269g(270mm 사이즈), 밑창 36mm, 앞뒤 굽 차이 8mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "GT-1000 15 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gt-1000+15+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gt-1000+15+리뷰" },
+      { label: "GT-1000 15 vs GT-1000 14 비교 검색", url: "https://www.youtube.com/results?search_query=gt-1000+15+vs+gt-1000+14" },
+    ],
+  },
+  {
+    id: "adidas-terrex-agravic-speed-ultra-2",
+    brand: "Adidas",
+    model: "Terrex Agravic Speed Ultra 2",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 225, // 「정가 칸 $225.00 · 판매가 $149.88 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — Terrex Agravic Speed Ultra 2", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Terrex%20Agravic%20Speed%20Ultra%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Terrex%20Agravic%20Speed%20Ultra%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Terrex%20Agravic%20Speed%20Ultra%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Terrex%20Agravic%20Speed%20Ultra%202", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「… Men's Shoes …」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_Terrex_Agravic_Speed_Ultra_2/descpage-ADAGSM2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    terrain: "trail", // Surface 「Smooth Trails & Fireroads」 · Best Use 「Super Trail | Race Ultra」
+    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Super Trail | Race Ultra」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "트레일 신발이에요. 무게 269g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 8mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Terrex Agravic Speed Ultra 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+terrex+agravic+speed+ultra+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+terrex+agravic+speed+ultra+2+리뷰" },
+    ],
+  },
+  {
+    id: "new-balance-fresh-foam-x-hierro-v9",
+    brand: "New Balance",
+    model: "Fresh Foam X Hierro v9",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 159.99, // 「정가 칸 $159.99 · 판매가 $119.88 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — Fresh Foam X Hierro v9", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%20Hierro%20v9", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%20Hierro%20v9", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=New%20Balance%20Fresh%20Foam%20X%20Hierro%20v9", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=New%20Balance%20Fresh%20Foam%20X%20Hierro%20v9", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「… Men's Shoes …」
+    sourceUrl: "https://www.runningwarehouse.com/New_Balance_Fresh_Foam_X_Hierro_v9/descpage-NBH9IM9.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    terrain: "trail", // Surface 「Smooth Trails & Fireroads + Rocky & Technical Trails」 · Best Use 「Max Cushion Trail」
+    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Max Cushion Trail」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "트레일 신발이에요. 무게 306g(270mm 사이즈), 밑창 42mm, 앞뒤 굽 차이 4mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Fresh Foam X Hierro v9 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+hierro+v9+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+hierro+v9+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-speedgoat-7",
+    brand: "Hoka",
+    model: "Speedgoat 7",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceUsd: 164.95, // 「Price: $164.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Speedgoat 7", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Speedgoat%207", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Speedgoat%207", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Speedgoat%207", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Speedgoat%207", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「… Men's Shoes …」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Speedgoat_7/descpage-HSG7M01.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    terrain: "trail", // Surface 「Smooth Trails & Fireroads + Rocky & Technical Trails」 · Best Use 「Max Cushion Trail」
+    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Max Cushion Trail」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "트레일 신발이에요. 무게 272g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 5mm예요. 앞뒤 굽 차이는 낮은 편이에요. 발볼이 넓은 2E 모델도 있어요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Speedgoat 7 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+speedgoat+7+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+speedgoat+7+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-tecton-x-4",
+    brand: "Hoka",
+    model: "Tecton X 4",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Tecton X 4", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Tecton%20X%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Tecton%20X%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Tecton%20X%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Tecton%20X%204", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「… Men's Shoes …」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Tecton_X_4/descpage-HTEX4M2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Super Trail | Race Ultra」
+    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Super Trail | Race Ultra」
+    hasCarbon: true, // 「The HOKA Tecton X 4 is a premium carbon-plated trail racing shoe with lightweight, responsive foam to tackle ultramarathons, set records, and chase PRs on technical terrain.」
+    blurb: "카본 플레이트가 든 트레일 신발이에요. 무게 261g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 5mm예요. 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Tecton X 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+tecton+x+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+tecton+x+4+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-mafate-5",
+    brand: "Hoka",
+    model: "Mafate 5",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 184.95, // 「Price: $184.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Mafate 5", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Mafate%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Mafate%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mafate%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Mafate%205", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「… Men's Shoes …」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Mafate_5/descpage-H5MFM02.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    terrain: "trail", // Surface 「Smooth Trails & Fireroads」 · Best Use 「Max Cushion Trail」
+    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Max Cushion Trail」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "트레일 신발이에요. 무게 315g(270mm 사이즈), 밑창 44mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Mafate 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mafate+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mafate+5+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-cascadia-20",
+    brand: "Brooks",
+    model: "Cascadia 20",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Cascadia 20", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Cascadia%2020", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Cascadia%2020", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Cascadia%2020", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Cascadia%2020", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「… Men's Shoes …」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Cascadia_20/descpage-B20CAM5.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Daily Trainer Trail」
+    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Daily Trainer Trail」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "트레일 신발이에요. 무게 298g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 6mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cascadia 20 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+cascadia+20+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+cascadia+20+리뷰" },
+    ],
+  },
+  {
+    id: "asics-trabuco-15",
+    brand: "Asics",
+    model: "Trabuco 15",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 아식스 트라부코 15", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%ED%8A%B8%EB%9D%BC%EB%B6%80%EC%BD%94%2015", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%ED%8A%B8%EB%9D%BC%EB%B6%80%EC%BD%94%2015", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Trabuco%2015", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Trabuco%2015", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「… Men's Shoes …」
+    sourceUrl: "https://www.runningwarehouse.com/ASICS_Trabuco_15/descpage-AT15M0.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    terrain: "trail", // Surface 「Rocky & Technical Trails」 · Best Use 「Daily Trainer Trail」
+    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Daily Trainer Trail」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "트레일 신발이에요. 무게 281g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 8mm예요. 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Trabuco 15 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+trabuco+15+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+트라부코+15+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-ride-tr3",
+    brand: "Saucony",
+    model: "Ride TR3",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 써코니 라이드 TR3", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EB%9D%BC%EC%9D%B4%EB%93%9C%20TR3", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EB%9D%BC%EC%9D%B4%EB%93%9C%20TR3", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Ride%20TR3", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Ride%20TR3", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「… Men's Shoes …」
+    sourceUrl: "https://www.runningwarehouse.com/Saucony_Ride_TR3/descpage-SRTR3M3.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    terrain: "trail", // Surface 「Roads & Pavement + Smooth Trails & Fireroads」 · Best Use 「Gravel」
+    uses: [], // 도로 용도 칸(일상·장거리·빠른 훈련·대회)에 맞는 Best Use 가 아니다 — 「Gravel」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "트레일 신발이에요. 무게 286g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Ride TR3 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+ride+tr3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+라이드+tr3+리뷰" },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────
+  // 2026-12-15 300켤레 채우기 A — 7종. Running Warehouse 에 스펙 칸이 비어 있던 도로 신발
+  //   · 분류(용도·안정성)·판매가·폭·카본: Running Warehouse 상품 페이지(크롬 · 내장 브라우저)
+  //   · 무게·밑창 두께·앞뒤 굽 차이: RunRepeat 상품 페이지 「Lab test <모델> Average」 표의 이 신발 칸(specs.json from "runrepeat")
+  //   · 할인 중이면 priceUsd 는 정가 칸. priceKrw 비움(국내 정가 미확인). blurb 는 scripts/shoe-blurb.mjs 틀 문장
+  // ─────────────────────────────────────────────────────────────
+  {
+    id: "adidas-adizero-adios-9",
+    brand: "Adidas",
+    model: "Adizero Adios 9",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 139.95, // 「Price: $139.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Adizero Adios 9", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%209", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%209", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%209", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Adios%209", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「adidas adizero Adios 9 Men's Shoes Turbo/Black/Red」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Adios_9/descpage-AD9AAM2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "대회용 중립 신발이에요. 무게 176g(270mm 사이즈), 밑창 25mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Adios 9 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+9+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+9+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-adizero-takumi-sen-11",
+    brand: "Adidas",
+    model: "Adizero Takumi Sen 11",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 184.95, // 「Price: $184.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Adizero Takumi Sen 11", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Takumi%20Sen%2011", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Takumi%20Sen%2011", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Takumi%20Sen%2011", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Takumi%20Sen%2011", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「adidas adizero Takumi Sen 11 Men's Shoes Purple/Green」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Takumi_Sen_11/descpage-A11TSM5.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "대회용 중립 신발이에요. 무게 184g(270mm 사이즈), 밑창 31mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Takumi Sen 11 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+takumi+sen+11+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+takumi+sen+11+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-hyperion-elite-5",
+    brand: "Brooks",
+    model: "Hyperion Elite 5",
+    successor: "Hyperion Elite 6", // 2026-12-15 판매 확인 — https://www.runningwarehouse.com/Brooks_Hyperion_Elite_6/descpage-B6HYEM1.html
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 275, // 「정가 칸 $275.00 · 판매가 $179.88 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — Hyperion Elite 5", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Elite%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Elite%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Elite%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Hyperion%20Elite%205", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「Brooks Hyperion Elite 5 Unisex Shoes Luminary/Yel/Gray」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Hyperion_Elite_5/descpage-B5HYEM9.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「A custom-sized SpeedVault+ carbon plate is integrated into each shoe for optimal stiffness and propulsion.」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 204g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 11mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperion Elite 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+5+리뷰" },
+    ],
+  },
+  {
+    id: "on-cloudboom-strike",
+    brand: "On",
+    model: "Cloudboom Strike",
+    successor: "Cloudboom Strike 2", // 2026-12-15 판매 확인 — https://www.runningwarehouse.com/On_Cloudboom_Strike_2/descpage-OCBS2U2.html
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 280, // 「정가 칸 $280.00 · 판매가 $139.88 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — Cloudboom Strike", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudboom%20Strike", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudboom%20Strike", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloudboom%20Strike", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=On%20Cloudboom%20Strike", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「On Cloudboom Strike Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/On_Cloudboom_Strike/descpage-O1CBSM4.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「The On Cloudboom Strike is a lightweight carbon-plated super shoe built to help runners achieve peak performance in races from the 5K to full marathon.」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 201g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 3mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cloudboom Strike 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudboom+strike+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudboom+strike+리뷰" },
+    ],
+  },
+  {
+    id: "on-cloudflow-5",
+    brand: "On",
+    model: "Cloudflow 5",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 180, // 「정가 칸 $180.00 · 판매가 $124.96 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — Cloudflow 5", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudflow%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudflow%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloudflow%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=On%20Cloudflow%205", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「On Cloudflow 5 Men's Shoes Alloy/Rock」
+    sourceUrl: "https://www.runningwarehouse.com/On_Cloudflow_5/descpage-ON5CFM2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 271g(270mm 사이즈), 밑창 33mm, 앞뒤 굽 차이 4mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cloudflow 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudflow+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudflow+5+리뷰" },
+    ],
+  },
+  {
+    id: "puma-magmax-nitro",
+    brand: "Puma",
+    model: "MagMax NITRO",
+    successor: "MagMax NITRO 2", // 2026-12-15 판매 확인 — https://www.runningwarehouse.com/PUMA_MagMax_Nitro_2/descpage-PMMN1MG.html
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 180, // 「정가 칸 $180.00 · 판매가 $99.88 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — 푸마 맥맥스 나이트로", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A5%EB%A7%A5%EC%8A%A4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A5%EB%A7%A5%EC%8A%A4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20MagMax%20NITRO", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20MagMax%20NITRO", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「PUMA MagMax Nitro Men's Shoes Speed Blue/Mint Melt」
+    sourceUrl: "https://www.runningwarehouse.com/PUMA_MagMax_Nitro/descpage-PMMN1M2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 291g(270mm 사이즈), 밑창 43mm, 앞뒤 굽 차이 10mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "MagMax NITRO 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+magmax+nitro+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+맥맥스+나이트로+리뷰" },
+    ],
+  },
+  {
+    id: "puma-deviate-nitro-3",
+    brand: "Puma",
+    model: "Deviate NITRO 3",
+    successor: "Deviate NITRO 4", // 2026-12-15 판매 확인 — https://www.runningwarehouse.com/PUMA_Deviate_Nitro_4/descpage-PU4DNMA.html
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 160, // 「정가 칸 $160.00 · 판매가 $84.88 할인 중(판매가는 쓰지 않음)」
+    buyLinks: [
+      { label: "무신사 — 푸마 디비에이트 나이트로 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Deviate%20NITRO%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Deviate%20NITRO%203", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「PUMA Deviate Nitro 3 Men's Shoes Gray Echo/Speed Blue」
+    sourceUrl: "https://www.runningwarehouse.com/PUMA_Deviate_Nitro_3/descpage-PUDN3M1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    hasCarbon: true, // 「The PUMA Deviate Nitro 3 is a neutral carbon-plated running shoe designed with utmost versatility for uptempo runs and long training sessions.」
+    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 268g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 10mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Deviate NITRO 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+deviate+nitro+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+디비에이트+나이트로+3+리뷰" },
+    ],
+  },
+  // ── 2026-12-15 300켤레 채우기 B — 같은 계열 물려받기. 용도·안정성은 사이트의 다음 세대 값, 무게·굽·드롭은 RunRepeat 실측
+  {
+    id: "hoka-clifton-9",
+    brand: "Hoka",
+    model: "Clifton 9",
+    successor: "Clifton 10", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 145, // RunRepeat Specs 「Price $145」
+    buyLinks: [
+      { label: "무신사 — 호카 클리프톤 9", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%209", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%209", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Clifton%209", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Clifton%209", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Clifton 9」
+    sourceUrl: "https://runrepeat.com/hoka-clifton-9",
+    stability: "neutral", // 같은 계열 hoka-clifton-10 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 hoka-clifton-10 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 249g(270mm 사이즈), 밑창 33mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Clifton 9 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+clifton+9+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+클리프톤+9+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-bondi-8",
+    brand: "Hoka",
+    model: "Bondi 8",
+    successor: "Bondi 9", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 165, // RunRepeat Specs 「Price $165」
+    buyLinks: [
+      { label: "무신사 — 호카 본디 8", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%B3%B8%EB%94%94%208", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%B3%B8%EB%94%94%208", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Bondi%208", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Bondi%208", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Bondi 8」
+    sourceUrl: "https://runrepeat.com/hoka-bondi-8",
+    stability: "neutral", // 같은 계열 hoka-bondi-9 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 hoka-bondi-9 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 311g(270mm 사이즈), 밑창 36mm, 앞뒤 굽 차이 6mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Bondi 8 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+bondi+8+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+본디+8+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-mach-5",
+    brand: "Hoka",
+    model: "Mach 5",
+    successor: "Mach 6", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 호카 마하 5", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mach%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Mach%205", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Mach 5」
+    sourceUrl: "https://runrepeat.com/hoka-mach-5",
+    stability: "neutral", // 같은 계열 hoka-mach-6 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo","daily"], // 같은 계열 hoka-mach-6 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "빠른 훈련·일상 달리기용 중립 신발이에요. 무게 225g(270mm 사이즈), 밑창 31mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Mach 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mach+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+마하+5+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-arahi-7",
+    brand: "Hoka",
+    model: "Arahi 7",
+    successor: "Arahi 8", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 145, // RunRepeat Specs 「Price $145」
+    buyLinks: [
+      { label: "무신사 — 호카 아라히 7", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%207", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%207", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Arahi%207", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Arahi%207", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Arahi 7」
+    sourceUrl: "https://runrepeat.com/hoka-arahi-7",
+    stability: "stability", // 같은 계열 hoka-arahi-8 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily","long"], // 같은 계열 hoka-arahi-8 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 안정화 신발이에요. 무게 266g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 6mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Arahi 7 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+arahi+7+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+아라히+7+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-gaviota-5",
+    brand: "Hoka",
+    model: "Gaviota 5",
+    successor: "Gaviota 6", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 175, // RunRepeat Specs 「Price $175」
+    buyLinks: [
+      { label: "무신사 — Gaviota 5", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Gaviota%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Gaviota%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Gaviota%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Gaviota%205", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Gaviota 5」
+    sourceUrl: "https://runrepeat.com/hoka-gaviota-5",
+    stability: "stability", // 같은 계열 hoka-gaviota-6 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 hoka-gaviota-6 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 299g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 2mm예요. 무게는 무거운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gaviota 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+gaviota+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+gaviota+5+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-mach-x-2",
+    brand: "Hoka",
+    model: "Mach X 2",
+    successor: "Mach X 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 190, // RunRepeat Specs 「Price $190」
+    buyLinks: [
+      { label: "무신사 — 호카 마하 X 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mach%20X%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Mach%20X%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Mach X 2」
+    sourceUrl: "https://runrepeat.com/hoka-mach-x-2",
+    stability: "neutral", // 같은 계열 hoka-mach-x-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo"], // 같은 계열 hoka-mach-x-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 247g(270mm 사이즈), 밑창 45mm, 앞뒤 굽 차이 11mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Mach X 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mach+x+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+마하+x+2+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-skyward-x",
+    brand: "Hoka",
+    model: "Skyward X",
+    successor: "Skyward X 2", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 225, // RunRepeat Specs 「Price $225」
+    buyLinks: [
+      { label: "무신사 — Skyward X", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Skyward%20X", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Skyward%20X", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Skyward%20X", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Skyward%20X", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「HOKA Skyward X」
+    sourceUrl: "https://runrepeat.com/hoka-skyward-x",
+    stability: "neutral", // 같은 계열 hoka-skyward-x-2 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo"], // 같은 계열 hoka-skyward-x-2 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 315g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Skyward X 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+skyward+x+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+skyward+x+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gel-nimbus-26",
+    brand: "Asics",
+    model: "Gel-Nimbus 26",
+    successor: "Gel-Nimbus 27", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // 아식스 공식몰 상품 페이지 「189,000원 스타일 # 1011B794.301」(할인 표시 없음) — https://www.asics.co.kr/p/AKR_112430206-301
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "아식스 공식몰 — 아식스 젤님버스 26", url: "https://www.asics.co.kr/goods/search?search_text=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2026", isOfficial: true },
+      { label: "무신사 — 아식스 젤님버스 26", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2026", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2026", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Nimbus%2026", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Nimbus%2026", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Gel Nimbus 26」
+    sourceUrl: "https://runrepeat.com/asics-gel-nimbus-26",
+    stability: "neutral", // 같은 계열 asics-gel-nimbus-27 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 asics-gel-nimbus-27 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 303g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Nimbus 26 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-nimbus+26+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤님버스+26+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gel-kayano-31",
+    brand: "Asics",
+    model: "Gel-Kayano 31",
+    successor: "Gel-Kayano 32", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 165, // RunRepeat Specs 「Price $165」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // 아식스 공식몰 상품 페이지 「189,000원 151,200원 20%」— 정상가 칸(할인가는 쓰지 않음) — https://www.asics.co.kr/p/AKR_112510101-102
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "아식스 공식몰 — 아식스 젤카야노 31", url: "https://www.asics.co.kr/goods/search?search_text=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2031", isOfficial: true },
+      { label: "무신사 — 아식스 젤카야노 31", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2031", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2031", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Kayano%2031", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Kayano%2031", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Gel Kayano 31」
+    sourceUrl: "https://runrepeat.com/asics-gel-kayano-31",
+    stability: "stability", // 같은 계열 asics-gel-kayano-32 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 asics-gel-kayano-32 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 295g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 12mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Kayano 31 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-kayano+31+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤카야노+31+리뷰" },
+    ],
+  },
+  {
+    id: "asics-magic-speed-4",
+    brand: "Asics",
+    model: "Magic Speed 4",
+    successor: "Magic Speed 5", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 170, // RunRepeat Specs 「Price $170」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // 아식스 공식몰 상품 페이지 「199,000원 159,200원 20%」— 정상가 칸(할인가는 쓰지 않음) — https://www.asics.co.kr/p/AKR_112511102-751
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "아식스 공식몰 — 아식스 매직스피드 4", url: "https://www.asics.co.kr/goods/search?search_text=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%A7%A4%EC%A7%81%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: true },
+      { label: "무신사 — 아식스 매직스피드 4", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%A7%A4%EC%A7%81%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%A7%A4%EC%A7%81%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Magic%20Speed%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Magic%20Speed%204", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Magic Speed 4」
+    sourceUrl: "https://runrepeat.com/asics-magic-speed-4",
+    stability: "neutral", // 같은 계열 asics-magic-speed-5 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo","racing"], // 같은 계열 asics-magic-speed-5 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "빠른 훈련·대회용 카본 플레이트가 든 중립 신발이에요. 무게 237g(270mm 사이즈), 밑창 43mm, 앞뒤 굽 차이 10mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Magic Speed 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+magic+speed+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+매직스피드+4+리뷰" },
+    ],
+  },
+  {
+    id: "asics-sonicblast",
+    brand: "Asics",
+    model: "Sonicblast",
+    successor: "소닉블라스트 2", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 180, // RunRepeat Specs 「Price $180」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 229000, // 아식스 공식몰 상품 페이지 「229,000원 스타일 # 1011C083.100」(할인 표시 없음) — https://www.asics.co.kr/p/AKR_112530237-100
+    krAvailability: "kr_official",
+    buyLinks: [
+      { label: "아식스 공식몰 — 아식스 소닉블라스트", url: "https://www.asics.co.kr/goods/search?search_text=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%86%8C%EB%8B%89%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8", isOfficial: true },
+      { label: "무신사 — 아식스 소닉블라스트", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%86%8C%EB%8B%89%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%86%8C%EB%8B%89%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Sonicblast", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Sonicblast", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Sonicblast」
+    sourceUrl: "https://runrepeat.com/asics-sonicblast",
+    stability: "neutral", // 같은 계열 asics-22447 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","tempo"], // 같은 계열 asics-22447 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·빠른 훈련용 중립 신발이에요. 무게 255g(270mm 사이즈), 밑창 45mm, 앞뒤 굽 차이 9mm예요. 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Sonicblast 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+sonicblast+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+소닉블라스트+리뷰" },
+    ],
+  },
+  {
+    id: "asics-novablast-4",
+    brand: "Asics",
+    model: "Novablast 4",
+    successor: "Novablast 5", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 아식스 노바블라스트 4", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Novablast%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Novablast%204", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Novablast 4」
+    sourceUrl: "https://runrepeat.com/asics-novablast-4",
+    stability: "neutral", // 같은 계열 asics-novablast-5 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long","tempo"], // 같은 계열 asics-novablast-5 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리·빠른 훈련용 중립 신발이에요. 무게 259g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 9mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Novablast 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+novablast+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+노바블라스트+4+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gt-2000-13",
+    brand: "Asics",
+    model: "GT-2000 13",
+    successor: "GT-2000 14", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — GT-2000 13", url: "https://www.musinsa.com/search/goods?keyword=Asics%20GT-2000%2013", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Asics%20GT-2000%2013", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20GT-2000%2013", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20GT-2000%2013", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS GT 2000 13」
+    sourceUrl: "https://runrepeat.com/asics-gt-2000-13",
+    stability: "stability", // 같은 계열 asics-gt-2000-14 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 asics-gt-2000-14 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 264g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 9mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "GT-2000 13 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gt-2000+13+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gt-2000+13+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gel-cumulus-26",
+    brand: "Asics",
+    model: "Gel-Cumulus 26",
+    successor: "Gel-Cumulus 27", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 아식스 젤큐뮬러스 26", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%ED%81%90%EB%AE%AC%EB%9F%AC%EC%8A%A4%2026", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%ED%81%90%EB%AE%AC%EB%9F%AC%EC%8A%A4%2026", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Cumulus%2026", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Cumulus%2026", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Gel Cumulus 26」
+    sourceUrl: "https://runrepeat.com/asics-gel-cumulus-26",
+    stability: "neutral", // 같은 계열 asics-gel-cumulus-27 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 asics-gel-cumulus-27 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 259g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 8mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Cumulus 26 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-cumulus+26+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤큐뮬러스+26+리뷰" },
+    ],
+  },
+  {
+    id: "asics-superblast",
+    brand: "Asics",
+    model: "Superblast",
+    successor: "Superblast 2", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 200, // RunRepeat Specs 「Price $200」
+    buyLinks: [
+      { label: "무신사 — 아식스 슈퍼블라스트", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Superblast", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Superblast", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Superblast」
+    sourceUrl: "https://runrepeat.com/asics-superblast",
+    stability: "neutral", // 같은 계열 asics-superblast-2 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long","racing"], // 같은 계열 asics-superblast-2 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리·대회용 중립 신발이에요. 무게 244g(270mm 사이즈), 밑창 43mm, 앞뒤 굽 차이 8mm예요. 무게는 가벼운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Superblast 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+superblast+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+슈퍼블라스트+리뷰" },
+    ],
+  },
+  {
+    id: "asics-dynablast-5",
+    brand: "Asics",
+    model: "Dynablast 5",
+    successor: "Dynablast 6", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 120, // RunRepeat Specs 「Price $120」
+    buyLinks: [
+      { label: "무신사 — Dynablast 5", url: "https://www.musinsa.com/search/goods?keyword=Asics%20Dynablast%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Asics%20Dynablast%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Dynablast%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Dynablast%205", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Dynablast 5」
+    sourceUrl: "https://runrepeat.com/asics-dynablast-5",
+    stability: "neutral", // 같은 계열 asics-dynablast-6 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 asics-dynablast-6 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 264g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 8mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Dynablast 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+dynablast+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+dynablast+5+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gt-1000-14",
+    brand: "Asics",
+    model: "GT-1000 14",
+    successor: "GT-1000 15", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 110, // RunRepeat Specs 「Price $110」
+    buyLinks: [
+      { label: "무신사 — GT-1000 14", url: "https://www.musinsa.com/search/goods?keyword=Asics%20GT-1000%2014", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Asics%20GT-1000%2014", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20GT-1000%2014", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20GT-1000%2014", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS GT 1000 14」
+    sourceUrl: "https://runrepeat.com/asics-gt-1000-14",
+    stability: "stability", // 같은 계열 asics-gt-1000-15 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 asics-gt-1000-15 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 272g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 10mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "GT-1000 14 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gt-1000+14+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gt-1000+14+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gel-kayano-30",
+    brand: "Asics",
+    model: "Gel-Kayano 30",
+    successor: "Gel-Kayano 31", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 아식스 젤카야노 30", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2030", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2030", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Kayano%2030", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Kayano%2030", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Gel Kayano 30」
+    sourceUrl: "https://runrepeat.com/asics-gel-kayano-30",
+    stability: "stability", // 같은 계열 asics-gel-kayano-32 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 asics-gel-kayano-32 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 303g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 12mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Kayano 30 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-kayano+30+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤카야노+30+리뷰" },
+    ],
+  },
+  {
+    id: "asics-gel-nimbus-25",
+    brand: "Asics",
+    model: "Gel-Nimbus 25",
+    successor: "Gel-Nimbus 26", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 아식스 젤님버스 25", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2025", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2025", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Nimbus%2025", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Nimbus%2025", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Gel Nimbus 25」
+    sourceUrl: "https://runrepeat.com/asics-gel-nimbus-25",
+    stability: "neutral", // 같은 계열 asics-gel-nimbus-27 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 asics-gel-nimbus-27 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 289g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Nimbus 25 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-nimbus+25+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤님버스+25+리뷰" },
+    ],
+  },
+  {
+    id: "asics-novablast-3",
+    brand: "Asics",
+    model: "Novablast 3",
+    successor: "Novablast 4", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 아식스 노바블라스트 3", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Novablast%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Novablast%203", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「ASICS Novablast 3」
+    sourceUrl: "https://runrepeat.com/asics-novablast-3",
+    stability: "neutral", // 같은 계열 asics-novablast-5 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long","tempo"], // 같은 계열 asics-novablast-5 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리·빠른 훈련용 중립 신발이에요. 무게 242g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Novablast 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+novablast+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+노바블라스트+3+리뷰" },
+    ],
+  },
+  {
+    id: "nike-pegasus-41",
+    brand: "Nike",
+    model: "Pegasus 41",
+    successor: "Pegasus 42", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 나이키 페가수스 41", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2041", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2041", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Pegasus%2041", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Nike%20Pegasus%2041", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Nike Pegasus 41」
+    sourceUrl: "https://runrepeat.com/nike-pegasus-41",
+    stability: "neutral", // 같은 계열 nike-pegasus-42 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 nike-pegasus-42 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 281g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 11mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Pegasus 41 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+pegasus+41+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=나이키+페가수스+41+리뷰" },
+    ],
+  },
+  {
+    id: "nike-vomero-17",
+    brand: "Nike",
+    model: "Vomero 17",
+    successor: "Vomero 18", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 나이키 보메로 17", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EB%B3%B4%EB%A9%94%EB%A1%9C%2017", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EB%B3%B4%EB%A9%94%EB%A1%9C%2017", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Vomero%2017", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Nike%20Vomero%2017", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Nike Vomero 17」
+    sourceUrl: "https://runrepeat.com/nike-vomero-17",
+    stability: "neutral", // 같은 계열 nike-vomero-18 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 nike-vomero-18 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 282g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Vomero 17 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+vomero+17+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=나이키+보메로+17+리뷰" },
+    ],
+  },
+  {
+    id: "nike-structure-25",
+    brand: "Nike",
+    model: "Structure 25",
+    successor: "Structure 26", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 나이키 스트럭처 25", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%8A%A4%ED%8A%B8%EB%9F%AD%EC%B2%98%2025", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%8A%A4%ED%8A%B8%EB%9F%AD%EC%B2%98%2025", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Structure%2025", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Nike%20Structure%2025", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Nike Structure 25」
+    sourceUrl: "https://runrepeat.com/nike-structure-25",
+    stability: "stability", // 같은 계열 nike-structure-26 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 nike-structure-26 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 302g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 12mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Structure 25 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+structure+25+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=나이키+스트럭처+25+리뷰" },
+    ],
+  },
+  {
+    id: "nike-winflo-11",
+    brand: "Nike",
+    model: "Winflo 11",
+    successor: "Winflo 12", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 105, // RunRepeat Specs 「Price $105」
+    buyLinks: [
+      { label: "무신사 — 나이키 윈플로 11", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%9C%88%ED%94%8C%EB%A1%9C%2011", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%9C%88%ED%94%8C%EB%A1%9C%2011", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Winflo%2011", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Nike%20Winflo%2011", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Nike Winflo 11」
+    sourceUrl: "https://runrepeat.com/nike-winflo-11",
+    stability: "neutral", // 같은 계열 nike-winflo-12 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 nike-winflo-12 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 295g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 12mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Winflo 11 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+winflo+11+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=나이키+윈플로+11+리뷰" },
+    ],
+  },
+  {
+    id: "nike-pegasus-40",
+    brand: "Nike",
+    model: "Pegasus 40",
+    successor: "Pegasus 41", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 130, // RunRepeat Specs 「Price $130」
+    buyLinks: [
+      { label: "무신사 — 나이키 페가수스 40", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2040", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2040", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Pegasus%2040", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Nike%20Pegasus%2040", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Nike Pegasus 40」
+    sourceUrl: "https://runrepeat.com/nike-pegasus-40",
+    stability: "neutral", // 같은 계열 nike-pegasus-42 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 nike-pegasus-42 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 275g(270mm 사이즈), 밑창 30mm, 앞뒤 굽 차이 10mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Pegasus 40 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+pegasus+40+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=나이키+페가수스+40+리뷰" },
+    ],
+  },
+  {
+    id: "on-cloudrunner-2",
+    brand: "On",
+    model: "Cloudrunner 2",
+    successor: "Cloudrunner 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 150, // RunRepeat Specs 「Price $150」
+    buyLinks: [
+      { label: "무신사 — 온러닝 클라우드러너 2", url: "https://www.musinsa.com/search/goods?keyword=%EC%98%A8%EB%9F%AC%EB%8B%9D%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EB%9F%AC%EB%84%88%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%98%A8%EB%9F%AC%EB%8B%9D%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EB%9F%AC%EB%84%88%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloudrunner%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=On%20Cloudrunner%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「On Cloudrunner 2」
+    sourceUrl: "https://runrepeat.com/on-cloudrunner-2",
+    stability: "neutral", // 같은 계열 on-cloudrunner-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 on-cloudrunner-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 275g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 9mm예요. 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cloudrunner 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudrunner+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=온러닝+클라우드러너+2+리뷰" },
+    ],
+  },
+  {
+    id: "on-cloud-x-4",
+    brand: "On",
+    model: "Cloud X 4",
+    successor: "Cloud X 5", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 150, // RunRepeat Specs 「Price $150」
+    buyLinks: [
+      { label: "무신사 — Cloud X 4", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloud%20X%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloud%20X%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloud%20X%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=On%20Cloud%20X%204", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「On Cloud X 4」
+    sourceUrl: "https://runrepeat.com/on-cloud-x-4",
+    stability: "neutral", // 같은 계열 on-cloud-x-5 에서 물려받음 (RunRepeat Arch support 「표기 없음」)
+    uses: ["daily"], // 같은 계열 on-cloud-x-5 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 268g(270mm 사이즈), 밑창 30mm, 앞뒤 굽 차이 9mm예요. 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cloud X 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+4+리뷰" },
+    ],
+  },
+  {
+    id: "new-balance-fresh-foam-x-1080-v14",
+    brand: "New Balance",
+    model: "Fresh Foam X 1080 v14",
+    successor: "Fresh Foam X 1080 v15", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 165, // RunRepeat Specs 「Price $165」
+    buyLinks: [
+      { label: "무신사 — Fresh Foam X 1080 v14", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%201080%20v14", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%201080%20v14", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=New%20Balance%20Fresh%20Foam%20X%201080%20v14", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=New%20Balance%20Fresh%20Foam%20X%201080%20v14", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「New Balance Fresh Foam X 1080 v14」
+    sourceUrl: "https://runrepeat.com/new-balance-fresh-foam-x-1080-v14",
+    stability: "neutral", // 같은 계열 nb-1080-v15 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 nb-1080-v15 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 285g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 4mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Fresh Foam X 1080 v14 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+1080+v14+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+1080+v14+리뷰" },
+    ],
+  },
+  {
+    id: "new-balance-fresh-foam-x-860-v14",
+    brand: "New Balance",
+    model: "Fresh Foam X 860 v14",
+    successor: "860 v15", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — Fresh Foam X 860 v14", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%20860%20v14", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%20860%20v14", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=New%20Balance%20Fresh%20Foam%20X%20860%20v14", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=New%20Balance%20Fresh%20Foam%20X%20860%20v14", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「New Balance Fresh Foam X 860 v14」
+    sourceUrl: "https://runrepeat.com/new-balance-fresh-foam-x-860-v14",
+    stability: "stability", // 같은 계열 nb-860-v15 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 nb-860-v15 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 295g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Fresh Foam X 860 v14 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+860+v14+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+860+v14+리뷰" },
+    ],
+  },
+  {
+    id: "new-balance-fresh-foam-x-more-v5",
+    brand: "New Balance",
+    model: "Fresh Foam X More v5",
+    successor: "Fresh Foam X More v6", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 155, // RunRepeat Specs 「Price $155」
+    buyLinks: [
+      { label: "무신사 — Fresh Foam X More v5", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%20More%20v5", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%20More%20v5", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=New%20Balance%20Fresh%20Foam%20X%20More%20v5", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=New%20Balance%20Fresh%20Foam%20X%20More%20v5", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「New Balance Fresh Foam X More v5」
+    sourceUrl: "https://runrepeat.com/new-balance-fresh-foam-x-more-v5",
+    stability: "neutral", // 같은 계열 nb-fresh-foam-x-more-v6 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 nb-fresh-foam-x-more-v6 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 308g(270mm 사이즈), 밑창 42mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Fresh Foam X More v5 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+more+v5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+more+v5+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-adizero-adios-pro-3",
+    brand: "Adidas",
+    model: "Adizero Adios Pro 3",
+    successor: "Adizero Adios Pro 4", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 250, // RunRepeat Specs 「Price $250」
+    buyLinks: [
+      { label: "무신사 — Adizero Adios Pro 3", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%20Pro%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Adios%20Pro%203", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「adidas Adizero Adios Pro 3」
+    sourceUrl: "https://runrepeat.com/adidas-adizero-adios-pro-3",
+    stability: "neutral", // 같은 계열 adidas-adizero-adios-pro-4 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 adidas-adizero-adios-pro-4 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 218g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 8mm예요. 무게는 가벼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Adios Pro 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+pro+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+pro+3+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-supernova-rise-2",
+    brand: "Adidas",
+    model: "Supernova Rise 2",
+    successor: "Supernova Rise 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 아디다스 슈퍼노바 라이즈 2", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%EB%9D%BC%EC%9D%B4%EC%A6%88%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%EB%9D%BC%EC%9D%B4%EC%A6%88%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Supernova%20Rise%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Supernova%20Rise%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「adidas Supernova Rise 2」
+    sourceUrl: "https://runrepeat.com/adidas-supernova-rise-2",
+    stability: "neutral", // 같은 계열 adidas-supernova-rise-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 adidas-supernova-rise-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 257g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 10mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Supernova Rise 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+supernova+rise+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아디다스+슈퍼노바+라이즈+2+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-supernova-prima-2",
+    brand: "Adidas",
+    model: "Supernova Prima 2",
+    successor: "Supernova Prima 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 아디다스 슈퍼노바 프리마 2", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%ED%94%84%EB%A6%AC%EB%A7%88%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%ED%94%84%EB%A6%AC%EB%A7%88%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Supernova%20Prima%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Supernova%20Prima%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「adidas Supernova Prima 2」
+    sourceUrl: "https://runrepeat.com/adidas-supernova-prima-2",
+    stability: "neutral", // 같은 계열 adidas-supernova-prima-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 adidas-supernova-prima-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 264g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 8mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Supernova Prima 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+supernova+prima+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아디다스+슈퍼노바+프리마+2+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-adizero-adios-8",
+    brand: "Adidas",
+    model: "Adizero Adios 8",
+    successor: "Adizero Adios 9", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 130, // RunRepeat Specs 「Price $130」
+    buyLinks: [
+      { label: "무신사 — Adizero Adios 8", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%208", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%208", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%208", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Adios%208", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「adidas Adizero Adios 8」
+    sourceUrl: "https://runrepeat.com/adidas-adizero-adios-8",
+    stability: "neutral", // 같은 계열 adidas-adizero-adios-9 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 adidas-adizero-adios-9 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "대회용 중립 신발이에요. 무게 210g(270mm 사이즈), 밑창 28mm, 앞뒤 굽 차이 8mm예요. 무게는 가벼운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Adios 8 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+8+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+8+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-adizero-takumi-sen-10",
+    brand: "Adidas",
+    model: "Adizero Takumi Sen 10",
+    successor: "Adizero Takumi Sen 11", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 180, // RunRepeat Specs 「Price $180」
+    buyLinks: [
+      { label: "무신사 — Adizero Takumi Sen 10", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Takumi%20Sen%2010", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Takumi%20Sen%2010", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Takumi%20Sen%2010", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Takumi%20Sen%2010", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「adidas Adizero Takumi Sen 10」
+    sourceUrl: "https://runrepeat.com/adidas-adizero-takumi-sen-10",
+    stability: "neutral", // 같은 계열 adidas-adizero-takumi-sen-11 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 adidas-adizero-takumi-sen-11 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "대회용 중립 신발이에요. 무게 200g(270mm 사이즈), 밑창 31mm, 앞뒤 굽 차이 8mm예요. 무게는 가벼운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Takumi Sen 10 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+takumi+sen+10+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+takumi+sen+10+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-kinvara-15",
+    brand: "Saucony",
+    model: "Kinvara 15",
+    successor: "Kinvara 16", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 120, // RunRepeat Specs 「Price $120」
+    buyLinks: [
+      { label: "무신사 — 써코니 킨바라 15", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2015", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2015", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Kinvara%2015", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Kinvara%2015", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Kinvara 15」
+    sourceUrl: "https://runrepeat.com/saucony-kinvara-15",
+    stability: "neutral", // 같은 계열 saucony-kinvara-16 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","tempo"], // 같은 계열 saucony-kinvara-16 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·빠른 훈련용 중립 신발이에요. 무게 194g(270mm 사이즈), 밑창 28mm, 앞뒤 굽 차이 4mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Kinvara 15 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+kinvara+15+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+킨바라+15+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-ride-17",
+    brand: "Saucony",
+    model: "Ride 17",
+    successor: "Ride 18", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 써코니 라이드 17", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EB%9D%BC%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EB%9D%BC%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Ride%2017", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Ride%2017", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Ride 17」
+    sourceUrl: "https://runrepeat.com/saucony-ride-17",
+    stability: "neutral", // 같은 계열 saucony-ride-18 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 saucony-ride-18 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 288g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Ride 17 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+ride+17+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+라이드+17+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-triumph-22",
+    brand: "Saucony",
+    model: "Triumph 22",
+    successor: "Triumph 23", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 써코니 트라이엄프 22", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2022", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2022", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Triumph%2022", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Triumph%2022", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Triumph 22」
+    sourceUrl: "https://runrepeat.com/saucony-triumph-22",
+    stability: "neutral", // 같은 계열 saucony-triumph-23 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 saucony-triumph-23 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 286g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 10mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Triumph 22 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+triumph+22+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+트라이엄프+22+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-guide-17",
+    brand: "Saucony",
+    model: "Guide 17",
+    successor: "Guide 18", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 써코니 가이드 17", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Guide%2017", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Guide%2017", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Guide 17」
+    sourceUrl: "https://runrepeat.com/saucony-guide-17",
+    stability: "stability", // 같은 계열 saucony-guide-18 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 saucony-guide-18 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 275g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 7mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Guide 17 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+guide+17+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+가이드+17+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-endorphin-speed-4",
+    brand: "Saucony",
+    model: "Endorphin Speed 4",
+    successor: "Endorphin Speed 5", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 170, // RunRepeat Specs 「Price $170」
+    buyLinks: [
+      { label: "무신사 — 써코니 엔돌핀 스피드 4", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Endorphin%20Speed%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Endorphin%20Speed%204", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Endorphin Speed 4」
+    sourceUrl: "https://runrepeat.com/saucony-endorphin-speed-4",
+    stability: "neutral", // 같은 계열 saucony-endorphin-speed-5 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo","racing","daily"], // 같은 계열 saucony-endorphin-speed-5 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "빠른 훈련·대회·일상 달리기용 중립 신발이에요. 무게 237g(270mm 사이즈), 밑창 36mm, 앞뒤 굽 차이 9mm예요. 무게는 가벼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Endorphin Speed 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+endorphin+speed+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+엔돌핀+스피드+4+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-endorphin-elite",
+    brand: "Saucony",
+    model: "Endorphin Elite",
+    successor: "Endorphin Elite 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 275, // RunRepeat Specs 「Price $275」
+    buyLinks: [
+      { label: "무신사 — 써코니 엔돌핀 엘리트", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%97%98%EB%A6%AC%ED%8A%B8", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%97%98%EB%A6%AC%ED%8A%B8", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Endorphin%20Elite", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Endorphin%20Elite", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Endorphin Elite」
+    sourceUrl: "https://runrepeat.com/saucony-endorphin-elite",
+    stability: "neutral", // 같은 계열 saucony-endorphin-elite-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 saucony-endorphin-elite-3 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 203g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 8mm예요. 무게는 가벼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Endorphin Elite 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+endorphin+elite+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+엔돌핀+엘리트+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-kinvara-14",
+    brand: "Saucony",
+    model: "Kinvara 14",
+    successor: "Kinvara 15", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 120, // RunRepeat Specs 「Price $120」
+    buyLinks: [
+      { label: "무신사 — 써코니 킨바라 14", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2014", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2014", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Kinvara%2014", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Kinvara%2014", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Kinvara 14」
+    sourceUrl: "https://runrepeat.com/saucony-kinvara-14",
+    stability: "neutral", // 같은 계열 saucony-kinvara-16 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","tempo"], // 같은 계열 saucony-kinvara-16 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·빠른 훈련용 중립 신발이에요. 무게 194g(270mm 사이즈), 밑창 30mm, 앞뒤 굽 차이 4mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Kinvara 14 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+kinvara+14+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+킨바라+14+리뷰" },
+    ],
+  },
+  {
+    id: "saucony-triumph-21",
+    brand: "Saucony",
+    model: "Triumph 21",
+    successor: "Triumph 22", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 써코니 트라이엄프 21", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2021", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2021", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Saucony%20Triumph%2021", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Saucony%20Triumph%2021", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Saucony Triumph 21」
+    sourceUrl: "https://runrepeat.com/saucony-triumph-21",
+    stability: "neutral", // 같은 계열 saucony-triumph-23 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 saucony-triumph-23 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 282g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 11mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Triumph 21 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+triumph+21+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=써코니+트라이엄프+21+리뷰" },
+    ],
+  },
+  {
+    id: "puma-velocity-nitro-4",
+    brand: "Puma",
+    model: "Velocity NITRO 4",
+    successor: "Velocity NITRO 5", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 푸마 벨로시티 나이트로 4", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%B2%A8%EB%A1%9C%EC%8B%9C%ED%8B%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%B2%A8%EB%A1%9C%EC%8B%9C%ED%8B%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Velocity%20NITRO%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Velocity%20NITRO%204", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「PUMA Velocity Nitro 4」
+    sourceUrl: "https://runrepeat.com/puma-velocity-nitro-4",
+    stability: "neutral", // 같은 계열 puma-velocity-nitro-5 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 puma-velocity-nitro-5 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 224g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 10mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Velocity NITRO 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+velocity+nitro+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+벨로시티+나이트로+4+리뷰" },
+    ],
+  },
+  {
+    id: "puma-deviate-nitro-2",
+    brand: "Puma",
+    model: "Deviate NITRO 2",
+    successor: "Deviate NITRO 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 푸마 디비에이트 나이트로 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Deviate%20NITRO%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Deviate%20NITRO%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「PUMA Deviate Nitro 2」
+    sourceUrl: "https://runrepeat.com/puma-deviate-nitro-2",
+    stability: "neutral", // 같은 계열 puma-deviate-nitro-4 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","tempo"], // 같은 계열 puma-deviate-nitro-4 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "일상 달리기·빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 257g(270mm 사이즈), 밑창 32mm, 앞뒤 굽 차이 6mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Deviate NITRO 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+deviate+nitro+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+디비에이트+나이트로+2+리뷰" },
+    ],
+  },
+  {
+    id: "puma-magnify-nitro-2",
+    brand: "Puma",
+    model: "Magnify NITRO 2",
+    successor: "Magnify NITRO 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 150, // RunRepeat Specs 「Price $150」
+    buyLinks: [
+      { label: "무신사 — 푸마 매그니파이 나이트로 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A4%EA%B7%B8%EB%8B%88%ED%8C%8C%EC%9D%B4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A4%EA%B7%B8%EB%8B%88%ED%8C%8C%EC%9D%B4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Magnify%20NITRO%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Magnify%20NITRO%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「PUMA Magnify Nitro 2」
+    sourceUrl: "https://runrepeat.com/puma-magnify-nitro-2",
+    stability: "neutral", // 같은 계열 puma-magnify-nitro-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 puma-magnify-nitro-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 281g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 9mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Magnify NITRO 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+magnify+nitro+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+매그니파이+나이트로+2+리뷰" },
+    ],
+  },
+  {
+    id: "puma-foreverrun-nitro-2",
+    brand: "Puma",
+    model: "ForeverRun NITRO 2",
+    successor: "ForeverRun NITRO 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 150, // RunRepeat Specs 「Price $150」
+    buyLinks: [
+      { label: "무신사 — 푸마 포에버런 나이트로 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20ForeverRun%20NITRO%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20ForeverRun%20NITRO%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「PUMA ForeverRun Nitro 2」
+    sourceUrl: "https://runrepeat.com/puma-foreverrun-nitro-2",
+    stability: "stability", // 같은 계열 puma-foreverrun-nitro-3 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 puma-foreverrun-nitro-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 291g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "ForeverRun NITRO 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+foreverrun+nitro+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+포에버런+나이트로+2+리뷰" },
+    ],
+  },
+  {
+    id: "puma-deviate-nitro-elite-3",
+    brand: "Puma",
+    model: "Deviate NITRO Elite 3",
+    successor: "Deviate NITRO Elite 4", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 230, // RunRepeat Specs 「Price $230」
+    buyLinks: [
+      { label: "무신사 — 푸마 디비에이트 나이트로 엘리트 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Deviate%20NITRO%20Elite%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Deviate%20NITRO%20Elite%203", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「PUMA Deviate Nitro Elite 3」
+    sourceUrl: "https://runrepeat.com/puma-deviate-nitro-elite-3",
+    stability: "neutral", // 같은 계열 puma-deviate-nitro-elite-4 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 puma-deviate-nitro-elite-4 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 204g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 11mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Deviate NITRO Elite 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+deviate+nitro+elite+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+디비에이트+나이트로+엘리트+3+리뷰" },
+    ],
+  },
+  {
+    id: "puma-fast-r-nitro-elite-2",
+    brand: "Puma",
+    model: "Fast-R NITRO Elite 2",
+    successor: "FAST-R Nitro Elite 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 260, // RunRepeat Specs 「Price $260」
+    buyLinks: [
+      { label: "무신사 — 푸마 패스트알 나이트로 엘리트 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Puma%20Fast-R%20NITRO%20Elite%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Puma%20Fast-R%20NITRO%20Elite%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「PUMA Fast-R Nitro Elite 2」
+    sourceUrl: "https://runrepeat.com/puma-fast-r-nitro-elite-2",
+    stability: "neutral", // 같은 계열 puma-fast-r-nitro-elite-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 puma-fast-r-nitro-elite-3 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 264g(270mm 사이즈), 밑창 40mm, 앞뒤 굽 차이 8mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Fast-R NITRO Elite 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+fast-r+nitro+elite+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+패스트알+나이트로+엘리트+2+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-ghost-16",
+    brand: "Brooks",
+    model: "Ghost 16",
+    successor: "Ghost 17", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 브룩스 고스트 16", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%2016", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%2016", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Ghost%2016", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Ghost%2016", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Ghost 16」
+    sourceUrl: "https://runrepeat.com/brooks-ghost-16",
+    stability: "neutral", // 같은 계열 brooks-ghost-17 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 brooks-ghost-17 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 266g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 12mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Ghost 16 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+16+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+고스트+16+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-glycerin-21",
+    brand: "Brooks",
+    model: "Glycerin 21",
+    successor: "Glycerin 22", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 브룩스 글리세린 21", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2021", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2021", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Glycerin%2021", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Glycerin%2021", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Glycerin 21」
+    sourceUrl: "https://runrepeat.com/brooks-glycerin-21",
+    stability: "neutral", // 같은 계열 brooks-glycerin-22 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 brooks-glycerin-22 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 278g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 11mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Glycerin 21 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+glycerin+21+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+글리세린+21+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-adrenaline-gts-24",
+    brand: "Brooks",
+    model: "Adrenaline GTS 24",
+    successor: "Adrenaline GTS 25", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 브룩스 아드레날린 GTS 24", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2024", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2024", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Adrenaline%20GTS%2024", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Adrenaline%20GTS%2024", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Adrenaline GTS 24」
+    sourceUrl: "https://runrepeat.com/brooks-adrenaline-gts-24",
+    stability: "stability", // 같은 계열 brooks-adrenaline-gts-25 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 brooks-adrenaline-gts-25 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 291g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 14mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adrenaline GTS 24 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+adrenaline+gts+24+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+아드레날린+gts+24+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-launch-11",
+    brand: "Brooks",
+    model: "Launch 11",
+    successor: "Launch 12", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 120, // RunRepeat Specs 「Price $120」
+    buyLinks: [
+      { label: "무신사 — Launch 11", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Launch%2011", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Launch%2011", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Launch%2011", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Launch%2011", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Launch 11」
+    sourceUrl: "https://runrepeat.com/brooks-launch-11",
+    stability: "neutral", // 같은 계열 brooks-launch-12 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 brooks-launch-12 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 237g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 10mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Launch 11 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+launch+11+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+launch+11+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-hyperion-max-2",
+    brand: "Brooks",
+    model: "Hyperion Max 2",
+    successor: "Hyperion Max 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 180, // RunRepeat Specs 「Price $180」
+    buyLinks: [
+      { label: "무신사 — Hyperion Max 2", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Max%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Hyperion%20Max%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Hyperion Max 2」
+    sourceUrl: "https://runrepeat.com/brooks-hyperion-max-2",
+    stability: "neutral", // 같은 계열 brooks-hyperion-max-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo"], // 같은 계열 brooks-hyperion-max-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 262g(270mm 사이즈), 밑창 33mm, 앞뒤 굽 차이 7mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperion Max 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+max+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+max+2+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-ghost-max-3",
+    brand: "Brooks",
+    model: "Ghost Max 3",
+    successor: "Ghost Max 4", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 브룩스 고스트 맥스 3", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Ghost%20Max%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Ghost%20Max%203", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Ghost Max 3」
+    sourceUrl: "https://runrepeat.com/brooks-ghost-max-3",
+    stability: "neutral", // 같은 계열 brooks-ghost-max-4 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 brooks-ghost-max-4 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 303g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 7mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Ghost Max 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+max+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+고스트+맥스+3+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-glycerin-gts-22",
+    brand: "Brooks",
+    model: "Glycerin GTS 22",
+    successor: "Glycerin GTS 23", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 165, // RunRepeat Specs 「Price $165」
+    buyLinks: [
+      { label: "무신사 — 브룩스 글리세린 GTS 22", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20GTS%2022", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20GTS%2022", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Glycerin%20GTS%2022", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Glycerin%20GTS%2022", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Glycerin GTS 22」
+    sourceUrl: "https://runrepeat.com/brooks-glycerin-gts-22",
+    stability: "stability", // 같은 계열 brooks-glycerin-gts-23 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily","long"], // 같은 계열 brooks-glycerin-gts-23 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 안정화 신발이에요. 무게 305g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 10mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Glycerin GTS 22 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+glycerin+gts+22+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+글리세린+gts+22+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-hyperion-elite-4",
+    brand: "Brooks",
+    model: "Hyperion Elite 4",
+    successor: "Hyperion Elite 5", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 250, // RunRepeat Specs 「Price $250」
+    buyLinks: [
+      { label: "무신사 — Hyperion Elite 4", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Elite%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Elite%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Elite%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Hyperion%20Elite%204", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Hyperion Elite 4」
+    sourceUrl: "https://runrepeat.com/brooks-hyperion-elite-4",
+    stability: "neutral", // 같은 계열 brooks-hyperion-elite-6 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 brooks-hyperion-elite-6 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 220g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 12mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperion Elite 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+4+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-ghost-15",
+    brand: "Brooks",
+    model: "Ghost 15",
+    successor: "Ghost 16", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 브룩스 고스트 15", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%2015", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%2015", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Ghost%2015", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Ghost%2015", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Ghost 15」
+    sourceUrl: "https://runrepeat.com/brooks-ghost-15",
+    stability: "neutral", // 같은 계열 brooks-ghost-17 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 brooks-ghost-17 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 279g(270mm 사이즈), 밑창 36mm, 앞뒤 굽 차이 13mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Ghost 15 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+15+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+고스트+15+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-glycerin-20",
+    brand: "Brooks",
+    model: "Glycerin 20",
+    successor: "Glycerin 21", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 브룩스 글리세린 20", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2020", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2020", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Glycerin%2020", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Glycerin%2020", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Glycerin 20」
+    sourceUrl: "https://runrepeat.com/brooks-glycerin-20",
+    stability: "neutral", // 같은 계열 brooks-glycerin-22 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 brooks-glycerin-22 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 297g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 13mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Glycerin 20 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+glycerin+20+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+글리세린+20+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-adrenaline-gts-23",
+    brand: "Brooks",
+    model: "Adrenaline GTS 23",
+    successor: "Adrenaline GTS 24", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 브룩스 아드레날린 GTS 23", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2023", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2023", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Adrenaline%20GTS%2023", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Adrenaline%20GTS%2023", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Adrenaline GTS 23」
+    sourceUrl: "https://runrepeat.com/brooks-adrenaline-gts-23",
+    stability: "stability", // 같은 계열 brooks-adrenaline-gts-25 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 brooks-adrenaline-gts-25 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 286g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 13mm예요. 무게는 무거운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adrenaline GTS 23 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+adrenaline+gts+23+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+아드레날린+gts+23+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-wave-rider-28",
+    brand: "Mizuno",
+    model: "Wave Rider 28",
+    successor: "Wave Rider 29", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 미즈노 웨이브 라이더 28", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2028", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2028", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Rider%2028", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Rider%2028", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Wave Rider 28」
+    sourceUrl: "https://runrepeat.com/mizuno-wave-rider-28",
+    stability: "neutral", // 같은 계열 mizuno-wave-rider-29 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 mizuno-wave-rider-29 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 276g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 15mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Rider 28 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+rider+28+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+웨이브+라이더+28+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-wave-inspire-21",
+    brand: "Mizuno",
+    model: "Wave Inspire 21",
+    successor: "Wave Inspire 22", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 미즈노 웨이브 인스파이어 21", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%2021", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%2021", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Inspire%2021", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Inspire%2021", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Wave Inspire 21」
+    sourceUrl: "https://runrepeat.com/mizuno-wave-inspire-21",
+    stability: "stability", // 같은 계열 mizuno-wave-inspire-22 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 mizuno-wave-inspire-22 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 286g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 13mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Inspire 21 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+inspire+21+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+웨이브+인스파이어+21+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-wave-sky-8",
+    brand: "Mizuno",
+    model: "Wave Sky 8",
+    successor: "Wave Sky 9", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 170, // RunRepeat Specs 「Price $170」
+    buyLinks: [
+      { label: "무신사 — 미즈노 웨이브 스카이 8", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%208", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%208", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Sky%208", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Sky%208", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Wave Sky 8」
+    sourceUrl: "https://runrepeat.com/mizuno-wave-sky-8",
+    stability: "neutral", // 같은 계열 mizuno-wave-sky-9 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 mizuno-wave-sky-9 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 271g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 10mm예요. 밑창은 두꺼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Sky 8 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+sky+8+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+웨이브+스카이+8+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-neo-vista-2",
+    brand: "Mizuno",
+    model: "Neo Vista 2",
+    successor: "Neo Vista 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 200, // RunRepeat Specs 「Price $200」
+    buyLinks: [
+      { label: "무신사 — 미즈노 네오 비스타 2", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EB%B9%84%EC%8A%A4%ED%83%80%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EB%B9%84%EC%8A%A4%ED%83%80%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Neo%20Vista%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Neo%20Vista%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Neo Vista 2」
+    sourceUrl: "https://runrepeat.com/mizuno-neo-vista-2",
+    stability: "neutral", // 같은 계열 mizuno-neo-vista-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","tempo"], // 같은 계열 mizuno-neo-vista-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·빠른 훈련용 중립 신발이에요. 무게 264g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 9mm예요. 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Neo Vista 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+neo+vista+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+네오+비스타+2+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-wave-rebellion-pro-2",
+    brand: "Mizuno",
+    model: "Wave Rebellion Pro 2",
+    successor: "Wave Rebellion Pro 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 250, // RunRepeat Specs 「Price $250」
+    buyLinks: [
+      { label: "무신사 — 미즈노 웨이브 리벨리온 프로 2", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%A6%AC%EB%B2%A8%EB%A6%AC%EC%98%A8%20%ED%94%84%EB%A1%9C%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%A6%AC%EB%B2%A8%EB%A6%AC%EC%98%A8%20%ED%94%84%EB%A1%9C%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Rebellion%20Pro%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Rebellion%20Pro%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Wave Rebellion Pro 2」
+    sourceUrl: "https://runrepeat.com/mizuno-wave-rebellion-pro-2",
+    stability: "neutral", // 같은 계열 mizuno-wave-rebellion-pro-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 mizuno-wave-rebellion-pro-3 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 209g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 2mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Rebellion Pro 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+rebellion+pro+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+웨이브+리벨리온+프로+2+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-wave-rebellion-flash-2",
+    brand: "Mizuno",
+    model: "Wave Rebellion Flash 2",
+    successor: "Wave Rebellion Flash 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 170, // RunRepeat Specs 「Price $170」
+    buyLinks: [
+      { label: "무신사 — Wave Rebellion Flash 2", url: "https://www.musinsa.com/search/goods?keyword=Mizuno%20Wave%20Rebellion%20Flash%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Mizuno%20Wave%20Rebellion%20Flash%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Rebellion%20Flash%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Rebellion%20Flash%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Wave Rebellion Flash 2」
+    sourceUrl: "https://runrepeat.com/mizuno-wave-rebellion-flash-2",
+    stability: "neutral", // 같은 계열 mizuno-wave-rebellion-flash-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo"], // 같은 계열 mizuno-wave-rebellion-flash-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 239g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 3mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Rebellion Flash 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+rebellion+flash+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+rebellion+flash+2+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-neo-zen",
+    brand: "Mizuno",
+    model: "Neo Zen",
+    successor: "Neo Zen 2", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 150, // RunRepeat Specs 「Price $150」
+    buyLinks: [
+      { label: "무신사 — 미즈노 네오 젠", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EC%A0%A0", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EC%A0%A0", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Neo%20Zen", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Neo%20Zen", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Neo Zen」
+    sourceUrl: "https://runrepeat.com/mizuno-neo-zen",
+    stability: "neutral", // 같은 계열 mizuno-neo-zen-2 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 mizuno-neo-zen-2 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 234g(270mm 사이즈), 밑창 41mm, 앞뒤 굽 차이 7mm예요. 무게는 가벼운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Neo Zen 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+neo+zen+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+네오+젠+리뷰" },
+    ],
+  },
+  {
+    id: "mizuno-wave-rider-27",
+    brand: "Mizuno",
+    model: "Wave Rider 27",
+    successor: "Wave Rider 28", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 미즈노 웨이브 라이더 27", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2027", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2027", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Rider%2027", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Rider%2027", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Mizuno Wave Rider 27」
+    sourceUrl: "https://runrepeat.com/mizuno-wave-rider-27",
+    stability: "neutral", // 같은 계열 mizuno-wave-rider-29 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 mizuno-wave-rider-29 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 279g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 13mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Rider 27 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+rider+27+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+웨이브+라이더+27+리뷰" },
     ],
   },
 ];

@@ -98,16 +98,16 @@ const VERIFIED = {
   "decathlon.co.kr":      { date: "2026-09-28", shape: /\/search\?query=/,                 nature: "주의",    note: "q= 는 무시되고 전체 7,795개가 뜬다. query= 로 바꿈" },
   "kr.puma.com":          { date: "2026-09-06", shape: /\/kr\/ko\/search\?q=/,             nature: "남아있음", note: "검색어가 반영된다. 다만 한글 검색어는 의류까지 같이 잡힌다" },
   "search.danawa.com":    { date: "2026-09-06", shape: /\/dsearch\.php\?query=/,           nature: "남아있음", note: "가격비교 55건, 단종품이 오히려 최저가로 남는다" },
-  "kream.co.kr":          { date: "2026-09-06", shape: /\/search\?keyword=/,               nature: "남아있음", note: "리셀이라 단종품이 더 잘 잡힌다. 한글 오타도 보정된다" },
+  "kream.co.kr":          { date: "2026-12-15", shape: /\/(search\?keyword=|products\/\d+$)/, nature: "남아있음", note: "리셀이라 단종품이 더 잘 잡힌다. 한글 오타도 보정된다. 2026-12-15 상품 페이지(/products/번호) 추가 — 브랜드 공식 브랜드샵 상품(「브랜드에서 직접 택배 발송」)만 건다. 하이페리온 엘리트 6 열림·정가 확인" },
   // 2026-09-28: 호카는 한국 공식몰이 없어서 무신사를 모델별로 건다. 크롬으로 열어 가격이 뜨는 것까지 확인한 형태:
   //   /search/goods?keyword=호카 클리프톤 10 · 아라히 8 · 마하 6 (품절 상품은 검색에서 빠진다 → 본디 9 는 상품 페이지로)
   "musinsa.com":          { date: "2026-11-23", shape: /\/(search\/goods\?keyword=|products\/\d+)/, nature: "해당없음", note: "2026-11-23 브랜드 페이지 링크 75개를 정리: 한글 모델명 검색에 그 모델이 나온 43개는 검색 주소로, 결과 0건이거나 다른 상품만 나온 32개는 링크를 뺐다(무신사가 그 모델을 안 판다). 브랜드 페이지(/brand/)는 이제 형태 밖 — 다시 넣으면 걸린다" },
   // 나이키는 두 형태를 쓴다. 처음에 `?q=`만 적었다가 카테고리 링크 4개를 오탐했다.
   // (`/kr/w/pegasus-shoes-8nexhzy7ok` — 눌러보니 정상 카테고리 페이지였다.)
   // 오히려 이쪽이 검색보다 낫다. **범위를 넓히면 오탐부터 잡아라** — AGENTS.md §3.
-  "nike.com":             { date: "2026-09-06", shape: /\/kr\/w(\?q=|\/[a-z0-9-]+)/,       nature: "대체됨",   note: "레볼루션 7 → 결과 4건이 전부 레볼루션 8. 카테고리형(/kr/w/…)은 정상" },
+  "nike.com":             { date: "2026-12-15", shape: /\/kr\/(w(\?q=|\/[a-z0-9-]+)|t\/[^/?#]+\/[A-Z0-9]{6}-\d{3}$)/, nature: "대체됨",   note: "레볼루션 7 → 결과 4건이 전부 레볼루션 8. 카테고리형(/kr/w/…)은 정상. 2026-12-15 상품 페이지 형태(/kr/t/이름/스타일-색) 추가 — 페가수스 플러스 2(IM2541-002) 열림·가격 확인" },
   "brooksrunning.co.kr":  { date: "2026-09-06", shape: /\/product\/search\.html\?keyword=/, nature: "남아있음", note: "고스트 17 16건 전부 [OUTLET] 할인가. 사용자에게 이득" },
-  "adidas.co.kr":         { date: "2026-09-06", shape: /\/search\?q=/,                     nature: "남아있음", note: "결과가 하나면 상품 페이지로 바로 리다이렉트된다" },
+  "adidas.co.kr":         { date: "2026-12-15", shape: /\/(search\?q=|[^/?#]+\/[A-Z]{2}\d{4}\.html$)/, nature: "남아있음", note: "결과가 하나면 상품 페이지로 바로 리다이렉트된다. 2026-12-15 상품 페이지 형태(/이름/상품코드.html) 추가 — 하이퍼부스트 엣지·런, 아디오스 프로 5, EVO SL 2 열림·가격 확인. 공식몰에 없는 상품코드는 /adizero 목록으로 돌아간다(상태코드 200)" },
   "kor.mizuno.com":       { date: "2026-09-06", shape: /\/product\/search\.html\?keyword=/, nature: "남아있음", note: "웨이브라이더 29 8건+, 30% 할인. 영문 검색어도 먹는다" },
   "fleetrunner.co.kr":    { date: "2026-09-06", shape: /\/goods\/goods_search\.php\?keyword=/, nature: "일부0건", note: "Guide 18·Kinvara 16은 0건이라 세대번호를 뺐다(9건·1건)" },
   "29cm.co.kr":           { date: "2026-09-06", shape: /\/store\/search\?keyword=/,        nature: "일부0건", note: "영문 검색어가 0건. 한글로 바꾸고 킨바라·엔돌핀은 링크를 내렸다" },

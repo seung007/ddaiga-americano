@@ -43,6 +43,18 @@ export function feelText(s: { stackHeightMm?: number; softness?: Softness }): st
   return `밑창 두께는 ${THICK_KO[t]}, 눌렀을 때는 ${SOFT_KO[s.softness]}이에요.`;
 }
 
+/**
+ * 등록 신발 전체 중 위치 — 상세 화면 스펙 막대와 틀 문장(scripts/shoe-blurb.mjs)이 같이 쓴다 (2026-12-15)
+ * 이 값보다 작은 신발이 33% 이하면 low 쪽, 67% 이상이면 high 쪽, 사이면 "mid". 견줄 값이 10개 미만이면 null.
+ * 0 은 빈 값이 아니다 — 앞뒤 굽 차이 0mm 신발이 있다. 빈 값은 부르는 쪽에서 뺀다
+ */
+export function positionOf(value: number, all: number[]): { side: "low" | "mid" | "high"; n: number; min: number; max: number } | null {
+  const xs = all.filter((v) => Number.isFinite(v) && v >= 0);
+  if (xs.length < 10) return null;
+  const pct = Math.round((xs.filter((v) => v < value).length / xs.length) * 100);
+  return { side: pct <= 33 ? "low" : pct >= 67 ? "high" : "mid", n: xs.length, min: Math.min(...xs), max: Math.max(...xs) };
+}
+
 /** 밑창 두께 — 「38mm」, 없으면 「—」 */
 export function stackText(s: { stackHeightMm?: number }): string {
   return s.stackHeightMm != null ? `${s.stackHeightMm}mm` : NONE;

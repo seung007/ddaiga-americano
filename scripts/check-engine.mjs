@@ -75,7 +75,10 @@ for (const s of noPrice) {
   const hit = Object.entries(out).find(([, ids]) => ids.includes(s.id));
   if (hit) problems.push(`국내 정가 미확인인데 추천에 나옴: ${s.id} (${hit[0]})`);
   if (isRecommendable(withFootTypes(s))) problems.push(`국내 정가 미확인인데 추천 후보: ${s.id}`);
-  if (!isRecommendable(withFootTypes({ ...s, priceKrw: 1 }))) problems.push(`정가를 넣어도 추천 후보가 안 됨: ${s.id}`);
+  // 트레일(terrain "trail", 2026-12-15)은 정가가 들어와도 도로 달리기 추천 후보가 되면 안 된다 — 반대로 묻는다
+  if (s.terrain === "trail") {
+    if (isRecommendable(withFootTypes({ ...s, priceKrw: 1 }))) problems.push(`트레일인데 정가를 넣으면 추천 후보가 됨: ${s.id}`);
+  } else if (!isRecommendable(withFootTypes({ ...s, priceKrw: 1 }))) problems.push(`정가를 넣어도 추천 후보가 안 됨: ${s.id}`);
 }
 
 if (process.argv.includes("--write")) {

@@ -525,6 +525,7 @@ export default function ShoesBrowser() {
                       ))}
                       {hasWide(s) && <span className="rounded bg-blue-50 px-1.5 py-0.5 text-xs text-blue-700">와이드</span>}
                       {s.hasCarbon && <span className="rounded bg-gray-900 px-1.5 py-0.5 text-xs text-white">카본</span>}
+                      {s.terrain === "trail" && <span className="rounded border border-gray-300 px-1.5 py-0.5 text-xs text-gray-700">트레일</span>}
                       {s.successor && (
                         <span className="rounded bg-amber-50 px-1.5 py-0.5 text-xs text-amber-700">후속 출시</span>
                       )}
