@@ -5807,6 +5807,62 @@ const ENTRIES: ShoeEntry[] = [
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=나이키+페가수스+40+리뷰" },
     ],
   },
+  {
+    id: "on-cloudrunner-2",
+    brand: "On",
+    model: "Cloudrunner 2",
+    successor: "Cloudrunner 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 150, // RunRepeat Specs 「Price $150」
+    buyLinks: [
+      { label: "무신사 — 온러닝 클라우드러너 2", url: "https://www.musinsa.com/search/goods?keyword=%EC%98%A8%EB%9F%AC%EB%8B%9D%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EB%9F%AC%EB%84%88%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%98%A8%EB%9F%AC%EB%8B%9D%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EB%9F%AC%EB%84%88%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloudrunner%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=On%20Cloudrunner%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「On Cloudrunner 2」
+    sourceUrl: "https://runrepeat.com/on-cloudrunner-2",
+    stability: "neutral", // 같은 계열 on-cloudrunner-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 on-cloudrunner-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 275g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 9mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cloudrunner 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudrunner+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=온러닝+클라우드러너+2+리뷰" },
+    ],
+  },
+  {
+    id: "on-cloud-x-4",
+    brand: "On",
+    model: "Cloud X 4",
+    successor: "Cloud X 5", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 150, // RunRepeat Specs 「Price $150」
+    buyLinks: [
+      { label: "무신사 — Cloud X 4", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloud%20X%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloud%20X%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloud%20X%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=On%20Cloud%20X%204", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「On Cloud X 4」
+    sourceUrl: "https://runrepeat.com/on-cloud-x-4",
+    stability: "neutral", // 같은 계열 on-cloud-x-5 에서 물려받음 (RunRepeat Arch support 「표기 없음」)
+    uses: ["daily"], // 같은 계열 on-cloud-x-5 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 268g(270mm 사이즈), 밑창 30mm, 앞뒤 굽 차이 9mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cloud X 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+4+리뷰" },
+    ],
+  },
 ];
 
 /** 사람 원장 + 스펙 원장(lib/shoes/specs.json) — 2026-11-24 스펙 칸은 specs.json 에서만 온다 */

@@ -7231,5 +7231,67 @@
       }
     },
     "softness": null
+  },
+  "on-cloudrunner-2": {
+    "stack": {
+      "mm": 34,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloudrunner-2",
+        "quote": "Heel stack 33.6 mm (lab) · Forefoot stack 25.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 9,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloudrunner-2",
+        "quote": "Drop 8.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 275,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloudrunner-2",
+        "quote": "Weight 9.7 oz (275g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "on-cloud-x-4": {
+    "stack": {
+      "mm": 30,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloud-x-4",
+        "quote": "Heel stack 30.4 mm (lab) · Forefoot stack 21.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 9,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloud-x-4",
+        "quote": "Drop 8.9 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 268,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloud-x-4",
+        "quote": "Weight 9.5 oz (268g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
   }
 }
