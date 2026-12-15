@@ -6953,6 +6953,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「Mizuno Wave Rider 28 Black Silver」 · 모델번호 J1GC246301 · 「발매가 159,000원」 — https://kream.co.kr/products/705051
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 미즈노 웨이브 라이더 28", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2028", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2028", isOfficial: false },
@@ -6981,6 +6984,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「Mizuno Wave Inspire 21 White Grape Leaf Black Sand」 · 모델번호 J1GC254455 · 「발매가 159,000원」 — https://kream.co.kr/products/880981
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 미즈노 웨이브 인스파이어 21", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%2021", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%2021", isOfficial: false },
@@ -7068,6 +7074,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 250, // RunRepeat Specs 「Price $250」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 249000, // KREAM 상품 「Mizuno Wave Rebellion Pro 2 Dubarry Cranberry」 · 모델번호 U1GD241702 · 「발매가 249,000원」 — https://kream.co.kr/products/433207
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 미즈노 웨이브 리벨리온 프로 2", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%A6%AC%EB%B2%A8%EB%A6%AC%EC%98%A8%20%ED%94%84%EB%A1%9C%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%A6%AC%EB%B2%A8%EB%A6%AC%EC%98%A8%20%ED%94%84%EB%A1%9C%202", isOfficial: false },
@@ -7127,6 +7136,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 150, // RunRepeat Specs 「Price $150」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 169000, // KREAM 상품 「Mizuno Neo Zen White Tang Orange」 · 모델번호 J1GC258257 · 「발매가 169,000원」 — https://kream.co.kr/products/583495
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 미즈노 네오 젠", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EC%A0%A0", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EC%A0%A0", isOfficial: false },
