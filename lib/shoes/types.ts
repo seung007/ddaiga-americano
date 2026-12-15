@@ -143,6 +143,12 @@ export interface Shoe {
    * 넣는다(2026-12-15 hyun 님 요청 — 그때는 priceCheckedAt 과 공식몰 상품 링크를 같이 채운다). 할인가·리셀가는 쓰지 않는다
    */
   priceKrw?: number;
+  /**
+   * 지형(2026-12-15). 비어 있으면 도로 신발. "trail" 은 판매처 Surface 가 트레일·그래블인 신발 —
+   * 목록·상세에 「트레일」로 보이고 신발 찾기 추천에서는 뺀다(isRecommendable). 추천기는 도로 달리기 기준이라서다.
+   * 자동 확인 신발(lib/shoes/auto.ts category "trail")과 같은 처리
+   */
+  terrain?: "trail";
   /** 국내 구매 경로. 확인 못 했으면 비운다(2026-12-14 — 국내 정가 미확인 신발). 화면은 「—」 */
   krAvailability?: KrAvailability;
   buyLinks: BuyLink[];
@@ -254,7 +260,8 @@ export function withFootTypes(shoe: Shoe): Shoe & Required<Pick<Shoe, "footTypes
 
 export function isRecommendable<T extends Shoe>(shoe: T): shoe is T & RecommendableShoe {
   // 국내 정가를 모르면 예산 비교·가격 설명을 못 하니 후보에서 뺀다(2026-12-14, priceKrw 머리말)
-  return Array.isArray(shoe.footTypes) && shoe.footTypes.length > 0 && shoe.priceKrw !== undefined;
+  // 트레일 신발은 도로 달리기 추천에 넣지 않는다(2026-12-15, terrain 머리말)
+  return Array.isArray(shoe.footTypes) && shoe.footTypes.length > 0 && shoe.priceKrw !== undefined && shoe.terrain !== "trail";
 }
 
 export interface Recommendation {

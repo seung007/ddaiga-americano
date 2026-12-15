@@ -244,6 +244,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
               ))}
               {hasWide(s) && <span className="rounded bg-blue-50 px-2 py-0.5 text-xs text-blue-700">와이드 있음</span>}
               {s.hasCarbon && <span className="rounded bg-gray-900 px-2 py-0.5 text-xs text-white">카본 플레이트</span>}
+              {s.terrain === "trail" && <span className="rounded border border-gray-300 px-2 py-0.5 text-xs font-medium text-gray-700">트레일</span>}
             </div>
           </div>
         </header>
