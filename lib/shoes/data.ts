@@ -3873,7 +3873,7 @@ const ENTRIES: ShoeEntry[] = [
   //   · 같은 틀로 읽은 기존 20켤레(자동 분류 15 + 12-14 5종)와 값이 모두 같은 것을 확인한 뒤 넣었다(scripts 밖 대조, PR 본문)
   //   · 안정성: Support 줄의 class pill active 칸을 화면 DOM 에서 읽음
   //   · priceKrw 비움 = 「국내 정가 미확인」. imageUrl 비움. 판단 필드·scienceBasis 비움
-  //   · 같은 날 국내 공식몰에서 정가를 직접 읽은 신발(아디다스 2 · 나이키 1 · 온 1)은 priceKrw · priceCheckedAt · 공식몰 상품 링크를 채움.
+  //   · 같은 날 국내 공식몰에서 정가를 직접 읽은 신발(아디다스 2 · 나이키 1 · 온 1 · 브룩스 1 — 브룩스는 KREAM 공식 브랜드샵)은 priceKrw · priceCheckedAt · 공식몰 상품 링크를 채움.
   //     12-14 5종 중 아디다스 2켤레도 같은 방법으로 채움. 나머지는 국내 공식몰에 없거나(호카는 공식몰이 닫힘) 몰에 닿지 못함 — PR 본문
   //   · 한글 이름: 기존 별칭에 있는 낱말만. 영문 낱말이 남는 신발은 구매 링크 글을 영문 그대로(Altra 는 브랜드 한글 표기 근거 없음)
   //   · 비교 검색 링크는 같은 이름의 숫자 하나 앞 세대가 있을 때만
@@ -4298,7 +4298,11 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 319000, // KREAM 「브룩스 러닝 공식 브랜드샵」 상품 1094382 「319,000원 30% 223,300원 … 브랜드에서 직접 택배 발송」 — 정가 칸(할인 전) · 2026-12-15 크롬에서 읽음
+    krAvailability: "kr_official",
     buyLinks: [
+      { label: "브룩스 러닝 공식 브랜드샵(KREAM) — 하이페리온 엘리트 6", url: "https://kream.co.kr/products/1094382", isOfficial: true },
       { label: "무신사 — Hyperion Elite 6", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Elite%206", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Elite%206", isOfficial: false },
       { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Elite%206", isOfficial: false },

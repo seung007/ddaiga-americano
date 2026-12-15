@@ -98,7 +98,7 @@ const VERIFIED = {
   "decathlon.co.kr":      { date: "2026-09-28", shape: /\/search\?query=/,                 nature: "주의",    note: "q= 는 무시되고 전체 7,795개가 뜬다. query= 로 바꿈" },
   "kr.puma.com":          { date: "2026-09-06", shape: /\/kr\/ko\/search\?q=/,             nature: "남아있음", note: "검색어가 반영된다. 다만 한글 검색어는 의류까지 같이 잡힌다" },
   "search.danawa.com":    { date: "2026-09-06", shape: /\/dsearch\.php\?query=/,           nature: "남아있음", note: "가격비교 55건, 단종품이 오히려 최저가로 남는다" },
-  "kream.co.kr":          { date: "2026-09-06", shape: /\/search\?keyword=/,               nature: "남아있음", note: "리셀이라 단종품이 더 잘 잡힌다. 한글 오타도 보정된다" },
+  "kream.co.kr":          { date: "2026-12-15", shape: /\/(search\?keyword=|products\/\d+$)/, nature: "남아있음", note: "리셀이라 단종품이 더 잘 잡힌다. 한글 오타도 보정된다. 2026-12-15 상품 페이지(/products/번호) 추가 — 브랜드 공식 브랜드샵 상품(「브랜드에서 직접 택배 발송」)만 건다. 하이페리온 엘리트 6 열림·정가 확인" },
   // 2026-09-28: 호카는 한국 공식몰이 없어서 무신사를 모델별로 건다. 크롬으로 열어 가격이 뜨는 것까지 확인한 형태:
   //   /search/goods?keyword=호카 클리프톤 10 · 아라히 8 · 마하 6 (품절 상품은 검색에서 빠진다 → 본디 9 는 상품 페이지로)
   "musinsa.com":          { date: "2026-11-23", shape: /\/(search\/goods\?keyword=|products\/\d+)/, nature: "해당없음", note: "2026-11-23 브랜드 페이지 링크 75개를 정리: 한글 모델명 검색에 그 모델이 나온 43개는 검색 주소로, 결과 0건이거나 다른 상품만 나온 32개는 링크를 뺐다(무신사가 그 모델을 안 판다). 브랜드 페이지(/brand/)는 이제 형태 밖 — 다시 넣으면 걸린다" },
