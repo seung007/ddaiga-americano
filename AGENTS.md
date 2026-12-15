@@ -50,7 +50,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 | 이럴 때 | 먼저 읽는다 |
 |---|---|
 | `app/injury/**` · `lib/guide/**` · `components/guide/**` 를 만지거나 새 글·페이지를 쓸 때 | `docs/운영/가이드_틀.md` (가이드 글 틀 · 새 글 규칙) + `docs/운영/가이드_문장_규칙.md` (문장 규칙 · 용어 통일표) |
-| 인용·논문·영상·구매 링크·사진·코스 값을 넣거나 검사기를 고칠 때 | `docs/운영/출처_규칙.md` |
+| 인용·논문·영상·구매 링크·사진·코스 값, 해외 판매처 신발 값을 넣거나 검사기를 고칠 때 | `docs/운영/출처_규칙.md` |
 | 판단이 애매하거나 보고·철회를 쓸 때 | `docs/운영/판단_보고_규칙.md` |
 | 토큰·명령 설계, 스킬 고르기 | `docs/운영/토큰_규약.md` |
 | 같은 실수를 했는지 확인할 때 | `docs/운영/AGENTS_사례.md` |

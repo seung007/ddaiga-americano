@@ -132,7 +132,8 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
  * 무게는 남성 US9 끼리만 비교한다(여성 US8 값과 섞지 않는다).
  */
 function Position({ value, all, unit, low, high }: { value: number; all: number[]; unit: string; low: string; high: string }) {
-  const xs = all.filter((v) => Number.isFinite(v) && v > 0);
+  // 0 은 빈 값이 아니다 — 앞뒤 굽 차이 0mm(제로 드롭) 신발이 있다(2026-12-15 Altra). 빈 값은 부르는 쪽에서 이미 뺀다
+  const xs = all.filter((v) => Number.isFinite(v) && v >= 0);
   if (xs.length < 10) return null;
   const min = Math.min(...xs);
   const max = Math.max(...xs);

@@ -2417,6 +2417,7 @@ const ENTRIES: ShoeEntry[] = [
     id: "brooks-glycerin-max-2",
     brand: "Brooks",
     model: "Glycerin Max 2",
+    successor: "Glycerin Max 3", // 2026-12-15 판매 확인 — https://www.runningwarehouse.com/Brooks_Glycerin_Max_3/descpage-BGMX3M4.html
     imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/41211/brooks-glycerin-max-2-25017004-720.jpg",
     colorways: [],
     widthOptions: ["B", "D", "2E"],
@@ -3855,6 +3856,875 @@ const ENTRIES: ShoeEntry[] = [
       { label: "Evo SL 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+evo+sl+2+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+evo+sl+2+리뷰" },
       { label: "Evo SL 2 vs Evo SL 비교 검색", url: "https://www.youtube.com/results?search_query=adizero+evo+sl+2+vs+evo+sl" },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────
+  // 2026-12-15 추가 32종 — Running Warehouse 상품 페이지(내장 브라우저로 한 페이지씩, 요청 사이 5초 이상 두고 읽음 · 2026-12-15)
+  //   · 2026-12-14 5종과 같은 틀(scripts/rw-draft.mjs readPage 규칙). 고른 기준: Surface 「Roads & Pavement」 한 줄 + Best Use 가 규칙 안
+  //     + 무게·밑창 두께·앞뒤 굽 차이·판매가가 모두 있고 할인 표시 없음. 이 기준에 못 든 도로 신발 7켤레와 트레일 32켤레는 넣지 않았다
+  //   · 같은 틀로 읽은 기존 20켤레(자동 분류 15 + 12-14 5종)와 값이 모두 같은 것을 확인한 뒤 넣었다(scripts 밖 대조, PR 본문)
+  //   · 안정성: Support 줄의 class pill active 칸을 화면 DOM 에서 읽음
+  //   · priceKrw 비움 = 「국내 정가 미확인」. imageUrl 비움. 판단 필드·scienceBasis 비움
+  //   · 한글 이름: 기존 별칭에 있는 낱말만. 영문 낱말이 남는 신발은 구매 링크 글을 영문 그대로(Altra 는 브랜드 한글 표기 근거 없음)
+  //   · 비교 검색 링크는 같은 이름의 숫자 하나 앞 세대가 있을 때만
+  // ─────────────────────────────────────────────────────────────
+  {
+    id: "hoka-mach-7",
+    brand: "Hoka",
+    model: "Mach 7",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 호카 마하 7", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%207", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%207", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mach%207", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Mach%207", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Mach 7 Men's Shoes Frost/Neon Yuzu」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Mach_7/descpage-HM7M02.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Mach 7 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mach+7+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+마하+7+리뷰" },
+      { label: "Mach 7 vs Mach 6 비교 검색", url: "https://www.youtube.com/results?search_query=mach+7+vs+mach+6" },
+    ],
+  },
+  {
+    id: "hoka-cielo-x1-3-0",
+    brand: "Hoka",
+    model: "Cielo X1 3.0",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Cielo X1 3.0", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Cielo%20X1%203.0", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Cielo%20X1%203.0", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Cielo%20X1%203.0", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Cielo%20X1%203.0", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「HOKA Cielo X1 3.0 Unisex Shoes Neon Yuzu/Thyme」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Cielo_X1_30/descpage-HCX13U1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「Aggressive carbon fiber plate with enhanced toe rocker.」
+    blurb: "대회용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cielo X1 3.0 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+cielo+x1+3.0+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+cielo+x1+3.0+리뷰" },
+      { label: "Cielo X1 3.0 vs Cielo X1 2.0 비교 검색", url: "https://www.youtube.com/results?search_query=cielo+x1+3.0+vs+cielo+x1+2.0" },
+    ],
+  },
+  {
+    id: "hoka-rocket-x-3",
+    brand: "Hoka",
+    model: "Rocket X 3",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 249.95, // 「Price: $249.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 호카 로켓X 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A1%9C%EC%BC%93X%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A1%9C%EC%BC%93X%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Rocket%20X%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Rocket%20X%203", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「HOKA Rocket X 3 Unisex Shoes Alabaster/Frost」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Rocket_X_3/descpage-HRX3U4A.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「The HOKA Rocket X 3 is a responsive carbon-plated racing shoe built to blend race-day propulsion with comfort and control from the 5k to the marathon.」
+    blurb: "대회용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Rocket X 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+rocket+x+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+로켓x+3+리뷰" },
+      { label: "Rocket X 3 vs Rocket X 2 비교 검색", url: "https://www.youtube.com/results?search_query=rocket+x+3+vs+rocket+x+2" },
+    ],
+  },
+  {
+    id: "hoka-clifton-pro",
+    brand: "Hoka",
+    model: "Clifton PRO",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 164.95, // 「Price: $164.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 호카 클리프톤 프로", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%20%ED%94%84%EB%A1%9C", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%20%ED%94%84%EB%A1%9C", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Clifton%20PRO", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Clifton%20PRO", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Clifton PRO Men's Shoes Black/Grey」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Clifton_PRO/descpage-HCPROM2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Clifton PRO 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+clifton+pro+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+클리프톤+프로+리뷰" },
+    ],
+  },
+  {
+    id: "hoka-mach-x-3",
+    brand: "Hoka",
+    model: "Mach X 3",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 189.95, // 「Price: $189.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 호카 마하 X 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Mach%20X%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Mach%20X%203", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Mach X 3 Men's Shoes Black/Neon Nebula」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Mach_X_3/descpage-HMX3M04.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "빠른 훈련용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Mach X 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+mach+x+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+마하+x+3+리뷰" },
+      { label: "Mach X 3 vs Mach X 2 비교 검색", url: "https://www.youtube.com/results?search_query=mach+x+3+vs+mach+x+2" },
+    ],
+  },
+  {
+    id: "hoka-arahi-9",
+    brand: "Hoka",
+    model: "Arahi 9",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 호카 아라히 9", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%209", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%209", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Arahi%209", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Arahi%209", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Arahi 9 Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Arahi_9/descpage-HARI9M4.html",
+    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Arahi 9 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+arahi+9+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=호카+아라히+9+리뷰" },
+      { label: "Arahi 9 vs Arahi 8 비교 검색", url: "https://www.youtube.com/results?search_query=arahi+9+vs+arahi+8" },
+    ],
+  },
+  {
+    id: "hoka-gaviota-6",
+    brand: "Hoka",
+    model: "Gaviota 6",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Gaviota 6", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Gaviota%206", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Gaviota%206", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Gaviota%206", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Gaviota%206", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Gaviota 6 Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Gaviota_6/descpage-HGAVM2.html",
+    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gaviota 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+gaviota+6+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+gaviota+6+리뷰" },
+      { label: "Gaviota 6 vs Gaviota 5 비교 검색", url: "https://www.youtube.com/results?search_query=gaviota+6+vs+gaviota+5" },
+    ],
+  },
+  {
+    id: "hoka-skyward-x-2",
+    brand: "Hoka",
+    model: "Skyward X 2",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 224.95, // 「Price: $224.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Skyward X 2", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Skyward%20X%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Skyward%20X%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Hoka%20Skyward%20X%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Hoka%20Skyward%20X%202", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「HOKA Skyward X 2 Men's Shoes Carbon Black/Neon Nebula」
+    sourceUrl: "https://www.runningwarehouse.com/HOKA_Skyward_X_2/descpage-HSKY2M4.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    hasCarbon: true, // 「Revolutionary convex carbon fiber plate for compression and spring-back energy.」
+    blurb: "빠른 훈련용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Skyward X 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+skyward+x+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+skyward+x+2+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-hyperboost-edge",
+    brand: "Adidas",
+    model: "Hyperboost Edge",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Hyperboost Edge", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Hyperboost%20Edge", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Hyperboost%20Edge", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Hyperboost%20Edge", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Hyperboost%20Edge", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「adidas Hyperboost Edge Men's Shoes Black/Carbon」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_Hyperboost_Edge/descpage-ADHBME9.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "빠른 훈련용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperboost Edge 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+hyperboost+edge+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+hyperboost+edge+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-hyperboost-run",
+    brand: "Adidas",
+    model: "Hyperboost Run",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Hyperboost Run", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Hyperboost%20Run", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Hyperboost%20Run", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Hyperboost%20Run", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Hyperboost%20Run", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「adidas Hyperboost Run Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_Hyperboost_Run/descpage-ADHBRM1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperboost Run 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+hyperboost+run+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+hyperboost+run+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-adizero-adios-pro-evo-3",
+    brand: "Adidas",
+    model: "Adizero Adios Pro Evo 3",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Adizero Adios Pro Evo 3", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「adidas adizero Adios Pro Evo 3 Unisex Shoes White/Black」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Adios_Pro_Evo_3/descpage-AAPE3.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "대회용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Adios Pro Evo 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+pro+evo+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+adios+pro+evo+3+리뷰" },
+      { label: "Adizero Adios Pro Evo 3 vs Adios Pro Evo 2 비교 검색", url: "https://www.youtube.com/results?search_query=adizero+adios+pro+evo+3+vs+adios+pro+evo+2" },
+    ],
+  },
+  {
+    id: "adidas-adizero-prime-x-evo",
+    brand: "Adidas",
+    model: "Adizero Prime X Evo",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Adizero Prime X Evo", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「adidas adizero Prime X Evo Unisex Shoes White/Black/Red」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Prime_X_Evo/descpage-AAPXE.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "대회용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Prime X Evo 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+prime+x+evo+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+prime+x+evo+리뷰" },
+    ],
+  },
+  {
+    id: "adidas-adizero-prime-x3-strung",
+    brand: "Adidas",
+    model: "Adizero Prime X3 Strung",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 304.95, // 「Price: $304.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Adizero Prime X3 Strung", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「adidas adizero Prime X3 Strung Unisex Shoes Purple/Gree」
+    sourceUrl: "https://www.runningwarehouse.com/adidas_adizero_Prime_X3_Strung/descpage-APX3U2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    hasCarbon: true, // 「Full-length carbon fiber plate is top-loaded for stability, foam loading, and rigid snappiness.」
+    blurb: "빠른 훈련용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adizero Prime X3 Strung 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+prime+x3+strung+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=adidas+adizero+prime+x3+strung+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-ghost-amp",
+    brand: "Brooks",
+    model: "Ghost AMP",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 브룩스 고스트 AMP", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20AMP", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20AMP", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Ghost%20AMP", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Ghost%20AMP", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Brooks Ghost AMP Men's Shoes Black/Grey/Purple Hebe」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Ghost_AMP/descpage-BGAMPM4.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Ghost AMP 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+amp+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+고스트+amp+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-glycerin-max-3",
+    brand: "Brooks",
+    model: "Glycerin Max 3",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 브룩스 글리세린 맥스 3", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Glycerin%20Max%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Glycerin%20Max%203", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Brooks Glycerin Max 3 Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Glycerin_Max_3/descpage-BGMX3M4.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Glycerin Max 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+glycerin+max+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+글리세린+맥스+3+리뷰" },
+      { label: "Glycerin Max 3 vs Glycerin Max 2 비교 검색", url: "https://www.youtube.com/results?search_query=glycerin+max+3+vs+glycerin+max+2" },
+    ],
+  },
+  {
+    id: "brooks-hyperion-elite-6",
+    brand: "Brooks",
+    model: "Hyperion Elite 6",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Hyperion Elite 6", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Elite%206", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Elite%206", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Elite%206", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Hyperion%20Elite%206", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「Brooks Hyperion Elite 6 Unisex Shoes Grey/Yellow/Black」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Hyperion_Elite_6/descpage-B6HYEM1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「Carbon fiber SpeedVault+ plate has a refined shape and steeper angle to optimize force production and aggressive propulsion.」
+    blurb: "대회용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperion Elite 6 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+6+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+6+리뷰" },
+      { label: "Hyperion Elite 6 vs Hyperion Elite 5 비교 검색", url: "https://www.youtube.com/results?search_query=hyperion+elite+6+vs+hyperion+elite+5" },
+    ],
+  },
+  {
+    id: "brooks-hyperion-max-4",
+    brand: "Brooks",
+    model: "Hyperion Max 4",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Hyperion Max 4", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Max%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Hyperion%20Max%204", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Brooks Hyperion Max 4 Men's Shoes Grey/Black/Purple He」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Hyperion_Max_4/descpage-B4HYXM1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "빠른 훈련용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperion Max 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+max+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+max+4+리뷰" },
+      { label: "Hyperion Max 4 vs Hyperion Max 3 비교 검색", url: "https://www.youtube.com/results?search_query=hyperion+max+4+vs+hyperion+max+3" },
+    ],
+  },
+  {
+    id: "brooks-beast-gts-26",
+    brand: "Brooks",
+    model: "Beast GTS 26",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D", "2E", "4E"], // 「Men's D, Men's 2E, Men's 4E」
+    priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 브룩스 비스트 GTS 26", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EB%B9%84%EC%8A%A4%ED%8A%B8%20GTS%2026", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EB%B9%84%EC%8A%A4%ED%8A%B8%20GTS%2026", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Beast%20GTS%2026", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Beast%20GTS%2026", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Brooks Beast GTS 26 Men's Shoes Gray/Gray/Black Pearl」
+    sourceUrl: "https://www.runningwarehouse.com/Brooks_Beast_GTS_26/descpage-B26BEM0.html",
+    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Beast GTS 26 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+beast+gts+26+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+비스트+gts+26+리뷰" },
+      { label: "Beast GTS 26 vs Beast 24 비교 검색", url: "https://www.youtube.com/results?search_query=beast+gts+26+vs+beast+24" },
+    ],
+  },
+  {
+    id: "asics-gel-nimbus-29",
+    brand: "Asics",
+    model: "Gel-Nimbus 29",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 아식스 젤님버스 29", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2029", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2029", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20Gel-Nimbus%2029", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20Gel-Nimbus%2029", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「ASICS Gel Nimbus 29 Men's Shoes Amazonite/Blue Wave」
+    sourceUrl: "https://www.runningwarehouse.com/ASICS_Gel_Nimbus_29/descpage-AN29M5.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Gel-Nimbus 29 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel-nimbus+29+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+젤님버스+29+리뷰" },
+      { label: "Gel-Nimbus 29 vs Gel-Nimbus 28 비교 검색", url: "https://www.youtube.com/results?search_query=gel-nimbus+29+vs+gel-nimbus+28" },
+    ],
+  },
+  {
+    id: "asics-s4-yogiri",
+    brand: "Asics",
+    model: "S4+ Yogiri",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 아식스 S4+ 요기리", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20S4%2B%20%EC%9A%94%EA%B8%B0%EB%A6%AC", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20S4%2B%20%EC%9A%94%EA%B8%B0%EB%A6%AC", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Asics%20S4%2B%20Yogiri", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Asics%20S4%2B%20Yogiri", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「ASICS S4+ Yogiri Unisex Shoes Vital Green/Black」
+    sourceUrl: "https://www.runningwarehouse.com/ASICS_S4_Yogiri/descpage-AS4Y1U2.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「This long-distance road racing shoe gifts us top-tier superfoam with a carbon fiber plate, thoughtfully tuned for all of us "normal" runners.」
+    blurb: "대회용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "S4+ Yogiri 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+s4++yogiri+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+s4++요기리+리뷰" },
+    ],
+  },
+  {
+    id: "nike-pegasus-plus-2",
+    brand: "Nike",
+    model: "Pegasus Plus 2",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 169.95, // 「Price: $169.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Pegasus Plus 2", url: "https://www.musinsa.com/search/goods?keyword=Nike%20Pegasus%20Plus%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Nike%20Pegasus%20Plus%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Pegasus%20Plus%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Nike%20Pegasus%20Plus%202", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Nike Pegasus Plus 2 Men's Shoes Black/White/Smoke Grey」
+    sourceUrl: "https://www.runningwarehouse.com/Nike_Pegasus_Plus_2/descpage-NMPPSM8.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Pegasus Plus 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+pegasus+plus+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+pegasus+plus+2+리뷰" },
+      { label: "Pegasus Plus 2 vs Pegasus Plus 비교 검색", url: "https://www.youtube.com/results?search_query=pegasus+plus+2+vs+pegasus+plus" },
+    ],
+  },
+  {
+    id: "mizuno-wave-horizon-9",
+    brand: "Mizuno",
+    model: "Wave Horizon 9",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 179.95, // 「Price: $179.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — 미즈노 웨이브 호라이즌 9", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%ED%98%B8%EB%9D%BC%EC%9D%B4%EC%A6%8C%209", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%ED%98%B8%EB%9D%BC%EC%9D%B4%EC%A6%8C%209", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Mizuno%20Wave%20Horizon%209", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Mizuno%20Wave%20Horizon%209", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Mizuno Wave Horizon 9 Men's Shoes Foggy Dew/Dark Slate」
+    sourceUrl: "https://www.runningwarehouse.com/Mizuno_Wave_Horizon_9/descpage-MHZONM1.html",
+    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Wave Horizon 9 리뷰 검색", url: "https://www.youtube.com/results?search_query=mizuno+wave+horizon+9+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=미즈노+웨이브+호라이즌+9+리뷰" },
+      { label: "Wave Horizon 9 vs Wave Horizon 8 비교 검색", url: "https://www.youtube.com/results?search_query=wave+horizon+9+vs+wave+horizon+8" },
+    ],
+  },
+  {
+    id: "on-cloudboom-strike-ls",
+    brand: "On",
+    model: "Cloudboom Strike LS",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
+    priceUsd: 329.95, // 「Price: $329.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Cloudboom Strike LS", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudboom%20Strike%20LS", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudboom%20Strike%20LS", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloudboom%20Strike%20LS", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=On%20Cloudboom%20Strike%20LS", isOfficial: false },
+    ],
+    gender: "unisex", // 페이지 제목 「On Cloudboom Strike LS Unisex Shoes White/Black」
+    sourceUrl: "https://www.runningwarehouse.com/On_Cloudboom_Strike_LS/descpage-OCSLSU1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「On's lightest-ever racing shoe with a game-changing upper, the Cloudboom Strike LS is a carbon-plated super shoe for peak performance in races from the 5K to full marathon.」
+    blurb: "대회용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cloudboom Strike LS 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudboom+strike+ls+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudboom+strike+ls+리뷰" },
+    ],
+  },
+  {
+    id: "on-cloud-x-5",
+    brand: "On",
+    model: "Cloud X 5",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Cloud X 5", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloud%20X%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloud%20X%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=On%20Cloud%20X%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=On%20Cloud%20X%205", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「On Cloud X 5 Men's Shoes Eclipse/Black」
+    sourceUrl: "https://www.runningwarehouse.com/On_Cloud_X_5/descpage-ONCX5M1.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Cloud X 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+5+리뷰" },
+      { label: "Cloud X 5 vs Cloud X 4 비교 검색", url: "https://www.youtube.com/results?search_query=cloud+x+5+vs+cloud+x+4" },
+    ],
+  },
+  {
+    id: "altra-escalante-5",
+    brand: "Altra",
+    model: "Escalante 5",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceUsd: 139.95, // 「Price: $139.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Escalante 5", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Escalante%205", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Escalante%205", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Escalante%205", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Escalante%205", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Altra Escalante 5 Men's Shoes Black/White/Black」
+    sourceUrl: "https://www.runningwarehouse.com/Altra_Escalante_5/descpage-AESC5M5.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Escalante 5 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+escalante+5+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+escalante+5+리뷰" },
+      { label: "Escalante 5 vs Escalante 4 비교 검색", url: "https://www.youtube.com/results?search_query=escalante+5+vs+escalante+4" },
+    ],
+  },
+  {
+    id: "altra-torin-9",
+    brand: "Altra",
+    model: "Torin 9",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Torin 9", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Torin%209", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Torin%209", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Torin%209", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Torin%209", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Altra Torin 9 Men's Shoes Black/Orange/Coral」
+    sourceUrl: "https://www.runningwarehouse.com/Altra_Torin_9/descpage-ATOR9M3.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Torin 9 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+torin+9+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+torin+9+리뷰" },
+      { label: "Torin 9 vs Torin 8 비교 검색", url: "https://www.youtube.com/results?search_query=torin+9+vs+torin+8" },
+    ],
+  },
+  {
+    id: "altra-vanish-carbon-3",
+    brand: "Altra",
+    model: "Vanish Carbon 3",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 239.95, // 「Price: $239.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Vanish Carbon 3", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Vanish%20Carbon%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Vanish%20Carbon%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Vanish%20Carbon%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Vanish%20Carbon%203", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Altra Vanish Carbon 3 Men's Shoes White/Silver/White」
+    sourceUrl: "https://www.runningwarehouse.com/Altra_Vanish_Carbon_3/descpage-AMVC300.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["racing"], // Best Use 「Race Super Shoes」
+    hasCarbon: true, // 「Full PEBA superfoam + carbon-plated speed.」
+    blurb: "대회용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Vanish Carbon 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+vanish+carbon+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+vanish+carbon+3+리뷰" },
+      { label: "Vanish Carbon 3 vs Vanish Carbon 2 비교 검색", url: "https://www.youtube.com/results?search_query=vanish+carbon+3+vs+vanish+carbon+2" },
+    ],
+  },
+  {
+    id: "altra-vanish-tempo-2",
+    brand: "Altra",
+    model: "Vanish Tempo 2",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Vanish Tempo 2", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Vanish%20Tempo%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Vanish%20Tempo%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Vanish%20Tempo%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Vanish%20Tempo%202", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Altra Vanish Tempo 2 Men's Shoes White/Blue」
+    sourceUrl: "https://www.runningwarehouse.com/Altra_Vanish_Tempo_2/descpage-ALVT2M4.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "빠른 훈련용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Vanish Tempo 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+vanish+tempo+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+vanish+tempo+2+리뷰" },
+    ],
+  },
+  {
+    id: "altra-vanish-pulse",
+    brand: "Altra",
+    model: "Vanish Pulse",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 149.95, // 「Price: $149.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Vanish Pulse", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Vanish%20Pulse", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Vanish%20Pulse", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Vanish%20Pulse", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Vanish%20Pulse", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Altra Vanish Pulse Men's Shoes Black/Silver/Orange Pop」
+    sourceUrl: "https://www.runningwarehouse.com/Altra_Vanish_Pulse/descpage-AVPULM3.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["tempo"], // Best Use 「Performance Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "빠른 훈련용 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Vanish Pulse 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+vanish+pulse+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+vanish+pulse+리뷰" },
+    ],
+  },
+  {
+    id: "altra-experience-flow-3",
+    brand: "Altra",
+    model: "Experience Flow 3",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Experience Flow 3", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Experience%20Flow%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Experience%20Flow%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Experience%20Flow%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Experience%20Flow%203", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Altra Experience Flow 3 Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/Altra_Experience_Flow_3/descpage-AEF3M03.html",
+    stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "일상 달리기 신발이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Experience Flow 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+experience+flow+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+experience+flow+3+리뷰" },
+      { label: "Experience Flow 3 vs Experience Flow 2 비교 검색", url: "https://www.youtube.com/results?search_query=experience+flow+3+vs+experience+flow+2" },
+    ],
+  },
+  {
+    id: "altra-experience-flow-st",
+    brand: "Altra",
+    model: "Experience Flow ST",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D"], // 「Men's D」
+    priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Experience Flow ST", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Experience%20Flow%20ST", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Experience%20Flow%20ST", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Experience%20Flow%20ST", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Experience%20Flow%20ST", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Altra Experience Flow ST Men's Shoes Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/Altra_Experience_Flow_ST/descpage-AEFSTM5.html",
+    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Experience Flow ST 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+experience+flow+st+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+experience+flow+st+리뷰" },
+    ],
+  },
+  {
+    id: "altra-torin-st",
+    brand: "Altra",
+    model: "Torin ST",
+    imageUrl: "",
+    colorways: [],
+    widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceUsd: 159.95, // 「Price: $159.95」 — 할인 표시 없음
+    buyLinks: [
+      { label: "무신사 — Torin ST", url: "https://www.musinsa.com/search/goods?keyword=Altra%20Torin%20ST", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Altra%20Torin%20ST", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Altra%20Torin%20ST", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Altra%20Torin%20ST", isOfficial: false },
+    ],
+    gender: "male", // 페이지 제목 「Altra Torin ST Men's Shoes Black/Black/White」
+    sourceUrl: "https://www.runningwarehouse.com/Altra_Torin_ST/descpage-ATRSTM5.html",
+    stability: "stability", // 「Stable」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
+    uses: ["daily"], // Best Use 「Daily Trainers」
+    // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
+    blurb: "안정화 신발이에요. 일상 달리기용이에요.",
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Torin ST 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+torin+st+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=altra+torin+st+리뷰" },
     ],
   },
 ];

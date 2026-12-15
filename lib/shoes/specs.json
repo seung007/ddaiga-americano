@@ -5092,5 +5092,997 @@
       }
     },
     "softness": null
+  },
+  "hoka-mach-7": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Mach_7/descpage-HM7M02.html",
+        "quote": "Heel Stack: 37 mm · Forefoot Stack: 32 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 5,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Mach_7/descpage-HM7M02.html",
+        "quote": "Heel-Toe Offset: 5 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 241,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Mach_7/descpage-HM7M02.html",
+        "quote": "Weight: 8.5 oz | 241 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-cielo-x1-3-0": {
+    "stack": {
+      "mm": 48,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Cielo_X1_30/descpage-HCX13U1.html",
+        "quote": "Heel Stack: 48 mm · Forefoot Stack: 41 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 7,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Cielo_X1_30/descpage-HCX13U1.html",
+        "quote": "Heel-Toe Offset: 7 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 198,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Cielo_X1_30/descpage-HCX13U1.html",
+        "quote": "Weight: 7.0 oz | 198 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-rocket-x-3": {
+    "stack": {
+      "mm": 40,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Rocket_X_3/descpage-HRX3U4A.html",
+        "quote": "Heel Stack: 40 mm · Forefoot Stack: 33 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 7,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Rocket_X_3/descpage-HRX3U4A.html",
+        "quote": "Heel-Toe Offset: 7 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 210,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Rocket_X_3/descpage-HRX3U4A.html",
+        "quote": "Weight: 7.4 oz | 210 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-clifton-pro": {
+    "stack": {
+      "mm": 46,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Clifton_PRO/descpage-HCPROM2.html",
+        "quote": "Heel Stack: 46 mm · Forefoot Stack: 38 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Clifton_PRO/descpage-HCPROM2.html",
+        "quote": "Heel-Toe Offset: 8 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 266,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Clifton_PRO/descpage-HCPROM2.html",
+        "quote": "Weight: 9.4 oz | 266 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-mach-x-3": {
+    "stack": {
+      "mm": 46,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Mach_X_3/descpage-HMX3M04.html",
+        "quote": "Heel Stack: 46 mm · Forefoot Stack: 41 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 5,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Mach_X_3/descpage-HMX3M04.html",
+        "quote": "Heel-Toe Offset: 5 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 266,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Mach_X_3/descpage-HMX3M04.html",
+        "quote": "Weight: 9.4 oz | 266 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-arahi-9": {
+    "stack": {
+      "mm": 41,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Arahi_9/descpage-HARI9M4.html",
+        "quote": "Heel Stack: 41 mm · Forefoot Stack: 33 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Arahi_9/descpage-HARI9M4.html",
+        "quote": "Heel-Toe Offset: 8 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 275,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Arahi_9/descpage-HARI9M4.html",
+        "quote": "Weight: 9.7 oz | 275 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-gaviota-6": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Gaviota_6/descpage-HGAVM2.html",
+        "quote": "Heel Stack: 39 mm · Forefoot Stack: 33 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Gaviota_6/descpage-HGAVM2.html",
+        "quote": "Heel-Toe Offset: 6 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 283,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Gaviota_6/descpage-HGAVM2.html",
+        "quote": "Weight: 10.0 oz | 283 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "hoka-skyward-x-2": {
+    "stack": {
+      "mm": 49,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Skyward_X_2/descpage-HSKY2M4.html",
+        "quote": "Heel Stack: 49 mm · Forefoot Stack: 44 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 5,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Skyward_X_2/descpage-HSKY2M4.html",
+        "quote": "Heel-Toe Offset: 5 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 283,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Skyward_X_2/descpage-HSKY2M4.html",
+        "quote": "Weight: 10.0 oz | 283 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "adidas-hyperboost-edge": {
+    "stack": {
+      "mm": 44,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_Hyperboost_Edge/descpage-ADHBME9.html",
+        "quote": "Heel Stack: 44 mm · Forefoot Stack: 38 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_Hyperboost_Edge/descpage-ADHBME9.html",
+        "quote": "Heel-Toe Offset: 6 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 247,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_Hyperboost_Edge/descpage-ADHBME9.html",
+        "quote": "Weight: 8.7 oz | 247 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "adidas-hyperboost-run": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_Hyperboost_Run/descpage-ADHBRM1.html",
+        "quote": "Heel Stack: 38 mm · Forefoot Stack: 32 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_Hyperboost_Run/descpage-ADHBRM1.html",
+        "quote": "Heel-Toe Offset: 6 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 247,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_Hyperboost_Run/descpage-ADHBRM1.html",
+        "quote": "Weight: 8.7 oz | 247 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "adidas-adizero-adios-pro-evo-3": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Adios_Pro_Evo_3/descpage-AAPE3.html",
+        "quote": "Heel Stack: 39 mm · Forefoot Stack: 36 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 3,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Adios_Pro_Evo_3/descpage-AAPE3.html",
+        "quote": "Heel-Toe Offset: 3 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 95,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Adios_Pro_Evo_3/descpage-AAPE3.html",
+        "quote": "Weight: 3.4 oz | 95 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "adidas-adizero-prime-x-evo": {
+    "stack": {
+      "mm": 50,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Prime_X_Evo/descpage-AAPXE.html",
+        "quote": "Heel Stack: 50 mm · Forefoot Stack: 44 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Prime_X_Evo/descpage-AAPXE.html",
+        "quote": "Heel-Toe Offset: 6 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 153,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Prime_X_Evo/descpage-AAPXE.html",
+        "quote": "Weight: 5.4 oz | 153 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "adidas-adizero-prime-x3-strung": {
+    "stack": {
+      "mm": 48,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Prime_X3_Strung/descpage-APX3U2.html",
+        "quote": "Heel Stack: 48 mm · Forefoot Stack: 41 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 7,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Prime_X3_Strung/descpage-APX3U2.html",
+        "quote": "Heel-Toe Offset: 7 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 286,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Prime_X3_Strung/descpage-APX3U2.html",
+        "quote": "Weight: 10.1 oz | 286 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-ghost-amp": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Ghost_AMP/descpage-BGAMPM4.html",
+        "quote": "Heel Stack: 37 mm · Forefoot Stack: 31 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Ghost_AMP/descpage-BGAMPM4.html",
+        "quote": "Heel-Toe Offset: 6 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 252,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Ghost_AMP/descpage-BGAMPM4.html",
+        "quote": "Weight: 8.9 oz | 252 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-glycerin-max-3": {
+    "stack": {
+      "mm": 48,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Glycerin_Max_3/descpage-BGMX3M4.html",
+        "quote": "Heel Stack: 48 mm · Forefoot Stack: 42 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Glycerin_Max_3/descpage-BGMX3M4.html",
+        "quote": "Heel-Toe Offset: 6 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 306,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Glycerin_Max_3/descpage-BGMX3M4.html",
+        "quote": "Weight: 10.8 oz | 306 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-hyperion-elite-6": {
+    "stack": {
+      "mm": 41,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Hyperion_Elite_6/descpage-B6HYEM1.html",
+        "quote": "Heel Stack: 41 mm · Forefoot Stack: 34 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 7,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Hyperion_Elite_6/descpage-B6HYEM1.html",
+        "quote": "Heel-Toe Offset: 7 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 193,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Hyperion_Elite_6/descpage-B6HYEM1.html",
+        "quote": "Weight: 6.8 oz | 193 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-hyperion-max-4": {
+    "stack": {
+      "mm": 46,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Hyperion_Max_4/descpage-B4HYXM1.html",
+        "quote": "Heel Stack: 46 mm · Forefoot Stack: 38 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Hyperion_Max_4/descpage-B4HYXM1.html",
+        "quote": "Heel-Toe Offset: 8 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 295,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Hyperion_Max_4/descpage-B4HYXM1.html",
+        "quote": "Weight: 10.4 oz | 295 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-beast-gts-26": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Beast_GTS_26/descpage-B26BEM0.html",
+        "quote": "Heel Stack: 38 mm · Forefoot Stack: 28 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Beast_GTS_26/descpage-B26BEM0.html",
+        "quote": "Heel-Toe Offset: 10 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 357,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Beast_GTS_26/descpage-B26BEM0.html",
+        "quote": "Weight: 12.6 oz | 357 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-gel-nimbus-29": {
+    "stack": {
+      "mm": 44,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_Gel_Nimbus_29/descpage-AN29M5.html",
+        "quote": "Heel Stack: 44 mm · Forefoot Stack: 36 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_Gel_Nimbus_29/descpage-AN29M5.html",
+        "quote": "Heel-Toe Offset: 8 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 272,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_Gel_Nimbus_29/descpage-AN29M5.html",
+        "quote": "Weight: 9.6 oz | 272 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "asics-s4-yogiri": {
+    "stack": {
+      "mm": 40,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_S4_Yogiri/descpage-AS4Y1U2.html",
+        "quote": "Heel Stack: 40 mm · Forefoot Stack: 34 m · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_S4_Yogiri/descpage-AS4Y1U2.html",
+        "quote": "Heel-Toe Offset: 6 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 235,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/ASICS_S4_Yogiri/descpage-AS4Y1U2.html",
+        "quote": "Weight: 8.3 oz | 235 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "nike-pegasus-plus-2": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Nike_Pegasus_Plus_2/descpage-NMPPSM8.html",
+        "quote": "Heel Stack: 39 mm · Forefoot Stack: 29 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Nike_Pegasus_Plus_2/descpage-NMPPSM8.html",
+        "quote": "Heel-Toe Offset: 10 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 252,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Nike_Pegasus_Plus_2/descpage-NMPPSM8.html",
+        "quote": "Weight: 8.9 oz | 252 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "mizuno-wave-horizon-9": {
+    "stack": {
+      "mm": 42,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Mizuno_Wave_Horizon_9/descpage-MHZONM1.html",
+        "quote": "Heel Stack: 42 mm · Forefoot Stack: 34 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Mizuno_Wave_Horizon_9/descpage-MHZONM1.html",
+        "quote": "Heel-Toe Offset: 8 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 309,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Mizuno_Wave_Horizon_9/descpage-MHZONM1.html",
+        "quote": "Weight: 10.9 oz | 309 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "on-cloudboom-strike-ls": {
+    "stack": {
+      "mm": 41,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Strike_LS/descpage-OCSLSU1.html",
+        "quote": "Heel Stack: 41 mm · Forefoot Stack: 37 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 4,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Strike_LS/descpage-OCSLSU1.html",
+        "quote": "Heel-Toe Offset: 4 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 184,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/On_Cloudboom_Strike_LS/descpage-OCSLSU1.html",
+        "quote": "Weight: 6.5 oz | 184 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "on-cloud-x-5": {
+    "stack": {
+      "mm": 32,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/On_Cloud_X_5/descpage-ONCX5M1.html",
+        "quote": "Heel Stack: 32 mm · Forefoot Stack: 24 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/On_Cloud_X_5/descpage-ONCX5M1.html",
+        "quote": "Heel-Toe Offset: 8 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 286,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/On_Cloud_X_5/descpage-ONCX5M1.html",
+        "quote": "Weight: 10.1 oz | 286 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "altra-escalante-5": {
+    "stack": {
+      "mm": 25,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Escalante_5/descpage-AESC5M5.html",
+        "quote": "Heel Stack: 25 mm · Forefoot Stack: 25 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 0,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Escalante_5/descpage-AESC5M5.html",
+        "quote": "Heel-Toe Offset: 0 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 264,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Escalante_5/descpage-AESC5M5.html",
+        "quote": "Weight: 9.3 oz | 264 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "altra-torin-9": {
+    "stack": {
+      "mm": 28,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Torin_9/descpage-ATOR9M3.html",
+        "quote": "Heel Stack: 28 mm · Forefoot Stack: 28 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 0,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Torin_9/descpage-ATOR9M3.html",
+        "quote": "Heel-Toe Offset: 0 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 261,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Torin_9/descpage-ATOR9M3.html",
+        "quote": "Weight: 9.2 oz | 261 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "altra-vanish-carbon-3": {
+    "stack": {
+      "mm": 42,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Vanish_Carbon_3/descpage-AMVC300.html",
+        "quote": "Heel Stack: 42 mm · Forefoot Stack: 38 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 4,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Vanish_Carbon_3/descpage-AMVC300.html",
+        "quote": "Heel-Toe Offset: 4 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 232,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Vanish_Carbon_3/descpage-AMVC300.html",
+        "quote": "Weight: 8.2 oz | 232 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "altra-vanish-tempo-2": {
+    "stack": {
+      "mm": 34,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Vanish_Tempo_2/descpage-ALVT2M4.html",
+        "quote": "Heel Stack: 34 mm · Forefoot Stack: 30 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 4,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Vanish_Tempo_2/descpage-ALVT2M4.html",
+        "quote": "Heel-Toe Offset: 4 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 238,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Vanish_Tempo_2/descpage-ALVT2M4.html",
+        "quote": "Weight: 8.4 oz | 238 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "altra-vanish-pulse": {
+    "stack": {
+      "mm": 25,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Vanish_Pulse/descpage-AVPULM3.html",
+        "quote": "Heel Stack: 25 mm · Forefoot Stack: 25 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 0,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Vanish_Pulse/descpage-AVPULM3.html",
+        "quote": "Heel-Toe Offset: 0 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 249,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Vanish_Pulse/descpage-AVPULM3.html",
+        "quote": "Weight: 8.8 oz | 249 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "altra-experience-flow-3": {
+    "stack": {
+      "mm": 32,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Experience_Flow_3/descpage-AEF3M03.html",
+        "quote": "Heel Stack: 32 mm · Forefoot Stack: 28 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 4,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Experience_Flow_3/descpage-AEF3M03.html",
+        "quote": "Heel-Toe Offset: 4 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 235,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Experience_Flow_3/descpage-AEF3M03.html",
+        "quote": "Weight: 8.3 oz | 235 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "altra-experience-flow-st": {
+    "stack": {
+      "mm": 32,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Experience_Flow_ST/descpage-AEFSTM5.html",
+        "quote": "Heel Stack: 32 mm · Forefoot Stack: 28 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 4,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Experience_Flow_ST/descpage-AEFSTM5.html",
+        "quote": "Heel-Toe Offset: 4 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 230,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Experience_Flow_ST/descpage-AEFSTM5.html",
+        "quote": "Weight: 8.1 oz | 230 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "altra-torin-st": {
+    "stack": {
+      "mm": 32,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Torin_ST/descpage-ATRSTM5.html",
+        "quote": "Heel Stack: 32 mm · Forefoot Stack: 32 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 0,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Torin_ST/descpage-ATRSTM5.html",
+        "quote": "Heel-Toe Offset: 0 mm · We use the number given to us by the brand.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 281,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Altra_Torin_ST/descpage-ATRSTM5.html",
+        "quote": "Weight: 9.9 oz | 281 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
   }
 }

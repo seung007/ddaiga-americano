@@ -168,7 +168,10 @@ export function shoeFaq(s: Shoe, official: OfficialCheck | null, specCheckedAt: 
   const wide = s.widthOptions.filter((w) => w === "2E" || w === "4E");
   items.push({
     q: `발볼이 넓어도 ${josa(s.model, "을", "를")} 신을 수 있나요?`,
-    a: wide.length
+    // 2026-12-15 폭 칸이 없는 출처(widthUnknown)는 「없다」가 아니라 「모른다」 — 확인 못 한 것을 없다고 쓰지 않는다
+    a: s.widthUnknown
+      ? "발볼 폭은 출처 페이지에 적혀 있지 않아 확인하지 못했어요."
+      : wide.length
       ? `넓은 폭(${wide.join("·")})이 있어요. 2E·4E는 보통 폭보다 발볼이 넓은 규격이고, 4E가 더 넓어요.`
       : "이 사이트가 확인한 범위에서는 넓은 폭(2E·4E)이 없어요. 2E·4E는 보통 폭보다 발볼이 넓은 규격이에요.",
   });
