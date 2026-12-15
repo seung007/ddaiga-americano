@@ -5667,6 +5667,146 @@ const ENTRIES: ShoeEntry[] = [
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+노바블라스트+3+리뷰" },
     ],
   },
+  {
+    id: "nike-pegasus-41",
+    brand: "Nike",
+    model: "Pegasus 41",
+    successor: "Pegasus 42", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 나이키 페가수스 41", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2041", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2041", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Pegasus%2041", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Nike%20Pegasus%2041", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Nike Pegasus 41」
+    sourceUrl: "https://runrepeat.com/nike-pegasus-41",
+    stability: "neutral", // 같은 계열 nike-pegasus-42 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 nike-pegasus-42 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 281g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 11mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Pegasus 41 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+pegasus+41+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=나이키+페가수스+41+리뷰" },
+    ],
+  },
+  {
+    id: "nike-vomero-17",
+    brand: "Nike",
+    model: "Vomero 17",
+    successor: "Vomero 18", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 나이키 보메로 17", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EB%B3%B4%EB%A9%94%EB%A1%9C%2017", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EB%B3%B4%EB%A9%94%EB%A1%9C%2017", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Vomero%2017", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Nike%20Vomero%2017", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Nike Vomero 17」
+    sourceUrl: "https://runrepeat.com/nike-vomero-17",
+    stability: "neutral", // 같은 계열 nike-vomero-18 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 nike-vomero-18 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 282g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 8mm예요. 무게는 무거운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Vomero 17 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+vomero+17+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=나이키+보메로+17+리뷰" },
+    ],
+  },
+  {
+    id: "nike-structure-25",
+    brand: "Nike",
+    model: "Structure 25",
+    successor: "Structure 26", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 나이키 스트럭처 25", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%8A%A4%ED%8A%B8%EB%9F%AD%EC%B2%98%2025", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%8A%A4%ED%8A%B8%EB%9F%AD%EC%B2%98%2025", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Structure%2025", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Nike%20Structure%2025", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Nike Structure 25」
+    sourceUrl: "https://runrepeat.com/nike-structure-25",
+    stability: "stability", // 같은 계열 nike-structure-26 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 nike-structure-26 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 302g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 12mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Structure 25 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+structure+25+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=나이키+스트럭처+25+리뷰" },
+    ],
+  },
+  {
+    id: "nike-winflo-11",
+    brand: "Nike",
+    model: "Winflo 11",
+    successor: "Winflo 12", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 105, // RunRepeat Specs 「Price $105」
+    buyLinks: [
+      { label: "무신사 — 나이키 윈플로 11", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%9C%88%ED%94%8C%EB%A1%9C%2011", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%9C%88%ED%94%8C%EB%A1%9C%2011", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Winflo%2011", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Nike%20Winflo%2011", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Nike Winflo 11」
+    sourceUrl: "https://runrepeat.com/nike-winflo-11",
+    stability: "neutral", // 같은 계열 nike-winflo-12 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 nike-winflo-12 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 295g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 12mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Winflo 11 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+winflo+11+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=나이키+윈플로+11+리뷰" },
+    ],
+  },
+  {
+    id: "nike-pegasus-40",
+    brand: "Nike",
+    model: "Pegasus 40",
+    successor: "Pegasus 41", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 130, // RunRepeat Specs 「Price $130」
+    buyLinks: [
+      { label: "무신사 — 나이키 페가수스 40", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2040", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2040", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Nike%20Pegasus%2040", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Nike%20Pegasus%2040", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Nike Pegasus 40」
+    sourceUrl: "https://runrepeat.com/nike-pegasus-40",
+    stability: "neutral", // 같은 계열 nike-pegasus-42 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 nike-pegasus-42 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 275g(270mm 사이즈), 밑창 30mm, 앞뒤 굽 차이 10mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Pegasus 40 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+pegasus+40+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=나이키+페가수스+40+리뷰" },
+    ],
+  },
 ];
 
 /** 사람 원장 + 스펙 원장(lib/shoes/specs.json) — 2026-11-24 스펙 칸은 specs.json 에서만 온다 */

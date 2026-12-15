@@ -7076,5 +7076,160 @@
       }
     },
     "softness": null
+  },
+  "nike-pegasus-41": {
+    "stack": {
+      "mm": 34,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-pegasus-41",
+        "quote": "Heel stack 33.6 mm (lab) · Forefoot stack 22.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 11,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-pegasus-41",
+        "quote": "Drop 11.4 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 281,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-pegasus-41",
+        "quote": "Weight 9.9 oz (281g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "nike-vomero-17": {
+    "stack": {
+      "mm": 34,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-vomero-17",
+        "quote": "Heel stack 33.9 mm (lab) · Forefoot stack 26.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-vomero-17",
+        "quote": "Drop 7.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 282,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-vomero-17",
+        "quote": "Weight 9.9 oz (282g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "nike-structure-25": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-structure-25",
+        "quote": "Heel stack 36.7 mm (lab) · Forefoot stack 24.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 12,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-structure-25",
+        "quote": "Drop 12.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 302,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-structure-25",
+        "quote": "Weight 10.7 oz (302g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "nike-winflo-11": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-winflo-11",
+        "quote": "Heel stack 37.6 mm (lab) · Forefoot stack 25.3 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 12,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-winflo-11",
+        "quote": "Drop 12.3 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 295,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-winflo-11",
+        "quote": "Weight 10.4 oz (295g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "nike-pegasus-40": {
+    "stack": {
+      "mm": 30,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-pegasus-40",
+        "quote": "Heel stack 30.2 mm (lab) · Forefoot stack 20.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-pegasus-40",
+        "quote": "Drop 9.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 275,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-pegasus-40",
+        "quote": "Weight 9.7 oz (275g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
   }
 }
