@@ -5280,7 +5280,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 같은 계열 hoka-skyward-x-2 에서 물려받음 (RunRepeat Arch support 「Neutral」)
     uses: ["tempo"], // 같은 계열 hoka-skyward-x-2 에서 물려받음
     hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
-    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 315g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편, 밑창은 두꺼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "빠른 훈련용 카본 플레이트가 든 중립 신발이에요. 무게 315g(270mm 사이즈), 밑창 46mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편이고 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Skyward X 리뷰 검색", url: "https://www.youtube.com/results?search_query=hoka+skyward+x+review" },
@@ -5408,7 +5408,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 같은 계열 asics-22447 에서 물려받음 (RunRepeat Arch support 「Neutral」)
     uses: ["daily","tempo"], // 같은 계열 asics-22447 에서 물려받음
     // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
-    blurb: "일상 달리기·빠른 훈련용 중립 신발이에요. 무게 255g(270mm 사이즈), 밑창 45mm, 앞뒤 굽 차이 9mm예요. 밑창은 두꺼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기·빠른 훈련용 중립 신발이에요. 무게 255g(270mm 사이즈), 밑창 45mm, 앞뒤 굽 차이 9mm예요. 밑창은 두꺼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Sonicblast 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+sonicblast+review" },
@@ -5436,7 +5436,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 같은 계열 asics-novablast-5 에서 물려받음 (RunRepeat Arch support 「Neutral」)
     uses: ["daily","long","tempo"], // 같은 계열 asics-novablast-5 에서 물려받음
     // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
-    blurb: "일상 달리기·장거리·빠른 훈련용 중립 신발이에요. 무게 259g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 9mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기·장거리·빠른 훈련용 중립 신발이에요. 무게 259g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 9mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Novablast 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+novablast+4+review" },
@@ -5464,7 +5464,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "stability", // 같은 계열 asics-gt-2000-14 에서 물려받음 (RunRepeat Arch support 「Stability」)
     uses: ["daily"], // 같은 계열 asics-gt-2000-14 에서 물려받음
     // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
-    blurb: "일상 달리기용 안정화 신발이에요. 무게 264g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 9mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 264g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 9mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "GT-2000 13 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gt-2000+13+review" },
@@ -5828,7 +5828,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 같은 계열 on-cloudrunner-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
     uses: ["daily"], // 같은 계열 on-cloudrunner-3 에서 물려받음
     // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
-    blurb: "일상 달리기용 중립 신발이에요. 무게 275g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 9mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기용 중립 신발이에요. 무게 275g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 9mm예요. 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Cloudrunner 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloudrunner+2+review" },
@@ -5856,7 +5856,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 같은 계열 on-cloud-x-5 에서 물려받음 (RunRepeat Arch support 「표기 없음」)
     uses: ["daily"], // 같은 계열 on-cloud-x-5 에서 물려받음
     // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
-    blurb: "일상 달리기용 중립 신발이에요. 무게 268g(270mm 사이즈), 밑창 30mm, 앞뒤 굽 차이 9mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기용 중립 신발이에요. 무게 268g(270mm 사이즈), 밑창 30mm, 앞뒤 굽 차이 9mm예요. 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Cloud X 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=on+cloud+x+4+review" },
@@ -5912,7 +5912,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "stability", // 같은 계열 nb-860-v15 에서 물려받음 (RunRepeat Arch support 「Stability」)
     uses: ["daily"], // 같은 계열 nb-860-v15 에서 물려받음
     // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
-    blurb: "일상 달리기용 안정화 신발이에요. 무게 295g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 295g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Fresh Foam X 860 v14 리뷰 검색", url: "https://www.youtube.com/results?search_query=new+balance+fresh+foam+x+860+v14+review" },
@@ -6136,7 +6136,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 같은 계열 saucony-ride-18 에서 물려받음 (RunRepeat Arch support 「Neutral」)
     uses: ["daily","long"], // 같은 계열 saucony-ride-18 에서 물려받음
     // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
-    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 288g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 288g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Ride 17 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+ride+17+review" },
@@ -6220,7 +6220,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 같은 계열 saucony-endorphin-speed-5 에서 물려받음 (RunRepeat Arch support 「Neutral」)
     uses: ["tempo","racing","daily"], // 같은 계열 saucony-endorphin-speed-5 에서 물려받음
     // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
-    blurb: "빠른 훈련·대회·일상 달리기용 중립 신발이에요. 무게 237g(270mm 사이즈), 밑창 36mm, 앞뒤 굽 차이 9mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "빠른 훈련·대회·일상 달리기용 중립 신발이에요. 무게 237g(270mm 사이즈), 밑창 36mm, 앞뒤 굽 차이 9mm예요. 무게는 가벼운 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Endorphin Speed 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=saucony+endorphin+speed+4+review" },
@@ -6388,7 +6388,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 같은 계열 puma-magnify-nitro-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
     uses: ["daily"], // 같은 계열 puma-magnify-nitro-3 에서 물려받음
     // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
-    blurb: "일상 달리기용 중립 신발이에요. 무게 281g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 9mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기용 중립 신발이에요. 무게 281g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 9mm예요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Magnify NITRO 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+magnify+nitro+2+review" },
@@ -6416,7 +6416,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "stability", // 같은 계열 puma-foreverrun-nitro-3 에서 물려받음 (RunRepeat Arch support 「Stability」)
     uses: ["daily"], // 같은 계열 puma-foreverrun-nitro-3 에서 물려받음
     // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
-    blurb: "일상 달리기용 안정화 신발이에요. 무게 291g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 291g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 9mm예요. 무게는 무거운 편이고 밑창은 얇은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "ForeverRun NITRO 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+foreverrun+nitro+2+review" },
@@ -6477,6 +6477,314 @@ const ENTRIES: ShoeEntry[] = [
     youtubeReviews: [
       { label: "Fast-R NITRO Elite 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=puma+fast-r+nitro+elite+2+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=푸마+패스트알+나이트로+엘리트+2+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-ghost-16",
+    brand: "Brooks",
+    model: "Ghost 16",
+    successor: "Ghost 17", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 브룩스 고스트 16", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%2016", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%2016", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Ghost%2016", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Ghost%2016", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Ghost 16」
+    sourceUrl: "https://runrepeat.com/brooks-ghost-16",
+    stability: "neutral", // 같은 계열 brooks-ghost-17 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 brooks-ghost-17 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 266g(270mm 사이즈), 밑창 35mm, 앞뒤 굽 차이 12mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Ghost 16 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+16+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+고스트+16+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-glycerin-21",
+    brand: "Brooks",
+    model: "Glycerin 21",
+    successor: "Glycerin 22", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 브룩스 글리세린 21", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2021", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2021", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Glycerin%2021", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Glycerin%2021", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Glycerin 21」
+    sourceUrl: "https://runrepeat.com/brooks-glycerin-21",
+    stability: "neutral", // 같은 계열 brooks-glycerin-22 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 brooks-glycerin-22 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 278g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 11mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Glycerin 21 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+glycerin+21+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+글리세린+21+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-adrenaline-gts-24",
+    brand: "Brooks",
+    model: "Adrenaline GTS 24",
+    successor: "Adrenaline GTS 25", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 브룩스 아드레날린 GTS 24", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2024", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2024", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Adrenaline%20GTS%2024", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Adrenaline%20GTS%2024", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Adrenaline GTS 24」
+    sourceUrl: "https://runrepeat.com/brooks-adrenaline-gts-24",
+    stability: "stability", // 같은 계열 brooks-adrenaline-gts-25 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 brooks-adrenaline-gts-25 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 291g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 14mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adrenaline GTS 24 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+adrenaline+gts+24+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+아드레날린+gts+24+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-launch-11",
+    brand: "Brooks",
+    model: "Launch 11",
+    successor: "Launch 12", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 120, // RunRepeat Specs 「Price $120」
+    buyLinks: [
+      { label: "무신사 — Launch 11", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Launch%2011", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Launch%2011", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Launch%2011", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Launch%2011", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Launch 11」
+    sourceUrl: "https://runrepeat.com/brooks-launch-11",
+    stability: "neutral", // 같은 계열 brooks-launch-12 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 brooks-launch-12 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 237g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 10mm예요. 무게는 가벼운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Launch 11 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+launch+11+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+launch+11+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-hyperion-max-2",
+    brand: "Brooks",
+    model: "Hyperion Max 2",
+    successor: "Hyperion Max 3", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 180, // RunRepeat Specs 「Price $180」
+    buyLinks: [
+      { label: "무신사 — Hyperion Max 2", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%202", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%202", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Max%202", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Hyperion%20Max%202", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Hyperion Max 2」
+    sourceUrl: "https://runrepeat.com/brooks-hyperion-max-2",
+    stability: "neutral", // 같은 계열 brooks-hyperion-max-3 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["tempo"], // 같은 계열 brooks-hyperion-max-3 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "빠른 훈련용 중립 신발이에요. 무게 262g(270mm 사이즈), 밑창 33mm, 앞뒤 굽 차이 7mm예요. 밑창은 얇은 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperion Max 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+max+2+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+max+2+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-ghost-max-3",
+    brand: "Brooks",
+    model: "Ghost Max 3",
+    successor: "Ghost Max 4", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 브룩스 고스트 맥스 3", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Ghost%20Max%203", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Ghost%20Max%203", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Ghost Max 3」
+    sourceUrl: "https://runrepeat.com/brooks-ghost-max-3",
+    stability: "neutral", // 같은 계열 brooks-ghost-max-4 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 brooks-ghost-max-4 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 303g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 7mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Ghost Max 3 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+max+3+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+고스트+맥스+3+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-glycerin-gts-22",
+    brand: "Brooks",
+    model: "Glycerin GTS 22",
+    successor: "Glycerin GTS 23", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 165, // RunRepeat Specs 「Price $165」
+    buyLinks: [
+      { label: "무신사 — 브룩스 글리세린 GTS 22", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20GTS%2022", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20GTS%2022", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Glycerin%20GTS%2022", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Glycerin%20GTS%2022", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Glycerin GTS 22」
+    sourceUrl: "https://runrepeat.com/brooks-glycerin-gts-22",
+    stability: "stability", // 같은 계열 brooks-glycerin-gts-23 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily","long"], // 같은 계열 brooks-glycerin-gts-23 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 안정화 신발이에요. 무게 305g(270mm 사이즈), 밑창 38mm, 앞뒤 굽 차이 10mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Glycerin GTS 22 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+glycerin+gts+22+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+글리세린+gts+22+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-hyperion-elite-4",
+    brand: "Brooks",
+    model: "Hyperion Elite 4",
+    successor: "Hyperion Elite 5", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 250, // RunRepeat Specs 「Price $250」
+    buyLinks: [
+      { label: "무신사 — Hyperion Elite 4", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Elite%204", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Elite%204", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Hyperion%20Elite%204", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Hyperion%20Elite%204", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Hyperion Elite 4」
+    sourceUrl: "https://runrepeat.com/brooks-hyperion-elite-4",
+    stability: "neutral", // 같은 계열 brooks-hyperion-elite-6 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["racing"], // 같은 계열 brooks-hyperion-elite-6 에서 물려받음
+    hasCarbon: true, // RunRepeat Specs Features 「Carbon plate」
+    blurb: "대회용 카본 플레이트가 든 중립 신발이에요. 무게 220g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 12mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Hyperion Elite 4 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+4+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+hyperion+elite+4+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-ghost-15",
+    brand: "Brooks",
+    model: "Ghost 15",
+    successor: "Ghost 16", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 브룩스 고스트 15", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%2015", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%2015", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Ghost%2015", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Ghost%2015", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Ghost 15」
+    sourceUrl: "https://runrepeat.com/brooks-ghost-15",
+    stability: "neutral", // 같은 계열 brooks-ghost-17 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily"], // 같은 계열 brooks-ghost-17 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 중립 신발이에요. 무게 279g(270mm 사이즈), 밑창 36mm, 앞뒤 굽 차이 13mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Ghost 15 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+15+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+고스트+15+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-glycerin-20",
+    brand: "Brooks",
+    model: "Glycerin 20",
+    successor: "Glycerin 21", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 160, // RunRepeat Specs 「Price $160」
+    buyLinks: [
+      { label: "무신사 — 브룩스 글리세린 20", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2020", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2020", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Glycerin%2020", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Glycerin%2020", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Glycerin 20」
+    sourceUrl: "https://runrepeat.com/brooks-glycerin-20",
+    stability: "neutral", // 같은 계열 brooks-glycerin-22 에서 물려받음 (RunRepeat Arch support 「Neutral」)
+    uses: ["daily","long"], // 같은 계열 brooks-glycerin-22 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기·장거리용 중립 신발이에요. 무게 297g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 13mm예요. 무게는 무거운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Glycerin 20 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+glycerin+20+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+글리세린+20+리뷰" },
+    ],
+  },
+  {
+    id: "brooks-adrenaline-gts-23",
+    brand: "Brooks",
+    model: "Adrenaline GTS 23",
+    successor: "Adrenaline GTS 24", // 사이트에 있는 다음 세대
+    imageUrl: "",
+    colorways: [],
+    widthOptions: [],
+    widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceUsd: 140, // RunRepeat Specs 「Price $140」
+    buyLinks: [
+      { label: "무신사 — 브룩스 아드레날린 GTS 23", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2023", isOfficial: false },
+      { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2023", isOfficial: false },
+      { label: "쿠팡 검색", url: "https://www.coupang.com/np/search?q=Brooks%20Adrenaline%20GTS%2023", isOfficial: false },
+      { label: "다나와 최저가", url: "https://search.danawa.com/dsearch.php?query=Brooks%20Adrenaline%20GTS%2023", isOfficial: false },
+    ],
+    gender: "male", // RunRepeat 실측 「men's US 9」 · 페이지 제목 「Brooks Adrenaline GTS 23」
+    sourceUrl: "https://runrepeat.com/brooks-adrenaline-gts-23",
+    stability: "stability", // 같은 계열 brooks-adrenaline-gts-25 에서 물려받음 (RunRepeat Arch support 「Stability」)
+    uses: ["daily"], // 같은 계열 brooks-adrenaline-gts-25 에서 물려받음
+    // hasCarbon 비움 — 물려받지 않고, 이 세대의 카본 판을 확인한 자료 없음
+    blurb: "일상 달리기용 안정화 신발이에요. 무게 286g(270mm 사이즈), 밑창 34mm, 앞뒤 굽 차이 13mm예요. 무게는 무거운 편, 밑창은 얇은 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    scienceBasis: "",
+    youtubeReviews: [
+      { label: "Adrenaline GTS 23 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+adrenaline+gts+23+review" },
+      { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=브룩스+아드레날린+gts+23+리뷰" },
     ],
   },
 ];

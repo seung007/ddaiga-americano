@@ -7975,5 +7975,346 @@
       }
     },
     "softness": null
+  },
+  "brooks-ghost-16": {
+    "stack": {
+      "mm": 35,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-ghost-16",
+        "quote": "Heel stack 35.1 mm (lab) · Forefoot stack 22.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 12,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-ghost-16",
+        "quote": "Drop 12.4 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 266,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-ghost-16",
+        "quote": "Weight 9.4 oz (266g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-glycerin-21": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-glycerin-21",
+        "quote": "Heel stack 37.2 mm (lab) · Forefoot stack 26.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 11,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-glycerin-21",
+        "quote": "Drop 10.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 278,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-glycerin-21",
+        "quote": "Weight 9.8 oz (278g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-adrenaline-gts-24": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-adrenaline-gts-24",
+        "quote": "Heel stack 39.0 mm (lab) · Forefoot stack 25.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 14,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-adrenaline-gts-24",
+        "quote": "Drop 13.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 291,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-adrenaline-gts-24",
+        "quote": "Weight 10.3 oz (291g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-launch-11": {
+    "stack": {
+      "mm": 34,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-launch-11",
+        "quote": "Heel stack 33.5 mm (lab) · Forefoot stack 24.0 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-launch-11",
+        "quote": "Drop 9.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 237,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-launch-11",
+        "quote": "Weight 8.4 oz (237g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-hyperion-max-2": {
+    "stack": {
+      "mm": 33,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-hyperion-max-2",
+        "quote": "Heel stack 33.2 mm (lab) · Forefoot stack 26.4 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 7,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-hyperion-max-2",
+        "quote": "Drop 6.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 262,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-hyperion-max-2",
+        "quote": "Weight 9.2 oz (262g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-ghost-max-3": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-ghost-max-3",
+        "quote": "Heel stack 38.5 mm (lab) · Forefoot stack 31.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 7,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-ghost-max-3",
+        "quote": "Drop 7.3 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 303,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-ghost-max-3",
+        "quote": "Weight 10.7 oz (303g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-glycerin-gts-22": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-glycerin-gts-22",
+        "quote": "Heel stack 37.8 mm (lab) · Forefoot stack 27.7 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-glycerin-gts-22",
+        "quote": "Drop 10.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 305,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-glycerin-gts-22",
+        "quote": "Weight 10.8 oz (305g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-hyperion-elite-4": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-hyperion-elite-4",
+        "quote": "Heel stack 39.1 mm (lab) · Forefoot stack 27.3 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 12,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-hyperion-elite-4",
+        "quote": "Drop 11.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 220,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-hyperion-elite-4",
+        "quote": "Weight 7.8 oz (220g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-ghost-15": {
+    "stack": {
+      "mm": 36,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-ghost-15",
+        "quote": "Heel stack 36.3 mm (lab) · Forefoot stack 23.1 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 13,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-ghost-15",
+        "quote": "Drop 13.2 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 279,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-ghost-15",
+        "quote": "Weight 9.8 oz (279g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-glycerin-20": {
+    "stack": {
+      "mm": 37,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-glycerin-20",
+        "quote": "Heel stack 37.1 mm (lab) · Forefoot stack 24.3 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 13,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-glycerin-20",
+        "quote": "Drop 12.8 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 297,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-glycerin-20",
+        "quote": "Weight 10.5 oz (297g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
+  },
+  "brooks-adrenaline-gts-23": {
+    "stack": {
+      "mm": 34,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-adrenaline-gts-23",
+        "quote": "Heel stack 34.1 mm (lab) · Forefoot stack 21.5 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "drop": {
+      "mm": 13,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-adrenaline-gts-23",
+        "quote": "Drop 12.6 mm (lab)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "weight": {
+      "g": 286,
+      "sizeMm": 270,
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-adrenaline-gts-23",
+        "quote": "Weight 10.1 oz (286g) (lab, men's US 9)",
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "softness": null
   }
 }
