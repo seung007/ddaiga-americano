@@ -3914,6 +3914,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 339000, // KREAM 상품 「Hoka Cielo X1 3.0 Alabaster Yellow Gold」 · 모델번호 1171927-AYL · 「발매가 339,000원」 — https://kream.co.kr/products/808053
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Cielo X1 3.0", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Cielo%20X1%203.0", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Cielo%20X1%203.0", isOfficial: false },
@@ -3942,6 +3945,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 249.95, // 「Price: $249.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 299000, // KREAM 상품 「Hoka Rocket X 3 White Black」 · 모델번호 1168724-WBLC · 「발매가 299,000원」 — https://kream.co.kr/products/550693
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 호카 로켓X 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A1%9C%EC%BC%93X%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A1%9C%EC%BC%93X%203", isOfficial: false },
@@ -3995,6 +4001,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 189.95, // 「Price: $189.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 249000, // KREAM 상품 「Hoka Mach X 3 White Neon Tangerine」 · 모델번호 1168720-WNG · 「발매가 249,000원」 — https://kream.co.kr/products/597911
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 호카 마하 X 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%203", isOfficial: false },
@@ -5129,6 +5138,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 165, // RunRepeat Specs 「Price $165」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // KREAM 상품 「Hoka Bondi 8 White - Regular」 · 모델번호 1123202-WWH · 「발매가 199,000원」 — https://kream.co.kr/products/128016
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 호카 본디 8", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%B3%B8%EB%94%94%208", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%B3%B8%EB%94%94%208", isOfficial: false },
@@ -5269,6 +5281,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 225, // RunRepeat Specs 「Price $225」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 279000, // KREAM 상품 「Hoka Skyward X Clear Sea Alpine Blue」 · 모델번호 1147911-CSLP · 「발매가 279,000원」 — https://kream.co.kr/products/551801
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Skyward X", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Skyward%20X", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Skyward%20X", isOfficial: false },
