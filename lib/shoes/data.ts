@@ -6218,6 +6218,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「Saucony Ride 17 White Black」 · 모델번호 S20924-200 · 「발매가 159,000원」 — https://kream.co.kr/products/519181
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 써코니 라이드 17", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EB%9D%BC%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EB%9D%BC%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
@@ -6246,6 +6249,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「Saucony Triumph 22 White Citron」 · 모델번호 S20964-135 · 「발매가 189,000원」 — https://kream.co.kr/products/461996
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 써코니 트라이엄프 22", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2022", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2022", isOfficial: false },
@@ -6302,6 +6308,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 170, // RunRepeat Specs 「Price $170」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // KREAM 상품 「Saucony Endorphin Speed 4 Black」 · 모델번호 S20940-100 · 「발매가 209,000원」 — https://kream.co.kr/products/290026
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 써코니 엔돌핀 스피드 4", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: false },
@@ -6358,6 +6367,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 120, // RunRepeat Specs 「Price $120」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 119000, // KREAM 상품 「Saucony Kinvara 14 Triple Black」 · 모델번호 S20823-12 · 「발매가 119,000원」 — https://kream.co.kr/products/196998
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 써코니 킨바라 14", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2014", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2014", isOfficial: false },
@@ -6386,6 +6398,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「Saucony Triumph 21 Black White」 · 모델번호 S20881-10 · 「발매가 189,000원」 — https://kream.co.kr/products/196978
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 써코니 트라이엄프 21", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2021", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2021", isOfficial: false },
