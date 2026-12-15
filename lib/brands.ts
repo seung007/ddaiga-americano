@@ -130,7 +130,7 @@ export function brandStats(brand: string, ko: string): BrandStats {
     softCount: shoes.filter((s) => s.softness === "soft").length,
     balancedCount: shoes.filter((s) => s.softness === "balanced").length,
     firmCount: shoes.filter((s) => s.softness === "firm").length,
-    priceAvg: avg(shoes.map((s) => s.priceKrw)),
+    priceAvg: avg(shoes.flatMap((s) => (s.priceKrw === undefined ? [] : [s.priceKrw]))), // 국내 정가 미확인은 평균에서 뺀다
     wide4E: shoes.filter((s) => has(s, "4E")).length,
     wide2EPlus: shoes.filter((s) => has(s, "2E") || has(s, "4E")).length,
     stability,

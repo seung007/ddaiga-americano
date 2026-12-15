@@ -136,8 +136,14 @@ export interface Shoe {
   /** 한국 정가(priceKrw)를 브랜드 공식 판매처에서 직접 읽은 날(2026-11-23). 있으면 화면이 「추산」 대신 「공식 정가 · 날짜 확인」이라고 쓴다 */
   priceCheckedAt?: string;
   priceUsd: number;
-  priceKrw: number;
-  krAvailability: KrAvailability;
+  /**
+   * 한국 정가(원). 비어 있으면 「국내 정가 미확인」(2026-12-14) — 화면은 가격 자리에 그 말을 쓰고, 가격 필터·가격순에서는
+   * 맨 뒤로, 추천 후보(isRecommendable)에서는 뺀다. 값이 들어오면 따로 켜는 것 없이 후보가 된다(플래그가 아니라 값의 유무로).
+   * 지어내거나 미국 가격을 환율로 바꿔 채우지 않는다 — 정가는 hyun 님이 넣는다
+   */
+  priceKrw?: number;
+  /** 국내 구매 경로. 확인 못 했으면 비운다(2026-12-14 — 국내 정가 미확인 신발). 화면은 「—」 */
+  krAvailability?: KrAvailability;
   buyLinks: BuyLink[];
   /** 성별 — male·female·unisex. 성별 선택 시 해당 성별 신발만 표시 */
   gender: "male" | "female" | "unisex";
@@ -218,7 +224,7 @@ export interface Shoe {
  * 하나라도 비어 있으면 `/shoes` 목록·상세·비교에는 나오지만 **추천 결과에는 안 나온다.**
  * 스펙만 확인한 신발을 "당신에게 맞습니다"라고 말하지 않기 위한 장치다.
  */
-export type RecommendableShoe = Shoe & Required<Pick<Shoe, "footTypes">>;
+export type RecommendableShoe = Shoe & Required<Pick<Shoe, "footTypes" | "priceKrw">>;
 
 /**
  * 2026-11-10 — 추천 후보를 52 → 106종으로 (운영자 결정: 「안 하면 106종으로 늘린 이유가 없다」).
@@ -240,17 +246,19 @@ export function footTypesFromStability(st: StabilityType): FootType[] {
 }
 
 /** footTypes 를 사람이 적지 않았으면 안정성 구조에서 정한 값을 채운 신발. derivedFootTypes 로 구분한다 */
-export function withFootTypes(shoe: Shoe): RecommendableShoe & { derivedFootTypes: boolean } {
+export function withFootTypes(shoe: Shoe): Shoe & Required<Pick<Shoe, "footTypes">> & { derivedFootTypes: boolean } {
   const has = Array.isArray(shoe.footTypes) && shoe.footTypes.length > 0;
   return { ...shoe, footTypes: has ? shoe.footTypes! : footTypesFromStability(shoe.stability), derivedFootTypes: !has };
 }
 
-export function isRecommendable(shoe: Shoe): shoe is RecommendableShoe {
-  return Array.isArray(shoe.footTypes) && shoe.footTypes.length > 0;
+export function isRecommendable<T extends Shoe>(shoe: T): shoe is T & RecommendableShoe {
+  // 국내 정가를 모르면 예산 비교·가격 설명을 못 하니 후보에서 뺀다(2026-12-14, priceKrw 머리말)
+  return Array.isArray(shoe.footTypes) && shoe.footTypes.length > 0 && shoe.priceKrw !== undefined;
 }
 
 export interface Recommendation {
-  shoe: Shoe;
+  /** 추천 후보만 들어온다 — 국내 정가가 있는 신발(isRecommendable) */
+  shoe: RecommendableShoe;
   score: number;
   reasons: string[];
   isFallback: boolean;

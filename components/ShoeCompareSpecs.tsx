@@ -1,6 +1,6 @@
 import { KR_AVAILABILITY_LABEL, withFootTypes } from "@/lib/shoes/types";
 import type { Shoe } from "@/lib/shoes/types";
-import { NONE, SOFT_KO, dropText, sameWeightBasis, stackText, weightText } from "@/lib/shoes/labels";
+import { NONE, SOFT_KO, dropText, sameWeightBasis, stackText, weightText, wonOr } from "@/lib/shoes/labels";
 
 /**
  * 두 신발 스펙 비교 — 러닝화 찾기 비교 칸과 /compare 페이지가 같이 쓴다.
@@ -48,7 +48,7 @@ function widthText(opts: string[]): string {
 function rowsFor(a: Shoe, b: Shoe): Row[] {
   const foot = (s: Shoe) => withFootTypes(s).footTypes.map(f => FOOT_KR[f] ?? f).join(" · ");
   return [
-    { label: "가격", va: a.priceKrw.toLocaleString() + "원", vb: b.priceKrw.toLocaleString() + "원",
+    { label: "가격", va: wonOr(a.priceKrw), vb: wonOr(b.priceKrw),
       na: a.priceKrw, nb: b.priceKrw, better: "low", unit: "원", word: "저렴" },
     { label: "무게", va: weightText(a), vb: weightText(b),
       // 2026-11-24: 같은 사이즈(mm)로 잰 무게끼리만 어느 쪽이 가볍다고 판정한다
@@ -63,7 +63,7 @@ function rowsFor(a: Shoe, b: Shoe): Row[] {
     { label: "안정화", va: STAB_KR[a.stability] ?? "", vb: STAB_KR[b.stability] ?? "" },
     { label: "맞는 발", va: foot(a), vb: foot(b) },
     { label: "용도", va: a.uses.map(u => USE_KR[u] ?? u).join(" · "), vb: b.uses.map(u => USE_KR[u] ?? u).join(" · ") },
-    { label: "국내 구매", va: KR_AVAILABILITY_LABEL[a.krAvailability], vb: KR_AVAILABILITY_LABEL[b.krAvailability] },
+    { label: "국내 구매", va: a.krAvailability ? KR_AVAILABILITY_LABEL[a.krAvailability] : NONE, vb: b.krAvailability ? KR_AVAILABILITY_LABEL[b.krAvailability] : NONE },
   ];
 }
 

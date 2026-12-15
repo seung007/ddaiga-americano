@@ -24,7 +24,7 @@ import { affiliateFor } from "@/lib/shoes/affiliate";
 import { SHOES, LISTED_SHOES } from "@/lib/shoes/data";
 import { NEW_FAMILIES, sourceLabel } from "@/lib/shoes/auto";
 import NewFamilyDetail from "@/components/NewFamilyDetail";
-import { hasWide, STABILITY_KO, USE_KO, verifiedAt, won, stackText, dropText, weightText, feelText, SOFT_KO, NONE } from "@/lib/shoes/labels";
+import { hasWide, KRW_UNKNOWN, STABILITY_KO, USE_KO, verifiedAt, won, stackText, dropText, weightText, feelText, SOFT_KO, NONE } from "@/lib/shoes/labels";
 import { GENDER_FIT_LABEL, KR_AVAILABILITY_LABEL, withFootTypes } from "@/lib/shoes/types";
 import { pageUrl } from "@/lib/site";
 
@@ -96,6 +96,7 @@ function beginnerLine(s: Shoe): { tone: "warn" | "ok" | "info"; text: string } {
       // 2026-11-23: 「입문자에게 해롭다는 시험은 찾지 못했어요」 → Bruneau 2026(뼈에 부담이 가는 움직임이 조금 늘어남)을 읽고 추천기 안내와 같은 문장으로
       text: "카본 플레이트가 든 신발이에요. 처음이라면 평소에는 쿠션화로 달리고, 이 신발은 빠르게 달리는 날에 조금씩 섞어 쓰기를 권해요. 천천히 달려도 힘이 덜 들었다는 시험이 있지만, 뼈에 부담이 가는 움직임이 조금 늘었다는 시험도 있어요.",
     };
+  if (!r && s.priceKrw === undefined) return { tone: "info", text: "국내 정가를 확인하지 못해 계급도 칸에 넣지 않았어요." };
   if (!r) return { tone: "info", text: "계급도 칸에 분류되지 않은 신발이에요." };
   const head = `계급도 「${r.label}」 칸이에요 — ${r.forWho}.`;
   if (r.id === "first" || r.id === "everyday")
@@ -211,7 +212,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
               </p>
             )}
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <p className="text-xl text-gray-800">{s.priceCheckedAt ? <>{won(s.priceKrw)} <span className="text-sm text-gray-500">공식 정가 · {s.priceCheckedAt} 확인</span></> : <>약 {won(s.priceKrw)}</>}</p>
+              <p className="text-xl text-gray-800">{s.priceKrw === undefined ? <span className="text-base text-gray-600">{KRW_UNKNOWN}</span> : s.priceCheckedAt ? <>{won(s.priceKrw)} <span className="text-sm text-gray-500">공식 정가 · {s.priceCheckedAt} 확인</span></> : <>약 {won(s.priceKrw)}</>}</p>
               <LikeButton id={s.id} name={name} />
             </div>
             {official && (
@@ -372,7 +373,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
             <Row label="안정성">{STABILITY_KO[s.stability]}</Row>
             <Row label="발볼 옵션">{s.widthOptions.length ? s.widthOptions.join(" · ") : NONE}</Row>
             {s.genderFit && <Row label="신발 틀">{GENDER_FIT_LABEL[s.genderFit]}</Row>}
-            <Row label="국내 구매">{KR_AVAILABILITY_LABEL[s.krAvailability]}</Row>
+            <Row label="국내 구매">{s.krAvailability ? KR_AVAILABILITY_LABEL[s.krAvailability] : NONE}</Row>
           </dl>
           <p className="mt-2 text-xs text-gray-400">
             {/* 2026-11-09 운영자 결정: 경쟁 리뷰 사이트(RunRepeat)로 링크를 걸지 않는다.

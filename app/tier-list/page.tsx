@@ -56,7 +56,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tier-list" },
 };
 
-const POOL = SHOES.filter((s) => s.gender !== "female");
+// 2026-12-14: 국내 정가를 모르는 신발은 뺀다 — 「첫 신발」 칸이 가격으로 나뉘고, 추천 후보에서도 빠지는 신발이다
+const POOL = SHOES.filter((s): s is Shoe & { priceKrw: number } => s.gender !== "female" && s.priceKrw !== undefined);
 const CLASSIFIED = new Set<string>();
 const LADDER = RUNGS.map((r) => {
   const shoes = POOL.filter((s) => !CLASSIFIED.has(s.id) && r.match(s)).sort(
@@ -96,7 +97,7 @@ const FAQ: FaqItem[] = [
   },
 ];
 
-function Row({ s }: { s: Shoe }) {
+function Row({ s }: { s: Shoe & { priceKrw: number } }) {
   return (
     <li className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-1.5 text-sm">
       <span className={s.successor ? "text-gray-500" : "font-medium text-gray-900"}>

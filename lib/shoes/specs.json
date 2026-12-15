@@ -4937,5 +4937,160 @@
     },
     "weight": null,
     "softness": null
+  },
+  "hoka-clifton-11": {
+    "stack": {
+      "mm": 43,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Clifton_11/descpage-HCL11M7.html",
+        "quote": "Heel Stack: 43 mm · Forefoot Stack: 35 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Clifton_11/descpage-HCL11M7.html",
+        "quote": "Heel-Toe Offset: 8 mm · Heel-Toe Offset: We use the number given to us by the brand.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "weight": {
+      "g": 261,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/HOKA_Clifton_11/descpage-HCL11M7.html",
+        "quote": "Weight: 9.2 oz | 261 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "softness": null
+  },
+  "brooks-adrenaline-gts-26": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Adrenaline_GTS_26/descpage-BA26M01.html",
+        "quote": "Heel Stack: 39 mm · Forefoot Stack: 29 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Adrenaline_GTS_26/descpage-BA26M01.html",
+        "quote": "Heel-Toe Offset: 10 mm · Heel-Toe Offset: We use the number given to us by the brand.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "weight": {
+      "g": 303,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Brooks_Adrenaline_GTS_26/descpage-BA26M01.html",
+        "quote": "Weight: 10.7 oz | 303 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "softness": null
+  },
+  "adidas-adizero-adios-pro-5": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Adios_Pro_5/descpage-A5AAPM1.html",
+        "quote": "Heel Stack: 38 mm · Forefoot Stack: 34 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "drop": {
+      "mm": 4,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Adios_Pro_5/descpage-A5AAPM1.html",
+        "quote": "Heel-Toe Offset: 4 mm · Heel-Toe Offset: We use the number given to us by the brand.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "weight": {
+      "g": 170,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Adios_Pro_5/descpage-A5AAPM1.html",
+        "quote": "Weight: 6.0 oz | 170 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "softness": null
+  },
+  "saucony-endorphin-speed-6": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Saucony_Endorphin_Speed_6/descpage-SESP6M0.html",
+        "quote": "Heel Stack: 39 mm · Forefoot Stack: 31 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Saucony_Endorphin_Speed_6/descpage-SESP6M0.html",
+        "quote": "Heel-Toe Offset: 8 mm · Heel-Toe Offset: We use the number given to us by the brand.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "weight": {
+      "g": 230,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/Saucony_Endorphin_Speed_6/descpage-SESP6M0.html",
+        "quote": "Weight: 8.1 oz | 230 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "softness": null
+  },
+  "adidas-adizero-evo-sl-2": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Evo_SL_2/descpage-A2ESM04.html",
+        "quote": "Heel Stack: 38 mm · Forefoot Stack: 32 mm · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "drop": {
+      "mm": 6,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Evo_SL_2/descpage-A2ESM04.html",
+        "quote": "Heel-Toe Offset: 6 mm · Heel-Toe Offset: We use the number given to us by the brand.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "weight": {
+      "g": 230,
+      "sizeMm": 270,
+      "src": {
+        "from": "retailer",
+        "url": "https://www.runningwarehouse.com/adidas_adizero_Evo_SL_2/descpage-A2ESM04.html",
+        "quote": "Weight: 8.1 oz | 230 g (Men's and unisex styles are based on a men's size 9) · We measure every shoe in-house to provide accurate and consistent details.",
+        "checkedAt": "2026-12-14"
+      }
+    },
+    "softness": null
   }
 }

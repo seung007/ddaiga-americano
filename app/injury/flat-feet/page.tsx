@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { withFootTypes } from "@/lib/shoes/types";
+import { isRecommendable, withFootTypes } from "@/lib/shoes/types";
 import Link from "next/link";
 import { SHOES } from "@/lib/shoes/data";
 import FinderCta from "@/components/FinderCta";
@@ -96,7 +96,8 @@ export const metadata: Metadata = {
 };
 
 /** `flat` 을 지원하는 신발 — 여성 전용 라스트는 같은 신발의 변형이라 뺀다. */
-const flatShoes = SHOES.map(withFootTypes).filter(
+// 2026-12-14: 추천 후보(isRecommendable — 국내 정가 있음)만. 추천 결과와 같은 기준
+const flatShoes = SHOES.map(withFootTypes).filter(isRecommendable).filter(
   // 2026-09-21: footTypes 가 선택 필드가 됐다. 2026-11-10: 비면 안정성 구조로 정한다(추천 엔진과 같은 규칙,
   // lib/shoes/types.ts footTypesFromStability) — 추천 결과와 이 글의 목록이 서로 다른 기준을 쓰지 않게
   (s) => s.footTypes.includes("flat") && s.gender !== "female"

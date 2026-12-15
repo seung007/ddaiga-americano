@@ -76,3 +76,19 @@ export function verifiedAt(id: string): string | null {
 export function won(n: number): string {
   return `${n.toLocaleString("ko-KR")}원`;
 }
+
+/** 국내 정가를 모르는 신발(priceKrw 비어 있음, 2026-12-14)의 가격 자리 말. 화면마다 같은 말을 쓴다 */
+export const KRW_UNKNOWN = "국내 정가 미확인";
+
+/** 가격 자리 — 값이 있으면 「159,000원」, 없으면 「국내 정가 미확인」 */
+export function wonOr(n: number | undefined): string {
+  return n === undefined ? KRW_UNKNOWN : won(n);
+}
+
+/** 가격순 비교 — 정가를 모르는 신발은 오름차순·내림차순 모두 맨 뒤 */
+export function byPrice(dir: 1 | -1) {
+  return (a: { priceKrw?: number }, b: { priceKrw?: number }): number => {
+    if (a.priceKrw === undefined || b.priceKrw === undefined) return (a.priceKrw === undefined ? 1 : 0) - (b.priceKrw === undefined ? 1 : 0);
+    return dir * (a.priceKrw - b.priceKrw);
+  };
+}

@@ -36,7 +36,7 @@ export const RUNGS: Rung[] = [
     moveOn:
       "주 3회 이상 꾸준해지고 한 번에 30분 넘게 뛰기 시작하면 다음 칸이 편해집니다. 안 넘어가도 됩니다.",
     rule: "카본 없음 + 데일리 전용 + 17만원 이하",
-    match: (s) => !s.hasCarbon && daily(s) && s.priceKrw <= 170_000,
+    match: (s) => !s.hasCarbon && daily(s) && s.priceKrw !== undefined && s.priceKrw <= 170_000,
   },
   {
     id: "everyday",
@@ -75,7 +75,12 @@ export const RUNGS: Rung[] = [
 ];
 
 
-/** 위에서부터 먼저 걸리는 칸(계급도와 같은 배타 규칙). 어디에도 안 걸리면 null */
+/**
+ * 위에서부터 먼저 걸리는 칸(계급도와 같은 배타 규칙). 어디에도 안 걸리면 null
+ * 2026-12-14: 국내 정가 미확인(priceKrw 비어 있음) 신발은 칸에 넣지 않는다 — 「첫 신발」 칸이 가격으로 나뉘어 칸을 정할 수 없다.
+ *   계급도 화면(app/tier-list)도 이 신발을 뺀다
+ */
 export function rungOf(s: Shoe): Rung | null {
+  if (s.priceKrw === undefined) return null;
   return RUNGS.find((r) => r.match(s)) ?? null;
 }
