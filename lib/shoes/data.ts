@@ -5081,6 +5081,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 180, // 「정가 칸 $180.00 · 판매가 $99.88 할인 중(판매가는 쓰지 않음)」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 239000, // KREAM 상품 「Puma Magmax Nitro Black Galactic Gray」 · 모델번호 310088-10 · 「발매가 239,000원」 — https://kream.co.kr/products/495399
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 푸마 맥맥스 나이트로", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A5%EB%A7%A5%EC%8A%A4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A5%EB%A7%A5%EC%8A%A4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C", isOfficial: false },
@@ -5108,6 +5111,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 160, // 「정가 칸 $160.00 · 판매가 $84.88 할인 중(판매가는 쓰지 않음)」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // KREAM 상품 「Puma Deviate Nitro 3 White Feather Gray」 · 모델번호 309707-10 · 「발매가 209,000원」 — https://kream.co.kr/products/313771
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 푸마 디비에이트 나이트로 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%203", isOfficial: false },
@@ -6457,6 +6463,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // KREAM 상품 「Puma Deviate Nitro 2 White」 · 모델번호 376807-15 · 「발매가 199,000원」 — https://kream.co.kr/products/156410
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 푸마 디비에이트 나이트로 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
@@ -6544,6 +6553,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 230, // RunRepeat Specs 「Price $230」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 289000, // KREAM 상품 「Puma Deviate Nitro Elite 3 White Sun Stream」 · 모델번호 309809-10 · 「발매가 289,000원」 — https://kream.co.kr/products/588391
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 푸마 디비에이트 나이트로 엘리트 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%203", isOfficial: false },
@@ -6572,6 +6584,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 260, // RunRepeat Specs 「Price $260」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 369000, // KREAM 상품 「Puma Fast-R Nitro Elite 2 Glowing Red Black」 · 모델번호 310683-04 · 「발매가 369,000원」 — https://kream.co.kr/products/944352
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 푸마 패스트알 나이트로 엘리트 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%202", isOfficial: false },
