@@ -396,7 +396,17 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
   const byRank = rankBy(budget !== null);
 
   // 1차: 발볼 + 용도 통과
-  const pool = scored.filter((s) => s.widthOk && s.useOk);
+  let pool = scored.filter((s) => s.widthOk && s.useOk);
+  // 2026-12-16 [검토 필요] 막 시작한 사람이 용도를 고르지 않았으면 대회 전용 신발(uses 가 racing 하나뿐)은 상위에서 뺀다.
+  //   왜: 용도를 안 고르면 모든 신발이 용도 점수 없이 동점이 되고, 예산 「상관없음」은 정가 높은 순으로 동점을 풀어서(rankBy)
+  //   초보 486개 프로필 전부의 상위 4켤레가 대회 전용화(최고가 599,000원)였다(engine-snapshot 2026-12-16 실측).
+  //   점수(근거 정리된 가점)는 건드리지 않고, 사용자가 고른 적 없는 「대회」 용도를 초보에게 먼저 내밀지 않는 거르기만 한다.
+  //   남는 후보가 2켤레 미만이면 거르지 않는다. 용도를 고르면(대회 포함) 이 거르기는 없다.
+  if (profile.level === "beginner" && !profile.use) {
+    const raceOnly = (x: Scored) => x.shoe.uses.length > 0 && x.shoe.uses.every((u) => u === "racing");
+    const rest = pool.filter((x) => !raceOnly(x));
+    if (rest.length >= 2) pool = rest;
+  }
 
   const toRec = (s: typeof scoredAll[0], fb: boolean): Recommendation => ({
     shoe: s.shoe, score: s.score, reasons: s.reasons,

@@ -81,6 +81,14 @@ for (const s of noPrice) {
   } else if (!isRecommendable(withFootTypes({ ...s, priceKrw: 1 }))) problems.push(`정가를 넣어도 추천 후보가 안 됨: ${s.id}`);
 }
 
+// 3. 불변식 — 막 시작한 사람이 용도를 고르지 않았으면 상위 4켤레에 대회 전용 신발(uses 가 racing 하나뿐)이 없다 (2026-12-16, recommend.ts 1차 거르기)
+const byId = new Map(MANUAL_SHOES.map((s) => [s.id, s]));
+for (const p of profiles) {
+  if (p.level !== "beginner" || p.use) continue;
+  const race = out[key(p)].filter((id) => { const u = byId.get(id)?.uses ?? []; return u.length > 0 && u.every((x) => x === "racing"); });
+  if (race.length) { problems.push(`초보(용도 미선택) 상위 추천에 대회 전용 신발: ${key(p)} → ${race.join(",")}`); }
+}
+
 if (process.argv.includes("--write")) {
   if (problems.length) {
     console.error(`불변식 실패 ${problems.length}건 — 스냅샷을 쓰지 않음\n  ` + problems.slice(0, 5).join("\n  "));
