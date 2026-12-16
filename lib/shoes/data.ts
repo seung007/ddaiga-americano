@@ -6317,6 +6317,10 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 186900, // KREAM 상품 「Saucony Guide 17 White Gum」 · 모델번호 S20936-202 · 「발매가 $140 (약 186,900원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/1115000
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 140,
     buyLinks: [
       { label: "무신사 — 써코니 가이드 17", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
