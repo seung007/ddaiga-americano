@@ -24,7 +24,7 @@ import { affiliateFor } from "@/lib/shoes/affiliate";
 import { SHOES, LISTED_SHOES } from "@/lib/shoes/data";
 import { NEW_FAMILIES } from "@/lib/shoes/auto";
 import NewFamilyDetail from "@/components/NewFamilyDetail";
-import { hasWide, KRW_UNKNOWN, STABILITY_KO, USE_KO, won, stackText, dropText, weightText, feelText, SOFT_KO, NONE, positionOf } from "@/lib/shoes/labels";
+import { hasWide, KRW_UNKNOWN, STABILITY_KO, USE_KO, won, isEstimatedPrice, stackText, dropText, weightText, feelText, SOFT_KO, NONE, positionOf } from "@/lib/shoes/labels";
 import { GENDER_FIT_LABEL, KR_AVAILABILITY_LABEL, withFootTypes } from "@/lib/shoes/types";
 import { pageUrl } from "@/lib/site";
 
@@ -210,7 +210,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
             <div className="mt-2 flex flex-wrap items-center gap-3">
               {/* 2026-12-16 hyun 님: 가격 옆에 출처·날짜를 쓰지 않는다(원장 주석에만). 확인된 값은 숫자만, 환산·추정값은 「약」만 붙인다.
                   공식몰 자동 확인 값이 목록에 있으면 그 값을 쓴다 — 자동 확인 사실은 홈 화면에만 적는다 */}
-              <p className="text-xl text-gray-800">{official?.listed && official.priceKrw ? won(official.priceKrw) : s.priceKrw === undefined ? <span className="text-base text-gray-600">{KRW_UNKNOWN}</span> : s.priceCheckedAt && !s.priceConvertedFromUsd ? won(s.priceKrw) : <>약 {won(s.priceKrw)}</>}</p>
+              <p className="text-xl text-gray-800">{official?.listed && official.priceKrw ? won(official.priceKrw) : s.priceKrw === undefined ? <span className="text-base text-gray-600">{KRW_UNKNOWN}</span> : !isEstimatedPrice(s) ? won(s.priceKrw) : <>약 {won(s.priceKrw)}</>}</p>
               <LikeButton id={s.id} name={name} />
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">

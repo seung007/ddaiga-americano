@@ -15,7 +15,7 @@ import { KRW_UNKNOWN } from "@/lib/shoes/labels";
  *
  * 지키는 것
  *   · 아래 「러닝화 미리 보기」는 추천이 아니라 목록 맛보기다.
- *   · 가격은 공식몰 자동 확인값이 있을 때만 「공식몰 정가」, 없으면 상세 페이지처럼 「약 …원」.
+ *   · 가격은 확인된 값이면 숫자만, 아니면 상세 페이지처럼 「약 …원」. 출처·날짜 말은 붙이지 않는다(2026-12-16 hyun 님).
  */
 
 export type FinderShoe = {
@@ -27,9 +27,9 @@ export type FinderShoe = {
   photo?: { src: string; w: number; h: number };
   uses: string[];
   widthOptions: string[];
-  /** 공식몰 자동 확인 정가 — 없으면 undefined */
+  /** 확인된 가격(공식몰 자동 확인 · 원장 확인값) — 없으면 undefined */
   officialPrice?: number;
-  /** data.ts 권장소비자가 추산 — 비어 있으면 「국내 정가 미확인」(2026-12-14) */
+  /** data.ts 가격(추정 포함) — 비어 있으면 「국내 정가 미확인」(2026-12-14) */
   priceKrw?: number;
 };
 
@@ -213,11 +213,11 @@ export default function HomeFinderCard({ shoes, count }: { shoes: FinderShoe[]; 
                   {widths && <span className="text-sm text-[#4B5059]">발볼 {widths}</span>}
                   {s.officialPrice ? (
                     <span className="text-base font-bold tabular-nums">
-                      {s.officialPrice.toLocaleString()}원 <span className="text-xs font-normal text-[#4B5059]">공식몰 정가</span>
+                      {s.officialPrice.toLocaleString()}원
                     </span>
                   ) : s.priceKrw !== undefined ? (
                     <span className="text-base font-bold tabular-nums">
-                      약 {s.priceKrw.toLocaleString()}원 <span className="text-xs font-normal text-[#4B5059]">권장가 추산</span>
+                      약 {s.priceKrw.toLocaleString()}원
                     </span>
                   ) : (
                     <span className="text-sm text-[#4B5059]">{KRW_UNKNOWN}</span>

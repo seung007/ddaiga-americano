@@ -147,6 +147,11 @@ export interface Shoe {
    * 우리가 환율을 곱해 만든 값은 넣지 않는다 — 읽은 곳이 적은 환산값만. 출처_규칙.md 7절
    */
   priceConvertedFromUsd?: number;
+  /**
+   * priceKrw 가 발매가가 아니라 판매처에서 지금 살 수 있는 값(KREAM 즉시구매가 등)일 때 true — 2026-12-16 hyun 님
+   * 「공식 가격이 없거나 애매하면 살 수 있는 곳 가격」. 화면은 「약 N원」만. 읽은 곳·날짜·거래 수는 원장 주석에만. 출처_규칙.md 7절
+   */
+  priceFromSeller?: true;
   priceUsd: number;
   /**
    * 한국 정가(원). 비어 있으면 「국내 정가 미확인」(2026-12-14) — 화면은 가격 자리에 그 말을 쓰고, 가격 필터·가격순에서는

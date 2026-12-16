@@ -3729,6 +3729,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 170000, // KREAM 상품 「Hoka Clifton 11 Black」 · 모델번호 1176572-BBLC · 즉시구매가 170,000원(사이즈 중 최저 · 거래 29건) — https://kream.co.kr/products/1032517
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — 호카 클리프톤 11", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%2011", isOfficial: false },
@@ -4034,6 +4038,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 167000, // KREAM 상품 「Hoka Arahi 9 Black - Regular」 · 모델번호 1176531-BBLC · 즉시구매가 167,000원(발매가는 「¥19,800」 일본 값이라 쓰지 않음) — https://kream.co.kr/products/1078479
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — 호카 아라히 9", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%209", isOfficial: false },
@@ -4646,6 +4654,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 134000, // KREAM 상품 「Asics Gel-Cumulus 28 Black Carrier Grey」 · 모델번호 1011C143-003 · 즉시구매가 134,000원(발매가는 「￡135」 영국 값이라 쓰지 않음) — https://kream.co.kr/products/956707
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 145, // 「정가 칸 $145.00 · 판매가 $109.96 할인 중(판매가는 쓰지 않음)」
     buyLinks: [
       { label: "무신사 — 아식스 젤큐뮬러스 28", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%ED%81%90%EB%AE%AC%EB%9F%AC%EC%8A%A4%2028", isOfficial: false },
@@ -5538,6 +5550,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 186900, // KREAM 상품 「Asics GT-2000 13 Piedmont Grey Black」 · 모델번호 1011B861-020 · 「발매가 $140 (약 186,900원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/376317
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 140,
     priceUsd: 140, // RunRepeat Specs 「Price $140」
     buyLinks: [
       { label: "무신사 — GT-2000 13", url: "https://www.musinsa.com/search/goods?keyword=Asics%20GT-2000%2013", isOfficial: false },
@@ -5654,6 +5670,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 112000, // KREAM 상품 「Asics GT-1000 14 Black」 · 모델번호 1011C077-003 · 즉시구매가 112,000원(발매가 칸 없음 · 거래 2건) — https://kream.co.kr/products/977373
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 110, // RunRepeat Specs 「Price $110」
     buyLinks: [
       { label: "무신사 — GT-1000 14", url: "https://www.musinsa.com/search/goods?keyword=Asics%20GT-1000%2014", isOfficial: false },
@@ -5713,6 +5733,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 167000, // KREAM 상품 「Asics Gel-Nimbus 25 White Illusion Blue」 · 모델번호 1011B547-104 · 즉시구매가 167,000원(발매가 칸 없음 · 거래 21건) — https://kream.co.kr/products/203310
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 160, // RunRepeat Specs 「Price $160」
     buyLinks: [
       { label: "무신사 — 아식스 젤님버스 25", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2025", isOfficial: false },
@@ -6238,6 +6262,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 197000, // KREAM 상품 「Saucony Kinvara 15 Blue Red」 · 모델번호 S20967-23 · 즉시구매가 197,000원(발매가 칸 없음 · 거래 1건, 마지막 체결 25/07/25) — https://kream.co.kr/products/526920
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 120, // RunRepeat Specs 「Price $120」
     buyLinks: [
       { label: "무신사 — 써코니 킨바라 15", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2015", isOfficial: false },
@@ -6481,6 +6509,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 186900, // KREAM 상품 「Puma Velocity Nitro 4 Puma Black」 · 모델번호 311140-04 · 「발매가 $140 (약 186,900원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/556619
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 140,
     priceUsd: 140, // RunRepeat Specs 「Price $140」
     buyLinks: [
       { label: "무신사 — 푸마 벨로시티 나이트로 4", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%B2%A8%EB%A1%9C%EC%8B%9C%ED%8B%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%204", isOfficial: false },
@@ -6540,6 +6572,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 165000, // KREAM 상품 「Puma Magnify Nitro 2 White Glacier Grey」 · 모델번호 376909-03 · 즉시구매가 165,000원(발매가 칸 없음 · 거래 5건) — https://kream.co.kr/products/353122
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 150, // RunRepeat Specs 「Price $150」
     buyLinks: [
       { label: "무신사 — 푸마 매그니파이 나이트로 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A4%EA%B7%B8%EB%8B%88%ED%8C%8C%EC%9D%B4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
@@ -7210,6 +7246,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 197000, // KREAM 상품 「Mizuno Wave Rider 27 Black Grey」 · 모델번호 J1GC230352 · 즉시구매가 197,000원(발매가 칸 없음 · 거래 4건) — https://kream.co.kr/products/385508
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 140, // RunRepeat Specs 「Price $140」
     buyLinks: [
       { label: "무신사 — 미즈노 웨이브 라이더 27", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2027", isOfficial: false },

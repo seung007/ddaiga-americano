@@ -152,6 +152,8 @@ export function shoeFaq(s: Shoe, official: OfficialCheck | null): FaqItem[] {
   const priceQ = `${name} 가격은 얼마인가요?`;
   if (official?.listed && official.priceKrw) {
     items.push({ q: priceQ, a: `${official.priceKrw.toLocaleString("ko-KR")}원이에요. 할인·쿠폰가는 넣지 않았어요.` });
+  } else if (s.priceFromSeller && s.priceKrw !== undefined) {
+    items.push({ q: priceQ, a: `판매처에서 약 ${s.priceKrw.toLocaleString("ko-KR")}원에 살 수 있어요. 판매처와 사이즈마다 달라요.` });
   } else if (s.priceConvertedFromUsd && s.priceKrw !== undefined) {
     items.push({ q: priceQ, a: `약 ${s.priceKrw.toLocaleString("ko-KR")}원이에요. 국내에서 파는 값과 다를 수 있어요.` });
   } else if (s.priceCheckedAt && s.priceSource && s.priceKrw !== undefined) {

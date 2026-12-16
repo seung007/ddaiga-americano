@@ -21,7 +21,7 @@ import {
   type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP } from "@/lib/shoes/profileOptions";
 import FeedbackForm from "@/components/FeedbackForm";
 import { finderEvent, knownShoeIds, sendFinderAction, sendFinderRun, setStatsOff, statsOff } from "@/lib/finderStats";
-import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, wonOr } from "@/lib/shoes/labels";
+import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, wonOr, isEstimatedPrice } from "@/lib/shoes/labels";
 
 // 옵션표·저장 프로필·GA 헬퍼는 `/shoes`(내 조건으로 보기)와 같이 쓰려고 lib 로 옮겼다 (2026-09-16).
 
@@ -1097,7 +1097,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
             <div className="mt-3">
               <div className="flex items-center gap-2 flex-wrap mb-3">
                 <span className="text-base font-bold text-gray-900">
-                  {shoe.auto || (shoe.priceCheckedAt && !shoe.priceConvertedFromUsd) ? "" : "약 "}{shoe.priceKrw.toLocaleString()}원
+                  {shoe.auto || !isEstimatedPrice(shoe) ? "" : "약 "}{shoe.priceKrw.toLocaleString()}원
                 </span>
                 {shoe.successor && (
                   <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
@@ -1197,7 +1197,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                 // 2026-09-21: 판단 필드가 선택이 됐다. 추천 결과에는 값이 있는 신발만
                 // 오지만(recommend.ts 의 RECOMMENDABLE), 타입상 없을 수 있어 방어한다
                 // 2026-10-06: 「권장 체중」「권장 신장」 행을 뺐다 — 출처 없는 사이트 분류이고 체중은 추천에 안 쓴다.
-                ["한국 가격", `${shoe.priceKrw.toLocaleString()}원`, shoe.auto || (shoe.priceCheckedAt && !shoe.priceConvertedFromUsd) ? SPEC_HELP.priceKnown : SPEC_HELP.priceEstimated],
+                ["한국 가격", `${shoe.priceKrw.toLocaleString()}원`, shoe.auto || !isEstimatedPrice(shoe) ? SPEC_HELP.priceKnown : SPEC_HELP.priceEstimated],
               ] as [string, string, string][]).map(([label, value, help]) => (
                 <div key={label} className="bg-white rounded-lg border border-gray-200 px-3 py-2">
                   <p className="text-xs text-gray-500">{label}</p>
