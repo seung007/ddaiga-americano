@@ -32,6 +32,7 @@ process.env.ENGINE_MANUAL_ONLY = "1";
 const { recommendShoes, rankAllShoes, SLOT_USES } = await jiti.import(path.join(ROOT, "lib/shoes/recommend.ts"));
 const { MANUAL_SHOES } = await jiti.import(path.join(ROOT, "lib/shoes/data.ts"));
 const { isRecommendable, withFootTypes } = await jiti.import(path.join(ROOT, "lib/shoes/types.ts"));
+const { officialOf } = await jiti.import(path.join(ROOT, "lib/shoes/official.ts"));
 
 const HEIGHTS = [158, 170, 182];
 const WEIGHTS = [48, 68, 92];
@@ -111,17 +112,56 @@ for (const p of profiles) {
 if (slotShort) problems.push(`용도별 자리 표시가 3칸 미만인 프로필 ${slotShort}개`);
 
 // 5. 불변식 — 막 시작한 단계는 점수가 같으면 싼 신발이 앞이다(예산을 고르지 않아도, 2026-12-16 hyun 님)
-//    rankAllShoes 순서에서 「맞음·점수」가 같은 이웃끼리 가격이 내려가지 않는다. 여성판 대표 카드 문제를 피하려고 성별 미선택만 본다
+//    rankAllShoes 순서에서 「맞음·점수·현행 여부」가 같은 이웃끼리 가격이 내려가지 않는다. 여성판 대표 카드 문제를 피하려고 성별 미선택만 본다
 for (const p of profiles) {
   if (p.level !== "beginner" || p.gender) continue;
   const list = rankAllShoes(p);
   for (let i = 1; i < list.length; i++) {
     const a = list[i - 1], b = list[i];
     if (a.fits !== b.fits || a.score !== b.score) continue;
+    // 2026-12-16 hyun 님: 같은 점수면 현행 모델이 먼저(7번) — 가격 비교는 현행끼리 · 이전 세대끼리만
+    if (!!byId.get(a.id)?.successor !== !!byId.get(b.id)?.successor) continue;
     const pa = byId.get(a.id)?.priceKrw, pb = byId.get(b.id)?.priceKrw;
     if (pa != null && pb != null && pa > pb) { problems.push(`초보인데 같은 점수에서 비싼 신발이 앞: ${key(p)} ${a.id}(${pa}) > ${b.id}(${pb})`); break; }
   }
 }
+
+// 6. 불변식 — 공식몰에서 안 보이는 신발(official.json listed:false)은 추천 4켤레에 없다 (2026-12-16 hyun 님 「출시가 되어 있는 모델 위주」)
+//    후속 모델이 사이트에 있든 없든. 목록·상세에는 남는다(여기서는 추천만 본다)
+for (const p of profiles) {
+  const hit = recommendShoes(p).primary.find((r) => officialOf(r.shoe.id)?.listed === false);
+  if (hit) { problems.push(`공식몰에서 안 보이는 신발이 추천됨: ${key(p)} ${hit.shoe.id}`); }
+}
+
+// 7. 불변식 — 현행 모델 먼저 (2026-12-16 hyun 님)
+//    (가) 목록 순서(rankAllShoes): 맞음·점수가 같은 이웃에서 이전 세대(successor 있음)가 현행 앞에 오지 않는다.
+//        점수 100(상한)은 실제 점수가 달라도 같게 보이므로 뺀다. 여성판 대표 카드 문제를 피하려고 성별 미선택만 본다
+//    (나) 용도별 자리: 자리 표시가 달린 이전 세대 카드가 있으면, 그 용도의 현행 후보(맞음 · 아직 안 뽑힘)가 없어야 한다.
+//        평발은 안정화 상한 규칙이 현행 후보를 막을 수 있어 뺀다
+const prevGen = (id) => !!byId.get(id)?.successor;
+let curFirstOrder = 0, curFirstSlot = 0;
+for (const p of profiles) {
+  if (p.gender) continue;
+  const list = rankAllShoes(p);
+  for (let i = 1; i < list.length; i++) {
+    const a = list[i - 1], b = list[i];
+    if (a.fits !== b.fits || a.score !== b.score || a.score >= 100) continue;
+    if (prevGen(a.id) && !prevGen(b.id)) { curFirstOrder++; break; }
+  }
+  if (p.use || p.footType === "flat") continue;
+  const S = SLOT_USES ?? { default: ["daily", "long", "tempo", "racing"], beginner: ["daily", "long", "tempo", "daily"] };
+  const slots = p.level === "beginner" ? S.beginner : S.default;
+  const recs = recommendShoes(p).primary;
+  const pickedIds = new Set(recs.map((r) => r.shoe.id));
+  recs.forEach((r, i) => {
+    if (!(r.reasons[0] ?? "").endsWith("용으로 골랐어요") || !prevGen(r.shoe.id)) return;
+    const alt = list.find((x) => x.fits && !pickedIds.has(x.id) && !prevGen(x.id) && (byId.get(x.id)?.uses ?? []).includes(slots[i])
+      && !(p.level === "beginner" && (byId.get(x.id)?.uses ?? []).every((u) => u === "racing")));
+    if (alt) curFirstSlot++;
+  });
+}
+if (curFirstOrder) problems.push(`같은 점수에서 이전 세대가 현행 모델 앞에 온 프로필 ${curFirstOrder}개`);
+if (curFirstSlot) problems.push(`용도별 자리에 현행 후보가 있는데 이전 세대를 뽑은 칸 ${curFirstSlot}개`);
 
 if (process.argv.includes("--write")) {
   if (problems.length) {

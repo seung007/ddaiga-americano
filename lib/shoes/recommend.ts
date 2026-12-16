@@ -107,15 +107,18 @@ function isWideForefoot(shoe: Shoe): boolean {
  * 「2번 안 보임」은 수집기가 official.json 의 listed:false 로 적는다(official.ts — 「2일 연속 안 보였다」). 후속 모델은 이 사이트 목록에 있어야 한다.
  * 목록·상세에는 그대로 남는다. ⚠️ 2026-11-23 지금 수집기는 이름이 똑같이 맞는 신발만 기록해서 구형 모델에는 listed 기록이 없다 —
  * 그래서 지금은 이 규칙에 걸리는 신발이 0이다. 수집기 쪽 할 일은 세션 지시서 「코드 ①」.
+ *
+ * 2026-12-16 hyun 님(「인기 있고 출시가 되어 있는 모델들 위주로 추천」): 「후속 모델이 사이트에 있음」 조건을 추천에서는 뺀다.
+ *   전: listed:false && 후속이 사이트에 있음 → 추천에서 뺌
+ *   후: listed:false → 추천에서 뺌(후속이 사이트에 없어도). 목록·상세에는 그대로 남는다.
+ *   왜: on-cloudboom-max 는 공식몰에서 안 보이는데(12-03) 후속이 사이트에 없어 대표 프로필 54칸에 추천됐다(engine-snapshot 실측).
+ *   되돌릴 때는 git 기록의 successorOnSite(같은 브랜드·후속 이름이 POOL 에 있는지)를 다시 넣는다.
  */
-function successorOnSite(shoe: Shoe): boolean {
-  if (!shoe.successor) return false;
-  const name = shoe.successor.replace(/ \(여성\)$/, "");
-  return POOL.some((x) => x.brand === shoe.brand && x.model.replace(/ \(여성\)$/, "") === name);
-}
 function isEnded(shoe: Shoe): boolean {
-  return officialOf(shoe.id)?.listed === false && successorOnSite(shoe);
+  return officialOf(shoe.id)?.listed === false;
 }
+/** 이전 세대(후속 모델이 나와 있음) — successor 칸이 있으면 이전 세대다 */
+const isPrevGen = (shoe: Shoe): boolean => !!shoe.successor;
 const HAS_WOMENS = new Set(POOL.map((s) => s.variantOf).filter((v): v is string => !!v));
 function isGenderEligible(shoe: Shoe, gender?: Gender): boolean {
   if (isEnded(shoe)) return false;
@@ -341,11 +344,15 @@ export interface RecommendResult {
  * 2026-12-16 hyun 님 결정: 막 시작한 단계(beginner)는 예산을 고르지 않아도 정가 낮은 순(고른 조건 점수 → 가격 낮은 순).
  *   「합리적인 가격」은 근거 있는 금액 기준이 없어 따로 두지 않았다(가운데 가격에 가까운 순과의 비교는 PR #80 본문).
  *   달러 환산 가격(priceConvertedFromUsd, 추정값)도 이 정렬에 그대로 쓰인다.
+ * 2026-12-16 hyun 님 결정(「인기 있고 출시가 되어 있는 모델들 위주로 추천」): 점수가 같으면 현행 모델(successor 없음)을
+ *   이전 세대보다 먼저. 점수가 더 높은 이전 세대는 그대로 위에 온다 — 빼는 게 아니라 같은 점수에서 뒤로.
+ *   인기(거래 수·판매량)는 원장에 데이터가 없어 넣지 않았다. 수집기가 값을 주면 이 「현행 먼저」 다음, 가격 앞에 넣는다.
  * 약관 3항에 같은 규칙을 적는다. 바꾸면 약관도 바꿀 것.
  */
 function rankBy(cheapFirst: boolean) {
   return (a: Scored, b: Scored): number =>
     b.rawScore - a.rawScore ||
+    Number(isPrevGen(a.shoe)) - Number(isPrevGen(b.shoe)) ||
     (cheapFirst ? a.shoe.priceKrw - b.shoe.priceKrw : b.shoe.priceKrw - a.shoe.priceKrw) ||
     a.shoe.id.localeCompare(b.shoe.id);
 }
@@ -396,6 +403,8 @@ function pickTop(sorted: Scored[], profile: RunnerProfile, limit: number): Score
  * 「초보에게 대회 전용화를 먼저 내밀지 않는다」(PR #80)를 잇는 것.
  * pickTop 의 규칙(브랜드 겹치지 않게 · 평발이면 안정화 최대 limit−1 + 중립 1)이 먼저다. 그 규칙 때문에 자리를 못 채우면
  * 그 자리는 전체 순위 다음 신발로 채우고 자리 표시를 하지 않는다. 약관 3항에 같은 규칙을 적는다.
+ * 2026-12-16 hyun 님(「출시가 되어 있는 모델 위주」): 자리마다 현행 모델을 먼저 찾고, 그 용도의 현행 후보가 하나도 없을 때만
+ *   이전 세대로 채운다(점수가 더 높아도). 고른 용도가 없어 점수 차이가 작은 자리라서 rankBy 보다 한 단계 세게 둔다.
  */
 const SLOT_LABEL: Record<ShoeUse, string> = { daily: "일상 달리기용", long: "장거리용", tempo: "빠른 훈련용", racing: "대회용" };
 export const SLOT_USES: Record<"beginner" | "default", ShoeUse[]> = {
@@ -413,12 +422,14 @@ function pickBySlots(sorted: Scored[], profile: RunnerProfile, limit: number): {
     !taken().includes(x) &&
     (!distinctBrand || !brands.has(x.shoe.brand)) &&
     (!flat || isNeutral(x) || taken().filter((p) => !isNeutral(p)).length < limit - 1);
-  for (const distinctBrand of [true, false]) {
-    uses.forEach((u, i) => {
-      if (picked[i]) return;
-      const x = sorted.find((c) => c.shoe.uses.includes(u) && ok(c, distinctBrand));
-      if (x) { picked[i] = x; brands.add(x.shoe.brand); }
-    });
+  for (const currentOnly of [true, false]) {
+    for (const distinctBrand of [true, false]) {
+      uses.forEach((u, i) => {
+        if (picked[i]) return;
+        const x = sorted.find((c) => c.shoe.uses.includes(u) && (!currentOnly || !isPrevGen(c.shoe)) && ok(c, distinctBrand));
+        if (x) { picked[i] = x; brands.add(x.shoe.brand); }
+      });
+    }
   }
   const slot: (ShoeUse | null)[] = picked.map((p, i) => (p ? uses[i] : null));
   // 자리를 못 채운 칸 — 전체 순위 다음 신발(브랜드 구분 → 아무 조건 없이)
