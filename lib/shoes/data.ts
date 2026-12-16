@@ -4292,6 +4292,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 267100, // KREAM 상품 「Brooks Running Glycerin Max 3 Blanc Techno Blue - D Medium」 · 모델번호 110516D070 · 「발매가 $200 (약 267,100원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/1181495
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 200,
     buyLinks: [
       { label: "무신사 — 브룩스 글리세린 맥스 3", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
@@ -4351,6 +4355,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 267100, // KREAM 상품 「Brooks Running Hyperion Max 4 Grey Black - D Medium」 · 모델번호 1104981D059 · 「발매가 $200 (약 267,100원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/1184039
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 200,
     buyLinks: [
       { label: "무신사 — Hyperion Max 4", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%204", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%204", isOfficial: false },
@@ -5002,6 +5010,10 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 275, // 「정가 칸 $275.00 · 판매가 $179.88 할인 중(판매가는 쓰지 않음)」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 367300, // KREAM 상품 「Brooks Running Hyperion Elite 5 Luminary Yellow」 · 모델번호 1000491D756 · 「발매가 $275 (약 367,300원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/834183
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 275,
     buyLinks: [
       { label: "무신사 — Hyperion Elite 5", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Elite%205", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Elite%205", isOfficial: false },
