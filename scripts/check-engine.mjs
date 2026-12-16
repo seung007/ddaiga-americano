@@ -29,7 +29,7 @@ const SNAP = process.env.SNAP_PATH || path.join(ROOT, "lib/shoes/engine-snapshot
 const jiti = createJiti(import.meta.url);
 // 2026-11-10: 사람 원장(data.ts)만으로 잰다 — 수집기가 자동 추가하는 신발(lib/shoes/auto.json)이 스냅샷을 흔들지 않게
 process.env.ENGINE_MANUAL_ONLY = "1";
-const { recommendShoes, rankAllShoes, SLOT_USES } = await jiti.import(path.join(ROOT, "lib/shoes/recommend.ts"));
+const { recommendShoes, rankAllShoes, SLOT_USES, feelMatches: feelMatchesFn } = await jiti.import(path.join(ROOT, "lib/shoes/recommend.ts"));
 const { MANUAL_SHOES } = await jiti.import(path.join(ROOT, "lib/shoes/data.ts"));
 const { isRecommendable, withFootTypes } = await jiti.import(path.join(ROOT, "lib/shoes/types.ts"));
 const { officialOf } = await jiti.import(path.join(ROOT, "lib/shoes/official.ts"));
@@ -50,7 +50,7 @@ function key(p) {
   const k = [p.heightCm, p.weightKg, p.footType, p.footWidth, p.gender ?? "-", p.level ?? "-",
     (p.injuryHistory ?? []).join("+") || "-", p.distance ?? "-"].join("|");
   // 2026-12-16: 용도·예산을 고른 프로필은 꼬리를 붙인다. 고르지 않은 648개의 키는 그대로라 옛 스냅샷과 비교된다
-  return k + (p.use ? `|u:${p.use}` : "") + (p.budgetKrw ? `|b:${p.budgetKrw}` : "");
+  return k + (p.use ? `|u:${p.use}` : "") + (p.budgetKrw ? `|b:${p.budgetKrw}` : "") + (p.feel?.length ? `|f:${p.feel.join("+")}` : "");
 }
 
 const profiles = [];
@@ -62,6 +62,12 @@ for (const heightCm of HEIGHTS) for (const weightKg of WEIGHTS) for (const footT
 for (const use of ["daily", "long", "tempo", "racing"]) for (const level of ["beginner", undefined]) for (const budgetKrw of [undefined, 150000, 200000])
   for (const footType of FOOT) for (const footWidth of WIDTH) for (const gender of GENDER)
     profiles.push({ heightCm: 170, weightKg: 68, footType, footWidth, gender, use, ...(level ? { level } : {}), ...(budgetKrw ? { budgetKrw } : {}) });
+// 2026-12-16: 「좋아하는 신발 느낌」을 고른 경우 — 버튼 4개 각각 + 푹신·두꺼움 조합 × 용도 4 × 초보/아님 = 40개(발·성별은 보통·미선택)
+const FEELS = [["soft"], ["light"], ["thick"], ["thin"], ["soft", "thick"]];
+const feelProfiles = [];
+for (const feel of FEELS) for (const use of ["daily", "long", "tempo", "racing"]) for (const level of ["beginner", undefined])
+  feelProfiles.push({ heightCm: 170, weightKg: 68, footType: "neutral", footWidth: "normal", use, feel, ...(level ? { level } : {}) });
+profiles.push(...feelProfiles);
 
 const out = {};
 for (const p of profiles) out[key(p)] = recommendShoes(p).primary.map((r) => r.shoe.id);
@@ -130,6 +136,12 @@ for (const p of profiles) {
     if (a.fits !== b.fits || a.rawScore !== b.rawScore) continue;
     // 2026-12-16 hyun 님: 같은 점수면 현행 모델이 먼저(7번) — 가격 비교는 현행끼리 · 이전 세대끼리만
     if (!!byId.get(a.id)?.successor !== !!byId.get(b.id)?.successor) continue;
+    // 2026-12-16: 느낌을 고른 프로필은 가격 앞에 「느낌에 맞는 개수 → (가벼움) 270mm 무게」가 온다(9번) — 그것까지 같은 이웃끼리만 가격을 본다
+    if (p.feel?.length) {
+      const sa = byId.get(a.id), sb = byId.get(b.id);
+      if (feelMatchesFn(sa, p.feel).length !== feelMatchesFn(sb, p.feel).length) continue;
+      if (p.feel.includes("light") && (sa.weightSizeMm === 270 ? sa.weightG : -1) !== (sb.weightSizeMm === 270 ? sb.weightG : -1)) continue;
+    }
     const pa = byId.get(a.id)?.priceKrw, pb = byId.get(b.id)?.priceKrw;
     if (pa != null && pb != null && pa > pb) { problems.push(`초보인데 같은 점수에서 비싼 신발이 앞: ${key(p)} ${a.id}(${pa}) > ${b.id}(${pb})`); break; }
   }
@@ -184,6 +196,27 @@ for (const p of profiles) {
   if (fitsCurrent >= 4) { prevWhileCurrent++; if (prevWhileCurrent <= 3) problems.push(`현행 후보 ${fitsCurrent}켤레인데 이전 세대 추천: ${key(p)} → ${prevIn.join(",")}`); }
 }
 if (prevWhileCurrent > 3) problems.push(`…현행 후보가 4켤레 이상인데 이전 세대가 추천된 프로필 모두 ${prevWhileCurrent}개`);
+
+// 9. 불변식 — 「좋아하는 신발 느낌」 (2026-12-16)
+//    (가) 같은 맞음·순위 점수·현행 여부의 이웃에서, 느낌에 맞는 개수가 적은 신발이 많은 신발 앞에 오지 않는다(rankAllShoes 순서)
+//    (나) 느낌을 골라도 순위 점수가 더 높은 신발이 아래로 가지 않는다 — 같은 맞음끼리 rawScore 가 내려가기만 한다
+//    (다) 느낌만 다르고 나머지가 같은 프로필의 「느낌 없음」과 비교해, 고른 4켤레가 모두 같은 순위 점수 집합 안에서만 바뀐다 — 아래 (나)로 갈음
+//    느낌을 고르지 않은 프로필은 스냅샷(맨 아래)으로 변화 0 을 본다
+const feelMatches = feelMatchesFn;
+let feelOrderBad = 0, scoreOrderBad = 0;
+for (const p of feelProfiles) {
+  const list = rankAllShoes(p);
+  for (let i = 1; i < list.length; i++) {
+    const a = list[i - 1], b = list[i];
+    if (a.fits !== b.fits) continue;
+    if (b.rawScore > a.rawScore) { scoreOrderBad++; break; }
+    if (a.rawScore !== b.rawScore || !!byId.get(a.id)?.successor !== !!byId.get(b.id)?.successor) continue;
+    const ma = feelMatches(byId.get(a.id), p.feel).length, mb = feelMatches(byId.get(b.id), p.feel).length;
+    if (mb > ma) { feelOrderBad++; if (feelOrderBad <= 3) problems.push(`느낌에 덜 맞는 신발이 앞: ${key(p)} ${a.id}(${ma}) > ${b.id}(${mb})`); break; }
+  }
+}
+if (feelOrderBad > 3) problems.push(`…느낌에 덜 맞는 신발이 앞에 온 프로필 모두 ${feelOrderBad}개`);
+if (scoreOrderBad) problems.push(`느낌을 골랐는데 순위 점수가 높은 신발이 아래로 간 프로필 ${scoreOrderBad}개`);
 
 if (process.argv.includes("--write")) {
   if (problems.length) {

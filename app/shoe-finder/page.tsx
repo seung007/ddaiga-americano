@@ -15,10 +15,10 @@ import { recommendShoes } from "@/lib/shoes/recommend";
 import type { Finding, SrcKey } from "@/lib/shoes/recommend";
 import { Ref, Sources, Src } from "@/components/guide/Read";
 import { BODY_TYPE_LABEL, KR_AVAILABILITY_LABEL } from "@/lib/shoes/types";
-import type { FootType, FootWidth, Gender, InjuryArea, Recommendation, RunDistance, RunnerLevel, Shoe, ShoeUse } from "@/lib/shoes/types";
+import type { FeelPref, FootType, FootWidth, Gender, InjuryArea, Recommendation, RunDistance, RunnerLevel, Shoe, ShoeUse } from "@/lib/shoes/types";
 import {
   FOOT_OPTIONS, HEIGHT_OPTIONS, readSavedProfile, STABILITY_LABEL, STORAGE_KEY, USE_LABEL, USE_NAME, USES, WEIGHT_OPTIONS,
-  type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP } from "@/lib/shoes/profileOptions";
+  type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP, FEEL_OPTIONS, cleanFeel } from "@/lib/shoes/profileOptions";
 import FeedbackForm from "@/components/FeedbackForm";
 import { finderEvent, knownShoeIds, sendFinderAction, sendFinderRun, setStatsOff, statsOff } from "@/lib/finderStats";
 import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, priceText, shownPrice } from "@/lib/shoes/labels";
@@ -106,6 +106,7 @@ const FIELDS: { label: string; screen: number }[] = [
   { label: "키", screen: 1 },
   { label: "체중", screen: 1 },
   { label: "발 특성", screen: 2 },
+  { label: "느낌", screen: 2 },
   { label: "부상 이력", screen: 3 },
   { label: "예산", screen: 3 },
 ];
@@ -212,6 +213,9 @@ export default function ShoeFinderPage() {
   const [level,     setLevel]     = useState<RunnerLevel | "">("");
   const [distance,  setDistance]  = useState<RunDistance | "">("");
   const [injuries,  setInjuries]  = useState<InjuryArea[]>([]);
+  const [feel,      setFeel]      = useState<FeelPref[]>([]);
+  /** 「조건에 맞는 신발 더 보기」를 펼친 추천(4켤레 id 묶음) — 조건을 고쳐 추천이 바뀌면 저절로 접힌다 */
+  const [moreOpenFor, setMoreOpenFor] = useState<string | null>(null);
   const [savedProfile, setSavedProfile] = useState<SavedProfile | null>(null);
   /**
    * 2026-12-03 신발 찾기 통계(lib/finderStats.ts). 페이지를 연 뒤 **첫 결과에서만 한 줄** 보낸다.
@@ -311,6 +315,7 @@ export default function ShoeFinderPage() {
     setLevel(LEVEL_OPTIONS.some(o => o.value === p.lv) ? (p.lv as RunnerLevel) : "");
     setDistance(DISTANCE_OPTIONS.some(o => o.value === p.d) ? (p.d as RunDistance) : "");
     setInjuries((p.inj ?? []).filter((i): i is InjuryArea => INJURY_OPTIONS.some(o => o.value === i)));
+    setFeel(cleanFeel(p.fe));
     // 2026-09-22: 결과 화면부터 시작한 사람이다. 이후 완주가 찍히면 「복원 경로」로 표시한다
     if (submit) {
       restoredRef.current = true;
@@ -375,7 +380,7 @@ export default function ShoeFinderPage() {
   function currentProfileForSave(): SavedProfile {
     return {
       g: gender, h: heightRange, w: weightRange, f: footSelections,
-      u: use, b: budget, lv: level, d: distance, inj: injuries, t: Date.now(),
+      u: use, b: budget, lv: level, d: distance, inj: injuries, fe: feel, t: Date.now(),
     };
   }
 
@@ -417,8 +422,9 @@ export default function ShoeFinderPage() {
       level: level || undefined,
       distance: distance || undefined,
       injuryHistory: injuries.length ? injuries : undefined,
+      feel: feel.length ? feel : undefined,
     });
-  }, [submitted, weightKg, heightCm, selectedWidth, selectedType, use, gender, budget, level, distance, injuries]);
+  }, [submitted, weightKg, heightCm, selectedWidth, selectedType, use, gender, budget, level, distance, injuries, feel]);
 
   // 통계 — 결과가 처음 나올 때 한 번. 보낼 종류가 없으면(다시 보기) 보내지 않고 「첫 결과」만 지나간다
   useEffect(() => {
@@ -447,6 +453,22 @@ export default function ShoeFinderPage() {
     else arr.sort((a, b) => b.score - a.score);
     return arr;
   }, [result, sortKey]);
+
+  /**
+   * 「조건에 맞는 신발 더 보기」(2026-12-16 hyun 님) — 한 번만 펼쳐 다음 4켤레, 모두 8켤레.
+   * 12켤레까지 펼치면 목록 페이지와 다를 게 없어져(좁혀 주는 것이 이 화면의 값어치) 한 번으로 정함. 정렬 탭은 펼친 4켤레에도 같이
+   */
+  const resultKey = result ? result.primary.map(r => r.shoe.id).join(",") : "";
+  const showMore = moreOpenFor !== null && moreOpenFor === resultKey;
+  const sortedMore = useMemo(() => {
+    if (!result) return [];
+    const arr = [...result.more];
+    if (sortKey === "price_asc") arr.sort((a, b) => a.shoe.priceKrw - b.shoe.priceKrw);
+    else if (sortKey === "price_desc") arr.sort((a, b) => b.shoe.priceKrw - a.shoe.priceKrw);
+    else arr.sort((a, b) => b.score - a.score);
+    return arr;
+  }, [result, sortKey]);
+  const shownRecs = showMore ? [...sortedPrimary, ...sortedMore] : sortedPrimary;
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -531,6 +553,7 @@ export default function ShoeFinderPage() {
     HEIGHT_OPTIONS.find(o => o.value === heightRange)?.label ?? null,
     (heightRange && WEIGHT_OPTIONS[heightRange].find(o => o.value === weightRange)?.label) || null,
     footSelections.length ? footSelections.map(id => FOOT_NAME[id]).filter(Boolean).join(", ") : null,
+    feel.length ? feel.map(v => FEEL_OPTIONS.find(o => o.value === v)?.label).filter(Boolean).join(", ") : null,
     injuries.length
       ? injuries.map(v => INJURY_OPTIONS.find(o => o.value === v)?.label).filter(Boolean).join(", ")
       : null,
@@ -784,6 +807,19 @@ export default function ShoeFinderPage() {
               isActive={v => footSelections.includes(v)}
               onPick={pickFoot} />
             <p className="text-xs text-gray-500">잘 모르면 넘어가도 돼요. 안 고르면 보통으로 계산해요.</p>
+            {/* 2026-12-16 hyun 님: 질문 하나, 버튼만. 점수는 그대로 두고 같은 점수의 순서만 바꾼다(recommend.ts rankBy) */}
+            <ChipRow title="좋아하는 신발 느낌은?" optional
+              hint="여러 개 골라도 돼요. 같은 조건이면 고른 느낌에 맞는 신발을 먼저 보여 드려요."
+              options={FEEL_OPTIONS}
+              isActive={v => feel.includes(v)}
+              onPick={v => {
+                handleChange();
+                setFeel(prev => {
+                  if (prev.includes(v)) return prev.filter(x => x !== v);
+                  const other = v === "thick" ? "thin" : v === "thin" ? "thick" : null;
+                  return [...prev.filter(x => x !== other), v];
+                });
+              }} />
           </>
         )}
 
@@ -978,6 +1014,25 @@ export default function ShoeFinderPage() {
             ))}
           </ul>
 
+          {showMore && sortedMore.length > 0 && (
+            <ul className="mt-4 flex flex-col gap-4" aria-label="조건에 맞는 신발 더 보기">
+              {sortedMore.map((rec, i) => (
+                <ShoeCard key={rec.shoe.id} rec={rec} rank={sortedPrimary.length + i + 1}
+                  expanded={expandedId === rec.shoe.id}
+                  onToggle={() => setExpandedId(expandedId === rec.shoe.id ? null : rec.shoe.id)}
+                  inCompare={compareIds.includes(rec.shoe.id)}
+                  canAddCompare={compareIds.length < 2 || compareIds.includes(rec.shoe.id)}
+                  onToggleCompare={() => toggleCompare(rec.shoe.id)} />
+              ))}
+            </ul>
+          )}
+          {!showMore && sortedMore.length > 0 && (
+            <button type="button" onClick={() => setMoreOpenFor(resultKey)}
+              className="mt-4 min-h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+              조건에 맞는 신발 더 보기
+            </button>
+          )}
+
           {/* 2026-10-13 한계 고지 — Rundida 의 "Don't trust it for fit"·드롭 급변 주의를 보고 넣었다.
               하단 ※문단에 「직접 신어보고」가 있지만 작고 맨 끝이라, 사기 직전에 보이게 목록 바로 아래에 둔다.
               드롭 문장은 /injury/achilles #drop 이 말하는 만큼만 — 그 글은 「흔히 이야기된다」이고 인용 연구는 드롭 연구가 아니다. */}
@@ -994,7 +1049,7 @@ export default function ShoeFinderPage() {
           {compareIds.length > 0 && (
             <ComparePanel
               compareIds={compareIds}
-              shoes={sortedPrimary.filter(r => compareIds.includes(r.shoe.id)).map(r => r.shoe)}
+              shoes={shownRecs.filter(r => compareIds.includes(r.shoe.id)).map(r => r.shoe)}
               onClear={() => setCompareIds([])}
               userWidth={selectedWidth}
               userFootType={selectedType}
