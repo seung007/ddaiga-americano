@@ -62,8 +62,8 @@ for (const heightCm of HEIGHTS) for (const weightKg of WEIGHTS) for (const footT
 for (const use of ["daily", "long", "tempo", "racing"]) for (const level of ["beginner", undefined]) for (const budgetKrw of [undefined, 150000, 200000])
   for (const footType of FOOT) for (const footWidth of WIDTH) for (const gender of GENDER)
     profiles.push({ heightCm: 170, weightKg: 68, footType, footWidth, gender, use, ...(level ? { level } : {}), ...(budgetKrw ? { budgetKrw } : {}) });
-// 2026-12-16: 「좋아하는 신발 느낌」을 고른 경우 — 버튼 4개 각각 + 푹신·두꺼움 조합 × 용도 4 × 초보/아님 = 40개(발·성별은 보통·미선택)
-const FEELS = [["soft"], ["light"], ["thick"], ["thin"], ["soft", "thick"]];
+// 2026-12-16: 「좋아하는 신발 느낌」을 고른 경우 — 버튼 5개 각각 + 푹신·두꺼움 · 단단·얇음·가벼움 조합 × 용도 4 × 초보/아님 = 56개(발·성별은 보통·미선택)
+const FEELS = [["soft"], ["firm"], ["light"], ["thick"], ["thin"], ["soft", "thick"], ["firm", "thin", "light"]];
 const feelProfiles = [];
 for (const feel of FEELS) for (const use of ["daily", "long", "tempo", "racing"]) for (const level of ["beginner", undefined])
   feelProfiles.push({ heightCm: 170, weightKg: 68, footType: "neutral", footWidth: "normal", use, feel, ...(level ? { level } : {}) });

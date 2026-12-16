@@ -357,11 +357,11 @@ export interface RecommendResult {
  * 2026-12-16 hyun 님(「좋아하는 신발 느낌은?」): 현행 여부 다음에 고른 느낌에 맞는 개수(많은 순), 가벼움을 골랐으면 무게 가벼운 순.
  *   점수(rawScore)·가점은 건드리지 않는다 — 같은 점수 안에서만 순서가 바뀐다. 느낌을 고르지 않으면 이 두 단계는 0 이라 전과 같다.
  */
-/** 고른 느낌 중 이 신발의 원장 값과 맞는 개수 — 푹신(softness soft) · 두꺼움/얇음(밑창 두께 구간). 값이 없으면 맞지 않음으로 센다 */
+/** 고른 느낌 중 이 신발의 원장 값과 맞는 개수 — 푹신/단단(softness soft/firm) · 두꺼움/얇음(밑창 두께 구간). 값이 없으면 맞지 않음으로 센다 */
 export function feelMatches(shoe: Shoe, feel: FeelPref[] | undefined): FeelPref[] {
   if (!feel?.length) return [];
   const t = thicknessOf(shoe.stackHeightMm);
-  return feel.filter((f) => (f === "soft" && shoe.softness === "soft") || (f === "thick" && t === "thick") || (f === "thin" && t === "thin"));
+  return feel.filter((f) => (f === "soft" && shoe.softness === "soft") || (f === "firm" && shoe.softness === "firm") || (f === "thick" && t === "thick") || (f === "thin" && t === "thin"));
 }
 /**
  * 가벼움 순서에 쓰는 무게 — 270mm 로 잰 값만(원장 248켤레 중 207켤레). 잰 사이즈가 다르면 무게를 견줄 수 없어(labels.ts sameWeightBasis)
@@ -514,6 +514,7 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
     const hit = feelMatches(shoe, profile.feel);
     const out: string[] = [];
     if (hit.includes("soft")) out.push(`고르신 푹신한 느낌이에요. 이 신발은 ${SOFT_KO.soft}이에요`);
+    if (hit.includes("firm")) out.push(`고르신 단단한 느낌이에요. 이 신발은 ${SOFT_KO.firm}이에요`);
     for (const t of ["thick", "thin"] as const) {
       if (hit.includes(t)) out.push(`고르신 ${t === "thick" ? "두꺼운" : "얇은"} 밑창이에요. 이 신발은 밑창 두께가 ${THICK_KO[t]}이에요`);
     }

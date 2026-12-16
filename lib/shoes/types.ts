@@ -305,7 +305,7 @@ export type Gender = "male" | "female";
 /** 러닝 경험 (PRD F-01) — 초심자는 카본·레이싱화 제외 */
 export type RunnerLevel = "beginner" | "intermediate" | "advanced";
 /** 좋아하는 신발 느낌 (2026-12-16 hyun 님: 「좋아하는 신발 느낌은?」 버튼만 누르는 선택 질문) — 원장 값(푹신함·밑창 두께·무게)과 맞춰 볼 뿐, 점수에는 넣지 않는다 */
-export type FeelPref = "soft" | "light" | "thick" | "thin";
+export type FeelPref = "soft" | "firm" | "light" | "thick" | "thin";
 
 /** 주 평균 거리대 (PRD F-01) */
 export type RunDistance = "short" | "mid" | "long";
@@ -337,6 +337,6 @@ export interface RunnerProfile {
   injuryHistory?: InjuryArea[];
   /** 예산 상한 (원). 초과 모델은 감점 (PRD F-01 수용기준) */
   budgetKrw?: number;
-  /** 좋아하는 신발 느낌 — 같은 점수의 순서만 바꾼다(recommend.ts rankBy). 두꺼움·얇음은 함께 오지 않는다 */
+  /** 좋아하는 신발 느낌 — 같은 점수의 순서만 바꾼다(recommend.ts rankBy). 푹신·단단, 두꺼움·얇음은 함께 오지 않는다 */
   feel?: FeelPref[];
 }

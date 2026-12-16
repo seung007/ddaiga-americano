@@ -18,7 +18,7 @@ import { BODY_TYPE_LABEL, KR_AVAILABILITY_LABEL } from "@/lib/shoes/types";
 import type { FeelPref, FootType, FootWidth, Gender, InjuryArea, Recommendation, RunDistance, RunnerLevel, Shoe, ShoeUse } from "@/lib/shoes/types";
 import {
   FOOT_OPTIONS, HEIGHT_OPTIONS, readSavedProfile, STABILITY_LABEL, STORAGE_KEY, USE_LABEL, USE_NAME, USES, WEIGHT_OPTIONS,
-  type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP, FEEL_OPTIONS, cleanFeel } from "@/lib/shoes/profileOptions";
+  type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP, FEEL_OPTIONS, FEEL_OPPOSITE, cleanFeel } from "@/lib/shoes/profileOptions";
 import FeedbackForm from "@/components/FeedbackForm";
 import { finderEvent, knownShoeIds, sendFinderAction, sendFinderRun, setStatsOff, statsOff } from "@/lib/finderStats";
 import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, priceText, shownPrice } from "@/lib/shoes/labels";
@@ -809,15 +809,14 @@ export default function ShoeFinderPage() {
             <p className="text-xs text-gray-500">잘 모르면 넘어가도 돼요. 안 고르면 보통으로 계산해요.</p>
             {/* 2026-12-16 hyun 님: 질문 하나, 버튼만. 점수는 그대로 두고 같은 점수의 순서만 바꾼다(recommend.ts rankBy) */}
             <ChipRow title="좋아하는 신발 느낌은?" optional
-              hint="여러 개 골라도 돼요. 같은 조건이면 고른 느낌에 맞는 신발을 먼저 보여 드려요."
+              hint="여러 개 골라도 돼요(푹신·단단, 두꺼움·얇음은 하나만). 같은 조건이면 고른 느낌에 맞는 신발을 먼저 보여 드려요."
               options={FEEL_OPTIONS}
               isActive={v => feel.includes(v)}
               onPick={v => {
                 handleChange();
                 setFeel(prev => {
                   if (prev.includes(v)) return prev.filter(x => x !== v);
-                  const other = v === "thick" ? "thin" : v === "thin" ? "thick" : null;
-                  return [...prev.filter(x => x !== other), v];
+                  return [...prev.filter(x => x !== FEEL_OPPOSITE[v]), v];
                 });
               }} />
           </>

@@ -68,19 +68,22 @@ export type SavedProfile = {
 
 /**
  * 「좋아하는 신발 느낌은?」 버튼 (2026-12-16 hyun 님: 질문 하나, 버튼만). 원장 값과 맞춰 볼 수 있는 것만 둔다.
- * 「단단」은 뺐다 — 현행 추천 후보 123켤레 중 단단한 편이 9켤레뿐이라 눌러도 결과가 거의 고정된다(12-16 측정, 자리에 없어 이렇게 정함)
+ * 「단단」도 둔다(2026-12-16 hyun 님: 단단한 걸 좋아할 수 있다). 현행 추천 후보 123켤레 중 단단한 편은 9켤레뿐이라
+ *   누르면 그 9켤레가 같은 점수 안에서 앞으로 온다 — 푹신함 값이 더 채워지면 늘어난다
  */
 export const FEEL_OPTIONS: { value: FeelPref; label: string }[] = [
   { value: "soft", label: "푹신" },
+  { value: "firm", label: "단단" },
   { value: "light", label: "가벼움" },
   { value: "thick", label: "두꺼움" },
   { value: "thin", label: "얇음" },
 ];
-/** 고른 느낌 정리 — 선택지 밖 값은 버리고, 두꺼움·얇음이 함께 있으면 나중 것만 */
+/** 서로 반대라 함께 고를 수 없는 짝 — 한쪽을 누르면 다른 쪽이 풀린다 */
+export const FEEL_OPPOSITE: Partial<Record<FeelPref, FeelPref>> = { soft: "firm", firm: "soft", thick: "thin", thin: "thick" };
+/** 고른 느낌 정리 — 선택지 밖 값은 버리고, 반대 짝(푹신·단단, 두꺼움·얇음)이 함께 있으면 나중 것만. 그래서 많아야 3개(느낌 1 · 두께 1 · 가벼움) */
 export function cleanFeel(v: unknown): FeelPref[] {
   const arr = (Array.isArray(v) ? v : []).filter((x): x is FeelPref => FEEL_OPTIONS.some((o) => o.value === x));
-  const lastThick = [...arr].reverse().find((x) => x === "thick" || x === "thin");
-  return arr.filter((x, i) => arr.indexOf(x) === i && ((x !== "thick" && x !== "thin") || x === lastThick));
+  return arr.filter((x, i) => arr.indexOf(x) === i && !arr.slice(i + 1).includes(FEEL_OPPOSITE[x] as FeelPref));
 }
 
 /**
