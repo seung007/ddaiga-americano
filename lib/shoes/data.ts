@@ -440,7 +440,8 @@ const ENTRIES: ShoeEntry[] = [
     colorways: ["갤럭시", "블랙/화이트", "화이트/실버"],
     widthOptions: ["B", "D", "2E", "4E"],
     priceUsd: 175,
-    priceKrw: 229000,
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 209000, // nbkorea.com 「1080 V15 (남성, 2E)」 NBPFGF701G 209,000원(할인 표시 없음) — 2026-12-16 hyun 님 화면. 찍은 화면은 2E 판, 수집기가 읽은 공식몰 값도 209,000. 전 값 229,000
     krAvailability: "kr_official",
     buyLinks: [
       // 2026-11-10 크롬으로 공식몰에서 직접 확인(검색 결과·상품 페이지가 열림). 공식몰 링크가 없던 신발
@@ -580,7 +581,8 @@ const ENTRIES: ShoeEntry[] = [
     colorways: ["블루/화이트", "블랙/카본"],
     widthOptions: ["D", "2E", "4E"],
     priceUsd: 165,
-    priceKrw: 229000,
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 189000, // asics.co.kr 「젤 님버스 27」 정가 189,000원(할인가 151,200원) — 2026-12-16 hyun 님 화면. 전 값 229,000
     krAvailability: "kr_official",
     buyLinks: [
       { label: "아식스 공식몰 — 지금은 젤님버스 28", url: "https://www.asics.co.kr/goods/search?search_text=Gel-Nimbus", isOfficial: true },
@@ -1066,7 +1068,8 @@ const ENTRIES: ShoeEntry[] = [
     colorways: ["블루/화이트", "블랙/화이트", "옐로우/그린"],
     widthOptions: ["D", "2E"],
     priceUsd: 140,
-    priceKrw: 179000,
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 169000, // asics.co.kr 「노바블라스트 5」 169,000원 — 2026-12-16 hyun 님 화면. 전 값 179,000 은 노바블라스트 6 값
     krAvailability: "kr_official",
     buyLinks: [
       { label: "아식스 공식몰 — 지금은 노바블라스트 6", url: "https://www.asics.co.kr/c/novablast-5", isOfficial: true },
@@ -2857,7 +2860,8 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"],
     priceUsd: 180,
-    priceKrw: 239000,
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 219000, // nike.com/kr 「나이키 스트릭플라이 2 로드 레이싱화」 HF6416 정가 219,000원 — 2026-12-16 hyun 님 화면. 같은 이름의 IO8268(「남성 로드 레이싱화」)은 239,000원 — 스타일 번호가 다른 별개 상품, 원장 스펙·수집기 주소는 HF6416. 전 값 239,000
     krAvailability: "kr_official",
     buyLinks: [
       { label: "나이키 공식몰 — 스트릭플라이 2", url: "https://www.nike.com/kr/w?q=streakfly+2", isOfficial: true },
