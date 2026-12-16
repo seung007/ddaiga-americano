@@ -59,6 +59,24 @@
     "h": 330,
     "checkedAt": "2026-12-07"
   },
+  "asics-dynablast-6": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AS6DYM1-1.jpg&nw=910",
+    "w": 800,
+    "h": 408,
+    "checkedAt": "2026-12-16"
+  },
+  "asics-gel-cumulus-28": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AGC28M2-1.jpg&nw=910",
+    "w": 800,
+    "h": 436,
+    "checkedAt": "2026-12-16"
+  },
+  "asics-gel-kayano-31": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN/1011B867_102_SL_LT_GLB.png",
+    "w": 593,
+    "h": 307,
+    "checkedAt": "2026-12-16"
+  },
   "asics-gel-kayano-33": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C227_100_SL_LT_GLB.png",
     "w": 592,
@@ -71,17 +89,41 @@
     "h": 322,
     "checkedAt": "2026-12-07"
   },
+  "asics-gel-nimbus-26": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN/1011B794_301_SL_LT_GLB.jpg",
+    "w": 693,
+    "h": 384,
+    "checkedAt": "2026-12-16"
+  },
   "asics-gel-nimbus-28": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C127_101_SL_LT_GLB.png",
     "w": 592,
     "h": 342,
     "checkedAt": "2026-11-10"
   },
+  "asics-gel-nimbus-29": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AN29M5-1.jpg&nw=910",
+    "w": 800,
+    "h": 428,
+    "checkedAt": "2026-12-16"
+  },
+  "asics-gt-1000-15": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AG15M0-1.jpg&nw=910",
+    "w": 800,
+    "h": 426,
+    "checkedAt": "2026-12-16"
+  },
   "asics-gt-2000-15": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C235_800_SL_LT_GLB.png",
     "w": 592,
     "h": 310,
     "checkedAt": "2026-11-10"
+  },
+  "asics-magic-speed-4": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN/1011B875_751_SL_LT_GLB.png",
+    "w": 592,
+    "h": 316,
+    "checkedAt": "2026-12-16"
   },
   "asics-magic-speed-5": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1013A183_300_SL_LT_GLB.png",
@@ -149,11 +191,29 @@
     "h": 316,
     "checkedAt": "2026-11-10"
   },
+  "asics-s4-yogiri": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AS4Y1U2-1.jpg&nw=910",
+    "w": 800,
+    "h": 405,
+    "checkedAt": "2026-12-16"
+  },
+  "asics-sonicblast": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2025/1011C083_100_SL_LT_GLB.png",
+    "w": 592,
+    "h": 325,
+    "checkedAt": "2026-12-16"
+  },
   "asics-superblast-3": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1013A177_001_SL_LT_GLB.png",
     "w": 592,
     "h": 323,
     "checkedAt": "2026-11-10"
+  },
+  "asics-trabuco-15": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AT15M0-1.jpg&nw=910",
+    "w": 800,
+    "h": 394,
+    "checkedAt": "2026-12-16"
   },
   "hoka-arahi-9": {
     "src": "https://img.runningwarehouse.com/watermark/rs.php?path=HARI9M4-1.jpg&nw=910",
