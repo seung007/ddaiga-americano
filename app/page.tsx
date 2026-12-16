@@ -25,13 +25,14 @@ import { officialOf } from "@/lib/shoes/official";
 import { photoOf } from "@/lib/shoes/photos";
 import VERIFIED from "@/lib/shoes/verified.json";
 import { SHOES, LISTED_SHOES, SHOE_COUNT } from "@/lib/shoes/data";
+import { isEstimatedPrice } from "@/lib/shoes/labels";
 import { RECOMMENDABLE_COUNT } from "@/lib/shoes/recommend";
 import ShoeThumb from "@/components/ShoeThumb";
 import { upcomingRaces, daysUntil, distanceLabel, currentStatus, type Race } from "@/lib/races";
 
 /**
  * 홈 추천 카드에 실을 신발 — 서버에서 최소 필드만 넘긴다 (전부 싣는다. 2026-09-16 ShoeStrip 과 같은 이유).
- * 가격은 공식몰 자동 확인값이 목록에 살아 있을 때만 「공식몰 정가」로 넘긴다.
+ * 가격은 확인된 값(공식몰 자동 확인 · 원장 확인값)만 officialPrice 로 넘긴다 — 카드는 숫자만, 나머지는 「약」(2026-12-16)
  */
 const FINDER_SHOES: FinderShoe[] = SHOES.map((s) => {
   const o = officialOf(s.id);
@@ -45,7 +46,7 @@ const FINDER_SHOES: FinderShoe[] = SHOES.map((s) => {
     uses: s.uses,
     widthOptions: s.widthOptions,
     priceKrw: s.priceKrw,
-    officialPrice: o?.listed && o.priceKrw ? o.priceKrw : s.priceCheckedAt && !s.priceSource ? s.priceKrw : undefined,
+    officialPrice: o?.listed && o.priceKrw ? o.priceKrw : !isEstimatedPrice(s) ? s.priceKrw : undefined,
   };
 });
 // 2026-11-10: 첫 화면 다리 사진(HERO_SHOE)을 뺐다 — 용도 신발 타일로 대신한다(components/HomeFinderCard.tsx)

@@ -22,9 +22,9 @@ import type { Shoe } from "@/lib/shoes/types";
 import { COMPARE_SLUGS } from "@/lib/compares";
 import { affiliateFor } from "@/lib/shoes/affiliate";
 import { SHOES, LISTED_SHOES } from "@/lib/shoes/data";
-import { NEW_FAMILIES, sourceLabel } from "@/lib/shoes/auto";
+import { NEW_FAMILIES } from "@/lib/shoes/auto";
 import NewFamilyDetail from "@/components/NewFamilyDetail";
-import { hasWide, KRW_UNKNOWN, STABILITY_KO, USE_KO, verifiedAt, won, stackText, dropText, weightText, feelText, SOFT_KO, NONE, positionOf } from "@/lib/shoes/labels";
+import { hasWide, KRW_UNKNOWN, STABILITY_KO, USE_KO, won, isEstimatedPrice, stackText, dropText, weightText, feelText, SOFT_KO, NONE, positionOf } from "@/lib/shoes/labels";
 import { GENDER_FIT_LABEL, KR_AVAILABILITY_LABEL, withFootTypes } from "@/lib/shoes/types";
 import { pageUrl } from "@/lib/site";
 
@@ -56,15 +56,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     const nf = NEW_FAMILIES.find((x) => x.id === id);
     if (!nf) return {};
     // 2026-12-03: 칸이 빈 신발은 그 값을 설명에서 뺀다. KREAM 주소면 「KREAM」으로 적는다
-    const src = sourceLabel(nf);
     const facts = [
       nf.category === "trail" ? "트레일" : null,
-      nf.priceKrw !== undefined ? `${src === "KREAM" ? "KREAM 표기 가격" : "공식몰 정가"} ${nf.priceKrw.toLocaleString()}원` : null,
+      nf.priceKrw !== undefined ? `가격 ${nf.priceKrw.toLocaleString()}원` : null,
       nf.weightG !== undefined ? `무게 ${nf.weightG}g` : null,
       nf.dropMm !== undefined ? `앞뒤 굽 차이 ${nf.dropMm}mm` : null,
     ].filter(Boolean);
     return {
-      title: `${titleNameOf(nf.brand, nf.model)} 가격·무게 — ${src} ${nf.checkedAt} 확인 | 뛰다가 아메리카노`,
+      title: `${titleNameOf(nf.brand, nf.model)} 가격·무게 | 뛰다가 아메리카노`,
       description: `${titleNameOf(nf.brand, nf.model)}${facts.length ? `: ${facts.join(" · ")}` : ""}. 쿠션·안정성·용도는 아직 분류하지 않았어요.`,
       alternates: { canonical: `/shoes/${nf.id}` },
     };
@@ -161,7 +160,6 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
   }
 
   const name = `${s.brand} ${s.model}`;
-  const checked = verifiedAt(s.id);
   const official = officialOf(s.id);
   const compares = COMPARE_SLUGS.filter((slug) => slug.split("-vs-").includes(s.id));
   const nameOf = (sid: string) => {
@@ -210,29 +208,11 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
               </p>
             )}
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <p className="text-xl text-gray-800">{s.priceKrw === undefined ? <span className="text-base text-gray-600">{KRW_UNKNOWN}</span> : s.priceConvertedFromUsd ? <>약 {won(s.priceKrw)} <span className="text-sm text-gray-500">미국 정가 ${s.priceConvertedFromUsd} 환산 · {s.priceSource} · {s.priceCheckedAt} 확인</span></> : s.priceCheckedAt && s.priceSource ? <>{won(s.priceKrw)} <span className="text-sm text-gray-500">발매가 · {s.priceSource} · {s.priceCheckedAt} 확인</span></> : s.priceCheckedAt ? <>{won(s.priceKrw)} <span className="text-sm text-gray-500">공식 정가 · {s.priceCheckedAt} 확인</span></> : <>약 {won(s.priceKrw)}</>}</p>
+              {/* 2026-12-16 hyun 님: 가격 옆에 출처·날짜를 쓰지 않는다(원장 주석에만). 확인된 값은 숫자만, 환산·추정값은 「약」만 붙인다.
+                  공식몰 자동 확인 값이 목록에 있으면 그 값을 쓴다 — 자동 확인 사실은 홈 화면에만 적는다 */}
+              <p className="text-xl text-gray-800">{official?.listed && official.priceKrw ? won(official.priceKrw) : s.priceKrw === undefined ? <span className="text-base text-gray-600">{KRW_UNKNOWN}</span> : !isEstimatedPrice(s) ? won(s.priceKrw) : <>약 {won(s.priceKrw)}</>}</p>
               <LikeButton id={s.id} name={name} />
             </div>
-            {official && (
-              // 2026-11-02 — 공식몰 목록 자동 확인 (lib/shoes/official.ts). 수집기가 2일 연속 같은 값을 읽었을 때만
-              <p className="mt-1 text-xs text-gray-500">
-                {official.listed && official.priceKrw ? (
-                  <>
-                    공식몰 정가{" "}
-                    {official.url ? (
-                      <a href={official.url} rel="nofollow noopener" target="_blank" className="underline underline-offset-2">
-                        {won(official.priceKrw)}
-                      </a>
-                    ) : (
-                      won(official.priceKrw)
-                    )}
-                  </>
-                ) : (
-                  <>공식몰 목록에서 보이지 않아요</>
-                )}{" "}
-                · {official.checkedAt} 자동 확인
-              </p>
-            )}
             <div className="mt-2 flex flex-wrap gap-1.5">
               {s.uses.map((u) => (
                 <span key={u} className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
@@ -250,8 +230,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
 
         {s.auto && (
           <p className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-4 text-sm leading-relaxed text-gray-700">
-            공식몰 목록에서 {s.auto.checkedAt} 자동으로 확인한 새 모델이에요. 가격·무게·앞뒤 굽 차이는 공식몰 값이고,
-            쿠션·안정성·용도·발볼·밑창 두께는 이전 세대{" "}
+            새 모델이에요. 쿠션·안정성·용도·발볼·밑창 두께는 이전 세대{" "}
             <Link href={`/shoes/${s.auto.basedOn}`} className="font-semibold underline underline-offset-2">
               {s.auto.basedOnModel}
             </Link>{" "}
@@ -297,7 +276,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
 
         {!s.successor && official?.newerModel && (
           <p className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-            공식몰에 다음 세대 <strong>{official.newerModel}</strong>이(가) 판매 중이에요. ({official.checkedAt} 자동 확인)
+            공식몰에 다음 세대 <strong>{official.newerModel}</strong>이(가) 판매 중이에요.
           </p>
         )}
 
@@ -440,7 +419,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
         {/* 2026-11-02 — 스펙·가격 표의 값을 질문-답으로. 값이 없는 질문은 만들지 않는다 (lib/faq.ts) */}
         <div className="mt-8">
           <FaqSection
-            items={shoeFaq(s, official, checked)}
+            items={shoeFaq(s, official)}
             title={`${s.model}, 자주 묻는 질문`}
             schemaNote={` (뛰다가 아메리카노 확인 기준. 가격·재고는 판매처에서 바뀔 수 있어요.)`}
           />
@@ -449,7 +428,6 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
         <section id="buy" className="mt-8 scroll-mt-20">
           <h2 className="mb-3 text-xl font-bold text-gray-900">구매</h2>
           <BuyLinkButtons shoeId={s.id} shoeName={name} links={s.buyLinks} from="shoe-detail" />
-          <p className="mt-2 text-xs text-gray-400">{s.priceConvertedFromUsd ? `가격은 ${s.priceSource}가 미국 정가를 환율로 바꿔 적은 값이라 국내에서 파는 값과 다를 수 있어요.` : s.priceCheckedAt && s.priceSource ? `가격은 ${s.priceSource}에 적힌 발매가예요. 지금 파는 값은 판매처마다 달라요.` : s.priceCheckedAt ? "가격은 브랜드 공식 판매처의 정가이고, 할인가는 판매처마다 달라요." : "가격은 국내 권장소비자가 기준 추산이고 판매처마다 달라요."}</p>
         </section>
 
         {s.youtubeReviews.length > 0 && (

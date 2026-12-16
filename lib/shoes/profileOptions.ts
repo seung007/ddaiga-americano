@@ -150,8 +150,6 @@ export const SPEC_HELP = {
   stability: "발이 안쪽으로 쏠리는 걸 잡는 구조가 있는지",
   width: "D 보통 · 2E 넓음 · 4E 아주 넓음",
   priceEstimated: "달러 정가로 추산",
-  priceOfficial: "한국 공식몰 정가",
-  priceRelease: "국내 판매처에 적힌 발매가",
-  priceConverted: "미국 정가를 환율로 바꾼 값(국내 판매가와 다를 수 있음)",
+  priceKnown: "할인·쿠폰 적용 전 가격",
 } as const;
 

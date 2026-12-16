@@ -4,7 +4,7 @@ import { SELLER_NOTE } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SHOES } from "@/lib/shoes/data";
-import { wonOr } from "@/lib/shoes/labels";
+import { priceText } from "@/lib/shoes/labels";
 import { withFootTypes } from "@/lib/shoes/types";
 import type { Shoe } from "@/lib/shoes/types";
 import AffiliateNotice from "@/components/AffiliateNotice";
@@ -151,7 +151,7 @@ export default async function ComparePage({
               {shoe.blurb}
             </p>
             <p className="mt-3 text-base font-bold text-gray-900">
-              {wonOr(shoe.priceKrw)}
+              {priceText(shoe)}
             </p>
           </div>
         ))}

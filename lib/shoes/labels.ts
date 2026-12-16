@@ -89,12 +89,26 @@ export function won(n: number): string {
   return `${n.toLocaleString("ko-KR")}원`;
 }
 
+/**
+ * 가격 앞에 「약」을 붙일 값인가 — 확인 날짜가 없거나(달러 추산), 미국 정가 환산값이거나, 판매처 가격일 때.
+ * 2026-12-16 hyun 님: 화면에는 출처·날짜 없이 숫자만, 추정값만 「약」. 화면마다 이 함수 하나로 가른다
+ */
+export function isEstimatedPrice(s: Pick<Shoe, "priceCheckedAt" | "priceConvertedFromUsd" | "priceFromSeller">): boolean {
+  return !s.priceCheckedAt || s.priceConvertedFromUsd !== undefined || s.priceFromSeller === true;
+}
+
 /** 국내 정가를 모르는 신발(priceKrw 비어 있음, 2026-12-14)의 가격 자리 말. 화면마다 같은 말을 쓴다 */
 export const KRW_UNKNOWN = "국내 정가 미확인";
 
 /** 가격 자리 — 값이 있으면 「159,000원」, 없으면 「국내 정가 미확인」 */
 export function wonOr(n: number | undefined): string {
   return n === undefined ? KRW_UNKNOWN : won(n);
+}
+
+/** 신발 가격 자리 — 「159,000원」 · 추정값은 「약 159,000원」 · 없으면 「국내 정가 미확인」(2026-12-16) */
+export function priceText(s: Pick<Shoe, "priceKrw" | "priceCheckedAt" | "priceConvertedFromUsd" | "priceFromSeller">): string {
+  if (s.priceKrw === undefined) return KRW_UNKNOWN;
+  return `${isEstimatedPrice(s) ? "약 " : ""}${won(s.priceKrw)}`;
 }
 
 /** 가격순 비교 — 정가를 모르는 신발은 오름차순·내림차순 모두 맨 뒤 */
