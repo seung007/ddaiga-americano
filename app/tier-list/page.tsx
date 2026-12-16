@@ -8,7 +8,8 @@ import FaqSection, { type FaqItem } from "@/components/FaqSection";
 import ShoeJsonLd, { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
 import TableOfContents from "@/components/TableOfContents";
 import { pageUrl } from "@/lib/site";
-import { dropText, feelText, priceText, weightText } from "@/lib/shoes/labels";
+import { dropText, feelText, priceKrwOf, priceText, weightText } from "@/lib/shoes/labels";
+import { discontinuedLast } from "@/lib/shoes/market";
 
 /**
  * 러닝화 계급도 — **순서는 있다. 다만 품질 순서가 아니라 러너 수준 순서다.**
@@ -60,13 +61,15 @@ export const metadata: Metadata = {
 const POOL = SHOES.filter((s): s is Shoe & { priceKrw: number } => s.gender !== "female" && s.priceKrw !== undefined);
 const CLASSIFIED = new Set<string>();
 const LADDER = RUNGS.map((r) => {
-  const shoes = POOL.filter((s) => !CLASSIFIED.has(s.id) && r.match(s)).sort(
-    (a, b) => a.priceKrw - b.priceKrw
+  // 2026-12-16: 가격은 화면에 보이는 값(priceKrwOf)으로 줄 세우고, 단종(공식 판매처 목록에서 안 보임)은 칸 안에서 맨 뒤
+  const shoes = discontinuedLast(
+    POOL.filter((s) => !CLASSIFIED.has(s.id) && r.match(s)).sort((a, b) => (priceKrwOf(a) ?? a.priceKrw) - (priceKrwOf(b) ?? b.priceKrw)),
+    (s) => s.id
   );
   shoes.forEach((s) => CLASSIFIED.add(s.id));
   return { ...r, shoes };
 });
-const UNCLASSIFIED = POOL.filter((s) => !CLASSIFIED.has(s.id));
+const UNCLASSIFIED = discontinuedLast(POOL.filter((s) => !CLASSIFIED.has(s.id)), (s) => s.id);
 
 const won = (n: number) => n.toLocaleString() + "원";
 const range = (ns: number[]) =>
@@ -153,7 +156,7 @@ export default function TierListPage() {
             <h2 id={r.id} className="mt-10 text-xl font-bold text-gray-900">
               {r.label}{" "}
               <span className="text-sm font-normal text-gray-500">
-                {r.shoes.length}개 · {range(r.shoes.map((s) => s.priceKrw))}
+                {r.shoes.length}개 · {range(r.shoes.map((s) => priceKrwOf(s) ?? s.priceKrw))}
               </span>
             </h2>
 

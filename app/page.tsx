@@ -26,6 +26,7 @@ import { photoOf } from "@/lib/shoes/photos";
 import VERIFIED from "@/lib/shoes/verified.json";
 import { SHOES, LISTED_SHOES, SHOE_COUNT } from "@/lib/shoes/data";
 import { shownPrice } from "@/lib/shoes/labels";
+import { discontinuedLast } from "@/lib/shoes/market";
 import { RECOMMENDABLE_COUNT } from "@/lib/shoes/recommend";
 import ShoeThumb from "@/components/ShoeThumb";
 import { upcomingRaces, daysUntil, distanceLabel, currentStatus, type Race } from "@/lib/races";
@@ -34,7 +35,8 @@ import { upcomingRaces, daysUntil, distanceLabel, currentStatus, type Race } fro
  * 홈 추천 카드에 실을 신발 — 서버에서 최소 필드만 넘긴다 (전부 싣는다. 2026-09-16 ShoeStrip 과 같은 이유).
  * 가격은 확인된 값(공식몰 자동 확인 · 원장 확인값)만 officialPrice 로 넘긴다 — 카드는 숫자만, 나머지는 「약」(2026-12-16)
  */
-const FINDER_SHOES: FinderShoe[] = SHOES.map((s) => {
+// 2026-12-16 단종(공식 판매처 목록에서 안 보임)은 브랜드별 줄에서 맨 뒤 — 미리 보기 12칸에 먼저 들어가지 않게
+const FINDER_SHOES: FinderShoe[] = discontinuedLast(SHOES, (s) => s.id).map((s) => {
   const ph = photoOf(s.id);
   return {
     id: s.id,

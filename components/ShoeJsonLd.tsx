@@ -1,6 +1,6 @@
 import type { Shoe } from "@/lib/shoes/types";
 import { SITE_URL } from "@/lib/site";
-import { SOFT_KO } from "@/lib/shoes/labels";
+import { priceKrwOf, SOFT_KO } from "@/lib/shoes/labels";
 import { koNameOf } from "@/lib/shoes/aliases";
 
 /**
@@ -76,7 +76,8 @@ function productOf(s: Shoe) {
     category: "러닝화",
     // 가격은 실제 한국 권장소비자가다. 재고·평점은 모르므로 넣지 않는다(위 주석 참고).
     // 2026-12-14: 국내 정가 미확인(priceKrw 비어 있음)이면 offers 를 만들지 않는다
-    ...(s.priceKrw !== undefined ? { offers: { "@type": "Offer", price: s.priceKrw, priceCurrency: "KRW" } } : {}),
+    // 2026-12-16: 화면에 보이는 숫자와 같은 값(priceKrwOf — 판매처 파일 market.json 포함). 판매처 파일이 비면 전과 같다
+    ...(priceKrwOf(s) !== undefined ? { offers: { "@type": "Offer", price: priceKrwOf(s), priceCurrency: "KRW" } } : {}),
     weight: {
       "@type": "QuantitativeValue",
       value: s.weightG,

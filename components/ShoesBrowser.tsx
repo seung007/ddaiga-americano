@@ -6,7 +6,8 @@ import ShoeThumb from "@/components/ShoeThumb";
 import { finderEvent } from "@/lib/finderOptOut";
 import { SHOES, SHOE_COUNT } from "@/lib/shoes/data";
 import { NEW_FAMILIES, isTrail } from "@/lib/shoes/auto";
-import { byPrice, hasWide, priceText, shownPrice, USE_KO, won, SOFT_KO, SOFT_ORDER, THICK_KO, THICK_ORDER, thicknessOf, dropText, weightText, feelText } from "@/lib/shoes/labels";
+import { byShownPrice, priceKrwOf, hasWide, priceText, shownPrice, USE_KO, SOFT_KO, SOFT_ORDER, THICK_KO, THICK_ORDER, thicknessOf, dropText, weightText, feelText } from "@/lib/shoes/labels";
+import { discontinuedLast } from "@/lib/shoes/market";
 import { describeSaved, profileFromSaved, readSavedProfile, type SavedProfile } from "@/lib/shoes/profileOptions";
 import { rankAllShoes } from "@/lib/shoes/recommend";
 import type { Shoe, ShoeUse } from "@/lib/shoes/types";
@@ -160,10 +161,12 @@ export default function ShoesBrowser() {
       if (use !== "전체" && !s.uses.includes(use as ShoeUse)) return false;
       if (thick !== "전체") { const t = thicknessOf(s.stackHeightMm); if (!t || THICK_KO[t] !== thick) return false; }
       if (soft !== "전체" && (!s.softness || SOFT_KO[s.softness] !== soft)) return false;
-      if (price !== "전체" && s.priceKrw === undefined) return false; // 국내 정가 미확인(2026-12-14)은 가격 필터에서 뺀다
-      if (price === "15만원 이하" && s.priceKrw! > 150_000) return false;
-      if (price === "15–20만원" && (s.priceKrw! <= 150_000 || s.priceKrw! > 200_000)) return false;
-      if (price === "20만원 초과" && s.priceKrw! <= 200_000) return false;
+      // 2026-12-16: 가격 필터·정렬은 화면에 보이는 값(priceKrwOf — 공식몰 → 판매처 정가 → 원장 → 판매처 판매가)으로
+      const krw = priceKrwOf(s);
+      if (price !== "전체" && krw === undefined) return false; // 국내 정가 미확인(2026-12-14)은 가격 필터에서 뺀다
+      if (price === "15만원 이하" && krw! > 150_000) return false;
+      if (price === "15–20만원" && (krw! <= 150_000 || krw! > 200_000)) return false;
+      if (price === "20만원 초과" && krw! <= 200_000) return false;
       if (wide && !hasWide(s)) return false;
       if (stability && s.stability === "neutral") return false;
       if (carbon && !s.hasCarbon) return false;
@@ -172,16 +175,17 @@ export default function ShoesBrowser() {
       if (ranking && !ranking.has(s.id)) return false; // 성별 자격 밖(여성 전용 라스트 등)
       return true;
     });
-    if (ranking && sort === "default") return list.sort((a, b) => ranking.get(a.id)!.order - ranking.get(b.id)!.order);
-    if (sort === "price_asc") return list.sort(byPrice(1));
-    if (sort === "price_desc") return list.sort(byPrice(-1));
+    // 2026-12-16 단종(isDiscontinued)은 어떤 정렬에서도 맨 뒤 — 지우지 않고 정보로 남긴다(소프트 딜리트)
+    if (ranking && sort === "default") return discontinuedLast(list.sort((a, b) => ranking.get(a.id)!.order - ranking.get(b.id)!.order), (x) => x.id);
+    if (sort === "price_asc") return discontinuedLast(list.sort(byShownPrice(1)), (x) => x.id);
+    if (sort === "price_desc") return discontinuedLast(list.sort(byShownPrice(-1)), (x) => x.id);
     // 2026-11-24: 무게는 잰 사이즈(mm)가 같은 것끼리만 비교한다 — 270mm 로 잰 신발을 먼저 가벼운 순으로,
     //   다른 사이즈로 잰 신발은 사이즈별로 묶어 그 뒤에, 사이즈를 모르는 신발은 맨 뒤에
     if (sort === "light") {
       const rank = (x: Shoe) => (x.weightSizeMm === 270 ? 0 : x.weightSizeMm != null ? x.weightSizeMm : 9999);
-      return list.sort((a, b) => rank(a) - rank(b) || a.weightG - b.weightG);
+      return discontinuedLast(list.sort((a, b) => rank(a) - rank(b) || a.weightG - b.weightG), (x) => x.id);
     }
-    return list;
+    return discontinuedLast(list, (x) => x.id);
   }, [pq, brand, use, thick, soft, price, wide, stability, carbon, hideOld, likedOnly, liked, ranking, sort]);
 
   const firstMisfit = ranking && sort === "default" ? shown.findIndex((s) => !ranking.get(s.id)?.fits) : -1;
@@ -193,10 +197,11 @@ export default function ShoesBrowser() {
       if (pq.length && !matchesPrepared(NEW_SEARCH_KEY.get(s.id) ?? "", pq)) return false;
       if (brand !== "전체" && s.brand !== brand) return false;
       if (price !== "전체") {
-        if (s.priceKrw === undefined) return false; // 가격을 모르면 가격 필터에서는 뺀다
-        if (price === "15만원 이하" && s.priceKrw > 150_000) return false;
-        if (price === "15–20만원" && (s.priceKrw <= 150_000 || s.priceKrw > 200_000)) return false;
-        if (price === "20만원 초과" && s.priceKrw <= 200_000) return false;
+        const krw = priceKrwOf(s);
+        if (krw === undefined) return false; // 가격을 모르면 가격 필터에서는 뺀다
+        if (price === "15만원 이하" && krw > 150_000) return false;
+        if (price === "15–20만원" && (krw <= 150_000 || krw > 200_000)) return false;
+        if (price === "20만원 초과" && krw <= 200_000) return false;
       }
       return true;
     });
@@ -210,21 +215,23 @@ export default function ShoesBrowser() {
    */
   const items = useMemo<({ t: "c"; s: Shoe } | { t: "n"; s: NewShoe })[]>(() => {
     type Item = { t: "c"; s: Shoe } | { t: "n"; s: NewShoe };
+    // 2026-12-16 단종은 분류 전 신발까지 섞은 뒤에도 맨 뒤
+    const last = (xs: Item[]) => discontinuedLast(xs, (x) => x.s.id);
     const c: Item[] = shown.map((s) => ({ t: "c" as const, s }));
     const n: Item[] = shownNew.map((s) => ({ t: "n" as const, s }));
     if (sort === "price_asc" || sort === "price_desc") {
       const dir = sort === "price_asc" ? 1 : -1;
       // 2026-12-14: 분류된 신발도 국내 정가 미확인이 있다 — 둘 다 값이 있는 것만 줄 세우고 나머지는 맨 뒤
       const all = [...c, ...n];
-      const known = all.filter((x) => x.s.priceKrw !== undefined);
-      known.sort((a, b) => dir * ((a.s.priceKrw as number) - (b.s.priceKrw as number)));
-      return [...known, ...all.filter((x) => x.s.priceKrw === undefined)];
+      const known = all.filter((x) => priceKrwOf(x.s) !== undefined);
+      known.sort((a, b) => dir * ((priceKrwOf(a.s) as number) - (priceKrwOf(b.s) as number)));
+      return last([...known, ...all.filter((x) => priceKrwOf(x.s) === undefined)]);
     }
     if (sort === "light") {
       const sized = c.filter((x) => (x.s as Shoe).weightSizeMm != null);
       const unsized = [...c.filter((x) => (x.s as Shoe).weightSizeMm == null), ...n.filter((x) => x.s.weightG !== undefined)];
       unsized.sort((a, b) => (a.s.weightG as number) - (b.s.weightG as number));
-      return [...sized, ...unsized, ...n.filter((x) => x.s.weightG === undefined)];
+      return last([...sized, ...unsized, ...n.filter((x) => x.s.weightG === undefined)]);
     }
     // 기본순 — 같은 브랜드의 분류된 신발 뒤에 하나씩 돌아가며 넣는다(한 곳에 몰리지 않게)
     const slots = new Map<string, number[]>();
@@ -240,7 +247,7 @@ export default function ShoesBrowser() {
       const i = at[k % at.length];
       after.set(i, [...(after.get(i) ?? []), x]);
     }
-    return [...c.flatMap((x, i) => [x, ...(after.get(i) ?? [])]), ...tail];
+    return last([...c.flatMap((x, i) => [x, ...(after.get(i) ?? [])]), ...tail]);
   }, [shown, shownNew, sort]);
 
   /**
@@ -449,9 +456,10 @@ export default function ShoesBrowser() {
                       })()}
                       <p className="mt-2 text-xs text-gray-500">{s.brand}</p>
                       <p className="font-bold leading-snug text-gray-900">{s.model}</p>
-                      {s.priceKrw !== undefined && (
+                      {/* 2026-12-16: 판매처 값(market.json)도 같은 규칙으로 — 공식몰 값이 있으면 전과 같은 글자 */}
+                      {shownPrice(s).krw !== undefined && (
                         <p className="mt-1 text-sm text-gray-800">
-                          {won(s.priceKrw)}
+                          {priceText(s)}
                         </p>
                       )}
                       <p className="mt-1 text-xs text-gray-500">

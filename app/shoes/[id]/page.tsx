@@ -18,6 +18,7 @@ import ShoeHeading from "@/components/ShoeHeading";
 import { rungOf } from "@/lib/shoes/tiers";
 import { predecessorOf, successorOf } from "@/lib/shoes/lineage";
 import { officialOf } from "@/lib/shoes/official";
+import { DISCONTINUED_NOTE, isDiscontinued } from "@/lib/shoes/market";
 import type { Shoe } from "@/lib/shoes/types";
 import { COMPARE_SLUGS } from "@/lib/compares";
 import { affiliateFor } from "@/lib/shoes/affiliate";
@@ -213,6 +214,8 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
               <p className="text-xl text-gray-800">{shownPrice(s).krw === undefined ? <span className="text-base text-gray-600">{KRW_UNKNOWN}</span> : priceText(s)}</p>
               <LikeButton id={s.id} name={name} />
             </div>
+            {/* 2026-12-16 단종(isDiscontinued)은 지우지 않고 정보로 남긴다 — 「단종」이라고 단정하지 않고 확인한 사실만 */}
+            {isDiscontinued(s.id) && <p className="mt-1 text-sm text-gray-600">{DISCONTINUED_NOTE}</p>}
             <div className="mt-2 flex flex-wrap gap-1.5">
               {s.uses.map((u) => (
                 <span key={u} className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600">

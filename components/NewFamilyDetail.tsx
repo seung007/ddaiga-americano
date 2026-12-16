@@ -3,7 +3,8 @@ import ShoeThumb from "@/components/ShoeThumb";
 import ShoeHeading from "@/components/ShoeHeading";
 import { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
 import { isTrail, sourceLabel, type AutoEntry } from "@/lib/shoes/auto";
-import { won } from "@/lib/shoes/labels";
+import { priceText, shownPrice } from "@/lib/shoes/labels";
+import { DISCONTINUED_NOTE, isDiscontinued } from "@/lib/shoes/market";
 import { autoImageSrc, photoOf } from "@/lib/shoes/photos";
 
 /**
@@ -60,11 +61,12 @@ export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }
                 {isTrail(s) && <TrailTag />}
               </p>
               <ShoeHeading brand={s.brand} model={s.model} />
-              {s.priceKrw !== undefined && (
+              {shownPrice(s).krw !== undefined && (
                 <p className="mt-2 text-xl text-gray-800">
-                  {won(s.priceKrw)}
+                  {priceText(s)}
                 </p>
               )}
+              {isDiscontinued(s.id) && <p className="mt-1 text-sm text-gray-600">{DISCONTINUED_NOTE}</p>}
             </div>
           </header>
         </div>

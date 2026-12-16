@@ -1,4 +1,5 @@
 import { officialOf } from "./official";
+import { isDiscontinued } from "./market";
 /**
  * 제휴(어필리에이트) 링크 — 여기 한 곳에만 넣는다.
  *
@@ -218,8 +219,10 @@ export function resolveBuyLinks<T extends { label: string; url: string; isOffici
 ): Array<T & { isAffiliate?: boolean; isProductPage?: boolean }> {
   const off = officialOf(shoeId);
   const product = off?.listed && off.url && !isDown(off.url) ? off.url : null;
+  // 2026-12-16 단종(isDiscontinued)이면 공식몰 버튼을 숨긴다 — 그 밖의 구매 링크(KREAM 등)는 그대로
+  const ended = isDiscontinued(shoeId);
   let out: Array<T & { isAffiliate?: boolean; isProductPage?: boolean }> = links
-    .filter((l) => !(l.isOfficial && isDown(l.url)))
+    .filter((l) => !(l.isOfficial && (ended || isDown(l.url))))
     .map((l) => (product && l.isOfficial ? { ...l, url: product, isProductPage: true } : { ...l }));
   if (product && !out.some((l) => l.isOfficial)) {
     const label = `${BRAND_KO[off!.brand] ?? off!.brand} 공식몰`;

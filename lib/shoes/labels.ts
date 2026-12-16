@@ -1,6 +1,7 @@
 import type { Shoe, ShoeUse, Softness, StabilityType } from "./types";
 import VERIFIED from "./verified.json";
-import { officialOf } from "./official";
+import { officialOf, type OfficialCheck } from "./official";
+import { marketOf, type MarketEntry } from "./market";
 
 /** 러닝화 화면 공용 라벨 — `/shoes` 목록·상세가 같이 쓴다 (2026-09-16) */
 export const USE_KO: Record<ShoeUse, string> = { daily: "데일리", long: "장거리", tempo: "템포", racing: "레이싱" };
@@ -115,14 +116,36 @@ type PriceShoe = Pick<Shoe, "id" | "priceKrw" | "priceCheckedAt" | "priceConvert
  *   ③ 원장 값 → 추정이면(isEstimatedPrice) 「약」
  *   ④ 없음 → 「국내 정가 미확인」
  * 왜: 신발 찾기 카드는 ②·③만 봐서, 공식몰 확인값이 있는 59켤레가 카드에는 「약」, 상세에는 숫자만으로 달랐다(12-16 측정).
- * 추천 순위·예산 거르기는 그대로 원장 priceKrw 를 쓴다 — 공식몰 값과 원장 값이 다른 신발이 있다(12-16: 4켤레, PR 본문)
+ *
+ * 2026-12-16 판매처 파일(market.json, 수집기가 씀)을 끼웠다. 순서:
+ *   ① 공식몰 자동 확인 값 → ② 판매처가 적은 정가(market.listPriceKrw, 숫자만) → ③ 원장 값(추정이면 「약」)
+ *   → ④ 판매처 판매가(market.salePriceKrw, 「약」) → ⑤ 「국내 정가 미확인」
+ *   추천 순위·예산 거르기·목록 가격 정렬도 이 값을 쓴다(priceKrwOf) — 화면 값과 계산 값이 어긋나지 않게(12-16 4켤레 사례).
+ *   market.json 이 비어 있으면 전과 같은 값이다(12-16 측정: 257켤레 모두 이 값 = 원장 priceKrw).
  */
 export function shownPrice(s: PriceShoe): { krw: number | undefined; estimated: boolean } {
-  const o = officialOf(s.id);
+  return pickPrice(s, officialOf(s.id), marketOf(s.id));
+}
+
+/** shownPrice 의 순서 그 자체 — 파일을 읽지 않는 순수 함수라 검사기(check-engine 10)가 시험 값으로 돌린다 */
+export function pickPrice(
+  s: PriceShoe,
+  o: Pick<OfficialCheck, "listed" | "priceKrw"> | null,
+  m: Pick<MarketEntry, "listPriceKrw" | "salePriceKrw"> | null
+): { krw: number | undefined; estimated: boolean } {
   if (o?.listed && o.priceKrw) return { krw: o.priceKrw, estimated: false };
-  if (s.priceKrw === undefined) return { krw: undefined, estimated: false };
-  if (s.auto) return { krw: s.priceKrw, estimated: false };
-  return { krw: s.priceKrw, estimated: isEstimatedPrice(s) };
+  if (m?.listPriceKrw) return { krw: m.listPriceKrw, estimated: false };
+  if (s.priceKrw !== undefined) {
+    if (s.auto) return { krw: s.priceKrw, estimated: false };
+    return { krw: s.priceKrw, estimated: isEstimatedPrice(s) };
+  }
+  if (m?.salePriceKrw) return { krw: m.salePriceKrw, estimated: true };
+  return { krw: undefined, estimated: false };
+}
+
+/** 계산에 쓰는 가격 — 화면에 보이는 숫자와 같은 값(shownPrice). 추천·예산·목록 정렬이 쓴다 */
+export function priceKrwOf(s: PriceShoe): number | undefined {
+  return shownPrice(s).krw;
 }
 
 /** 신발 가격 자리 — 「159,000원」 · 추정값은 「약 159,000원」 · 없으면 「국내 정가 미확인」(shownPrice 규칙) */
@@ -132,6 +155,11 @@ export function priceText(s: PriceShoe): string {
 }
 
 /** 가격순 비교 — 정가를 모르는 신발은 오름차순·내림차순 모두 맨 뒤 */
+export function byShownPrice(dir: 1 | -1) {
+  const cmp = byPrice(dir);
+  return (a: PriceShoe, b: PriceShoe): number => cmp({ priceKrw: priceKrwOf(a) }, { priceKrw: priceKrwOf(b) });
+}
+
 export function byPrice(dir: 1 | -1) {
   return (a: { priceKrw?: number }, b: { priceKrw?: number }): number => {
     if (a.priceKrw === undefined || b.priceKrw === undefined) return (a.priceKrw === undefined ? 1 : 0) - (b.priceKrw === undefined ? 1 : 0);

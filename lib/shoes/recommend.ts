@@ -61,7 +61,8 @@ import type {
 } from "./types";
 import { getBodyType, INJURY_LABEL, isRecommendable, withFootTypes } from "./types";
 import { USE_NAME } from "./profileOptions";
-import { SOFT_KO, THICK_KO, thicknessOf, weightText } from "./labels";
+import { priceKrwOf, SOFT_KO, THICK_KO, thicknessOf, weightText } from "./labels";
+import { isDiscontinued } from "./market";
 
 /**
  * 추천이 보는 후보 — **`SHOES` 를 직접 쓰지 말 것.**
@@ -115,14 +116,27 @@ function isWideForefoot(shoe: Shoe): boolean {
  *   왜: on-cloudboom-max 는 공식몰에서 안 보이는데(12-03) 후속이 사이트에 없어 대표 프로필 54칸에 추천됐다(engine-snapshot 실측).
  *   되돌릴 때는 git 기록의 successorOnSite(같은 브랜드·후속 이름이 POOL 에 있는지)를 다시 넣는다.
  */
-function isEnded(shoe: Shoe): boolean {
-  return officialOf(shoe.id)?.listed === false;
+// 2026-12-16 판매처 쪽 판정을 같이 본다 — 단종(isDiscontinued, lib/shoes/market.ts): 공식몰 기록이 있으면 listed:false,
+//   없으면 판매처 기록(market.json)의 available:false. 추천 4켤레·더 보기에서는 빼고, 목록 순위(rankAllShoes)에서는 맨 뒤(소프트 딜리트).
+const isEnded = (shoe: Shoe): boolean => isDiscontinued(shoe.id);
+/** 추천이 쓰는 가격 — 화면에 보이는 숫자와 같은 값(labels.ts priceKrwOf). 후보는 모두 값이 있다(isRecommendable) */
+const price = (shoe: Shoe): number => priceKrwOf(shoe) ?? (shoe.priceKrw as number);
+/**
+ * 이전 세대(후속 모델이 나와 있음)
+ *   · 원장 successor 칸이 있으면 이전 세대(사람이 적음 — 전과 같음)
+ *   · 2026-12-16 수집기가 공식몰에서 더 새 세대를 봤으면(official.json newerModel) 그것도 이전 세대
+ *     [자리에 없어 이렇게 정함] 단 새 세대가 추천 후보(RECOMMENDABLE — 같은 브랜드·모델명 글자 그대로)일 때만.
+ *     새 세대가 아직 후보가 아니면(스펙 확인 전 자동 추가 상태) 이전 세대로 치지 않고 계속 추천한다 — 그 계열이 추천에서 통째로 비지 않게.
+ *     successor 칸에는 이 조건을 붙이지 않았다(사람이 적은 값이라 전 동작 유지)
+ */
+const RECOMMENDABLE_MODELS = new Set(RECOMMENDABLE.map((s) => `${s.brand}|${s.model}`));
+function newerGenOnSite(shoe: Shoe): string | null {
+  const n = officialOf(shoe.id)?.newerModel;
+  return n && n !== shoe.model && RECOMMENDABLE_MODELS.has(`${shoe.brand}|${n}`) ? n : null;
 }
-/** 이전 세대(후속 모델이 나와 있음) — successor 칸이 있으면 이전 세대다 */
-const isPrevGen = (shoe: Shoe): boolean => !!shoe.successor;
+export const isPrevGen = (shoe: Shoe): boolean => !!shoe.successor || newerGenOnSite(shoe) !== null;
 const HAS_WOMENS = new Set(POOL.map((s) => s.variantOf).filter((v): v is string => !!v));
 function isGenderEligible(shoe: Shoe, gender?: Gender): boolean {
-  if (isEnded(shoe)) return false;
   if (shoe.variantOf) return gender === "female";
   if (gender === "female" && HAS_WOMENS.has(shoe.id)) return false;
   if ((shoe.genderFit ?? "unisex") === "womens_last") return gender === "female";
@@ -302,9 +316,9 @@ function scoreShoe(shoe: RecommendableShoe, profile: RunnerProfile, bodyType: Bo
   // ── 10. 예산 (PRD F-01 수용기준) — 하드 필터는 recommendShoes에서 처리 ──
   // 여기서는 예산 내 모델에 소폭 가점만 (초과 모델은 이미 후보에서 제외됨)
   if (profile.budgetKrw && profile.budgetKrw > 0) possible += 5;
-  if (profile.budgetKrw && profile.budgetKrw > 0 && shoe.priceKrw <= profile.budgetKrw) {
+  if (profile.budgetKrw && profile.budgetKrw > 0 && price(shoe) <= profile.budgetKrw) {
     score += 5;
-    reasons.push(`정가 ${shoe.priceKrw.toLocaleString()}원으로 예산 ${profile.budgetKrw.toLocaleString()}원 안이에요`);
+    reasons.push(`정가 ${price(shoe).toLocaleString()}원으로 예산 ${profile.budgetKrw.toLocaleString()}원 안이에요`);
   }
 
   return {
@@ -376,7 +390,7 @@ function rankBy(cheapFirst: boolean, feel?: FeelPref[]) {
     Number(isPrevGen(a.shoe)) - Number(isPrevGen(b.shoe)) ||
     feelMatches(b.shoe, feel).length - feelMatches(a.shoe, feel).length ||
     (light ? (lightKey(a.shoe) === lightKey(b.shoe) ? 0 : lightKey(a.shoe) < lightKey(b.shoe) ? -1 : 1) : 0) ||
-    (cheapFirst ? a.shoe.priceKrw - b.shoe.priceKrw : b.shoe.priceKrw - a.shoe.priceKrw) ||
+    (cheapFirst ? price(a.shoe) - price(b.shoe) : price(b.shoe) - price(a.shoe)) ||
     a.shoe.id.localeCompare(b.shoe.id);
 }
 const cheapFirstFor = (profile: RunnerProfile, budget: number | null) => budget !== null || profile.level === "beginner";
@@ -480,11 +494,11 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
   // 성별 자격(여성 전용 라스트는 여성에게만) 통과한 후보만 사용
   const scoredAll = RECOMMENDABLE
     .map((shoe) => scoreShoe(shoe, profile, bodyType))
-    .filter((s) => s.eligible);
+    .filter((s) => s.eligible && !isEnded(s.shoe));
 
   // 예산은 '하드 필터' — 선택 시 예산 초과 모델은 후보에서 제외
   const budget = profile.budgetKrw && profile.budgetKrw > 0 ? profile.budgetKrw : null;
-  const scored = budget ? scoredAll.filter((s) => s.shoe.priceKrw <= budget) : scoredAll;
+  const scored = budget ? scoredAll.filter((s) => price(s.shoe) <= budget) : scoredAll;
   const byRank = rankBy(cheapFirstFor(profile, budget), profile.feel);
 
   // 1차: 발볼 + 용도 통과
@@ -554,10 +568,10 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
   // 예산 내 후보가 아예 없으면 — 솔직하게 알리고 예산 초과 근접 모델을 보여줌
   if (budget && scored.length === 0) {
     const overBudget = scoredAll
-      .sort((a, b) => a.shoe.priceKrw - b.shoe.priceKrw)
+      .sort((a, b) => price(a.shoe) - price(b.shoe))
       .slice(0, limit)
       .map((s) => toRec(s, true));
-    const cheapest = Math.min(...scoredAll.map((s) => s.shoe.priceKrw));
+    const cheapest = Math.min(...scoredAll.map((s) => price(s.shoe)));
     return {
       primary: overBudget,
       more: [],
@@ -635,7 +649,7 @@ function flatFinding(profile: RunnerProfile, picks: Shoe[], everyone: Recommenda
     };
   }
   // 이 용도로 나오는 안정화 신발 — 싼 순서
-  const stable = everyone.filter((x) => isStable(x) && (!profile.use || x.uses.includes(profile.use))).sort((a, b) => a.priceKrw - b.priceKrw);
+  const stable = everyone.filter((x) => isStable(x) && (!profile.use || x.uses.includes(profile.use))).sort((a, b) => price(a) - price(b));
   const useName = profile.use ? USE_NAME[profile.use] : "";
   if (stable.length === 0) {
     // 2026-11-23 브랜드 공식 페이지 8곳 확인(PR #30): 안정화 모델의 공식 용도는 일상 달리기·걷기·장거리뿐이었다
@@ -646,8 +660,8 @@ function flatFinding(profile: RunnerProfile, picks: Shoe[], everyone: Recommenda
   }
   const c = stable[0];
   const link = { href: `/shoes/${c.id}`, label: `${BRAND_KO[c.brand] ?? c.brand} ${c.model} 보기` };
-  const name = `${BRAND_KO[c.brand] ?? c.brand} ${c.model}(${c.priceKrw.toLocaleString()}원)`;
-  if (profile.budgetKrw && c.priceKrw > profile.budgetKrw) {
+  const name = `${BRAND_KO[c.brand] ?? c.brand} ${c.model}(${price(c).toLocaleString()}원)`;
+  if (profile.budgetKrw && price(c) > profile.budgetKrw) {
     return { pick: `${profile.budgetKrw.toLocaleString()}원 안에서 잘 맞는 신발로 골랐어요. 발을 잡아 주는 신발(안정화)을 원하시면 ${name}부터 있어요.`, src: [], link };
   }
   return { pick: `이번 ${n}켤레는 발을 잡아 주는 기능이 없는 신발이에요. 그 기능(안정화)을 원하시면 ${name}도 신어 보세요.`, src: [], link };
@@ -730,7 +744,7 @@ function buildProfileComment(profile: RunnerProfile, considered: number, picks: 
  */
 export function rankAllShoes(
   profile: RunnerProfile
-): { id: string; score: number; rawScore: number; reason: string | null; fits: boolean }[] {
+): { id: string; score: number; rawScore: number; reason: string | null; fits: boolean; discontinued: boolean }[] {
   const bodyType = getBodyType(profile.heightCm, profile.weightKg);
   const budget = profile.budgetKrw && profile.budgetKrw > 0 ? profile.budgetKrw : null;
   const byRank = rankBy(cheapFirstFor(profile, budget), profile.feel);
@@ -745,7 +759,9 @@ export function rankAllShoes(
       rawScore: s.rawScore,
       // 모든 카드가 「체형에 최적화」로 같아 보이지 않게, 체형 말고 다른 이유가 있으면 그걸 먼저 낸다
       reason: s.reasons[0] ?? null,
-      fits: s.widthOk && s.useOk && (!budget || s.shoe.priceKrw <= budget),
+      // 2026-12-16 단종(isDiscontinued)은 빼지 않고 맨 뒤 — 「조건에 맞음」에 넣지 않는다(살 수 없어서). 상세·목록에서는 정보로 볼 수 있다
+      fits: !isEnded(s.shoe) && s.widthOk && s.useOk && (!budget || price(s.shoe) <= budget),
+      discontinued: isEnded(s.shoe),
     }))
-    .sort((a, b) => Number(b.fits) - Number(a.fits) || b.score - a.score);
+    .sort((a, b) => Number(a.discontinued) - Number(b.discontinued) || Number(b.fits) - Number(a.fits) || b.score - a.score);
 }

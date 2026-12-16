@@ -21,7 +21,9 @@ import {
   type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP, FEEL_OPTIONS, FEEL_OPPOSITE, cleanFeel } from "@/lib/shoes/profileOptions";
 import FeedbackForm from "@/components/FeedbackForm";
 import { finderEvent, knownShoeIds, sendFinderAction, sendFinderRun, setStatsOff, statsOff } from "@/lib/finderStats";
-import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, priceText, shownPrice } from "@/lib/shoes/labels";
+import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, priceText, shownPrice, priceKrwOf } from "@/lib/shoes/labels";
+/** 정렬 가격 — 화면 숫자와 같은 값(2026-12-16 판매처 파일 포함). 추천 후보는 모두 값이 있다 */
+const krwOf = (s: Shoe): number => priceKrwOf(s) ?? s.priceKrw ?? 0;
 
 // 옵션표·저장 프로필·GA 헬퍼는 `/shoes`(내 조건으로 보기)와 같이 쓰려고 lib 로 옮겼다 (2026-09-16).
 
@@ -448,8 +450,8 @@ export default function ShoeFinderPage() {
   const sortedPrimary = useMemo(() => {
     if (!result) return [];
     const arr = [...result.primary];
-    if (sortKey === "price_asc") arr.sort((a, b) => a.shoe.priceKrw - b.shoe.priceKrw);
-    else if (sortKey === "price_desc") arr.sort((a, b) => b.shoe.priceKrw - a.shoe.priceKrw);
+    if (sortKey === "price_asc") arr.sort((a, b) => krwOf(a.shoe) - krwOf(b.shoe));
+    else if (sortKey === "price_desc") arr.sort((a, b) => krwOf(b.shoe) - krwOf(a.shoe));
     else arr.sort((a, b) => b.score - a.score);
     return arr;
   }, [result, sortKey]);
@@ -463,8 +465,8 @@ export default function ShoeFinderPage() {
   const sortedMore = useMemo(() => {
     if (!result) return [];
     const arr = [...result.more];
-    if (sortKey === "price_asc") arr.sort((a, b) => a.shoe.priceKrw - b.shoe.priceKrw);
-    else if (sortKey === "price_desc") arr.sort((a, b) => b.shoe.priceKrw - a.shoe.priceKrw);
+    if (sortKey === "price_asc") arr.sort((a, b) => krwOf(a.shoe) - krwOf(b.shoe));
+    else if (sortKey === "price_desc") arr.sort((a, b) => krwOf(b.shoe) - krwOf(a.shoe));
     else arr.sort((a, b) => b.score - a.score);
     return arr;
   }, [result, sortKey]);
