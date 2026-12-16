@@ -17,14 +17,6 @@ import { autoImageSrc, photoOf } from "@/lib/shoes/photos";
  */
 const GENDER_KO = { male: "남성", female: "여성", unisex: "공용" } as const;
 
-function host(u: string): string {
-  try {
-    return new URL(u).host;
-  } catch {
-    return u;
-  }
-}
-
 export function TrailTag() {
   return <span className="rounded-full border border-gray-300 px-2 py-0.5 text-xs font-medium text-gray-700">트레일</span>;
 }
@@ -70,10 +62,7 @@ export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }
               <ShoeHeading brand={s.brand} model={s.model} />
               {s.priceKrw !== undefined && (
                 <p className="mt-2 text-xl text-gray-800">
-                  {won(s.priceKrw)}{" "}
-                  <span className="text-sm text-gray-500">
-                    {src === "KREAM" ? "KREAM 표기 가격" : "공식몰 정가"} · {s.checkedAt} 자동 확인
-                  </span>
+                  {won(s.priceKrw)}
                 </p>
               )}
             </div>
@@ -81,7 +70,7 @@ export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }
         </div>
         <article className="mx-auto max-w-5xl px-6 pb-12 [&>*]:max-w-2xl">
           <p className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-4 text-sm leading-relaxed text-gray-700">
-            {src === "KREAM" ? "KREAM 상품 페이지" : "공식몰 러닝 목록"}에서 {s.checkedAt} 자동으로 확인한 새 신발이에요.{" "}
+            새 신발이에요.{" "}
             {isTrail(s) ? "트레일 신발이라 " : "쿠션·안정성·용도를 아직 분류하지 않아서 "}신발 찾기 추천에는 넣지 않았어요.
           </p>
           <dl className="mt-6 divide-y divide-gray-100 rounded-2xl border border-gray-200">
@@ -93,12 +82,6 @@ export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }
                 : `${s.weightG}g${s.weightBasis ? ` (${s.weightBasis})` : ""}${s.weightSource === "image" ? " · 사양 그림에서 읽은 값" : ""}`}
             </Row>
             <Row label="앞뒤 굽 차이">{s.dropMm === undefined ? "—" : `${s.dropMm}mm`}</Row>
-            <Row label="값 출처">
-              <a href={s.url} rel="nofollow noopener" target="_blank" className="underline underline-offset-2">
-                {host(s.url)}
-              </a>{" "}
-              상품 페이지{src === "KREAM" ? "" : " · 서로 다른 날 두 번 같은 값"}
-            </Row>
           </dl>
           <a
             href={s.url}

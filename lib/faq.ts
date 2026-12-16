@@ -144,35 +144,24 @@ export function raceFaq(r: Race): FaqItem[] {
   return items;
 }
 
-export function shoeFaq(s: Shoe, official: OfficialCheck | null, specCheckedAt: string | null): FaqItem[] {
+export function shoeFaq(s: Shoe, official: OfficialCheck | null): FaqItem[] {
   const name = `${s.brand} ${s.model}`;
   const items: FaqItem[] = [];
 
+  // 2026-12-16 hyun 님: 답에 출처 이름·확인 날짜를 쓰지 않는다(원장 주석에만). 확인된 값은 숫자만, 환산·추정값은 「약」.
+  const priceQ = `${name} 가격은 얼마인가요?`;
   if (official?.listed && official.priceKrw) {
-    items.push({
-      q: `${name} 가격은 얼마인가요?`,
-      a: `한국 공식몰 정가는 ${official.priceKrw.toLocaleString("ko-KR")}원이에요(${official.checkedAt} 자동 확인). 할인·쿠폰가는 넣지 않았어요.`,
-    });
+    items.push({ q: priceQ, a: `${official.priceKrw.toLocaleString("ko-KR")}원이에요. 할인·쿠폰가는 넣지 않았어요.` });
+  } else if (s.priceFromSeller && s.priceKrw !== undefined) {
+    items.push({ q: priceQ, a: `판매처에서 약 ${s.priceKrw.toLocaleString("ko-KR")}원에 살 수 있어요. 판매처와 사이즈마다 달라요.` });
   } else if (s.priceConvertedFromUsd && s.priceKrw !== undefined) {
-    items.push({
-      q: `${name} 가격은 얼마인가요?`,
-      a: `${s.priceSource}가 미국 정가 $${s.priceConvertedFromUsd}를 환율로 바꿔 적은 값은 약 ${s.priceKrw.toLocaleString("ko-KR")}원이에요(${s.priceCheckedAt} 확인). 국내에서 파는 값과 다를 수 있어요.`,
-    });
+    items.push({ q: priceQ, a: `약 ${s.priceKrw.toLocaleString("ko-KR")}원이에요. 국내에서 파는 값과 다를 수 있어요.` });
   } else if (s.priceCheckedAt && s.priceSource && s.priceKrw !== undefined) {
-    items.push({
-      q: `${name} 가격은 얼마인가요?`,
-      a: `${s.priceSource}에 적힌 발매가는 ${s.priceKrw.toLocaleString("ko-KR")}원이에요(${s.priceCheckedAt} 확인). 지금 파는 값은 판매처마다 달라요.`,
-    });
+    items.push({ q: priceQ, a: `${s.priceKrw.toLocaleString("ko-KR")}원이에요. 지금 파는 값은 판매처마다 달라요.` });
   } else if (s.priceCheckedAt && s.priceKrw !== undefined) {
-    items.push({
-      q: `${name} 가격은 얼마인가요?`,
-      a: `브랜드 공식 판매처 정가는 ${s.priceKrw.toLocaleString("ko-KR")}원이에요(${s.priceCheckedAt} 확인). 할인·쿠폰가는 넣지 않았어요.`,
-    });
+    items.push({ q: priceQ, a: `${s.priceKrw.toLocaleString("ko-KR")}원이에요. 할인·쿠폰가는 넣지 않았어요.` });
   } else if (s.priceKrw) {
-    items.push({
-      q: `${name} 가격은 얼마인가요?`,
-      a: `약 ${s.priceKrw.toLocaleString("ko-KR")}원이에요. 공식몰 자동 확인 대상이 아니거나 공식몰 목록에서 보이지 않아 판매처마다 다를 수 있어요.`,
-    });
+    items.push({ q: priceQ, a: `약 ${s.priceKrw.toLocaleString("ko-KR")}원이에요. 판매처마다 다를 수 있어요.` });
   }
 
   const wide = s.widthOptions.filter((w) => w === "2E" || w === "4E");
@@ -212,16 +201,9 @@ export function shoeFaq(s: Shoe, official: OfficialCheck | null, specCheckedAt: 
       q: `${s.model}의 후속 모델이 나왔나요?`,
       a: s.successor
         ? `${josa(s.successor, "이", "가")} 나왔어요. 이전 모델은 할인하는 경우가 있지만 맞는 사이즈가 남아 있지 않을 수 있어요.`
-        : `공식몰 목록에 다음 세대 ${josa(next, "이", "가")} 있어요(${official!.checkedAt} 자동 확인).`,
+        : `공식몰 목록에 다음 세대 ${josa(next, "이", "가")} 있어요.`,
     });
   }
 
-  const parts = [
-    specCheckedAt ? `스펙은 ${specCheckedAt}에 운영자가 출처 페이지를 열어 확인했어요` : null,
-    official ? `가격·판매 여부는 ${official.checkedAt}에 자동 수집기가 한국 공식몰 목록을 서로 다른 날 두 번 읽어 같은 값일 때 반영했어요` : null,
-  ].filter(Boolean);
-  if (parts.length) {
-    items.push({ q: "이 정보는 언제, 누가 확인했나요?", a: parts.join(". ") + "." });
-  }
   return items;
 }

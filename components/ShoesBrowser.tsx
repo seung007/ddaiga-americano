@@ -6,8 +6,8 @@ import { useEffect, useMemo, useState } from "react";
 import ShoeThumb from "@/components/ShoeThumb";
 import { finderEvent } from "@/lib/finderOptOut";
 import { SHOES, SHOE_COUNT } from "@/lib/shoes/data";
-import { NEW_FAMILIES, isTrail, sourceLabel } from "@/lib/shoes/auto";
-import { byPrice, hasWide, KRW_UNKNOWN, USE_KO, won, SOFT_KO, SOFT_ORDER, THICK_KO, THICK_ORDER, thicknessOf, dropText, weightText, feelText } from "@/lib/shoes/labels";
+import { NEW_FAMILIES, isTrail } from "@/lib/shoes/auto";
+import { byPrice, hasWide, isEstimatedPrice, KRW_UNKNOWN, USE_KO, won, SOFT_KO, SOFT_ORDER, THICK_KO, THICK_ORDER, thicknessOf, dropText, weightText, feelText } from "@/lib/shoes/labels";
 import { describeSaved, profileFromSaved, readSavedProfile, type SavedProfile } from "@/lib/shoes/profileOptions";
 import { rankAllShoes } from "@/lib/shoes/recommend";
 import type { Shoe, ShoeUse } from "@/lib/shoes/types";
@@ -452,8 +452,7 @@ export default function ShoesBrowser() {
                       <p className="font-bold leading-snug text-gray-900">{s.model}</p>
                       {s.priceKrw !== undefined && (
                         <p className="mt-1 text-sm text-gray-800">
-                          {won(s.priceKrw)}{" "}
-                          <span className="text-xs text-gray-500">{sourceLabel(s) === "KREAM" ? "KREAM 표기 가격" : "공식몰 정가"}</span>
+                          {won(s.priceKrw)}
                         </p>
                       )}
                       <p className="mt-1 text-xs text-gray-500">
@@ -506,9 +505,9 @@ export default function ShoesBrowser() {
                     {(() => {
                       const o = officialOf(s.id);
                       return o?.listed && o.priceKrw ? (
-                        <p className="mt-1 text-sm text-gray-800">{won(o.priceKrw)} <span className="text-xs text-gray-500">공식몰 정가</span></p>
+                        <p className="mt-1 text-sm text-gray-800">{won(o.priceKrw)}</p>
                       ) : s.priceKrw !== undefined ? (
-                        <p className="mt-1 text-sm text-gray-800">약 {won(s.priceKrw)}</p>
+                        <p className="mt-1 text-sm text-gray-800">{isEstimatedPrice(s) ? "약 " : ""}{won(s.priceKrw)}</p>
                       ) : (
                         <p className="mt-1 text-sm text-gray-600">{KRW_UNKNOWN}</p>
                       );
