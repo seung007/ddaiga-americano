@@ -1,4 +1,4 @@
-import type { FootType, FootWidth, RunnerProfile, ShoeUse } from "./types";
+import type { FeelPref, FootType, FootWidth, RunnerProfile, ShoeUse } from "./types";
 
 /**
  * 신발 찾기 폼의 선택지와 저장 형식 — `/shoe-finder` 와 `/shoes`(내 조건으로 보기)가 같이 쓴다.
@@ -62,7 +62,29 @@ export const STORAGE_KEY = "ddaiga:lastProfile";
 export type SavedProfile = {
   g: string; h: string; w: string; f: string[]; u: string; b: number;
   lv: string; d: string; inj: string[]; t: number;
+  /** 좋아하는 신발 느낌(2026-12-16) — 그 전에 저장된 답에는 없다 */
+  fe?: string[];
 };
+
+/**
+ * 「좋아하는 신발 느낌은?」 버튼 (2026-12-16 hyun 님: 질문 하나, 버튼만). 원장 값과 맞춰 볼 수 있는 것만 둔다.
+ * 「단단」도 둔다(2026-12-16 hyun 님: 단단한 걸 좋아할 수 있다). 현행 추천 후보 123켤레 중 단단한 편은 9켤레뿐이라
+ *   누르면 그 9켤레가 같은 점수 안에서 앞으로 온다 — 푹신함 값이 더 채워지면 늘어난다
+ */
+export const FEEL_OPTIONS: { value: FeelPref; label: string }[] = [
+  { value: "soft", label: "푹신" },
+  { value: "firm", label: "단단" },
+  { value: "light", label: "가벼움" },
+  { value: "thick", label: "두꺼움" },
+  { value: "thin", label: "얇음" },
+];
+/** 서로 반대라 함께 고를 수 없는 짝 — 한쪽을 누르면 다른 쪽이 풀린다 */
+export const FEEL_OPPOSITE: Partial<Record<FeelPref, FeelPref>> = { soft: "firm", firm: "soft", thick: "thin", thin: "thick" };
+/** 고른 느낌 정리 — 선택지 밖 값은 버리고, 반대 짝(푹신·단단, 두꺼움·얇음)이 함께 있으면 나중 것만. 그래서 많아야 3개(느낌 1 · 두께 1 · 가벼움) */
+export function cleanFeel(v: unknown): FeelPref[] {
+  const arr = (Array.isArray(v) ? v : []).filter((x): x is FeelPref => FEEL_OPTIONS.some((o) => o.value === x));
+  return arr.filter((x, i) => arr.indexOf(x) === i && !arr.slice(i + 1).includes(FEEL_OPPOSITE[x] as FeelPref));
+}
 
 /**
  * 저장된 답 → 추천 입력. 키·체중을 모르면 null.
@@ -86,6 +108,7 @@ export function profileFromSaved(p: SavedProfile): RunnerProfile | null {
     level: (p.lv || undefined) as RunnerProfile["level"],
     distance: (p.d || undefined) as RunnerProfile["distance"],
     injuryHistory: Array.isArray(p.inj) && p.inj.length ? (p.inj as RunnerProfile["injuryHistory"]) : undefined,
+    feel: cleanFeel(p.fe).length ? cleanFeel(p.fe) : undefined,
   };
 }
 

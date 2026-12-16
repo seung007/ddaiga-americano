@@ -57,10 +57,11 @@ import { MANUAL_SHOES, SHOES } from "./data";
 import { officialOf } from "./official";
 import type {
   BodyType, FootType, FootWidth, Gender, Recommendation,
-  RecommendableShoe, RunnerProfile, Shoe, ShoeUse, WidthOption,
+  FeelPref, RecommendableShoe, RunnerProfile, Shoe, ShoeUse, WidthOption,
 } from "./types";
 import { getBodyType, INJURY_LABEL, isRecommendable, withFootTypes } from "./types";
 import { USE_NAME } from "./profileOptions";
+import { SOFT_KO, THICK_KO, thicknessOf, weightText } from "./labels";
 
 /**
  * 추천이 보는 후보 — **`SHOES` 를 직접 쓰지 말 것.**
@@ -330,6 +331,11 @@ function scoreShoe(shoe: RecommendableShoe, profile: RunnerProfile, bodyType: Bo
 
 export interface RecommendResult {
   primary: Recommendation[];
+  /**
+   * 「조건에 맞는 신발 더 보기」(2026-12-16 hyun 님) — 4켤레 다음 순위 4켤레. 순서는 추천과 같은 줄(현행 먼저 → 이전 세대 뒤).
+   * 발볼·용도(·예산)를 통과한 후보가 2켤레 이상일 때만 채운다. 용도별 자리 표시는 붙이지 않는다
+   */
+  more: Recommendation[];
   usedFallback: boolean;
   fallbackNote: string;
   /** 내 분석 결과 — 맨 위 한 줄 · 근거가 있는 답의 두 문장 · 안내 · 점수에 넣지 않은 것 (2026-11-23) */
@@ -348,11 +354,28 @@ export interface RecommendResult {
  *   이전 세대보다 먼저. 점수가 더 높은 이전 세대는 그대로 위에 온다 — 빼는 게 아니라 같은 점수에서 뒤로.
  *   인기(거래 수·판매량)는 원장에 데이터가 없어 넣지 않았다. 수집기가 값을 주면 이 「현행 먼저」 다음, 가격 앞에 넣는다.
  * 약관 3항에 같은 규칙을 적는다. 바꾸면 약관도 바꿀 것.
+ * 2026-12-16 hyun 님(「좋아하는 신발 느낌은?」): 현행 여부 다음에 고른 느낌에 맞는 개수(많은 순), 가벼움을 골랐으면 무게 가벼운 순.
+ *   점수(rawScore)·가점은 건드리지 않는다 — 같은 점수 안에서만 순서가 바뀐다. 느낌을 고르지 않으면 이 두 단계는 0 이라 전과 같다.
  */
-function rankBy(cheapFirst: boolean) {
+/** 고른 느낌 중 이 신발의 원장 값과 맞는 개수 — 푹신/단단(softness soft/firm) · 두꺼움/얇음(밑창 두께 구간). 값이 없으면 맞지 않음으로 센다 */
+export function feelMatches(shoe: Shoe, feel: FeelPref[] | undefined): FeelPref[] {
+  if (!feel?.length) return [];
+  const t = thicknessOf(shoe.stackHeightMm);
+  return feel.filter((f) => (f === "soft" && shoe.softness === "soft") || (f === "firm" && shoe.softness === "firm") || (f === "thick" && t === "thick") || (f === "thin" && t === "thin"));
+}
+/**
+ * 가벼움 순서에 쓰는 무게 — 270mm 로 잰 값만(원장 248켤레 중 207켤레). 잰 사이즈가 다르면 무게를 견줄 수 없어(labels.ts sameWeightBasis)
+ * 「값 없음」으로 보고 뒤로 보낸다. 사이즈 환산은 하지 않는다(근거 없는 계산). 「몇 g 이하가 가볍다」 같은 선도 긋지 않는다
+ */
+const LIGHT_BASIS_MM = 270;
+const lightKey = (shoe: Shoe): number => (shoe.weightSizeMm === LIGHT_BASIS_MM ? shoe.weightG : Number.POSITIVE_INFINITY);
+function rankBy(cheapFirst: boolean, feel?: FeelPref[]) {
+  const light = !!feel?.includes("light");
   return (a: Scored, b: Scored): number =>
     b.rawScore - a.rawScore ||
     Number(isPrevGen(a.shoe)) - Number(isPrevGen(b.shoe)) ||
+    feelMatches(b.shoe, feel).length - feelMatches(a.shoe, feel).length ||
+    (light ? (lightKey(a.shoe) === lightKey(b.shoe) ? 0 : lightKey(a.shoe) < lightKey(b.shoe) ? -1 : 1) : 0) ||
     (cheapFirst ? a.shoe.priceKrw - b.shoe.priceKrw : b.shoe.priceKrw - a.shoe.priceKrw) ||
     a.shoe.id.localeCompare(b.shoe.id);
 }
@@ -462,7 +485,7 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
   // 예산은 '하드 필터' — 선택 시 예산 초과 모델은 후보에서 제외
   const budget = profile.budgetKrw && profile.budgetKrw > 0 ? profile.budgetKrw : null;
   const scored = budget ? scoredAll.filter((s) => s.shoe.priceKrw <= budget) : scoredAll;
-  const byRank = rankBy(cheapFirstFor(profile, budget));
+  const byRank = rankBy(cheapFirstFor(profile, budget), profile.feel);
 
   // 1차: 발볼 + 용도 통과
   let pool = scored.filter((s) => s.widthOk && s.useOk);
@@ -483,10 +506,23 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
   //   목록 정렬(rankAllShoes)과 목록·상세 페이지는 그대로라 이전 세대는 거기서 볼 수 있다.
   //   되돌리기: ordered 대신 pool.sort(byRank) 를 넘기면 12-16 오전(#81) 동작이다
   const current = pool.filter((x) => !isPrevGen(x.shoe)).sort(byRank);
-  const ordered = current.length >= limit ? current : [...current, ...pool.filter((x) => isPrevGen(x.shoe)).sort(byRank)];
+  const fullOrder = [...current, ...pool.filter((x) => isPrevGen(x.shoe)).sort(byRank)];
+  const ordered = current.length >= limit ? current : fullOrder;
 
+  // 고른 느낌과 맞은 원장 값을 이유 줄에 — 새 숫자 없이 labels.ts 의 말 그대로(2026-12-16)
+  const feelReasons = (shoe: Shoe): string[] => {
+    const hit = feelMatches(shoe, profile.feel);
+    const out: string[] = [];
+    if (hit.includes("soft")) out.push(`고르신 푹신한 느낌이에요. 이 신발은 ${SOFT_KO.soft}이에요`);
+    if (hit.includes("firm")) out.push(`고르신 단단한 느낌이에요. 이 신발은 ${SOFT_KO.firm}이에요`);
+    for (const t of ["thick", "thin"] as const) {
+      if (hit.includes(t)) out.push(`고르신 ${t === "thick" ? "두꺼운" : "얇은"} 밑창이에요. 이 신발은 밑창 두께가 ${THICK_KO[t]}이에요`);
+    }
+    if (profile.feel?.includes("light") && shoe.weightSizeMm === LIGHT_BASIS_MM) out.push(`가벼운 순으로 봤어요. 이 신발은 ${weightText(shoe)}`);
+    return out;
+  };
   const toRec = (s: typeof scoredAll[0], fb: boolean): Recommendation => ({
-    shoe: s.shoe, score: s.score, reasons: s.reasons,
+    shoe: s.shoe, score: s.score, reasons: [...feelReasons(s.shoe), ...s.reasons],
     isFallback: fb, bodyTypeMatch: s.bodyTypeMatch,
     genderFitMatch: s.genderFitMatch, genderFitNote: s.genderFitNote,
   });
@@ -494,6 +530,8 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
   // 「살펴본 N켤레」 — 이 사람에게 보여 줄 수 있는 후보(성별·판매 종료·예산을 거른 뒤) 수. 코드가 센다(2026-11-23)
   const everyone = scoredAll.map((x) => x.shoe);
   const analysisOf = (picked: Recommendation[]) => buildProfileComment(profile, scored.length, picked.map((r) => r.shoe), everyone);
+
+  const moreOf = (picked: Scored[]) => fullOrder.filter((x) => !picked.includes(x)).slice(0, limit).map((x) => toRec(x, false));
 
   if (pool.length >= 2) {
     // 2026-12-16: 용도를 고르지 않았으면 용도별로 한 켤레씩(pickBySlots). 카드 이유 첫 줄에 어느 자리인지 적는다
@@ -506,11 +544,11 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
       });
       const analysis = analysisOf(primary);
       analysis.notes = ["용도를 고르지 않아 용도별로 한 켤레씩 보여 드려요.", ...analysis.notes];
-      return { primary, usedFallback: false, fallbackNote: "", analysis, bodyType };
+      return { primary, more: moreOf(picked), usedFallback: false, fallbackNote: "", analysis, bodyType };
     }
-    const primary = pickTop(ordered, profile, limit)
-      .map((s) => toRec(s, false));
-    return { primary, usedFallback: false, fallbackNote: "", analysis: analysisOf(primary), bodyType };
+    const picked = pickTop(ordered, profile, limit);
+    const primary = picked.map((s) => toRec(s, false));
+    return { primary, more: moreOf(picked), usedFallback: false, fallbackNote: "", analysis: analysisOf(primary), bodyType };
   }
 
   // 예산 내 후보가 아예 없으면 — 솔직하게 알리고 예산 초과 근접 모델을 보여줌
@@ -522,6 +560,7 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
     const cheapest = Math.min(...scoredAll.map((s) => s.shoe.priceKrw));
     return {
       primary: overBudget,
+      more: [],
       usedFallback: true,
       fallbackNote: `${budget.toLocaleString()}원 이하 신발은 아직 없어요. 가장 싼 신발이 약 ${cheapest.toLocaleString()}원이라 그 근처 가격으로 보여 드려요.`,
       analysis: buildProfileComment(profile, scoredAll.length, overBudget.map((r) => r.shoe), everyone), bodyType,
@@ -537,7 +576,7 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
   const fallback = pickTop(scored.sort(byRank), profile, limit)
     .map((s) => toRec(s, true));
 
-  return { primary: fallback, usedFallback: true, fallbackNote: note, analysis: analysisOf(fallback), bodyType };
+  return { primary: fallback, more: [], usedFallback: true, fallbackNote: note, analysis: analysisOf(fallback), bodyType };
 }
 
 /** 근거 논문의 열쇠 — 화면의 「근거와 출처」 항목(app/shoe-finder/page.tsx 의 SRC)과 짝이다 */
@@ -694,7 +733,7 @@ export function rankAllShoes(
 ): { id: string; score: number; rawScore: number; reason: string | null; fits: boolean }[] {
   const bodyType = getBodyType(profile.heightCm, profile.weightKg);
   const budget = profile.budgetKrw && profile.budgetKrw > 0 ? profile.budgetKrw : null;
-  const byRank = rankBy(cheapFirstFor(profile, budget));
+  const byRank = rankBy(cheapFirstFor(profile, budget), profile.feel);
   return RECOMMENDABLE.map((shoe) => scoreShoe(shoe, profile, bodyType))
     .filter((s) => s.eligible)
     .sort(byRank)
