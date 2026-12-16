@@ -2078,6 +2078,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"],
     priceUsd: 150,
+    // 2026-12-17 값은 그대로, 확인 날짜를 붙임 — 그랜드스테이지 「아디다스 러닝화」 검색 목록 「남성 아디제로 EVO SL」 카드 정상가 209,000원, Chrome 으로 직접 읽음
+    priceCheckedAt: "2026-12-17",
+    priceSource: "그랜드스테이지",
     priceKrw: 209000,
     krAvailability: "kr_official",
     buyLinks: [
@@ -3538,7 +3541,12 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"],
     priceUsd: 140,
-    priceKrw: 159000,
+    // 2026-12-17 159,000(확인 날짜 없는 추정값) → 169,000. 그랜드스테이지(grandstage.a-rt.com) 「아디다스 러닝화」 검색 목록의
+    //   「남성 슈퍼노바 라이즈 3」·「여성 슈퍼노바 라이즈 3」 카드 정상가 169,000원(할인가 109,000~135,000원은 쓰지 않음), Chrome 으로 직접 읽음.
+    //   같은 목록의 「슈퍼노바 라이즈 2」는 159,000원 — 전 값은 이전 세대 값과 같았다
+    priceCheckedAt: "2026-12-17",
+    priceSource: "그랜드스테이지",
+    priceKrw: 169000,
     krAvailability: "kr_official",
     buyLinks: [
       { label: "아디다스 공식몰 — 슈퍼노바 라이즈 3", url: "https://www.adidas.co.kr/search?q=supernova", isOfficial: true },
