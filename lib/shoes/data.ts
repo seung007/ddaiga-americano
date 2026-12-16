@@ -5611,6 +5611,10 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 120, // RunRepeat Specs 「Price $120」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 160200, // KREAM 상품 「Asics Dynablast 5 Blue Fade White」 · 모델번호 1011B983-401 · 「발매가 $120 (약 160,200원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/602773
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 120,
     buyLinks: [
       { label: "무신사 — Dynablast 5", url: "https://www.musinsa.com/search/goods?keyword=Asics%20Dynablast%205", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Asics%20Dynablast%205", isOfficial: false },
