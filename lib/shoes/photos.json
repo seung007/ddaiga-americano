@@ -197,6 +197,12 @@
     "h": 418,
     "checkedAt": "2026-12-07"
   },
+  "mizuno-neo-vista-2": {
+    "src": "https://kor.mizuno.com/web/product/big/202512/f369ee0e2baf6489d63385086439b5f9.jpg",
+    "w": 800,
+    "h": 466,
+    "checkedAt": "2026-12-15"
+  },
   "mizuno-neo-vista-3": {
     "src": "https://kor.mizuno.com/web/product/big/202609/79002ee0ba00c3cf44880c9a0674e7eb.jpg",
     "w": 800,
@@ -232,6 +238,12 @@
     "w": 800,
     "h": 430,
     "checkedAt": "2026-12-07"
+  },
+  "mizuno-wave-rebellion-flash-2": {
+    "src": "https://kor.mizuno.com/web/product/big/shop1_173ba83d92f7e90dcd13da28bbfe7602.jpg",
+    "w": 800,
+    "h": 443,
+    "checkedAt": "2026-12-15"
   },
   "mizuno-wave-rebellion-flash-3": {
     "src": "https://kor.mizuno.com/web/product/big/shop1_9f5d4639b5329ba829ef7e1fbe618ee6.jpg",
@@ -347,6 +359,12 @@
     "h": 162,
     "checkedAt": "2026-12-07"
   },
+  "nike-pegasus-plus-2": {
+    "src": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/4e4836ab-f0e8-4c8b-9cc4-6feb6e89eb81/NIKE+PEGASUS+PLUS+2.png",
+    "w": 367,
+    "h": 183,
+    "checkedAt": "2026-12-15"
+  },
   "on-cloudboom-strike-2": {
     "src": "https://images.ctfassets.net/hnk2vsx53n6l/4iTXLV476QCDizK6WtNwqO/9ee0a53b947a4a85aa9acd31a43eca6a/5f8432a41664b6c0fa43cff4fb7d27e017d9c2d0.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
     "w": 640,
@@ -448,6 +466,12 @@
     "w": 456,
     "h": 244,
     "checkedAt": "2026-12-07"
+  },
+  "puma-foreverrun-nitro-2": {
+    "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/310109/26/sv01/fnd/KOR/fmt/png/포에버런-나이트로-2-brForeverRun-NITRO-2",
+    "w": 474,
+    "h": 248,
+    "checkedAt": "2026-12-15"
   },
   "puma-magnify-nitro-3": {
     "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/311046/01/sv01/fnd/KOR/fmt/png/매그니파이-나이트로-3-brMagnify-NITRO-3",
