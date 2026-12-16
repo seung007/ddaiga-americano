@@ -497,17 +497,41 @@
     "h": 183,
     "checkedAt": "2026-12-15"
   },
+  "on-cloud-x-5": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=ONCX5M1-1.jpg&nw=910",
+    "w": 800,
+    "h": 410,
+    "checkedAt": "2026-12-16"
+  },
+  "on-cloudboom-strike": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=O1CBSM4-1.jpg&nw=910",
+    "w": 800,
+    "h": 450,
+    "checkedAt": "2026-12-16"
+  },
   "on-cloudboom-strike-2": {
     "src": "https://images.ctfassets.net/hnk2vsx53n6l/4iTXLV476QCDizK6WtNwqO/9ee0a53b947a4a85aa9acd31a43eca6a/5f8432a41664b6c0fa43cff4fb7d27e017d9c2d0.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
     "w": 640,
     "h": 329,
     "checkedAt": "2026-12-07"
   },
+  "on-cloudboom-strike-ls": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=OCSLSU1-1.jpg&nw=910",
+    "w": 800,
+    "h": 448,
+    "checkedAt": "2026-12-16"
+  },
   "on-cloudboom-volt": {
     "src": "https://images.ctfassets.net/hnk2vsx53n6l/3bs7NJUhYeD7vdDApOjhgW/bc7d092f2fe8fe75f4fb63eadc831109/51bbb2e079ffc43426a526a6ff0b6258fe5bdaff.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
     "w": 641,
     "h": 346,
     "checkedAt": "2026-12-07"
+  },
+  "on-cloudflow-5": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=ON5CFM2-1.jpg&nw=910",
+    "w": 800,
+    "h": 430,
+    "checkedAt": "2026-12-16"
   },
   "on-cloudsoma": {
     "src": "https://images.ctfassets.net/hnk2vsx53n6l/7nYEaFBCCvHP1r4BktA3um/99ca034f1187a865586044ab82a9fe5c/421a343ad274590944dc3e4eef2b987d1761d93c.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
