@@ -77,6 +77,8 @@ const CHECKS = [
   { name: "판매처가격", cmd: "node", args: ["scripts/check-market.mjs"],               net: false },
   // 2026-12-16 신발은 지우지 않는다(소프트 딜리트) — lib/shoes/ids.lock.json 에 있던 id 가 사라지면 실패
   { name: "신발id잠금", cmd: "node", args: ["scripts/check-ids-lock.mjs"],             net: false },
+  // 2026-12-17 신발 상세 「비슷한 신발」·「이전 세대와 달라진 점」 — 숫자가 원장 값(또는 두 값의 차이)인지, 고르는 규칙을 지키는지
+  { name: "신발관련블록", cmd: "node", args: ["scripts/check-related.mjs"],           net: false },
   // 2026-12-07 분류 전 신발의 RunRepeat 분류(lib/shoes/auto-class.json) — 칸마다 표 원문·주소, id 실재, 트레일 제외. 이 값으로 추천에 들어간다
   { name: "자동분류", cmd: "node", args: ["scripts/check-auto-class.mjs", "--selftest"], net: false },
   // 2026-11-02 새 가이드·블로그 원고가 질문형 소제목·FAQ·최종 수정일·작성 표시를 빠뜨리지 않게 (AGENTS.md 「새 글·페이지 규칙」)
