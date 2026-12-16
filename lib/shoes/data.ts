@@ -3886,6 +3886,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 193600, // KREAM 상품 「Hoka Mach 7 Bell Pepper」 · 모델번호 1171904-BLLP · 「발매가 $145 (약 193,600원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/948433
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 145,
     buyLinks: [
       { label: "무신사 — 호카 마하 7", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%207", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%207", isOfficial: false },
@@ -5146,6 +5150,10 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 145, // RunRepeat Specs 「Price $145」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 193600, // KREAM 상품 「Hoka Clifton 9 Black」 · 모델번호 1127895-BBLC · 「발매가 $145 (약 193,600원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/192555
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 145,
     buyLinks: [
       { label: "무신사 — 호카 클리프톤 9", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%209", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%209", isOfficial: false },
@@ -5205,6 +5213,10 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 186900, // KREAM 상품 「Hoka Mach 5 White Scuba Blue」 · 모델번호 1127893-WSBB · 「발매가 $140 (약 186,900원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/105185
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 140,
     buyLinks: [
       { label: "무신사 — 호카 마하 5", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%205", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%205", isOfficial: false },
@@ -5233,6 +5245,10 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 145, // RunRepeat Specs 「Price $145」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 193600, // KREAM 상품 「Hoka Arahi 7 Droplet Druzy」 · 모델번호 1147850-DTDR · 「발매가 $145 (약 193,600원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/508205
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 145,
     buyLinks: [
       { label: "무신사 — 호카 아라히 7", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%207", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%207", isOfficial: false },
@@ -5289,6 +5305,10 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 190, // RunRepeat Specs 「Price $190」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 253700, // KREAM 상품 「Hoka Mach X 2 Black Stardust」 · 모델번호 1169610-BKSTR · 「발매가 $190 (약 253,700원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/524212
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 190,
     buyLinks: [
       { label: "무신사 — 호카 마하 X 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%202", isOfficial: false },
