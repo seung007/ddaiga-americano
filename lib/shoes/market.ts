@@ -12,7 +12,8 @@ import { officialOf } from "./official";
  *   available    — false 면 수집기가 단종으로 판정한 것(판정 규칙은 수집기 쪽, 근거는 수집기 사건 기록)
  */
 export type MarketEntry = {
-  source: "KREAM" | "무신사" | "그랜드스테이지" | "아디다스 공식몰";
+  /** 2026-12-17 온유어마크 추가 — 호카를 읽는 곳(수집기 PR #37 시험: robots 전체 허용, 「소비자가」가 글자로 적힘) */
+  source: "KREAM" | "무신사" | "그랜드스테이지" | "아디다스 공식몰" | "온유어마크";
   url: string;
   listPriceKrw?: number;
   salePriceKrw?: number;

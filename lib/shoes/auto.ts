@@ -53,6 +53,9 @@ export interface AutoEntry {
   category?: "road" | "trail";
   checkedAt: string;
   checkedBy: "수집기";
+  /** 2026-12-17 false 면 공식몰 목록에서 안 보임 — 수집기가 항목을 지우는 대신 적는다(소프트 딜리트). 없으면 보이는 것 */
+  listed?: boolean;
+  listedCheckedAt?: string;
 }
 
 export const AUTO: Record<string, AutoEntry> = AUTO_JSON as unknown as Record<string, AutoEntry>;

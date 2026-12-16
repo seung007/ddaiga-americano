@@ -24,7 +24,7 @@
   "imageUrlScheme": "https",
   "fields": [
     "kind", "brand", "model", "gender", "basedOn", "priceKrw", "url", "imageUrl", "weightG", "weightBasis",
-    "dropMm", "category", "weightSource", "checkedAt", "checkedBy"
+    "dropMm", "category", "weightSource", "checkedAt", "checkedBy", "listed", "listedCheckedAt"
   ],
   "required": ["kind", "brand", "model", "gender", "url", "checkedAt", "checkedBy"],
   "optionalForNewFamily": ["basedOn", "priceKrw", "imageUrl"],
