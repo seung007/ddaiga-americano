@@ -152,5 +152,6 @@ export const SPEC_HELP = {
   priceEstimated: "달러 정가로 추산",
   priceOfficial: "한국 공식몰 정가",
   priceRelease: "국내 판매처에 적힌 발매가",
+  priceConverted: "미국 정가를 환율로 바꾼 값(국내 판매가와 다를 수 있음)",
 } as const;
 

@@ -1100,7 +1100,10 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                   약 {shoe.priceKrw.toLocaleString()}원
                 </span>
                 <span className="text-xs text-gray-400">
-                  {shoe.auto ? `(공식몰 정가 · ${shoe.auto.checkedAt} 자동 확인)` : shoe.priceCheckedAt && shoe.priceSource ? `(발매가 · ${shoe.priceSource} · ${shoe.priceCheckedAt} 확인)` : shoe.priceCheckedAt ? `(공식 정가 · ${shoe.priceCheckedAt} 확인)` : `($${shoe.priceUsd} · 2026-06-01 추산)`}
+                  {shoe.auto ? `(공식몰 정가 · ${shoe.auto.checkedAt} 자동 확인)`
+                    : shoe.priceConvertedFromUsd
+                    ? `(미국 정가 $${shoe.priceConvertedFromUsd} 환산 · ${shoe.priceSource} · ${shoe.priceCheckedAt} 확인)`
+                    : shoe.priceCheckedAt && shoe.priceSource ? `(발매가 · ${shoe.priceSource} · ${shoe.priceCheckedAt} 확인)` : shoe.priceCheckedAt ? `(공식 정가 · ${shoe.priceCheckedAt} 확인)` : `($${shoe.priceUsd} · 2026-06-01 추산)`}
                 </span>
                 {shoe.successor && (
                   <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
@@ -1200,7 +1203,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                 // 2026-09-21: 판단 필드가 선택이 됐다. 추천 결과에는 값이 있는 신발만
                 // 오지만(recommend.ts 의 RECOMMENDABLE), 타입상 없을 수 있어 방어한다
                 // 2026-10-06: 「권장 체중」「권장 신장」 행을 뺐다 — 출처 없는 사이트 분류이고 체중은 추천에 안 쓴다.
-                ["한국 가격", `${shoe.priceKrw.toLocaleString()}원`, shoe.priceSource ? SPEC_HELP.priceRelease : shoe.auto || shoe.priceCheckedAt ? SPEC_HELP.priceOfficial : SPEC_HELP.priceEstimated],
+                ["한국 가격", `${shoe.priceKrw.toLocaleString()}원`, shoe.priceConvertedFromUsd ? SPEC_HELP.priceConverted : shoe.priceSource ? SPEC_HELP.priceRelease : shoe.auto || shoe.priceCheckedAt ? SPEC_HELP.priceOfficial : SPEC_HELP.priceEstimated],
               ] as [string, string, string][]).map(([label, value, help]) => (
                 <div key={label} className="bg-white rounded-lg border border-gray-200 px-3 py-2">
                   <p className="text-xs text-gray-500">{label}</p>

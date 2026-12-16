@@ -210,7 +210,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
               </p>
             )}
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <p className="text-xl text-gray-800">{s.priceKrw === undefined ? <span className="text-base text-gray-600">{KRW_UNKNOWN}</span> : s.priceCheckedAt && s.priceSource ? <>{won(s.priceKrw)} <span className="text-sm text-gray-500">발매가 · {s.priceSource} · {s.priceCheckedAt} 확인</span></> : s.priceCheckedAt ? <>{won(s.priceKrw)} <span className="text-sm text-gray-500">공식 정가 · {s.priceCheckedAt} 확인</span></> : <>약 {won(s.priceKrw)}</>}</p>
+              <p className="text-xl text-gray-800">{s.priceKrw === undefined ? <span className="text-base text-gray-600">{KRW_UNKNOWN}</span> : s.priceConvertedFromUsd ? <>약 {won(s.priceKrw)} <span className="text-sm text-gray-500">미국 정가 ${s.priceConvertedFromUsd} 환산 · {s.priceSource} · {s.priceCheckedAt} 확인</span></> : s.priceCheckedAt && s.priceSource ? <>{won(s.priceKrw)} <span className="text-sm text-gray-500">발매가 · {s.priceSource} · {s.priceCheckedAt} 확인</span></> : s.priceCheckedAt ? <>{won(s.priceKrw)} <span className="text-sm text-gray-500">공식 정가 · {s.priceCheckedAt} 확인</span></> : <>약 {won(s.priceKrw)}</>}</p>
               <LikeButton id={s.id} name={name} />
             </div>
             {official && (
@@ -449,7 +449,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
         <section id="buy" className="mt-8 scroll-mt-20">
           <h2 className="mb-3 text-xl font-bold text-gray-900">구매</h2>
           <BuyLinkButtons shoeId={s.id} shoeName={name} links={s.buyLinks} from="shoe-detail" />
-          <p className="mt-2 text-xs text-gray-400">{s.priceCheckedAt && s.priceSource ? `가격은 ${s.priceSource}에 적힌 발매가예요. 지금 파는 값은 판매처마다 달라요.` : s.priceCheckedAt ? "가격은 브랜드 공식 판매처의 정가이고, 할인가는 판매처마다 달라요." : "가격은 국내 권장소비자가 기준 추산이고 판매처마다 달라요."}</p>
+          <p className="mt-2 text-xs text-gray-400">{s.priceConvertedFromUsd ? `가격은 ${s.priceSource}가 미국 정가를 환율로 바꿔 적은 값이라 국내에서 파는 값과 다를 수 있어요.` : s.priceCheckedAt && s.priceSource ? `가격은 ${s.priceSource}에 적힌 발매가예요. 지금 파는 값은 판매처마다 달라요.` : s.priceCheckedAt ? "가격은 브랜드 공식 판매처의 정가이고, 할인가는 판매처마다 달라요." : "가격은 국내 권장소비자가 기준 추산이고 판매처마다 달라요."}</p>
         </section>
 
         {s.youtubeReviews.length > 0 && (

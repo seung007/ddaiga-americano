@@ -153,6 +153,11 @@ export function shoeFaq(s: Shoe, official: OfficialCheck | null, specCheckedAt: 
       q: `${name} 가격은 얼마인가요?`,
       a: `한국 공식몰 정가는 ${official.priceKrw.toLocaleString("ko-KR")}원이에요(${official.checkedAt} 자동 확인). 할인·쿠폰가는 넣지 않았어요.`,
     });
+  } else if (s.priceConvertedFromUsd && s.priceKrw !== undefined) {
+    items.push({
+      q: `${name} 가격은 얼마인가요?`,
+      a: `${s.priceSource}가 미국 정가 $${s.priceConvertedFromUsd}를 환율로 바꿔 적은 값은 약 ${s.priceKrw.toLocaleString("ko-KR")}원이에요(${s.priceCheckedAt} 확인). 국내에서 파는 값과 다를 수 있어요.`,
+    });
   } else if (s.priceCheckedAt && s.priceSource && s.priceKrw !== undefined) {
     items.push({
       q: `${name} 가격은 얼마인가요?`,
