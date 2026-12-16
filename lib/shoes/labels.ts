@@ -105,6 +105,12 @@ export function wonOr(n: number | undefined): string {
   return n === undefined ? KRW_UNKNOWN : won(n);
 }
 
+/** 신발 가격 자리 — 「159,000원」 · 추정값은 「약 159,000원」 · 없으면 「국내 정가 미확인」(2026-12-16) */
+export function priceText(s: Pick<Shoe, "priceKrw" | "priceCheckedAt" | "priceConvertedFromUsd" | "priceFromSeller">): string {
+  if (s.priceKrw === undefined) return KRW_UNKNOWN;
+  return `${isEstimatedPrice(s) ? "약 " : ""}${won(s.priceKrw)}`;
+}
+
 /** 가격순 비교 — 정가를 모르는 신발은 오름차순·내림차순 모두 맨 뒤 */
 export function byPrice(dir: 1 | -1) {
   return (a: { priceKrw?: number }, b: { priceKrw?: number }): number => {

@@ -21,7 +21,7 @@ import {
   type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP } from "@/lib/shoes/profileOptions";
 import FeedbackForm from "@/components/FeedbackForm";
 import { finderEvent, knownShoeIds, sendFinderAction, sendFinderRun, setStatsOff, statsOff } from "@/lib/finderStats";
-import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, wonOr, isEstimatedPrice } from "@/lib/shoes/labels";
+import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, priceText, isEstimatedPrice } from "@/lib/shoes/labels";
 
 // 옵션표·저장 프로필·GA 헬퍼는 `/shoes`(내 조건으로 보기)와 같이 쓰려고 lib 로 옮겼다 (2026-09-16).
 
@@ -876,7 +876,7 @@ export default function ShoeFinderPage() {
                   {topPick.shoe.brand} {topPick.shoe.model}
                 </p>
                 <p className="mt-0.5 text-xs text-gray-600">
-                  {topPick.shoe.priceKrw.toLocaleString()}원
+                  {topPick.shoe.auto || !isEstimatedPrice(topPick.shoe) ? "" : "약 "}{topPick.shoe.priceKrw.toLocaleString()}원
                   {topPick.shoe.successor && ` · 후속 ${topPick.shoe.successor} 출시됨`}
                 </p>
                 <p className="mt-2 text-xs text-emerald-700">아래 전체 목록도 같이 갱신됐어요 ↓</p>
@@ -1359,7 +1359,7 @@ function SharedResult({ ids, use, onStart }: { ids: string[]; use: ShoeUse | "";
             <div className="min-w-0">
               <p className="text-xs text-gray-500">{s.brand}</p>
               <p className="truncate font-semibold text-gray-900">{s.model}</p>
-              <p className="text-sm text-gray-600">{wonOr(s.priceKrw)}</p>
+              <p className="text-sm text-gray-600">{priceText(s)}</p>
             </div>
             <Link href={`/shoes/${s.id}`}
               className="flex min-h-11 shrink-0 items-center rounded-lg border border-gray-200 px-3 text-sm font-medium text-gray-700 hover:border-emerald-400 hover:text-emerald-700">
