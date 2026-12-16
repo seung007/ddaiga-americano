@@ -397,6 +397,7 @@ function pickTop(sorted: Scored[], profile: RunnerProfile, limit: number): Score
  * pickTop 의 규칙(브랜드 겹치지 않게 · 평발이면 안정화 최대 limit−1 + 중립 1)이 먼저다. 그 규칙 때문에 자리를 못 채우면
  * 그 자리는 전체 순위 다음 신발로 채우고 자리 표시를 하지 않는다. 약관 3항에 같은 규칙을 적는다.
  */
+const SLOT_LABEL: Record<ShoeUse, string> = { daily: "일상 달리기용", long: "장거리용", tempo: "빠른 훈련용", racing: "대회용" };
 export const SLOT_USES: Record<"beginner" | "default", ShoeUse[]> = {
   default: ["daily", "long", "tempo", "racing"],
   beginner: ["daily", "long", "tempo", "daily"],
@@ -482,7 +483,7 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
       const primary = picked.map((s, i) => {
         const r = toRec(s, false);
         const u = slot[i];
-        return u ? { ...r, reasons: [`${USE_NAME[u]}용으로 골랐어요`, ...r.reasons] } : r;
+        return u ? { ...r, reasons: [`${SLOT_LABEL[u]}으로 골랐어요`, ...r.reasons] } : r;
       });
       const analysis = analysisOf(primary);
       analysis.notes = ["용도를 고르지 않아 용도별로 한 켤레씩 보여 드려요.", ...analysis.notes];
