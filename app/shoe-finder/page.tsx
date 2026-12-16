@@ -21,7 +21,7 @@ import {
   type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP } from "@/lib/shoes/profileOptions";
 import FeedbackForm from "@/components/FeedbackForm";
 import { finderEvent, knownShoeIds, sendFinderAction, sendFinderRun, setStatsOff, statsOff } from "@/lib/finderStats";
-import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, priceText, isEstimatedPrice } from "@/lib/shoes/labels";
+import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, priceText, shownPrice } from "@/lib/shoes/labels";
 
 // 옵션표·저장 프로필·GA 헬퍼는 `/shoes`(내 조건으로 보기)와 같이 쓰려고 lib 로 옮겼다 (2026-09-16).
 
@@ -876,7 +876,7 @@ export default function ShoeFinderPage() {
                   {topPick.shoe.brand} {topPick.shoe.model}
                 </p>
                 <p className="mt-0.5 text-xs text-gray-600">
-                  {topPick.shoe.auto || !isEstimatedPrice(topPick.shoe) ? "" : "약 "}{topPick.shoe.priceKrw.toLocaleString()}원
+                  {priceText(topPick.shoe)}
                   {topPick.shoe.successor && ` · 후속 ${topPick.shoe.successor} 출시됨`}
                 </p>
                 <p className="mt-2 text-xs text-emerald-700">아래 전체 목록도 같이 갱신됐어요 ↓</p>
@@ -983,6 +983,8 @@ export default function ShoeFinderPage() {
               드롭 문장은 /injury/achilles #drop 이 말하는 만큼만 — 그 글은 「흔히 이야기된다」이고 인용 연구는 드롭 연구가 아니다. */}
           <ul className="mt-5 space-y-1.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
             <li>· 사이즈와 착용감은 화면으로 알 수 없어요. 매장에서 신어 보고 고르세요.</li>
+            {/* 2026-12-16 hyun 님: 카드마다 붙이지 않고 결과에 한 번 */}
+            <li>· 가격은 확인한 시점 기준이에요. 판매처와 할인에 따라 달라질 수 있어요.</li>
             <li>
               · 지금 신발보다 뒤꿈치가 많이 낮은 신발로 바꾼다면 천천히 옮겨 가라고 흔히 권해요(확인된 근거는 아니에요).{" "}
               <a href="/injury/achilles#drop" className="font-medium underline">이유 보기</a>
@@ -1097,7 +1099,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
             <div className="mt-3">
               <div className="flex items-center gap-2 flex-wrap mb-3">
                 <span className="text-base font-bold text-gray-900">
-                  {shoe.auto || !isEstimatedPrice(shoe) ? "" : "약 "}{shoe.priceKrw.toLocaleString()}원
+                  {priceText(shoe)}
                 </span>
                 {shoe.successor && (
                   <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
@@ -1197,7 +1199,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                 // 2026-09-21: 판단 필드가 선택이 됐다. 추천 결과에는 값이 있는 신발만
                 // 오지만(recommend.ts 의 RECOMMENDABLE), 타입상 없을 수 있어 방어한다
                 // 2026-10-06: 「권장 체중」「권장 신장」 행을 뺐다 — 출처 없는 사이트 분류이고 체중은 추천에 안 쓴다.
-                ["한국 가격", `${shoe.priceKrw.toLocaleString()}원`, shoe.auto || !isEstimatedPrice(shoe) ? SPEC_HELP.priceKnown : SPEC_HELP.priceEstimated],
+                ["한국 가격", priceText(shoe), shownPrice(shoe).estimated ? SPEC_HELP.priceEstimated : SPEC_HELP.priceKnown],
               ] as [string, string, string][]).map(([label, value, help]) => (
                 <div key={label} className="bg-white rounded-lg border border-gray-200 px-3 py-2">
                   <p className="text-xs text-gray-500">{label}</p>

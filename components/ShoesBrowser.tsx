@@ -1,13 +1,12 @@
 "use client";
 
-import { officialOf } from "@/lib/shoes/official";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import ShoeThumb from "@/components/ShoeThumb";
 import { finderEvent } from "@/lib/finderOptOut";
 import { SHOES, SHOE_COUNT } from "@/lib/shoes/data";
 import { NEW_FAMILIES, isTrail } from "@/lib/shoes/auto";
-import { byPrice, hasWide, isEstimatedPrice, KRW_UNKNOWN, USE_KO, won, SOFT_KO, SOFT_ORDER, THICK_KO, THICK_ORDER, thicknessOf, dropText, weightText, feelText } from "@/lib/shoes/labels";
+import { byPrice, hasWide, priceText, shownPrice, USE_KO, won, SOFT_KO, SOFT_ORDER, THICK_KO, THICK_ORDER, thicknessOf, dropText, weightText, feelText } from "@/lib/shoes/labels";
 import { describeSaved, profileFromSaved, readSavedProfile, type SavedProfile } from "@/lib/shoes/profileOptions";
 import { rankAllShoes } from "@/lib/shoes/recommend";
 import type { Shoe, ShoeUse } from "@/lib/shoes/types";
@@ -502,16 +501,8 @@ export default function ShoesBrowser() {
                     <p className="mt-2 text-xs text-gray-500">{s.brand}</p>
                     <p className="font-bold leading-snug text-gray-900">{s.model}</p>
                     {/* 2026-11-06: 홈은 「159,000원 공식몰 정가」, 여기는 「약 159,000원」으로 같은 신발이 달랐다 — 홈과 같은 규칙(공식몰 목록에 있고 값이 있을 때만) */}
-                    {(() => {
-                      const o = officialOf(s.id);
-                      return o?.listed && o.priceKrw ? (
-                        <p className="mt-1 text-sm text-gray-800">{won(o.priceKrw)}</p>
-                      ) : s.priceKrw !== undefined ? (
-                        <p className="mt-1 text-sm text-gray-800">{isEstimatedPrice(s) ? "약 " : ""}{won(s.priceKrw)}</p>
-                      ) : (
-                        <p className="mt-1 text-sm text-gray-600">{KRW_UNKNOWN}</p>
-                      );
-                    })()}
+                    {/* 2026-12-16: 가격 글자는 labels.ts shownPrice/priceText 하나로(상세·신발 찾기·홈과 같은 글자) */}
+                    <p className={`mt-1 text-sm ${shownPrice(s).krw === undefined ? "text-gray-600" : "text-gray-800"}`}>{priceText(s)}</p>
                     <p className="mt-1 text-xs text-gray-500">
                       {weightText(s)} · 앞뒤 굽 차이 {dropText(s)}
                     </p>

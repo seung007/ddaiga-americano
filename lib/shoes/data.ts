@@ -6288,7 +6288,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceCheckedAt: "2026-12-16",
-    priceKrw: 197000, // KREAM 상품 「Saucony Kinvara 15 Blue Red」 · 모델번호 S20967-23 · 즉시구매가 197,000원(발매가 칸 없음 · 거래 1건, 마지막 체결 25/07/25) — https://kream.co.kr/products/526920
+    priceKrw: 197000, // KREAM 상품 「Saucony Kinvara 15 Blue Red」 · 모델번호 S20967-23 · 즉시구매가 197,000원(발매가 칸 없음 · 거래 1건, 유일한 체결 280 사이즈 159,000원 25/07/25 · 2026-12-16 다시 봄: 같은 값, KREAM 검색 「킨바라 15」 기본판 상품은 이것 하나) — https://kream.co.kr/products/526920
     priceSource: "KREAM",
     priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 120, // RunRepeat Specs 「Price $120」

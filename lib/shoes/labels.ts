@@ -1,5 +1,6 @@
 import type { Shoe, ShoeUse, Softness, StabilityType } from "./types";
 import VERIFIED from "./verified.json";
+import { officialOf } from "./official";
 
 /** 러닝화 화면 공용 라벨 — `/shoes` 목록·상세가 같이 쓴다 (2026-09-16) */
 export const USE_KO: Record<ShoeUse, string> = { daily: "데일리", long: "장거리", tempo: "템포", racing: "레이싱" };
@@ -105,10 +106,29 @@ export function wonOr(n: number | undefined): string {
   return n === undefined ? KRW_UNKNOWN : won(n);
 }
 
-/** 신발 가격 자리 — 「159,000원」 · 추정값은 「약 159,000원」 · 없으면 「국내 정가 미확인」(2026-12-16) */
-export function priceText(s: Pick<Shoe, "priceKrw" | "priceCheckedAt" | "priceConvertedFromUsd" | "priceFromSeller">): string {
-  if (s.priceKrw === undefined) return KRW_UNKNOWN;
-  return `${isEstimatedPrice(s) ? "약 " : ""}${won(s.priceKrw)}`;
+type PriceShoe = Pick<Shoe, "id" | "priceKrw" | "priceCheckedAt" | "priceConvertedFromUsd" | "priceFromSeller"> & { auto?: unknown };
+
+/**
+ * 화면에 보일 가격 — 모든 화면이 이 함수 하나로 고른다 (2026-12-16 hyun 님: 화면 간 가격 표시 통일)
+ *   ① 공식몰 자동 확인 값(official.json listed && priceKrw) → 숫자만
+ *   ② 공식몰 자동 추가 신발(auto) → 숫자만(값 자체가 공식몰에서 읽은 것)
+ *   ③ 원장 값 → 추정이면(isEstimatedPrice) 「약」
+ *   ④ 없음 → 「국내 정가 미확인」
+ * 왜: 신발 찾기 카드는 ②·③만 봐서, 공식몰 확인값이 있는 59켤레가 카드에는 「약」, 상세에는 숫자만으로 달랐다(12-16 측정).
+ * 추천 순위·예산 거르기는 그대로 원장 priceKrw 를 쓴다 — 공식몰 값과 원장 값이 다른 신발이 있다(12-16: 4켤레, PR 본문)
+ */
+export function shownPrice(s: PriceShoe): { krw: number | undefined; estimated: boolean } {
+  const o = officialOf(s.id);
+  if (o?.listed && o.priceKrw) return { krw: o.priceKrw, estimated: false };
+  if (s.priceKrw === undefined) return { krw: undefined, estimated: false };
+  if (s.auto) return { krw: s.priceKrw, estimated: false };
+  return { krw: s.priceKrw, estimated: isEstimatedPrice(s) };
+}
+
+/** 신발 가격 자리 — 「159,000원」 · 추정값은 「약 159,000원」 · 없으면 「국내 정가 미확인」(shownPrice 규칙) */
+export function priceText(s: PriceShoe): string {
+  const p = shownPrice(s);
+  return p.krw === undefined ? KRW_UNKNOWN : `${p.estimated ? "약 " : ""}${won(p.krw)}`;
 }
 
 /** 가격순 비교 — 정가를 모르는 신발은 오름차순·내림차순 모두 맨 뒤 */
