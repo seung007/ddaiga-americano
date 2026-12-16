@@ -24,7 +24,8 @@ import { affiliateFor } from "@/lib/shoes/affiliate";
 import { SHOES, LISTED_SHOES } from "@/lib/shoes/data";
 import { NEW_FAMILIES } from "@/lib/shoes/auto";
 import NewFamilyDetail from "@/components/NewFamilyDetail";
-import { hasWide, KRW_UNKNOWN, STABILITY_KO, USE_KO, shownPrice, priceText, stackText, dropText, weightText, feelText, SOFT_KO, NONE, positionOf } from "@/lib/shoes/labels";
+import { hasWide, KRW_UNKNOWN, STABILITY_KO, USE_KO, shownPrice, priceText, stackText, dropText, weightText, feelText, SOFT_KO, NONE, positionOf, THICK_KO, thicknessOf } from "@/lib/shoes/labels";
+import { generationDiff, genDiffText, similarShoes } from "@/lib/shoes/related";
 import { GENDER_FIT_LABEL, KR_AVAILABILITY_LABEL, withFootTypes } from "@/lib/shoes/types";
 import { pageUrl } from "@/lib/site";
 
@@ -283,14 +284,25 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
         {(() => {
           const prev = predecessorOf(s);
           if (!prev) return null;
+          // 2026-12-17 이전 세대와 달라진 점 — 두 원장 값의 차이만(lib/shoes/related.ts generationDiff, 검사 「신발관련블록」)
+          const rows = generationDiff(s)?.rows ?? [];
           return (
-            <p className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
-              이전 세대{" "}
-              <Link href={`/shoes/${prev.id}`} className="font-semibold underline underline-offset-2">
-                {prev.model}
-              </Link>
-              도 목록에 있어요. 이전 모델은 할인하는 경우가 있으니 같이 비교해 보세요.
-            </p>
+            <div className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
+              <p>
+                이전 세대{" "}
+                <Link href={`/shoes/${prev.id}`} className="font-semibold underline underline-offset-2">
+                  {prev.model}
+                </Link>
+                도 목록에 있어요. 이전 모델은 할인하는 경우가 있으니 같이 비교해 보세요.
+              </p>
+              {rows.length > 0 && (
+                <ul className="mt-2 space-y-1 pl-4">
+                  {rows.map((r) => (
+                    <li key={r.field}>• {genDiffText(r)}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
           );
         })()}
 
@@ -396,6 +408,36 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
             <p className="mt-2 text-xs text-gray-500">효과를 시험한 내용은 아니에요.</p>
           </section>
         )}
+
+        {/* 2026-12-17 비슷한 신발 — 같은 용도 · 같은 밑창 두께 구간의 지금 모델, 브랜드마다 한 켤레(lib/shoes/related.ts similarShoes).
+            값은 각 신발의 원장 값 그대로. 좋고 나쁨·추천 문구는 붙이지 않는다 */}
+        {(() => {
+          const sim = similarShoes(s);
+          const t = thicknessOf(s.stackHeightMm);
+          if (!sim.length || !t) return null;
+          return (
+            <section className="mt-8">
+              <h2 className="mb-3 text-xl font-bold text-gray-900">비슷한 신발</h2>
+              <p className="mb-3 text-sm text-gray-600">
+                {s.terrain === "trail" ? "같은 트레일 신발이고" : "같은 용도가 있고"} 밑창 두께가 같은 구간({THICK_KO[t]})인 지금 모델이에요. 브랜드마다 한 켤레씩 골랐어요.
+              </p>
+              <ul className="divide-y divide-gray-100 rounded-2xl border border-gray-200">
+                {sim.map((x) => (
+                  <li key={x.id} className="px-4 py-3 text-sm">
+                    <Link href={`/shoes/${x.id}`} className="font-semibold text-gray-900 underline underline-offset-2">
+                      {x.brand} {x.model}
+                    </Link>
+                    <span className="mt-0.5 block text-xs text-gray-600">
+                      {priceText(x)} · {weightText(x)} · 밑창 두께 {stackText(x)} · 앞뒤 굽 차이 {dropText(x)}
+                      {x.softness ? ` · ${SOFT_KO[x.softness]}` : ""}
+                      {x.uses.length ? ` · ${x.uses.map((u) => USE_KO[u]).join("·")}` : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })()}
 
         {compares.length > 0 && (
           <section className="mt-8">
