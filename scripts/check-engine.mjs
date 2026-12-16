@@ -29,6 +29,9 @@ const SNAP = process.env.SNAP_PATH || path.join(ROOT, "lib/shoes/engine-snapshot
 const jiti = createJiti(import.meta.url);
 // 2026-11-10: 사람 원장(data.ts)만으로 잰다 — 수집기가 자동 추가하는 신발(lib/shoes/auto.json)이 스냅샷을 흔들지 않게
 process.env.ENGINE_MANUAL_ONLY = "1";
+// 2026-12-17: 스냅샷과 순서 불변식은 수집기 파일(official.json · market.json)을 뺀 채로 잰다(recommend.ts FEED_FROZEN 머리말) —
+//   수집기가 신발을 「안 보임」으로 적는 날 스냅샷이 어긋나 수집기 푸시까지 막히는 일을 없앤다. 수집기 파일이 들어간 동작은 6번이 따로 본다(LIVE)
+process.env.ENGINE_FREEZE_FEED = "1";
 const { recommendShoes, rankAllShoes, SLOT_USES, feelMatches: feelMatchesFn, isPrevGen } = await jiti.import(path.join(ROOT, "lib/shoes/recommend.ts"));
 const { MANUAL_SHOES } = await jiti.import(path.join(ROOT, "lib/shoes/data.ts"));
 const { isRecommendable, withFootTypes } = await jiti.import(path.join(ROOT, "lib/shoes/types.ts"));
@@ -149,19 +152,25 @@ for (const p of profiles) {
       if (p.feel.includes("light") && (sa.weightSizeMm === 270 ? sa.weightG : -1) !== (sb.weightSizeMm === 270 ? sb.weightG : -1)) continue;
     }
     // 2026-12-16: 가격은 화면에 보이는 값(priceKrwOf) — 추천이 쓰는 값과 같다
-    const pa = byId.get(a.id) && priceKrwOf(byId.get(a.id)), pb = byId.get(b.id) && priceKrwOf(byId.get(b.id));
+    const pa = byId.get(a.id)?.priceKrw, pb = byId.get(b.id)?.priceKrw; // 스냅샷 쪽은 원장 가격(FEED_FROZEN)
     if (pa != null && pb != null && pa > pb) { problems.push(`초보인데 같은 점수에서 비싼 신발이 앞: ${key(p)} ${a.id}(${pa}) > ${b.id}(${pb})`); break; }
   }
 }
 
 // 6. 불변식 — 단종(isDiscontinued: 공식몰 listed:false, 공식몰 기록이 없으면 판매처 available:false)은 추천 4켤레·더 보기에 없고,
 //    목록 순위(rankAllShoes)에서는 지우지 않고 맨 뒤 — 단종이 단종 아닌 신발 앞에 오지 않고, 「맞음」이 아니다 (2026-12-16 hyun 님 소프트 딜리트)
-let discInRec = 0, discBeforeLive = 0, discFits = 0;
+//    이 번호만 수집기 파일을 넣은 실제 동작(LIVE)으로 본다 — 스위치를 끄고 모듈을 새로 읽는다. 스냅샷과 견주지 않으므로 수집기 값이 바뀌어도 실패하지 않는다
+delete process.env.ENGINE_FREEZE_FEED;
+const live = createJiti(import.meta.url, { moduleCache: false });
+const LIVE = await live.import(path.join(ROOT, "lib/shoes/recommend.ts"));
+process.env.ENGINE_FREEZE_FEED = "1";
+let discInRec = 0, discBeforeLive = 0, discFits = 0, liveShort = 0;
 for (const p of profiles) {
-  const r = recommendShoes(p);
+  const r = LIVE.recommendShoes(p);
   const hit = [...r.primary, ...r.more].find((x) => isDiscontinued(x.shoe.id));
   if (hit) { discInRec++; if (discInRec <= 3) problems.push(`단종 신발이 추천·더 보기에 나옴: ${key(p)} ${hit.shoe.id}`); }
-  const list = rankAllShoes(p);
+  if (r.primary.length < 4) liveShort++;
+  const list = LIVE.rankAllShoes(p);
   if (list.some((x, i) => i > 0 && list[i - 1].discontinued && !x.discontinued)) discBeforeLive++;
   if (list.some((x) => x.discontinued && x.fits)) discFits++;
   if (list.some((x) => x.discontinued !== isDiscontinued(x.id))) problems.push(`목록 순위의 단종 표시가 판정과 다름: ${key(p)}`);
@@ -282,4 +291,4 @@ else {
 }
 
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
-console.log(`추천 엔진 ${Object.keys(out).length}개 프로필 — 체중 독립 · 국내 정가 미확인 ${noPrice.length}켤레 제외 · 스냅샷 일치`);
+console.log(`추천 엔진 ${Object.keys(out).length}개 프로필 — 체중 독립 · 국내 정가 미확인 ${noPrice.length}켤레 제외 · 스냅샷 일치(수집기 파일 제외) · 실제 동작에서 추천이 4켤레 미만인 프로필 ${liveShort}개`);
