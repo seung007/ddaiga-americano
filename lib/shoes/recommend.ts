@@ -118,9 +118,18 @@ function isWideForefoot(shoe: Shoe): boolean {
  */
 // 2026-12-16 판매처 쪽 판정을 같이 본다 — 단종(isDiscontinued, lib/shoes/market.ts): 공식몰 기록이 있으면 listed:false,
 //   없으면 판매처 기록(market.json)의 available:false. 추천 4켤레·더 보기에서는 빼고, 목록 순위(rankAllShoes)에서는 맨 뒤(소프트 딜리트).
-const isEnded = (shoe: Shoe): boolean => isDiscontinued(shoe.id);
+/**
+ * 수집기가 쓰는 파일(official.json · market.json)을 추천 계산에서 빼는 스위치 — 추천 엔진 회귀 검사의 스냅샷 전용 (2026-12-17)
+ * 왜: 스냅샷이 수집기 파일에 기대면, 수집기가 신발 하나를 「안 보임」으로 적는 날 스냅샷이 어긋나 `npm run check` 가 실패한다.
+ *   수집기는 푸시 전에 사이트 `npm run check` 를 돌리므로(daily.yml) 그날부터 신발·대회 반영이 통째로 멈춘다.
+ *   12-17 실측: 12-16 에 처음 안 보인 이전 세대 33켤레가 listed:false 가 되면 1,136 프로필 중 84개의 상위 4켤레가 바뀐다.
+ * 켜면: 단종 없음 · 가격은 원장 값 · 이전 세대는 원장 successor 만. 화면(브라우저·빌드)에는 이 값이 없어 수집기 파일을 그대로 쓴다.
+ * 수집기 파일이 들어간 실제 동작은 검사 6번(단종이 추천에 없음 · 목록 맨 뒤)이 스위치 없이 따로 본다
+ */
+const FEED_FROZEN = typeof process !== "undefined" && process.env?.ENGINE_FREEZE_FEED === "1";
+const isEnded = (shoe: Shoe): boolean => !FEED_FROZEN && isDiscontinued(shoe.id);
 /** 추천이 쓰는 가격 — 화면에 보이는 숫자와 같은 값(labels.ts priceKrwOf). 후보는 모두 값이 있다(isRecommendable) */
-const price = (shoe: Shoe): number => priceKrwOf(shoe) ?? (shoe.priceKrw as number);
+const price = (shoe: Shoe): number => (FEED_FROZEN ? undefined : priceKrwOf(shoe)) ?? (shoe.priceKrw as number);
 /**
  * 이전 세대(후속 모델이 나와 있음)
  *   · 원장 successor 칸이 있으면 이전 세대(사람이 적음 — 전과 같음)
@@ -131,6 +140,7 @@ const price = (shoe: Shoe): number => priceKrwOf(shoe) ?? (shoe.priceKrw as numb
  */
 const RECOMMENDABLE_MODELS = new Set(RECOMMENDABLE.map((s) => `${s.brand}|${s.model}`));
 function newerGenOnSite(shoe: Shoe): string | null {
+  if (FEED_FROZEN) return null;
   const n = officialOf(shoe.id)?.newerModel;
   return n && n !== shoe.model && RECOMMENDABLE_MODELS.has(`${shoe.brand}|${n}`) ? n : null;
 }
