@@ -21,7 +21,7 @@ import {
   type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP } from "@/lib/shoes/profileOptions";
 import FeedbackForm from "@/components/FeedbackForm";
 import { finderEvent, knownShoeIds, sendFinderAction, sendFinderRun, setStatsOff, statsOff } from "@/lib/finderStats";
-import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, wonOr } from "@/lib/shoes/labels";
+import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, priceText, isEstimatedPrice } from "@/lib/shoes/labels";
 
 // 옵션표·저장 프로필·GA 헬퍼는 `/shoes`(내 조건으로 보기)와 같이 쓰려고 lib 로 옮겼다 (2026-09-16).
 
@@ -876,7 +876,7 @@ export default function ShoeFinderPage() {
                   {topPick.shoe.brand} {topPick.shoe.model}
                 </p>
                 <p className="mt-0.5 text-xs text-gray-600">
-                  {topPick.shoe.priceKrw.toLocaleString()}원
+                  {topPick.shoe.auto || !isEstimatedPrice(topPick.shoe) ? "" : "약 "}{topPick.shoe.priceKrw.toLocaleString()}원
                   {topPick.shoe.successor && ` · 후속 ${topPick.shoe.successor} 출시됨`}
                 </p>
                 <p className="mt-2 text-xs text-emerald-700">아래 전체 목록도 같이 갱신됐어요 ↓</p>
@@ -1097,10 +1097,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
             <div className="mt-3">
               <div className="flex items-center gap-2 flex-wrap mb-3">
                 <span className="text-base font-bold text-gray-900">
-                  약 {shoe.priceKrw.toLocaleString()}원
-                </span>
-                <span className="text-xs text-gray-400">
-                  {shoe.auto ? `(공식몰 정가 · ${shoe.auto.checkedAt} 자동 확인)` : shoe.priceCheckedAt ? `(공식 정가 · ${shoe.priceCheckedAt} 확인)` : `($${shoe.priceUsd} · 2026-06-01 추산)`}
+                  {shoe.auto || !isEstimatedPrice(shoe) ? "" : "약 "}{shoe.priceKrw.toLocaleString()}원
                 </span>
                 {shoe.successor && (
                   <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
@@ -1200,7 +1197,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                 // 2026-09-21: 판단 필드가 선택이 됐다. 추천 결과에는 값이 있는 신발만
                 // 오지만(recommend.ts 의 RECOMMENDABLE), 타입상 없을 수 있어 방어한다
                 // 2026-10-06: 「권장 체중」「권장 신장」 행을 뺐다 — 출처 없는 사이트 분류이고 체중은 추천에 안 쓴다.
-                ["한국 가격", `${shoe.priceKrw.toLocaleString()}원`, shoe.auto || shoe.priceCheckedAt ? SPEC_HELP.priceOfficial : SPEC_HELP.priceEstimated],
+                ["한국 가격", `${shoe.priceKrw.toLocaleString()}원`, shoe.auto || !isEstimatedPrice(shoe) ? SPEC_HELP.priceKnown : SPEC_HELP.priceEstimated],
               ] as [string, string, string][]).map(([label, value, help]) => (
                 <div key={label} className="bg-white rounded-lg border border-gray-200 px-3 py-2">
                   <p className="text-xs text-gray-500">{label}</p>
@@ -1362,7 +1359,7 @@ function SharedResult({ ids, use, onStart }: { ids: string[]; use: ShoeUse | "";
             <div className="min-w-0">
               <p className="text-xs text-gray-500">{s.brand}</p>
               <p className="truncate font-semibold text-gray-900">{s.model}</p>
-              <p className="text-sm text-gray-600">{wonOr(s.priceKrw)}</p>
+              <p className="text-sm text-gray-600">{priceText(s)}</p>
             </div>
             <Link href={`/shoes/${s.id}`}
               className="flex min-h-11 shrink-0 items-center rounded-lg border border-gray-200 px-3 text-sm font-medium text-gray-700 hover:border-emerald-400 hover:text-emerald-700">

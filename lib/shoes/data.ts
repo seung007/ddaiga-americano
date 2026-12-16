@@ -3729,6 +3729,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 170000, // KREAM 상품 「Hoka Clifton 11 Black」 · 모델번호 1176572-BBLC · 즉시구매가 170,000원(사이즈 중 최저 · 거래 29건) — https://kream.co.kr/products/1032517
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — 호카 클리프톤 11", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%2011", isOfficial: false },
@@ -3886,6 +3890,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 193600, // KREAM 상품 「Hoka Mach 7 Bell Pepper」 · 모델번호 1171904-BLLP · 「발매가 $145 (약 193,600원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/948433
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 145,
     buyLinks: [
       { label: "무신사 — 호카 마하 7", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%207", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%207", isOfficial: false },
@@ -3914,6 +3922,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 339000, // KREAM 상품 「Hoka Cielo X1 3.0 Alabaster Yellow Gold」 · 모델번호 1171927-AYL · 「발매가 339,000원」 — https://kream.co.kr/products/808053
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Cielo X1 3.0", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Cielo%20X1%203.0", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Cielo%20X1%203.0", isOfficial: false },
@@ -3942,6 +3953,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 249.95, // 「Price: $249.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 299000, // KREAM 상품 「Hoka Rocket X 3 White Black」 · 모델번호 1168724-WBLC · 「발매가 299,000원」 — https://kream.co.kr/products/550693
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 호카 로켓X 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A1%9C%EC%BC%93X%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A1%9C%EC%BC%93X%203", isOfficial: false },
@@ -3968,6 +3982,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 210000, // KREAM 상품 「Hoka Clifton Pro Cosmic Grey Black - Regular」 · 모델번호 1176510-CMCGR · 즉시구매가 210,000원(체결 0건 · 발매가 칸은 「€150 (약 215,600원)」) · 와이드판(1177531-BKCS) 246,000원은 쓰지 않음 — https://kream.co.kr/products/968961
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 164.95, // 「Price: $164.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — 호카 클리프톤 프로", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%20%ED%94%84%EB%A1%9C", isOfficial: false },
@@ -3995,6 +4013,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 189.95, // 「Price: $189.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 249000, // KREAM 상품 「Hoka Mach X 3 White Neon Tangerine」 · 모델번호 1168720-WNG · 「발매가 249,000원」 — https://kream.co.kr/products/597911
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 호카 마하 X 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%203", isOfficial: false },
@@ -4021,6 +4042,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 167000, // KREAM 상품 「Hoka Arahi 9 Black - Regular」 · 모델번호 1176531-BBLC · 즉시구매가 167,000원(발매가는 「¥19,800」 일본 값이라 쓰지 않음) — https://kream.co.kr/products/1078479
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — 호카 아라히 9", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%209", isOfficial: false },
@@ -4163,6 +4188,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 599000, // KREAM 상품 「Adidas Adizero Adios Pro EVO 3 Cloud White Core Black」 · 모델번호 KH7678 · 「발매가 599,000원」 — https://kream.co.kr/products/894858
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Adios Pro Evo 3", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%20Evo%203", isOfficial: false },
@@ -4191,6 +4219,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 499.95, // 「Price: $499.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 599000, // KREAM 상품 「Adidas Adizero Prime x EVO Cloud White Core Black」 · 모델번호 KH7677 · 「발매가 599,000원」 — https://kream.co.kr/products/741433
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Prime X Evo", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Prime%20X%20Evo", isOfficial: false },
@@ -4218,6 +4249,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 304.95, // 「Price: $304.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 349000, // KREAM 상품 「Adidas Adizero Prime X3 Strung Blue Cloud White」 · 모델번호 JQ0614 · 「발매가 349,000원」 — https://kream.co.kr/products/941513
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Prime X3 Strung", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Prime%20X3%20Strung", isOfficial: false },
@@ -4270,6 +4304,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 267100, // KREAM 상품 「Brooks Running Glycerin Max 3 Blanc Techno Blue - D Medium」 · 모델번호 110516D070 · 「발매가 $200 (약 267,100원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/1181495
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 200,
     buyLinks: [
       { label: "무신사 — 브룩스 글리세린 맥스 3", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
@@ -4329,6 +4367,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 267100, // KREAM 상품 「Brooks Running Hyperion Max 4 Grey Black - D Medium」 · 모델번호 1104981D059 · 「발매가 $200 (약 267,100원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/1184039
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 200,
     buyLinks: [
       { label: "무신사 — Hyperion Max 4", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%204", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%204", isOfficial: false },
@@ -4411,6 +4453,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 259000, // KREAM 상품 「Asics S4+ Yogiri Flash Red Carrier Grey」 · 모델번호 1013A158-600 · 「발매가 259,000원」 — https://kream.co.kr/products/582759
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 아식스 S4+ 요기리", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20S4%2B%20%EC%9A%94%EA%B8%B0%EB%A6%AC", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20S4%2B%20%EC%9A%94%EA%B8%B0%EB%A6%AC", isOfficial: false },
@@ -4496,6 +4541,9 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 329.95, // 「Price: $329.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 409000, // KREAM 상품 「On Running Cloudboom Strike LS White Black」 · 모델번호 3UE30010462 · 「발매가 409,000원」 — https://kream.co.kr/products/813186
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Cloudboom Strike LS", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudboom%20Strike%20LS", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudboom%20Strike%20LS", isOfficial: false },
@@ -4554,6 +4602,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 200, // 「정가 칸 $200.00 · 판매가 $124.88 할인 중(판매가는 쓰지 않음)」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 219000, // KREAM 상품 「Brooks Running Hyperion Max 3 Coconut - D Medium」 · 모델번호 1104671D182 · 「발매가 219,000원」 — https://kream.co.kr/products/572389
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Hyperion Max 3", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%203", isOfficial: false },
@@ -4607,6 +4658,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 134000, // KREAM 상품 「Asics Gel-Cumulus 28 Black Carrier Grey」 · 모델번호 1011C143-003 · 즉시구매가 134,000원(발매가는 「￡135」 영국 값이라 쓰지 않음) — https://kream.co.kr/products/956707
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 145, // 「정가 칸 $145.00 · 판매가 $109.96 할인 중(판매가는 쓰지 않음)」
     buyLinks: [
       { label: "무신사 — 아식스 젤큐뮬러스 28", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%ED%81%90%EB%AE%AC%EB%9F%AC%EC%8A%A4%2028", isOfficial: false },
@@ -4688,6 +4743,8 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 289000, // 아디다스 국내 공식몰 「정상가 289,000 원」 · JR9100 · 세일가 231,200원 · 품절 — https://www.adidas.co.kr/테렉스-아그라빅-스피드-울트라-2-트레일러닝화/JR9100.html
     priceUsd: 225, // 「정가 칸 $225.00 · 판매가 $149.88 할인 중(판매가는 쓰지 않음)」
     buyLinks: [
       { label: "무신사 — Terrex Agravic Speed Ultra 2", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Terrex%20Agravic%20Speed%20Ultra%202", isOfficial: false },
@@ -4715,6 +4772,9 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 189000, // KREAM 상품 「New Balance Fresh Foam X Hierro v9 Black Cement Black」 · 모델번호 MTHIERZ9 · 「발매가 189,000원」 · 거래 430건 (뉴발란스 본 사이트는 「판매 준비중」) — https://kream.co.kr/products/451460
+    priceSource: "KREAM",
     priceUsd: 159.99, // 「정가 칸 $159.99 · 판매가 $119.88 할인 중(판매가는 쓰지 않음)」
     buyLinks: [
       { label: "무신사 — Fresh Foam X Hierro v9", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%20Hierro%20v9", isOfficial: false },
@@ -4742,6 +4802,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 219000, // 무신사 「(남성) 스피드고트 7 - 블랙:아우터 오르빗 / 1171928-BCKT」 정상가 219,000원 · 할인가 175,200원 — https://www.musinsa.com/products/6477848
+    priceSource: "무신사",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 164.95, // 「Price: $164.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — Speedgoat 7", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Speedgoat%207", isOfficial: false },
@@ -4769,6 +4833,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 367300, // KREAM 상품 「호카 텍톤 X 4 프로스트 네온 탠저린」 · 모델번호 1176632-FNTN · 「발매가 $275 (약 367,300원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/1050277
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 275,
     priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — Tecton X 4", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Tecton%20X%204", isOfficial: false },
@@ -4796,6 +4864,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 259000, // 무신사 「(남성) 마파테 5 - 시멘트:블랙」 · 1168722-CMNTB · 정상가 259,000원 · 할인가 181,300원 — https://www.musinsa.com/products/6477847
+    priceSource: "무신사",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 184.95, // 「Price: $184.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — Mafate 5", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Mafate%205", isOfficial: false },
@@ -4911,6 +4983,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 139.95, // 「Price: $139.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 169000, // KREAM 상품 「Adidas Adizero Adios 9 Solar Turbo Core Black」 · 모델번호 KI5699 · 「발매가 169,000원」 — https://kream.co.kr/products/1090444
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Adios 9", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%209", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%209", isOfficial: false },
@@ -4937,6 +5012,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 184.95, // 「Price: $184.95」 — 할인 표시 없음
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 219000, // KREAM 상품 「Adidas Adizero Takumi Sen 11 Solar Turbo Core Black」 · 모델번호 KI5711 · 「발매가 219,000원」 — https://kream.co.kr/products/1077950
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Takumi Sen 11", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Takumi%20Sen%2011", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Takumi%20Sen%2011", isOfficial: false },
@@ -4965,6 +5043,10 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: [],
     widthUnknown: true, // 페이지에 폭 칸(「Men's Shoe Widths」)이 없다
     priceUsd: 275, // 「정가 칸 $275.00 · 판매가 $179.88 할인 중(판매가는 쓰지 않음)」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 367300, // KREAM 상품 「Brooks Running Hyperion Elite 5 Luminary Yellow」 · 모델번호 1000491D756 · 「발매가 $275 (약 367,300원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/834183
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 275,
     buyLinks: [
       { label: "무신사 — Hyperion Elite 5", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Elite%205", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Elite%205", isOfficial: false },
@@ -4992,6 +5074,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 280, // 「정가 칸 $280.00 · 판매가 $139.88 할인 중(판매가는 쓰지 않음)」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 329000, // KREAM 상품 「On Running Cloudboom Strike Juniper Limelight」 · 모델번호 3ME30484834 · 「발매가 329,000원」 — https://kream.co.kr/products/820718
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Cloudboom Strike", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudboom%20Strike", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudboom%20Strike", isOfficial: false },
@@ -5018,6 +5103,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 180, // 「정가 칸 $180.00 · 판매가 $124.96 할인 중(판매가는 쓰지 않음)」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 219000, // KREAM 상품 「On Running Cloudflow 5 Black」 · 모델번호 3MF10111043 · 「발매가 219,000원」 — https://kream.co.kr/products/560840
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Cloudflow 5", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloudflow%205", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloudflow%205", isOfficial: false },
@@ -5045,6 +5133,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 180, // 「정가 칸 $180.00 · 판매가 $99.88 할인 중(판매가는 쓰지 않음)」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 239000, // KREAM 상품 「Puma Magmax Nitro Black Galactic Gray」 · 모델번호 310088-10 · 「발매가 239,000원」 — https://kream.co.kr/products/495399
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 푸마 맥맥스 나이트로", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A5%EB%A7%A5%EC%8A%A4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A5%EB%A7%A5%EC%8A%A4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C", isOfficial: false },
@@ -5072,6 +5163,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
     priceUsd: 160, // 「정가 칸 $160.00 · 판매가 $84.88 할인 중(판매가는 쓰지 않음)」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // KREAM 상품 「Puma Deviate Nitro 3 White Feather Gray」 · 모델번호 309707-10 · 「발매가 209,000원」 — https://kream.co.kr/products/313771
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 푸마 디비에이트 나이트로 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%203", isOfficial: false },
@@ -5096,11 +5190,15 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Clifton 9",
     successor: "Clifton 10", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39553/hoka-clifton-9-21236508-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 145, // RunRepeat Specs 「Price $145」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 193600, // KREAM 상품 「Hoka Clifton 9 Black」 · 모델번호 1127895-BBLC · 「발매가 $145 (약 193,600원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/192555
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 145,
     buyLinks: [
       { label: "무신사 — 호카 클리프톤 9", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%209", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%209", isOfficial: false },
@@ -5124,11 +5222,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Bondi 8",
     successor: "Bondi 9", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/38861/hoka-bondi-8-21232045-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 165, // RunRepeat Specs 「Price $165」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // KREAM 상품 「Hoka Bondi 8 White - Regular」 · 모델번호 1123202-WWH · 「발매가 199,000원」 — https://kream.co.kr/products/128016
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 호카 본디 8", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%B3%B8%EB%94%94%208", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%B3%B8%EB%94%94%208", isOfficial: false },
@@ -5152,11 +5253,15 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Mach 5",
     successor: "Mach 6", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/38676/hoka-mach-5-21236514-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 186900, // KREAM 상품 「Hoka Mach 5 White Scuba Blue」 · 모델번호 1127893-WSBB · 「발매가 $140 (약 186,900원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/105185
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 140,
     buyLinks: [
       { label: "무신사 — 호카 마하 5", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%205", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%205", isOfficial: false },
@@ -5180,11 +5285,15 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Arahi 7",
     successor: "Arahi 8", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40269/hoka-arahi-7-21372292-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 145, // RunRepeat Specs 「Price $145」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 193600, // KREAM 상품 「Hoka Arahi 7 Droplet Druzy」 · 모델번호 1147850-DTDR · 「발매가 $145 (약 193,600원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/508205
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 145,
     buyLinks: [
       { label: "무신사 — 호카 아라히 7", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%207", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EC%95%84%EB%9D%BC%ED%9E%88%207", isOfficial: false },
@@ -5208,7 +5317,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Gaviota 5",
     successor: "Gaviota 6", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40134/hoka-gaviota-5-21208099-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5236,11 +5345,15 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Mach X 2",
     successor: "Mach X 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40482/hoka-mach-x-2-22479054-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 190, // RunRepeat Specs 「Price $190」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 253700, // KREAM 상품 「Hoka Mach X 2 Black Stardust」 · 모델번호 1169610-BKSTR · 「발매가 $190 (약 253,700원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/524212
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 190,
     buyLinks: [
       { label: "무신사 — 호카 마하 X 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%98%B8%EC%B9%B4%20%EB%A7%88%ED%95%98%20X%202", isOfficial: false },
@@ -5264,11 +5377,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Skyward X",
     successor: "Skyward X 2", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40360/hoka-skyward-x-21803214-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 225, // RunRepeat Specs 「Price $225」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 279000, // KREAM 상품 「Hoka Skyward X Clear Sea Alpine Blue」 · 모델번호 1147911-CSLP · 「발매가 279,000원」 — https://kream.co.kr/products/551801
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Skyward X", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Skyward%20X", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Hoka%20Skyward%20X", isOfficial: false },
@@ -5420,11 +5536,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Novablast 4",
     successor: "Novablast 5", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40234/asics-novablast-4-2-21237238-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「아식스 노바블라스트 4 블랙 그래파이트 그레이」 · 모델번호 1011B693-002 · 「발매가 159,000원」 — https://kream.co.kr/products/289973
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 아식스 노바블라스트 4", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%204", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%204", isOfficial: false },
@@ -5448,10 +5567,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "GT-2000 13",
     successor: "GT-2000 14", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40483/asics-gt-2000-13-22057396-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 186900, // KREAM 상품 「Asics GT-2000 13 Piedmont Grey Black」 · 모델번호 1011B861-020 · 「발매가 $140 (약 186,900원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/376317
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 140,
     priceUsd: 140, // RunRepeat Specs 「Price $140」
     buyLinks: [
       { label: "무신사 — GT-2000 13", url: "https://www.musinsa.com/search/goods?keyword=Asics%20GT-2000%2013", isOfficial: false },
@@ -5476,7 +5599,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Gel-Cumulus 26",
     successor: "Gel-Cumulus 27", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40309/asics-gel-cumulus-26-21471996-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5504,10 +5627,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Superblast",
     successor: "Superblast 2", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39357/asics-superblast-21166034-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 267100, // KREAM 상품 「Asics Superblast Diva Pink Aquamarine」 · 모델번호 1013A127-700 · 「발매가 $200 (약 267,100원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/140175
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 200,
     priceUsd: 200, // RunRepeat Specs 「Price $200」
     buyLinks: [
       { label: "무신사 — 아식스 슈퍼블라스트", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8", isOfficial: false },
@@ -5532,11 +5659,15 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Dynablast 5",
     successor: "Dynablast 6", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40629/asics-dynablast-5-23377130-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 120, // RunRepeat Specs 「Price $120」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 160200, // KREAM 상품 「Asics Dynablast 5 Blue Fade White」 · 모델번호 1011B983-401 · 「발매가 $120 (약 160,200원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/602773
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 120,
     buyLinks: [
       { label: "무신사 — Dynablast 5", url: "https://www.musinsa.com/search/goods?keyword=Asics%20Dynablast%205", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Asics%20Dynablast%205", isOfficial: false },
@@ -5560,10 +5691,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "GT-1000 14",
     successor: "GT-1000 15", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40866/asics-gt-1000-14-23324300-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 112000, // KREAM 상품 「Asics GT-1000 14 Black」 · 모델번호 1011C077-003 · 즉시구매가 112,000원(발매가 칸 없음 · 거래 2건) — https://kream.co.kr/products/977373
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 110, // RunRepeat Specs 「Price $110」
     buyLinks: [
       { label: "무신사 — GT-1000 14", url: "https://www.musinsa.com/search/goods?keyword=Asics%20GT-1000%2014", isOfficial: false },
@@ -5588,11 +5723,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Gel-Kayano 30",
     successor: "Gel-Kayano 31", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40013/asics-gel-kayano-30-21161600-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「Asics Gel-Kayano 30 Deep Ocean White」 · 모델번호 1011B548-402 · 「발매가 189,000원」 — https://kream.co.kr/products/268907
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 아식스 젤카야노 30", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2030", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EC%B9%B4%EC%95%BC%EB%85%B8%2030", isOfficial: false },
@@ -5616,10 +5754,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Gel-Nimbus 25",
     successor: "Gel-Nimbus 26", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39530/asics-gel-nimbus-25-21232027-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 167000, // KREAM 상품 「Asics Gel-Nimbus 25 White Illusion Blue」 · 모델번호 1011B547-104 · 즉시구매가 167,000원(발매가 칸 없음 · 거래 21건) — https://kream.co.kr/products/203310
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 160, // RunRepeat Specs 「Price $160」
     buyLinks: [
       { label: "무신사 — 아식스 젤님버스 25", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%A0%A4%EB%8B%98%EB%B2%84%EC%8A%A4%2025", isOfficial: false },
@@ -5644,11 +5786,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Novablast 3",
     successor: "Novablast 4", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/38705/asics-novablast-3-21232021-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 149000, // KREAM 상품 「Asics Novablast 3 Ocean Haze Black」 · 모델번호 1011B458-404 · 「발매가 149,000원」 — https://kream.co.kr/products/213705
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 아식스 노바블라스트 3", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8%203", isOfficial: false },
@@ -5672,11 +5817,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Nike",
     model: "Pegasus 41",
     successor: "Pegasus 42", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40390/nike-pegasus-41-21635997-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「나이키 에어 줌 페가수스 41 블랙 앤트러사이트」 · 모델번호 FD2722-002 · 「발매가 159,000원」 — https://kream.co.kr/products/335638
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 나이키 페가수스 41", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2041", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2041", isOfficial: false },
@@ -5700,11 +5848,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Nike",
     model: "Vomero 17",
     successor: "Vomero 18", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39687/nike-vomero-17-21212199-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「Nike Vomero 17 White Pure Platinum」 · 모델번호 FB1309-104 · 「발매가 189,000원」 — https://kream.co.kr/products/387734
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 나이키 보메로 17", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EB%B3%B4%EB%A9%94%EB%A1%9C%2017", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EB%B3%B4%EB%A9%94%EB%A1%9C%2017", isOfficial: false },
@@ -5728,11 +5879,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Nike",
     model: "Structure 25",
     successor: "Structure 26", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40189/nike-structure-25-primary-21282143-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 149000, // KREAM 상품 「Nike Structure 25 Black Iron Grey」 · 모델번호 DJ7883-002 · 「발매가 149,000원」 — https://kream.co.kr/products/187885
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 나이키 스트럭처 25", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%8A%A4%ED%8A%B8%EB%9F%AD%EC%B2%98%2025", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%8A%A4%ED%8A%B8%EB%9F%AD%EC%B2%98%2025", isOfficial: false },
@@ -5756,11 +5910,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Nike",
     model: "Winflo 11",
     successor: "Winflo 12", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40344/nike-winflo-11-21643961-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 105, // RunRepeat Specs 「Price $105」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 119000, // KREAM 상품 「Nike Winflo 11 Black Anthracite」 · 모델번호 FJ9509-002 · 「발매가 119,000원」 — https://kream.co.kr/products/385655
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 나이키 윈플로 11", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%9C%88%ED%94%8C%EB%A1%9C%2011", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%EC%9C%88%ED%94%8C%EB%A1%9C%2011", isOfficial: false },
@@ -5784,11 +5941,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Nike",
     model: "Pegasus 40",
     successor: "Pegasus 41", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39801/nike-pegasus-40-21212260-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 130, // RunRepeat Specs 「Price $130」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 149000, // KREAM 상품 「Nike Air Zoom Pegasus 40 Black Iron Grey」 · 모델번호 DV3853-001 · 「발매가 149,000원」 — https://kream.co.kr/products/126545
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 나이키 페가수스 40", url: "https://www.musinsa.com/search/goods?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2040", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%82%98%EC%9D%B4%ED%82%A4%20%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4%2040", isOfficial: false },
@@ -5812,11 +5972,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "On",
     model: "Cloudrunner 2",
     successor: "Cloudrunner 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/21319/on-cloudrunner-2-21644119-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 150, // RunRepeat Specs 「Price $150」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「On Running Cloudrunner 2 Frost White」 · 모델번호 3ME10140622 · 「발매가 189,000원」 — https://kream.co.kr/products/290947
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 온러닝 클라우드러너 2", url: "https://www.musinsa.com/search/goods?keyword=%EC%98%A8%EB%9F%AC%EB%8B%9D%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EB%9F%AC%EB%84%88%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%98%A8%EB%9F%AC%EB%8B%9D%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EB%9F%AC%EB%84%88%202", isOfficial: false },
@@ -5840,11 +6003,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "On",
     model: "Cloud X 4",
     successor: "Cloud X 5", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40475/on-cloud-x-4-lab-test-and-review-22211751-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 150, // RunRepeat Specs 「Price $150」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「On Running Cloud X 4 Ivory Black」 · 모델번호 3ME30040791 · 「발매가 189,000원」 — https://kream.co.kr/products/324046
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Cloud X 4", url: "https://www.musinsa.com/search/goods?keyword=On%20Cloud%20X%204", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=On%20Cloud%20X%204", isOfficial: false },
@@ -5868,11 +6034,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "New Balance",
     model: "Fresh Foam X 1080 v14",
     successor: "Fresh Foam X 1080 v15", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40532/new-balance-fresh-foam-x-1080-v-14-22470928-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 165, // RunRepeat Specs 「Price $165」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // KREAM 상품 「New Balance Fresh Foam X 1080v14 Black Black Metallic - D Standard」 · 모델번호 M1080K14 · 「발매가 199,000원」 — https://kream.co.kr/products/418767
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Fresh Foam X 1080 v14", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%201080%20v14", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%201080%20v14", isOfficial: false },
@@ -5896,11 +6065,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "New Balance",
     model: "Fresh Foam X 860 v14",
     successor: "860 v15", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40383/new-balance-fresh-foam-x-860-v-14-22110006-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 179000, // KREAM 상품 「New Balance Fresh Foam X 860v14 Olivine Silver Metallic - D Standard」 · 모델번호 M860H14 · 「발매가 179,000원」 — https://kream.co.kr/products/480873
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Fresh Foam X 860 v14", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%20860%20v14", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%20860%20v14", isOfficial: false },
@@ -5924,11 +6096,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "New Balance",
     model: "Fresh Foam X More v5",
     successor: "Fresh Foam X More v6", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40481/new-balance-fresh-foam-x-more-v-5-21889889-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 155, // RunRepeat Specs 「Price $155」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // KREAM 상품 「New Balance Fresh Foam X More v5 Black Cement Sea Salt - D Standard」 · 모델번호 MMORCD5 · 「발매가 209,000원」 — https://kream.co.kr/products/643245
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Fresh Foam X More v5", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%20More%20v5", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=New%20Balance%20Fresh%20Foam%20X%20More%20v5", isOfficial: false },
@@ -5952,11 +6127,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Adidas",
     model: "Adizero Adios Pro 3",
     successor: "Adizero Adios Pro 4", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/38793/adidas-adizero-adios-pro-3-2-21158464-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 250, // RunRepeat Specs 「Price $250」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 279000, // KREAM 상품 「Adidas Adizero Adios Pro 3 Ivory Crystal Sand」 · 모델번호 IG6442 · 「발매가 279,000원」 — https://kream.co.kr/products/268638
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Adios Pro 3", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%20Pro%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%20Pro%203", isOfficial: false },
@@ -5980,11 +6158,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Adidas",
     model: "Supernova Rise 2",
     successor: "Supernova Rise 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40637/adidas-supernova-rise-2-22781441-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「Adidas Supernova Rise 2 Core Black Carbon」 · 모델번호 JS0493 · 「발매가 159,000원」 — https://kream.co.kr/products/557557
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 아디다스 슈퍼노바 라이즈 2", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%EB%9D%BC%EC%9D%B4%EC%A6%88%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%EB%9D%BC%EC%9D%B4%EC%A6%88%202", isOfficial: false },
@@ -6008,11 +6189,15 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Adidas",
     model: "Supernova Prima 2",
     successor: "Supernova Prima 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/41056/adidas-supernova-prima-2-24641026-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 213700, // KREAM 상품 「Adidas Supernova Prima 2 Core Black Cloud White」 · 모델번호 JS1887 · 「발매가 $160 (약 213,700원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/1115270
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 160,
     buyLinks: [
       { label: "무신사 — 아디다스 슈퍼노바 프리마 2", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%ED%94%84%EB%A6%AC%EB%A7%88%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%85%B8%EB%B0%94%20%ED%94%84%EB%A6%AC%EB%A7%88%202", isOfficial: false },
@@ -6036,11 +6221,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Adidas",
     model: "Adizero Adios 8",
     successor: "Adizero Adios 9", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39958/adidas-adizero-adios-8-2-21158463-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 130, // RunRepeat Specs 「Price $130」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「Adidas Adizero Adios 8 Spark Core Black」 · 모델번호 IG5646 · 「발매가 159,000원」 — https://kream.co.kr/products/346379
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Adios 8", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Adios%208", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Adios%208", isOfficial: false },
@@ -6064,11 +6252,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Adidas",
     model: "Adizero Takumi Sen 10",
     successor: "Adizero Takumi Sen 11", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40282/adidas-adizero-takumi-sen-10-21639007-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 180, // RunRepeat Specs 「Price $180」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // KREAM 상품 「Adidas Adizero Takumi Sen 10 Cloud White Core Black」 · 모델번호 IH5712 · 「발매가 209,000원」 — https://kream.co.kr/products/428624
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Adizero Takumi Sen 10", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Adizero%20Takumi%20Sen%2010", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Adidas%20Adizero%20Takumi%20Sen%2010", isOfficial: false },
@@ -6092,10 +6283,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Kinvara 15",
     successor: "Kinvara 16", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40428/saucony-kinvara-15-21929783-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 197000, // KREAM 상품 「Saucony Kinvara 15 Blue Red」 · 모델번호 S20967-23 · 즉시구매가 197,000원(발매가 칸 없음 · 거래 1건, 마지막 체결 25/07/25) — https://kream.co.kr/products/526920
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 120, // RunRepeat Specs 「Price $120」
     buyLinks: [
       { label: "무신사 — 써코니 킨바라 15", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2015", isOfficial: false },
@@ -6120,11 +6315,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Ride 17",
     successor: "Ride 18", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40236/saucony-ride-17-21258652-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「Saucony Ride 17 White Black」 · 모델번호 S20924-200 · 「발매가 159,000원」 — https://kream.co.kr/products/519181
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 써코니 라이드 17", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EB%9D%BC%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EB%9D%BC%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
@@ -6148,11 +6346,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Triumph 22",
     successor: "Triumph 23", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40254/saucony-triumph-22-21679523-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「Saucony Triumph 22 White Citron」 · 모델번호 S20964-135 · 「발매가 189,000원」 — https://kream.co.kr/products/461996
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 써코니 트라이엄프 22", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2022", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2022", isOfficial: false },
@@ -6176,11 +6377,15 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Guide 17",
     successor: "Guide 18", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40313/saucony-guide-17-21392314-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 186900, // KREAM 상품 「Saucony Guide 17 White Gum」 · 모델번호 S20936-202 · 「발매가 $140 (약 186,900원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/1115000
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 140,
     buyLinks: [
       { label: "무신사 — 써코니 가이드 17", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%2017", isOfficial: false },
@@ -6204,11 +6409,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Endorphin Speed 4",
     successor: "Endorphin Speed 5", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40335/saucony-endorphin-speed-4-21350768-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 170, // RunRepeat Specs 「Price $170」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // KREAM 상품 「Saucony Endorphin Speed 4 Black」 · 모델번호 S20940-100 · 「발매가 209,000원」 — https://kream.co.kr/products/290026
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 써코니 엔돌핀 스피드 4", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%8A%A4%ED%94%BC%EB%93%9C%204", isOfficial: false },
@@ -6232,10 +6440,13 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Endorphin Elite",
     successor: "Endorphin Elite 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39600/saucony-endorphin-elite-21230515-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 329000, // KREAM 상품 「써코니 엔돌핀 엘리트 슬라임」 · 모델번호 S20768-30 · 「발매가 329,000원」 — https://kream.co.kr/products/197002
+    priceSource: "KREAM",
     priceUsd: 275, // RunRepeat Specs 「Price $275」
     buyLinks: [
       { label: "무신사 — 써코니 엔돌핀 엘리트", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%97%98%EB%A6%AC%ED%8A%B8", isOfficial: false },
@@ -6260,11 +6471,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Kinvara 14",
     successor: "Kinvara 15", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39554/saucony-kinvara-14-21237229-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 120, // RunRepeat Specs 「Price $120」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 119000, // KREAM 상품 「Saucony Kinvara 14 Triple Black」 · 모델번호 S20823-12 · 「발매가 119,000원」 — https://kream.co.kr/products/196998
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 써코니 킨바라 14", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2014", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%82%A8%EB%B0%94%EB%9D%BC%2014", isOfficial: false },
@@ -6288,11 +6502,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Triumph 21",
     successor: "Triumph 22", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39928/saucony-triumph-21-21230526-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「Saucony Triumph 21 Black White」 · 모델번호 S20881-10 · 「발매가 189,000원」 — https://kream.co.kr/products/196978
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 써코니 트라이엄프 21", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2021", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84%2021", isOfficial: false },
@@ -6316,10 +6533,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Puma",
     model: "Velocity NITRO 4",
     successor: "Velocity NITRO 5", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40911/puma-velocity-nitro-4-23536936-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 186900, // KREAM 상품 「Puma Velocity Nitro 4 Puma Black」 · 모델번호 311140-04 · 「발매가 $140 (약 186,900원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/556619
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 140,
     priceUsd: 140, // RunRepeat Specs 「Price $140」
     buyLinks: [
       { label: "무신사 — 푸마 벨로시티 나이트로 4", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%B2%A8%EB%A1%9C%EC%8B%9C%ED%8B%B0%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%204", isOfficial: false },
@@ -6344,11 +6565,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Puma",
     model: "Deviate NITRO 2",
     successor: "Deviate NITRO 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39172/puma-deviate-nitro-2-21237211-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // KREAM 상품 「Puma Deviate Nitro 2 White」 · 모델번호 376807-15 · 「발매가 199,000원」 — https://kream.co.kr/products/156410
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 푸마 디비에이트 나이트로 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
@@ -6372,10 +6596,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Puma",
     model: "Magnify NITRO 2",
     successor: "Magnify NITRO 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39930/puma-magnify-nitro-2-21147563-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 165000, // KREAM 상품 「Puma Magnify Nitro 2 White Glacier Grey」 · 모델번호 376909-03 · 즉시구매가 165,000원(발매가 칸 없음 · 거래 5건) — https://kream.co.kr/products/353122
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 150, // RunRepeat Specs 「Price $150」
     buyLinks: [
       { label: "무신사 — 푸마 매그니파이 나이트로 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%A7%A4%EA%B7%B8%EB%8B%88%ED%8C%8C%EC%9D%B4%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%202", isOfficial: false },
@@ -6431,11 +6659,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Puma",
     model: "Deviate NITRO Elite 3",
     successor: "Deviate NITRO Elite 4", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40422/puma-deviate-nitro-elite-3-22069868-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 230, // RunRepeat Specs 「Price $230」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 289000, // KREAM 상품 「Puma Deviate Nitro Elite 3 White Sun Stream」 · 모델번호 309809-10 · 「발매가 289,000원」 — https://kream.co.kr/products/588391
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 푸마 디비에이트 나이트로 엘리트 3", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%203", isOfficial: false },
@@ -6459,11 +6690,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Puma",
     model: "Fast-R NITRO Elite 2",
     successor: "FAST-R Nitro Elite 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40329/puma-fast-r-nitro-elite-2-21449285-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 260, // RunRepeat Specs 「Price $260」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 369000, // KREAM 상품 「Puma Fast-R Nitro Elite 2 Glowing Red Black」 · 모델번호 310683-04 · 「발매가 369,000원」 — https://kream.co.kr/products/944352
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 푸마 패스트알 나이트로 엘리트 2", url: "https://www.musinsa.com/search/goods?keyword=%ED%91%B8%EB%A7%88%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C%20%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C%20%EC%97%98%EB%A6%AC%ED%8A%B8%202", isOfficial: false },
@@ -6487,11 +6721,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Ghost 16",
     successor: "Ghost 17", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40307/brooks-ghost-16-21769307-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 169000, // KREAM 상품 「브룩스 러닝 고스트 16 블랙 에보니 - D 미디움」 · 모델번호 1104181D020 · 「발매가 169,000원」 — https://kream.co.kr/products/562233
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 고스트 16", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%2016", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%2016", isOfficial: false },
@@ -6515,11 +6752,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Glycerin 21",
     successor: "Glycerin 22", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40266/brooks-glycerin-21-21493721-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // KREAM 상품 「Brooks Running Glycerin 21 Khaki - D Medium」 · 모델번호 1104191D293 · 「발매가 199,000원」 — https://kream.co.kr/products/289551
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 글리세린 21", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2021", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2021", isOfficial: false },
@@ -6543,11 +6783,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Adrenaline GTS 24",
     successor: "Adrenaline GTS 25", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40538/brooks-adrenaline-gts-24-2-22723083-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「Brooks Running Adrenaline GTS 24 Black - D Medium」 · 모델번호 1104371D020 · 「발매가 189,000원」 — https://kream.co.kr/products/519194
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 아드레날린 GTS 24", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2024", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2024", isOfficial: false },
@@ -6571,7 +6814,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Launch 11",
     successor: "Launch 12", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40643/brooks-launch-11-22723085-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6599,11 +6842,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Hyperion Max 2",
     successor: "Hyperion Max 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40403/brooks-hyperion-max-2-21825588-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 180, // RunRepeat Specs 「Price $180」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 219000, // KREAM 상품 「Brooks Running Hyperion Max 2 Cobalt Green Gecko - D Medium」 · 모델번호 1104341D492 · 「발매가 219,000원」 — https://kream.co.kr/products/464237
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Hyperion Max 2", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Max%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Max%202", isOfficial: false },
@@ -6627,11 +6873,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Ghost Max 3",
     successor: "Ghost Max 4", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40935/brooks-ghost-max-3-23740532-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 179000, // KREAM 상품 「Brooks Running Ghost Max 3 White - D Medium」 · 모델번호 1104641D162 · 「발매가 179,000원」 — https://kream.co.kr/products/916105
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 고스트 맥스 3", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%EB%A7%A5%EC%8A%A4%203", isOfficial: false },
@@ -6655,11 +6904,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Glycerin GTS 22",
     successor: "Glycerin GTS 23", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40659/brooks-glycerin-gts-22-22723084-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 165, // RunRepeat Specs 「Price $165」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 209000, // KREAM 상품 「Brooks Running Glycerin GTS 22 Black - D Medium」 · 모델번호 1104461D020 · 「발매가 209,000원」 — https://kream.co.kr/products/519164
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 글리세린 GTS 22", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20GTS%2022", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%20GTS%2022", isOfficial: false },
@@ -6683,11 +6935,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Hyperion Elite 4",
     successor: "Hyperion Elite 5", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40130/brooks-hyperion-elite-4-21503911-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 250, // RunRepeat Specs 「Price $250」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 279000, // KREAM 상품 「Brooks Running Hyperion Elite 4 Blue Wash - D Medium」 · 모델번호 1000531D134 · 「발매가 279,000원」 — https://kream.co.kr/products/473140
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — Hyperion Elite 4", url: "https://www.musinsa.com/search/goods?keyword=Brooks%20Hyperion%20Elite%204", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=Brooks%20Hyperion%20Elite%204", isOfficial: false },
@@ -6711,7 +6966,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Ghost 15",
     successor: "Ghost 16", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39319/brooks-ghost-15-21189517-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6739,11 +6994,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Glycerin 20",
     successor: "Glycerin 21", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/38387/brooks-glycerin-20-21232040-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 160, // RunRepeat Specs 「Price $160」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 199000, // KREAM 상품 「Brooks Running Glycerin 20 Black - D Medium」 · 모델번호 1103821D020 · 「발매가 199,000원」 — https://kream.co.kr/products/289571
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 글리세린 20", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2020", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0%2020", isOfficial: false },
@@ -6767,11 +7025,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Adrenaline GTS 23",
     successor: "Adrenaline GTS 24", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39680/brooks-adrenaline-gts-23-21189509-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 189000, // KREAM 상품 「Brooks Running Adrenaline GTS 23 Black - D Medium」 · 모델번호 1103911D020 · 「발매가 189,000원」 — https://kream.co.kr/products/289562
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 브룩스 아드레날린 GTS 23", url: "https://www.musinsa.com/search/goods?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2023", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%B8%8C%EB%A3%A9%EC%8A%A4%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0%20GTS%2023", isOfficial: false },
@@ -6795,11 +7056,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Mizuno",
     model: "Wave Rider 28",
     successor: "Wave Rider 29", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40619/mizuno-wave-rider-28-22701457-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「Mizuno Wave Rider 28 Black Silver」 · 모델번호 J1GC246301 · 「발매가 159,000원」 — https://kream.co.kr/products/705051
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 미즈노 웨이브 라이더 28", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2028", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2028", isOfficial: false },
@@ -6823,11 +7087,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Mizuno",
     model: "Wave Inspire 21",
     successor: "Wave Inspire 22", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40673/mizuno-wave-inspire-21-23053633-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 140, // RunRepeat Specs 「Price $140」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 159000, // KREAM 상품 「Mizuno Wave Inspire 21 White Grape Leaf Black Sand」 · 모델번호 J1GC254455 · 「발매가 159,000원」 — https://kream.co.kr/products/880981
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 미즈노 웨이브 인스파이어 21", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%2021", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%2021", isOfficial: false },
@@ -6851,10 +7118,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Mizuno",
     model: "Wave Sky 8",
     successor: "Wave Sky 9", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40459/mizuno-wave-sky-8-21976365-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 164000, // KREAM 상품 「Mizuno Wave Sky 8 Plein Air Laser Blue」 기본판 · 모델번호 J1GC240201 · 즉시구매가 164,000원(체결 0건) — https://kream.co.kr/products/956031
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 170, // RunRepeat Specs 「Price $170」
     buyLinks: [
       { label: "무신사 — 미즈노 웨이브 스카이 8", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%208", isOfficial: false },
@@ -6910,11 +7181,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Mizuno",
     model: "Wave Rebellion Pro 2",
     successor: "Wave Rebellion Pro 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40291/mizuno-wave-rebellion-pro-2-21387842-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 250, // RunRepeat Specs 「Price $250」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 249000, // KREAM 상품 「Mizuno Wave Rebellion Pro 2 Dubarry Cranberry」 · 모델번호 U1GD241702 · 「발매가 249,000원」 — https://kream.co.kr/products/433207
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 미즈노 웨이브 리벨리온 프로 2", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%A6%AC%EB%B2%A8%EB%A6%AC%EC%98%A8%20%ED%94%84%EB%A1%9C%202", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%A6%AC%EB%B2%A8%EB%A6%AC%EC%98%A8%20%ED%94%84%EB%A1%9C%202", isOfficial: false },
@@ -6969,11 +7243,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Mizuno",
     model: "Neo Zen",
     successor: "Neo Zen 2", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40640/mizuno-neo-zen-22947041-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
     priceUsd: 150, // RunRepeat Specs 「Price $150」
+    priceCheckedAt: "2026-12-15",
+    priceKrw: 169000, // KREAM 상품 「Mizuno Neo Zen White Tang Orange」 · 모델번호 J1GC258257 · 「발매가 169,000원」 — https://kream.co.kr/products/583495
+    priceSource: "KREAM",
     buyLinks: [
       { label: "무신사 — 미즈노 네오 젠", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EC%A0%A0", isOfficial: false },
       { label: "KREAM (리셀·정품검수)", url: "https://kream.co.kr/search?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EB%84%A4%EC%98%A4%20%EC%A0%A0", isOfficial: false },
@@ -6997,10 +7274,14 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Mizuno",
     model: "Wave Rider 27",
     successor: "Wave Rider 28", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39992/mizuno-wave-rider-27-21208144-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 197000, // KREAM 상품 「Mizuno Wave Rider 27 Black Grey」 · 모델번호 J1GC230352 · 즉시구매가 197,000원(발매가 칸 없음 · 거래 4건) — https://kream.co.kr/products/385508
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 140, // RunRepeat Specs 「Price $140」
     buyLinks: [
       { label: "무신사 — 미즈노 웨이브 라이더 27", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EB%9D%BC%EC%9D%B4%EB%8D%94%2027", isOfficial: false },

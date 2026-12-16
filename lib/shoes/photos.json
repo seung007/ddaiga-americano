@@ -1,4 +1,64 @@
 {
+  "adidas-adizero-adios-9": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AD9AAM2-1.jpg&nw=910",
+    "w": 800,
+    "h": 381,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-adizero-adios-pro-5": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=A5AAPM1-1.jpg&nw=910",
+    "w": 800,
+    "h": 407,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-adizero-adios-pro-evo-3": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AAPE3-1.jpg&nw=910",
+    "w": 800,
+    "h": 433,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-adizero-evo-sl-2": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=A2ESM04-1.jpg&nw=910",
+    "w": 800,
+    "h": 385,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-adizero-prime-x-evo": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AAPXE-1.jpg&nw=910",
+    "w": 800,
+    "h": 414,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-adizero-prime-x3-strung": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=APX3U2-1.jpg&nw=910",
+    "w": 800,
+    "h": 432,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-adizero-takumi-sen-11": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=A11TSM5-1.jpg&nw=910",
+    "w": 800,
+    "h": 403,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-hyperboost-edge": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=ADHBME9-1.jpg&nw=910",
+    "w": 800,
+    "h": 402,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-hyperboost-run": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=ADHBRM1-1.jpg&nw=910",
+    "w": 800,
+    "h": 393,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-terrex-agravic-speed-ultra-2": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=ADAGSM2-1.jpg&nw=910",
+    "w": 800,
+    "h": 418,
+    "checkedAt": "2026-12-16"
+  },
   "asics-20548": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2025/1013A179_300_SL_LT_GLB.png",
     "w": 593,
@@ -59,6 +119,24 @@
     "h": 330,
     "checkedAt": "2026-12-07"
   },
+  "asics-dynablast-6": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AS6DYM1-1.jpg&nw=910",
+    "w": 800,
+    "h": 408,
+    "checkedAt": "2026-12-16"
+  },
+  "asics-gel-cumulus-28": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AGC28M2-1.jpg&nw=910",
+    "w": 800,
+    "h": 436,
+    "checkedAt": "2026-12-16"
+  },
+  "asics-gel-kayano-31": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN/1011B867_102_SL_LT_GLB.png",
+    "w": 593,
+    "h": 307,
+    "checkedAt": "2026-12-16"
+  },
   "asics-gel-kayano-33": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C227_100_SL_LT_GLB.png",
     "w": 592,
@@ -71,17 +149,41 @@
     "h": 322,
     "checkedAt": "2026-12-07"
   },
+  "asics-gel-nimbus-26": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN/1011B794_301_SL_LT_GLB.jpg",
+    "w": 693,
+    "h": 384,
+    "checkedAt": "2026-12-16"
+  },
   "asics-gel-nimbus-28": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C127_101_SL_LT_GLB.png",
     "w": 592,
     "h": 342,
     "checkedAt": "2026-11-10"
   },
+  "asics-gel-nimbus-29": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AN29M5-1.jpg&nw=910",
+    "w": 800,
+    "h": 428,
+    "checkedAt": "2026-12-16"
+  },
+  "asics-gt-1000-15": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AG15M0-1.jpg&nw=910",
+    "w": 800,
+    "h": 426,
+    "checkedAt": "2026-12-16"
+  },
   "asics-gt-2000-15": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1011C235_800_SL_LT_GLB.png",
     "w": 592,
     "h": 310,
     "checkedAt": "2026-11-10"
+  },
+  "asics-magic-speed-4": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN/1011B875_751_SL_LT_GLB.png",
+    "w": 592,
+    "h": 316,
+    "checkedAt": "2026-12-16"
   },
   "asics-magic-speed-5": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1013A183_300_SL_LT_GLB.png",
@@ -149,11 +251,161 @@
     "h": 316,
     "checkedAt": "2026-11-10"
   },
+  "asics-s4-yogiri": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AS4Y1U2-1.jpg&nw=910",
+    "w": 800,
+    "h": 405,
+    "checkedAt": "2026-12-16"
+  },
+  "asics-sonicblast": {
+    "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2025/1011C083_100_SL_LT_GLB.png",
+    "w": 592,
+    "h": 325,
+    "checkedAt": "2026-12-16"
+  },
   "asics-superblast-3": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2026/1013A177_001_SL_LT_GLB.png",
     "w": 592,
     "h": 323,
     "checkedAt": "2026-11-10"
+  },
+  "asics-trabuco-15": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AT15M0-1.jpg&nw=910",
+    "w": 800,
+    "h": 394,
+    "checkedAt": "2026-12-16"
+  },
+  "brooks-adrenaline-gts-26": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=BA26M01-1.jpg&nw=910",
+    "w": 800,
+    "h": 413,
+    "checkedAt": "2026-12-16"
+  },
+  "brooks-beast-gts-26": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=B26BEM0-1.jpg&nw=910",
+    "w": 800,
+    "h": 428,
+    "checkedAt": "2026-12-16"
+  },
+  "brooks-cascadia-20": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=B20CAM5-1.jpg&nw=910",
+    "w": 800,
+    "h": 425,
+    "checkedAt": "2026-12-16"
+  },
+  "brooks-ghost-amp": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=BGAMPM4-1.jpg&nw=910",
+    "w": 800,
+    "h": 423,
+    "checkedAt": "2026-12-16"
+  },
+  "brooks-glycerin-max-3": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=BGMX3M4-1.jpg&nw=910",
+    "w": 800,
+    "h": 409,
+    "checkedAt": "2026-12-16"
+  },
+  "brooks-hyperion-elite-5": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=B5HYEM9-1.jpg&nw=910",
+    "w": 800,
+    "h": 384,
+    "checkedAt": "2026-12-16"
+  },
+  "brooks-hyperion-elite-6": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=B6HYEM1-1.jpg&nw=910",
+    "w": 800,
+    "h": 434,
+    "checkedAt": "2026-12-16"
+  },
+  "brooks-hyperion-max-3": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=B3HYXM8-1.jpg&nw=910",
+    "w": 800,
+    "h": 442,
+    "checkedAt": "2026-12-16"
+  },
+  "brooks-hyperion-max-4": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=B4HYXM1-1.jpg&nw=910",
+    "w": 800,
+    "h": 426,
+    "checkedAt": "2026-12-16"
+  },
+  "brooks-launch-12": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=B12LAM2-1.jpg&nw=910",
+    "w": 800,
+    "h": 408,
+    "checkedAt": "2026-12-16"
+  },
+  "hoka-arahi-9": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=HARI9M4-1.jpg&nw=910",
+    "w": 800,
+    "h": 411,
+    "checkedAt": "2026-12-16"
+  },
+  "hoka-cielo-x1-3-0": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=HCX13U1-1.jpg&nw=910",
+    "w": 800,
+    "h": 478,
+    "checkedAt": "2026-12-16"
+  },
+  "hoka-clifton-11": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=HCL11M7-1.jpg&nw=910",
+    "w": 800,
+    "h": 437,
+    "checkedAt": "2026-12-16"
+  },
+  "hoka-clifton-pro": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=HCPROM2-1.jpg&nw=910",
+    "w": 800,
+    "h": 433,
+    "checkedAt": "2026-12-16"
+  },
+  "hoka-gaviota-6": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=HGAVM2-1.jpg&nw=910",
+    "w": 800,
+    "h": 450,
+    "checkedAt": "2026-12-16"
+  },
+  "hoka-mach-7": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=HM7M02-1.jpg&nw=910",
+    "w": 800,
+    "h": 431,
+    "checkedAt": "2026-12-16"
+  },
+  "hoka-mach-x-3": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=HMX3M04-1.jpg&nw=910",
+    "w": 800,
+    "h": 459,
+    "checkedAt": "2026-12-16"
+  },
+  "hoka-mafate-5": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=H5MFM02-1.jpg&nw=910",
+    "w": 800,
+    "h": 442,
+    "checkedAt": "2026-12-16"
+  },
+  "hoka-rocket-x-3": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=HRX3U4A-1.jpg&nw=910",
+    "w": 800,
+    "h": 439,
+    "checkedAt": "2026-12-16"
+  },
+  "hoka-skyward-x-2": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=HSKY2M4-1.jpg&nw=910",
+    "w": 800,
+    "h": 451,
+    "checkedAt": "2026-12-16"
+  },
+  "hoka-speedgoat-7": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=HSG7M01-1.jpg&nw=910",
+    "w": 800,
+    "h": 414,
+    "checkedAt": "2026-12-16"
+  },
+  "hoka-tecton-x-4": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=HTEX4M2-1.jpg&nw=910",
+    "w": 800,
+    "h": 538,
+    "checkedAt": "2026-12-16"
   },
   "mizuno-hyperwarp-elite": {
     "src": "https://kor.mizuno.com/web/product/big/202512/4379ceb077b8bd90ac498008dd3a37fd.jpg",
@@ -227,6 +479,12 @@
     "h": 419,
     "checkedAt": "2026-12-07"
   },
+  "mizuno-wave-horizon-9": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=MHZONM1-1.jpg&nw=910",
+    "w": 800,
+    "h": 416,
+    "checkedAt": "2026-12-16"
+  },
   "mizuno-wave-inspire-22": {
     "src": "https://kor.mizuno.com/web/product/big/202512/6bdd59ad3ce3fbefbc1dc89ea0b3a8e7.jpg",
     "w": 800,
@@ -280,6 +538,12 @@
     "w": 352,
     "h": 184,
     "checkedAt": "2026-12-07"
+  },
+  "new-balance-fresh-foam-x-hierro-v9": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=NBH9IM9-1.jpg&nw=910",
+    "w": 800,
+    "h": 451,
+    "checkedAt": "2026-12-16"
   },
   "new-balance-mt410ck5": {
     "src": "https://image.nbkorea.com/NBRB_Product/20260507/NB20260507132318011001.jpg",
@@ -365,17 +629,41 @@
     "h": 183,
     "checkedAt": "2026-12-15"
   },
+  "on-cloud-x-5": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=ONCX5M1-1.jpg&nw=910",
+    "w": 800,
+    "h": 410,
+    "checkedAt": "2026-12-16"
+  },
+  "on-cloudboom-strike": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=O1CBSM4-1.jpg&nw=910",
+    "w": 800,
+    "h": 450,
+    "checkedAt": "2026-12-16"
+  },
   "on-cloudboom-strike-2": {
     "src": "https://images.ctfassets.net/hnk2vsx53n6l/4iTXLV476QCDizK6WtNwqO/9ee0a53b947a4a85aa9acd31a43eca6a/5f8432a41664b6c0fa43cff4fb7d27e017d9c2d0.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
     "w": 640,
     "h": 329,
     "checkedAt": "2026-12-07"
   },
+  "on-cloudboom-strike-ls": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=OCSLSU1-1.jpg&nw=910",
+    "w": 800,
+    "h": 448,
+    "checkedAt": "2026-12-16"
+  },
   "on-cloudboom-volt": {
     "src": "https://images.ctfassets.net/hnk2vsx53n6l/3bs7NJUhYeD7vdDApOjhgW/bc7d092f2fe8fe75f4fb63eadc831109/51bbb2e079ffc43426a526a6ff0b6258fe5bdaff.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
     "w": 641,
     "h": 346,
     "checkedAt": "2026-12-07"
+  },
+  "on-cloudflow-5": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=ON5CFM2-1.jpg&nw=910",
+    "w": 800,
+    "h": 430,
+    "checkedAt": "2026-12-16"
   },
   "on-cloudsoma": {
     "src": "https://images.ctfassets.net/hnk2vsx53n6l/7nYEaFBCCvHP1r4BktA3um/99ca034f1187a865586044ab82a9fe5c/421a343ad274590944dc3e4eef2b987d1761d93c.png?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp",
@@ -412,6 +700,12 @@
     "w": 451,
     "h": 239,
     "checkedAt": "2026-12-07"
+  },
+  "puma-deviate-nitro-3": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=PUDN3M1-1.jpg&nw=910",
+    "w": 800,
+    "h": 429,
+    "checkedAt": "2026-12-16"
   },
   "puma-deviate-nitro-4": {
     "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/312123/02/sv01/fnd/KOR/fmt/png/디비에이트-나이트로-4-brDeviate-NITRO-4",
@@ -472,6 +766,12 @@
     "w": 474,
     "h": 248,
     "checkedAt": "2026-12-15"
+  },
+  "puma-magmax-nitro": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=PMMN1M2-1.jpg&nw=910",
+    "w": 800,
+    "h": 453,
+    "checkedAt": "2026-12-16"
   },
   "puma-magnify-nitro-3": {
     "src": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_500,h_500/global/311046/01/sv01/fnd/KOR/fmt/png/매그니파이-나이트로-3-brMagnify-NITRO-3",
@@ -545,6 +845,12 @@
     "h": 419,
     "checkedAt": "2026-11-10"
   },
+  "saucony-endorphin-speed-6": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=SESP6M0-1.jpg&nw=910",
+    "w": 800,
+    "h": 425,
+    "checkedAt": "2026-12-16"
+  },
   "saucony-endorphin-trainer": {
     "src": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20251231/72b269e28005816d5658202d6d4e0cd9.jpg",
     "w": 800,
@@ -598,6 +904,12 @@
     "w": 800,
     "h": 410,
     "checkedAt": "2026-11-10"
+  },
+  "saucony-ride-tr3": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=SRTR3M3-1.jpg&nw=910",
+    "w": 800,
+    "h": 423,
+    "checkedAt": "2026-12-16"
   },
   "saucony-triumph-24": {
     "src": "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/web/product/big/20260615/8cb61768a7617a48dd2d51bd595b0391.jpg",
