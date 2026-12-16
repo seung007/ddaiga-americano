@@ -82,6 +82,8 @@ const base = { source: "그랜드스테이지", url: "https://grandstage.a-rt.co
 const SELFTEST = [
   ["통과: 정가만", base, true],
   ["통과: KREAM 판매가·품절", { ...base, source: "KREAM", url: "https://kream.co.kr/products/123", listPriceKrw: undefined, salePriceKrw: 159000, soldOut: true }, true],
+  ["통과: 온유어마크", { ...base, source: "온유어마크", url: "https://onyourmark-running.com/product/detail.html?product_no=1" }, true],
+  ["거절: www 붙은 온유어마크", { ...base, source: "온유어마크", url: "https://www.onyourmark-running.com/product/1" }, false],
   ["통과: 단종 판정(가격 없음)", { ...base, listPriceKrw: undefined, available: false }, true],
   ["거절: 사이트에 없는 id", base, false, "no-such-shoe"],
   ["거절: 모르는 칸", { ...base, popularity: 3 }, false],

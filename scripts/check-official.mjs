@@ -146,6 +146,13 @@ function checkAuto(id, e, { brandOf, modelsOf, auto, today }) {
   if (has("weightG") && !inRange(e.weightG, RANGES.weightG)) out.push(`weightG 범위 밖 ${e.weightG}`);
   if (has("dropMm") && !inRange(e.dropMm, RANGES.dropMm)) out.push(`dropMm 범위 밖 ${e.dropMm}`);
   if (has("category") && !ENUMS.category.includes(e.category)) out.push(`category ${e.category} — ${ENUMS.category.join("·")} 만`);
+  // 2026-12-17 단종 표시 — 수집기가 항목을 지우지 않고(소프트 딜리트) 공식몰 목록에서 안 보이면 listed:false 로 적는다. 칸이 없으면 보이는 것
+  if (has("listed") && typeof e.listed !== "boolean") out.push("listed 는 true/false 만");
+  if (has("listedCheckedAt")) {
+    if (!has("listed")) out.push("listedCheckedAt 이 있는데 listed 없음");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(e.listedCheckedAt ?? "") || Number.isNaN(Date.parse(e.listedCheckedAt))) out.push("listedCheckedAt 형식");
+    else if (e.listedCheckedAt > today) out.push("listedCheckedAt 이 미래");
+  }
   if (has("weightSource")) {
     if (!ENUMS.weightSource.includes(e.weightSource)) out.push(`weightSource ${e.weightSource} — ${ENUMS.weightSource.join("·")} 만`);
     if (!has("weightG")) out.push("weightSource 가 있는데 weightG 없음");
@@ -175,6 +182,13 @@ const nf = (over, drop = []) => {
 const ng = (over, drop = []) => nf({ kind: "nextGen", basedOn: "selftest-base", ...over }, drop);
 const SELFTEST = [
   ["새 계열 기본값", nf({}), true],
+  // 2026-12-17 단종 표시(listed · listedCheckedAt)
+  ["안 보임 표시", nf({ listed: false, listedCheckedAt: "2026-11-20" }), true],
+  ["보임 표시만", nf({ listed: true }), true],
+  ["listed 가 글자", nf({ listed: "false" }), false],
+  ["listedCheckedAt 만 있음", nf({ listedCheckedAt: "2026-11-20" }), false],
+  ["listedCheckedAt 형식", nf({ listed: false, listedCheckedAt: "2026-11-2" }), false],
+  ["listedCheckedAt 미래", nf({ listed: false, listedCheckedAt: "2027-01-05" }), false],
   ["새 계열 가격·사진·무게·드롭 칸 없음", nf({}, ["priceKrw", "imageUrl", "weightG", "dropMm"]), true],
   ["다음 세대 무게·드롭 칸 없음", ng({}, ["weightG", "dropMm"]), true],
   ["다음 세대 가격 칸 없음", ng({}, ["priceKrw"]), false],
