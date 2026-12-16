@@ -1,4 +1,64 @@
 {
+  "adidas-adizero-adios-9": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AD9AAM2-1.jpg&nw=910",
+    "w": 800,
+    "h": 381,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-adizero-adios-pro-5": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=A5AAPM1-1.jpg&nw=910",
+    "w": 800,
+    "h": 407,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-adizero-adios-pro-evo-3": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AAPE3-1.jpg&nw=910",
+    "w": 800,
+    "h": 433,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-adizero-evo-sl-2": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=A2ESM04-1.jpg&nw=910",
+    "w": 800,
+    "h": 385,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-adizero-prime-x-evo": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=AAPXE-1.jpg&nw=910",
+    "w": 800,
+    "h": 414,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-adizero-prime-x3-strung": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=APX3U2-1.jpg&nw=910",
+    "w": 800,
+    "h": 432,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-adizero-takumi-sen-11": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=A11TSM5-1.jpg&nw=910",
+    "w": 800,
+    "h": 403,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-hyperboost-edge": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=ADHBME9-1.jpg&nw=910",
+    "w": 800,
+    "h": 402,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-hyperboost-run": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=ADHBRM1-1.jpg&nw=910",
+    "w": 800,
+    "h": 393,
+    "checkedAt": "2026-12-16"
+  },
+  "adidas-terrex-agravic-speed-ultra-2": {
+    "src": "https://img.runningwarehouse.com/watermark/rs.php?path=ADAGSM2-1.jpg&nw=910",
+    "w": 800,
+    "h": 418,
+    "checkedAt": "2026-12-16"
+  },
   "asics-20548": {
     "src": "https://d26wss9rw703v0.cloudfront.net/1.PACKSHOT/PACKSHOT_PRUN_1/2025/1013A179_300_SL_LT_GLB.png",
     "w": 593,
