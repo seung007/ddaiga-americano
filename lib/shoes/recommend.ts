@@ -477,6 +477,14 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
     if (rest.length >= 2) pool = rest;
   }
 
+  // 2026-12-16 [자리에 없어 이렇게 정함] 추천 4켤레는 현행 모델(successor 없음)로 채우고, 현행만으로 4켤레를 못 채울 때만 이전 세대를 뒤에 붙인다.
+  //   왜: hyun 님 「인기 있고 출시가 되어 있는 모델들 위주로 추천」. rankBy 의 「같은 점수면 현행 먼저」는 용도를 고르면 점수가 갈려
+  //   비켜 갔다 — 용도를 고른 108프로필에서 이전 세대 칸이 일상 6% · 장거리 24% · 빠른 훈련 25% · 대회 21%(12-16 측정).
+  //   목록 정렬(rankAllShoes)과 목록·상세 페이지는 그대로라 이전 세대는 거기서 볼 수 있다.
+  //   되돌리기: ordered 대신 pool.sort(byRank) 를 넘기면 12-16 오전(#81) 동작이다
+  const current = pool.filter((x) => !isPrevGen(x.shoe)).sort(byRank);
+  const ordered = current.length >= limit ? current : [...current, ...pool.filter((x) => isPrevGen(x.shoe)).sort(byRank)];
+
   const toRec = (s: typeof scoredAll[0], fb: boolean): Recommendation => ({
     shoe: s.shoe, score: s.score, reasons: s.reasons,
     isFallback: fb, bodyTypeMatch: s.bodyTypeMatch,
@@ -490,7 +498,7 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
   if (pool.length >= 2) {
     // 2026-12-16: 용도를 고르지 않았으면 용도별로 한 켤레씩(pickBySlots). 카드 이유 첫 줄에 어느 자리인지 적는다
     if (!profile.use) {
-      const { picked, slot } = pickBySlots(pool.sort(byRank), profile, limit);
+      const { picked, slot } = pickBySlots(ordered, profile, limit);
       const primary = picked.map((s, i) => {
         const r = toRec(s, false);
         const u = slot[i];
@@ -500,7 +508,7 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
       analysis.notes = ["용도를 고르지 않아 용도별로 한 켤레씩 보여 드려요.", ...analysis.notes];
       return { primary, usedFallback: false, fallbackNote: "", analysis, bodyType };
     }
-    const primary = pickTop(pool.sort(byRank), profile, limit)
+    const primary = pickTop(ordered, profile, limit)
       .map((s) => toRec(s, false));
     return { primary, usedFallback: false, fallbackNote: "", analysis: analysisOf(primary), bodyType };
   }
@@ -683,7 +691,7 @@ function buildProfileComment(profile: RunnerProfile, considered: number, picks: 
  */
 export function rankAllShoes(
   profile: RunnerProfile
-): { id: string; score: number; reason: string | null; fits: boolean }[] {
+): { id: string; score: number; rawScore: number; reason: string | null; fits: boolean }[] {
   const bodyType = getBodyType(profile.heightCm, profile.weightKg);
   const budget = profile.budgetKrw && profile.budgetKrw > 0 ? profile.budgetKrw : null;
   const byRank = rankBy(cheapFirstFor(profile, budget));
@@ -694,6 +702,8 @@ export function rankAllShoes(
       // 목록은 여성판을 공용판 카드 하나로 보여 준다 — 여성판 점수는 공용판 카드 자리로 (2026-11-23)
       id: s.shoe.variantOf ?? s.shoe.id,
       score: s.score,
+      // 순위 점수 — 보이는 score(%)는 반올림·상한·폭 모름 보정 때문에 같아도 순위 점수가 다를 수 있다. 검사(check-engine)가 동점을 이 값으로 가린다
+      rawScore: s.rawScore,
       // 모든 카드가 「체형에 최적화」로 같아 보이지 않게, 체형 말고 다른 이유가 있으면 그걸 먼저 낸다
       reason: s.reasons[0] ?? null,
       fits: s.widthOk && s.useOk && (!budget || s.shoe.priceKrw <= budget),

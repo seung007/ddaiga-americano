@@ -25,7 +25,7 @@ import { officialOf } from "@/lib/shoes/official";
 import { photoOf } from "@/lib/shoes/photos";
 import VERIFIED from "@/lib/shoes/verified.json";
 import { SHOES, LISTED_SHOES, SHOE_COUNT } from "@/lib/shoes/data";
-import { isEstimatedPrice } from "@/lib/shoes/labels";
+import { shownPrice } from "@/lib/shoes/labels";
 import { RECOMMENDABLE_COUNT } from "@/lib/shoes/recommend";
 import ShoeThumb from "@/components/ShoeThumb";
 import { upcomingRaces, daysUntil, distanceLabel, currentStatus, type Race } from "@/lib/races";
@@ -35,7 +35,6 @@ import { upcomingRaces, daysUntil, distanceLabel, currentStatus, type Race } fro
  * 가격은 확인된 값(공식몰 자동 확인 · 원장 확인값)만 officialPrice 로 넘긴다 — 카드는 숫자만, 나머지는 「약」(2026-12-16)
  */
 const FINDER_SHOES: FinderShoe[] = SHOES.map((s) => {
-  const o = officialOf(s.id);
   const ph = photoOf(s.id);
   return {
     id: s.id,
@@ -45,8 +44,8 @@ const FINDER_SHOES: FinderShoe[] = SHOES.map((s) => {
     photo: ph ? { src: `/shoes/photo/${s.id}.webp`, w: ph.w, h: ph.h } : undefined,
     uses: s.uses,
     widthOptions: s.widthOptions,
-    priceKrw: s.priceKrw,
-    officialPrice: o?.listed && o.priceKrw ? o.priceKrw : !isEstimatedPrice(s) ? s.priceKrw : undefined,
+    priceKrw: shownPrice(s).krw,
+    officialPrice: shownPrice(s).estimated ? undefined : shownPrice(s).krw,
   };
 });
 // 2026-11-10: 첫 화면 다리 사진(HERO_SHOE)을 뺐다 — 용도 신발 타일로 대신한다(components/HomeFinderCard.tsx)

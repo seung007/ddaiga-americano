@@ -47,14 +47,21 @@ const EXTRA = [
 ];
 
 function key(p) {
-  return [p.heightCm, p.weightKg, p.footType, p.footWidth, p.gender ?? "-", p.level ?? "-",
+  const k = [p.heightCm, p.weightKg, p.footType, p.footWidth, p.gender ?? "-", p.level ?? "-",
     (p.injuryHistory ?? []).join("+") || "-", p.distance ?? "-"].join("|");
+  // 2026-12-16: 용도·예산을 고른 프로필은 꼬리를 붙인다. 고르지 않은 648개의 키는 그대로라 옛 스냅샷과 비교된다
+  return k + (p.use ? `|u:${p.use}` : "") + (p.budgetKrw ? `|b:${p.budgetKrw}` : "");
 }
 
 const profiles = [];
 for (const heightCm of HEIGHTS) for (const weightKg of WEIGHTS) for (const footType of FOOT)
   for (const footWidth of WIDTH) for (const gender of GENDER) for (const extra of EXTRA)
     profiles.push({ heightCm, weightKg, footType, footWidth, gender, ...extra });
+// 2026-12-16: 용도를 고른 경우 — 신발 찾기에서 용도는 필수 질문이라 실제 방문자의 주된 흐름이다. 그 전에는 검사 프로필에 하나도 없었다.
+//   키·체중은 순위에 안 쓰므로(1번) 170/68 하나로 두고, 용도 4 × 초보/아님 2 × 예산 없음·15만·20만 3 × 발 모양 3 × 발볼 2 × 성별 3 = 432개
+for (const use of ["daily", "long", "tempo", "racing"]) for (const level of ["beginner", undefined]) for (const budgetKrw of [undefined, 150000, 200000])
+  for (const footType of FOOT) for (const footWidth of WIDTH) for (const gender of GENDER)
+    profiles.push({ heightCm: 170, weightKg: 68, footType, footWidth, gender, use, ...(level ? { level } : {}), ...(budgetKrw ? { budgetKrw } : {}) });
 
 const out = {};
 for (const p of profiles) out[key(p)] = recommendShoes(p).primary.map((r) => r.shoe.id);
@@ -118,7 +125,9 @@ for (const p of profiles) {
   const list = rankAllShoes(p);
   for (let i = 1; i < list.length; i++) {
     const a = list[i - 1], b = list[i];
-    if (a.fits !== b.fits || a.score !== b.score) continue;
+    // 2026-12-16: 동점은 순위 점수(rawScore)로 가린다. 보이는 score(%)는 반올림·100 상한·폭 모름 보정 때문에 같아 보여도 순위 점수가 달라,
+    //   용도를 고른 프로필을 넣자 옛 코드·새 코드 모두에서 거짓 실패가 났다(예: 같은 % 인데 순위 점수가 높은 비싼 신발이 앞)
+    if (a.fits !== b.fits || a.rawScore !== b.rawScore) continue;
     // 2026-12-16 hyun 님: 같은 점수면 현행 모델이 먼저(7번) — 가격 비교는 현행끼리 · 이전 세대끼리만
     if (!!byId.get(a.id)?.successor !== !!byId.get(b.id)?.successor) continue;
     const pa = byId.get(a.id)?.priceKrw, pb = byId.get(b.id)?.priceKrw;
@@ -134,8 +143,8 @@ for (const p of profiles) {
 }
 
 // 7. 불변식 — 현행 모델 먼저 (2026-12-16 hyun 님)
-//    (가) 목록 순서(rankAllShoes): 맞음·점수가 같은 이웃에서 이전 세대(successor 있음)가 현행 앞에 오지 않는다.
-//        점수 100(상한)은 실제 점수가 달라도 같게 보이므로 뺀다. 여성판 대표 카드 문제를 피하려고 성별 미선택만 본다
+//    (가) 목록 순서(rankAllShoes): 맞음·순위 점수(rawScore)가 같은 이웃에서 이전 세대(successor 있음)가 현행 앞에 오지 않는다.
+//        여성판 대표 카드 문제를 피하려고 성별 미선택만 본다
 //    (나) 용도별 자리: 자리 표시가 달린 이전 세대 카드가 있으면, 그 용도의 현행 후보(맞음 · 아직 안 뽑힘)가 없어야 한다.
 //        평발은 안정화 상한 규칙이 현행 후보를 막을 수 있어 뺀다
 const prevGen = (id) => !!byId.get(id)?.successor;
@@ -145,7 +154,7 @@ for (const p of profiles) {
   const list = rankAllShoes(p);
   for (let i = 1; i < list.length; i++) {
     const a = list[i - 1], b = list[i];
-    if (a.fits !== b.fits || a.score !== b.score || a.score >= 100) continue;
+    if (a.fits !== b.fits || a.rawScore !== b.rawScore) continue;
     if (prevGen(a.id) && !prevGen(b.id)) { curFirstOrder++; break; }
   }
   if (p.use || p.footType === "flat") continue;
@@ -162,6 +171,19 @@ for (const p of profiles) {
 }
 if (curFirstOrder) problems.push(`같은 점수에서 이전 세대가 현행 모델 앞에 온 프로필 ${curFirstOrder}개`);
 if (curFirstSlot) problems.push(`용도별 자리에 현행 후보가 있는데 이전 세대를 뽑은 칸 ${curFirstSlot}개`);
+
+// 8. 불변식 — 추천 4켤레에 이전 세대가 있으면, 그 프로필의 현행 후보(발볼·용도·예산이 맞음)가 4켤레보다 적어야 한다 (2026-12-16)
+//    recommend.ts 의 「현행으로 4켤레를 못 채울 때만 이전 세대를 뒤에 붙인다」. 현행 후보 수는 rankAllShoes 의 fits 로 센다(성별 미선택만 —
+//    목록은 여성판을 공용판 카드로 합쳐 센다). 초보·용도 미선택의 대회 전용 거르기는 rankAllShoes 에 없어 용도를 고른 프로필만 본다
+let prevWhileCurrent = 0;
+for (const p of profiles) {
+  if (p.gender || !p.use) continue;
+  const prevIn = out[key(p)].filter((id) => byId.get(id)?.successor);
+  if (!prevIn.length) continue;
+  const fitsCurrent = rankAllShoes(p).filter((x) => x.fits && !byId.get(x.id)?.successor).length;
+  if (fitsCurrent >= 4) { prevWhileCurrent++; if (prevWhileCurrent <= 3) problems.push(`현행 후보 ${fitsCurrent}켤레인데 이전 세대 추천: ${key(p)} → ${prevIn.join(",")}`); }
+}
+if (prevWhileCurrent > 3) problems.push(`…현행 후보가 4켤레 이상인데 이전 세대가 추천된 프로필 모두 ${prevWhileCurrent}개`);
 
 if (process.argv.includes("--write")) {
   if (problems.length) {

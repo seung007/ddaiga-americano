@@ -24,7 +24,7 @@ import { affiliateFor } from "@/lib/shoes/affiliate";
 import { SHOES, LISTED_SHOES } from "@/lib/shoes/data";
 import { NEW_FAMILIES } from "@/lib/shoes/auto";
 import NewFamilyDetail from "@/components/NewFamilyDetail";
-import { hasWide, KRW_UNKNOWN, STABILITY_KO, USE_KO, won, isEstimatedPrice, stackText, dropText, weightText, feelText, SOFT_KO, NONE, positionOf } from "@/lib/shoes/labels";
+import { hasWide, KRW_UNKNOWN, STABILITY_KO, USE_KO, shownPrice, priceText, stackText, dropText, weightText, feelText, SOFT_KO, NONE, positionOf } from "@/lib/shoes/labels";
 import { GENDER_FIT_LABEL, KR_AVAILABILITY_LABEL, withFootTypes } from "@/lib/shoes/types";
 import { pageUrl } from "@/lib/site";
 
@@ -210,7 +210,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
             <div className="mt-2 flex flex-wrap items-center gap-3">
               {/* 2026-12-16 hyun 님: 가격 옆에 출처·날짜를 쓰지 않는다(원장 주석에만). 확인된 값은 숫자만, 환산·추정값은 「약」만 붙인다.
                   공식몰 자동 확인 값이 목록에 있으면 그 값을 쓴다 — 자동 확인 사실은 홈 화면에만 적는다 */}
-              <p className="text-xl text-gray-800">{official?.listed && official.priceKrw ? won(official.priceKrw) : s.priceKrw === undefined ? <span className="text-base text-gray-600">{KRW_UNKNOWN}</span> : !isEstimatedPrice(s) ? won(s.priceKrw) : <>약 {won(s.priceKrw)}</>}</p>
+              <p className="text-xl text-gray-800">{shownPrice(s).krw === undefined ? <span className="text-base text-gray-600">{KRW_UNKNOWN}</span> : priceText(s)}</p>
               <LikeButton id={s.id} name={name} />
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -428,6 +428,8 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
         <section id="buy" className="mt-8 scroll-mt-20">
           <h2 className="mb-3 text-xl font-bold text-gray-900">구매</h2>
           <BuyLinkButtons shoeId={s.id} shoeName={name} links={s.buyLinks} from="shoe-detail" />
+          {/* 2026-12-16 hyun 님: 출처·날짜 대신 한 줄. 가격은 한국 판매처 기준으로 확인한 값이고, 시세·할인으로 바뀔 수 있다 */}
+          <p className="mt-2 text-xs text-gray-400">가격은 확인한 시점 기준이에요. 판매처와 할인에 따라 달라질 수 있어요.</p>
         </section>
 
         {s.youtubeReviews.length > 0 && (
