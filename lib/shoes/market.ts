@@ -33,15 +33,13 @@ export function marketOf(id: string): MarketEntry | null {
  *   · 공식몰 기록이 있으면 그것만 본다 — listed === false 면 단종(official.json, 「2일 연속 안 보였다」)
  *   · 공식몰 기록이 없으면 판매처 기록 — available === false 면 단종
  *   · 둘 다 없으면 단종 아님. 모르는 것을 단종으로 치지 않는다
- * 화면에는 「단종」이라고 단정하지 않는다 — 확인한 사실(공식 판매처 목록에서 보이지 않음)만 쓴다(DISCONTINUED_NOTE)
+ * 화면에는 표시하지 않는다(2026-12-16 hyun 님: 수집기가 자동으로 확인하니 내부 판정으로만) — 순서·추천 제외·공식몰 버튼 숨김에만 쓴다
  */
 export function isDiscontinued(id: string): boolean {
   const o = officialOf(id);
   if (o) return o.listed === false;
   return marketOf(id)?.available === false;
 }
-
-export const DISCONTINUED_NOTE = "공식 판매처 목록에서 보이지 않는 모델이에요. 정보만 남겨 둬요.";
 
 /** 단종을 뒤로 — 같은 묶음 안의 순서는 그대로(안정 정렬). 이미 정렬한 배열 뒤에 붙여 쓴다 */
 export function discontinuedLast<T>(list: readonly T[], idOf: (x: T) => string): T[] {

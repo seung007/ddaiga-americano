@@ -4,7 +4,6 @@ import ShoeHeading from "@/components/ShoeHeading";
 import { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
 import { isTrail, sourceLabel, type AutoEntry } from "@/lib/shoes/auto";
 import { priceText, shownPrice } from "@/lib/shoes/labels";
-import { DISCONTINUED_NOTE, isDiscontinued } from "@/lib/shoes/market";
 import { autoImageSrc, photoOf } from "@/lib/shoes/photos";
 
 /**
@@ -66,7 +65,6 @@ export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }
                   {priceText(s)}
                 </p>
               )}
-              {isDiscontinued(s.id) && <p className="mt-1 text-sm text-gray-600">{DISCONTINUED_NOTE}</p>}
             </div>
           </header>
         </div>
