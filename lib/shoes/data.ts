@@ -5157,7 +5157,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Clifton 9",
     successor: "Clifton 10", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39553/hoka-clifton-9-21236508-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5189,7 +5189,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Bondi 8",
     successor: "Bondi 9", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/38861/hoka-bondi-8-21232045-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5220,7 +5220,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Mach 5",
     successor: "Mach 6", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/38676/hoka-mach-5-21236514-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5252,7 +5252,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Arahi 7",
     successor: "Arahi 8", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40269/hoka-arahi-7-21372292-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5284,7 +5284,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Gaviota 5",
     successor: "Gaviota 6", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40134/hoka-gaviota-5-21208099-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5312,7 +5312,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Mach X 2",
     successor: "Mach X 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40482/hoka-mach-x-2-22479054-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5344,7 +5344,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Hoka",
     model: "Skyward X",
     successor: "Skyward X 2", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40360/hoka-skyward-x-21803214-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5503,7 +5503,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Novablast 4",
     successor: "Novablast 5", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40234/asics-novablast-4-2-21237238-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5534,7 +5534,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "GT-2000 13",
     successor: "GT-2000 14", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40483/asics-gt-2000-13-22057396-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5562,7 +5562,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Gel-Cumulus 26",
     successor: "Gel-Cumulus 27", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40309/asics-gel-cumulus-26-21471996-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5590,7 +5590,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Superblast",
     successor: "Superblast 2", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39357/asics-superblast-21166034-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5618,7 +5618,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Dynablast 5",
     successor: "Dynablast 6", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40629/asics-dynablast-5-23377130-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5650,7 +5650,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "GT-1000 14",
     successor: "GT-1000 15", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40866/asics-gt-1000-14-23324300-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5678,7 +5678,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Gel-Kayano 30",
     successor: "Gel-Kayano 31", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40013/asics-gel-kayano-30-21161600-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5709,7 +5709,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Gel-Nimbus 25",
     successor: "Gel-Nimbus 26", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39530/asics-gel-nimbus-25-21232027-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5737,7 +5737,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Asics",
     model: "Novablast 3",
     successor: "Novablast 4", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/38705/asics-novablast-3-21232021-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5768,7 +5768,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Nike",
     model: "Pegasus 41",
     successor: "Pegasus 42", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40390/nike-pegasus-41-21635997-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5799,7 +5799,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Nike",
     model: "Vomero 17",
     successor: "Vomero 18", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39687/nike-vomero-17-21212199-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5830,7 +5830,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Nike",
     model: "Structure 25",
     successor: "Structure 26", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40189/nike-structure-25-primary-21282143-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5861,7 +5861,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Nike",
     model: "Winflo 11",
     successor: "Winflo 12", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40344/nike-winflo-11-21643961-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5892,7 +5892,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Nike",
     model: "Pegasus 40",
     successor: "Pegasus 41", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39801/nike-pegasus-40-21212260-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5923,7 +5923,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "On",
     model: "Cloudrunner 2",
     successor: "Cloudrunner 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/21319/on-cloudrunner-2-21644119-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5954,7 +5954,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "On",
     model: "Cloud X 4",
     successor: "Cloud X 5", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40475/on-cloud-x-4-lab-test-and-review-22211751-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -5985,7 +5985,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "New Balance",
     model: "Fresh Foam X 1080 v14",
     successor: "Fresh Foam X 1080 v15", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40532/new-balance-fresh-foam-x-1080-v-14-22470928-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6016,7 +6016,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "New Balance",
     model: "Fresh Foam X 860 v14",
     successor: "860 v15", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40383/new-balance-fresh-foam-x-860-v-14-22110006-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6047,7 +6047,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "New Balance",
     model: "Fresh Foam X More v5",
     successor: "Fresh Foam X More v6", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40481/new-balance-fresh-foam-x-more-v-5-21889889-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6078,7 +6078,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Adidas",
     model: "Adizero Adios Pro 3",
     successor: "Adizero Adios Pro 4", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/38793/adidas-adizero-adios-pro-3-2-21158464-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6109,7 +6109,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Adidas",
     model: "Supernova Rise 2",
     successor: "Supernova Rise 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40637/adidas-supernova-rise-2-22781441-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6140,7 +6140,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Adidas",
     model: "Supernova Prima 2",
     successor: "Supernova Prima 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/41056/adidas-supernova-prima-2-24641026-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6172,7 +6172,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Adidas",
     model: "Adizero Adios 8",
     successor: "Adizero Adios 9", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39958/adidas-adizero-adios-8-2-21158463-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6203,7 +6203,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Adidas",
     model: "Adizero Takumi Sen 10",
     successor: "Adizero Takumi Sen 11", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40282/adidas-adizero-takumi-sen-10-21639007-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6234,7 +6234,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Kinvara 15",
     successor: "Kinvara 16", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40428/saucony-kinvara-15-21929783-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6262,7 +6262,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Ride 17",
     successor: "Ride 18", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40236/saucony-ride-17-21258652-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6293,7 +6293,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Triumph 22",
     successor: "Triumph 23", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40254/saucony-triumph-22-21679523-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6324,7 +6324,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Guide 17",
     successor: "Guide 18", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40313/saucony-guide-17-21392314-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6356,7 +6356,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Endorphin Speed 4",
     successor: "Endorphin Speed 5", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40335/saucony-endorphin-speed-4-21350768-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6387,7 +6387,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Endorphin Elite",
     successor: "Endorphin Elite 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39600/saucony-endorphin-elite-21230515-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6415,7 +6415,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Kinvara 14",
     successor: "Kinvara 15", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39554/saucony-kinvara-14-21237229-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6446,7 +6446,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Saucony",
     model: "Triumph 21",
     successor: "Triumph 22", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39928/saucony-triumph-21-21230526-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6477,7 +6477,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Puma",
     model: "Velocity NITRO 4",
     successor: "Velocity NITRO 5", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40911/puma-velocity-nitro-4-23536936-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6505,7 +6505,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Puma",
     model: "Deviate NITRO 2",
     successor: "Deviate NITRO 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39172/puma-deviate-nitro-2-21237211-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6536,7 +6536,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Puma",
     model: "Magnify NITRO 2",
     successor: "Magnify NITRO 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39930/puma-magnify-nitro-2-21147563-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6595,7 +6595,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Puma",
     model: "Deviate NITRO Elite 3",
     successor: "Deviate NITRO Elite 4", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40422/puma-deviate-nitro-elite-3-22069868-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6626,7 +6626,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Puma",
     model: "Fast-R NITRO Elite 2",
     successor: "FAST-R Nitro Elite 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40329/puma-fast-r-nitro-elite-2-21449285-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6657,7 +6657,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Ghost 16",
     successor: "Ghost 17", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40307/brooks-ghost-16-21769307-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6688,7 +6688,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Glycerin 21",
     successor: "Glycerin 22", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40266/brooks-glycerin-21-21493721-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6719,7 +6719,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Adrenaline GTS 24",
     successor: "Adrenaline GTS 25", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40538/brooks-adrenaline-gts-24-2-22723083-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6750,7 +6750,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Launch 11",
     successor: "Launch 12", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40643/brooks-launch-11-22723085-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6778,7 +6778,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Hyperion Max 2",
     successor: "Hyperion Max 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40403/brooks-hyperion-max-2-21825588-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6809,7 +6809,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Ghost Max 3",
     successor: "Ghost Max 4", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40935/brooks-ghost-max-3-23740532-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6840,7 +6840,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Glycerin GTS 22",
     successor: "Glycerin GTS 23", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40659/brooks-glycerin-gts-22-22723084-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6871,7 +6871,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Hyperion Elite 4",
     successor: "Hyperion Elite 5", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40130/brooks-hyperion-elite-4-21503911-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6902,7 +6902,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Ghost 15",
     successor: "Ghost 16", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39319/brooks-ghost-15-21189517-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6930,7 +6930,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Glycerin 20",
     successor: "Glycerin 21", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/38387/brooks-glycerin-20-21232040-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6961,7 +6961,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Brooks",
     model: "Adrenaline GTS 23",
     successor: "Adrenaline GTS 24", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39680/brooks-adrenaline-gts-23-21189509-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -6992,7 +6992,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Mizuno",
     model: "Wave Rider 28",
     successor: "Wave Rider 29", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40619/mizuno-wave-rider-28-22701457-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -7023,7 +7023,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Mizuno",
     model: "Wave Inspire 21",
     successor: "Wave Inspire 22", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40673/mizuno-wave-inspire-21-23053633-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -7054,7 +7054,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Mizuno",
     model: "Wave Sky 8",
     successor: "Wave Sky 9", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40459/mizuno-wave-sky-8-21976365-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -7113,7 +7113,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Mizuno",
     model: "Wave Rebellion Pro 2",
     successor: "Wave Rebellion Pro 3", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40291/mizuno-wave-rebellion-pro-2-21387842-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -7175,7 +7175,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Mizuno",
     model: "Neo Zen",
     successor: "Neo Zen 2", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40640/mizuno-neo-zen-22947041-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
@@ -7206,7 +7206,7 @@ const ENTRIES: ShoeEntry[] = [
     brand: "Mizuno",
     model: "Wave Rider 27",
     successor: "Wave Rider 28", // 사이트에 있는 다음 세대
-    imageUrl: "",
+    imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/39992/mizuno-wave-rider-27-21208144-720.jpg", // RunRepeat 대표 사진(착용) — 나중에 바꿀 사진(2026-12-16 hyun 님)
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
