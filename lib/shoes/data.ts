@@ -3982,6 +3982,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 210000, // KREAM 상품 「Hoka Clifton Pro Cosmic Grey Black - Regular」 · 모델번호 1176510-CMCGR · 즉시구매가 210,000원(체결 0건 · 발매가 칸은 「€150 (약 215,600원)」) · 와이드판(1177531-BKCS) 246,000원은 쓰지 않음 — https://kream.co.kr/products/968961
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 164.95, // 「Price: $164.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — 호카 클리프톤 프로", url: "https://www.musinsa.com/search/goods?keyword=%ED%98%B8%EC%B9%B4%20%ED%81%B4%EB%A6%AC%ED%94%84%ED%86%A4%20%ED%94%84%EB%A1%9C", isOfficial: false },
@@ -4739,6 +4743,8 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 289000, // 아디다스 국내 공식몰 「정상가 289,000 원」 · JR9100 · 세일가 231,200원 · 품절 — https://www.adidas.co.kr/테렉스-아그라빅-스피드-울트라-2-트레일러닝화/JR9100.html
     priceUsd: 225, // 「정가 칸 $225.00 · 판매가 $149.88 할인 중(판매가는 쓰지 않음)」
     buyLinks: [
       { label: "무신사 — Terrex Agravic Speed Ultra 2", url: "https://www.musinsa.com/search/goods?keyword=Adidas%20Terrex%20Agravic%20Speed%20Ultra%202", isOfficial: false },
@@ -4766,6 +4772,9 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 189000, // KREAM 상품 「New Balance Fresh Foam X Hierro v9 Black Cement Black」 · 모델번호 MTHIERZ9 · 「발매가 189,000원」 · 거래 430건 (뉴발란스 본 사이트는 「판매 준비중」) — https://kream.co.kr/products/451460
+    priceSource: "KREAM",
     priceUsd: 159.99, // 「정가 칸 $159.99 · 판매가 $119.88 할인 중(판매가는 쓰지 않음)」
     buyLinks: [
       { label: "무신사 — Fresh Foam X Hierro v9", url: "https://www.musinsa.com/search/goods?keyword=New%20Balance%20Fresh%20Foam%20X%20Hierro%20v9", isOfficial: false },
@@ -4793,6 +4802,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 219000, // 무신사 「(남성) 스피드고트 7 - 블랙:아우터 오르빗 / 1171928-BCKT」 정상가 219,000원 · 할인가 175,200원 — https://www.musinsa.com/products/6477848
+    priceSource: "무신사",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 164.95, // 「Price: $164.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — Speedgoat 7", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Speedgoat%207", isOfficial: false },
@@ -4820,6 +4833,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 367300, // KREAM 상품 「호카 텍톤 X 4 프로스트 네온 탠저린」 · 모델번호 1176632-FNTN · 「발매가 $275 (약 367,300원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/1050277
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 275,
     priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — Tecton X 4", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Tecton%20X%204", isOfficial: false },
@@ -4847,6 +4864,10 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 259000, // 무신사 「(남성) 마파테 5 - 시멘트:블랙」 · 1168722-CMNTB · 정상가 259,000원 · 할인가 181,300원 — https://www.musinsa.com/products/6477847
+    priceSource: "무신사",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 184.95, // 「Price: $184.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — Mafate 5", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Mafate%205", isOfficial: false },
@@ -5610,6 +5631,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 267100, // KREAM 상품 「Asics Superblast Diva Pink Aquamarine」 · 모델번호 1013A127-700 · 「발매가 $200 (약 267,100원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/140175
+    priceSource: "KREAM",
+    priceConvertedFromUsd: 200,
     priceUsd: 200, // RunRepeat Specs 「Price $200」
     buyLinks: [
       { label: "무신사 — 아식스 슈퍼블라스트", url: "https://www.musinsa.com/search/goods?keyword=%EC%95%84%EC%8B%9D%EC%8A%A4%20%EC%8A%88%ED%8D%BC%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B8", isOfficial: false },
@@ -6419,6 +6444,9 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 329000, // KREAM 상품 「써코니 엔돌핀 엘리트 슬라임」 · 모델번호 S20768-30 · 「발매가 329,000원」 — https://kream.co.kr/products/197002
+    priceSource: "KREAM",
     priceUsd: 275, // RunRepeat Specs 「Price $275」
     buyLinks: [
       { label: "무신사 — 써코니 엔돌핀 엘리트", url: "https://www.musinsa.com/search/goods?keyword=%EC%8D%A8%EC%BD%94%EB%8B%88%20%EC%97%94%EB%8F%8C%ED%95%80%20%EC%97%98%EB%A6%AC%ED%8A%B8", isOfficial: false },
@@ -7094,6 +7122,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: [],
     widthUnknown: true, // 폭은 물려받지 않는다 — 이 세대의 폭을 확인한 자료 없음
+    priceCheckedAt: "2026-12-16",
+    priceKrw: 164000, // KREAM 상품 「Mizuno Wave Sky 8 Plein Air Laser Blue」 기본판 · 모델번호 J1GC240201 · 즉시구매가 164,000원(체결 0건) — https://kream.co.kr/products/956031
+    priceSource: "KREAM",
+    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 170, // RunRepeat Specs 「Price $170」
     buyLinks: [
       { label: "무신사 — 미즈노 웨이브 스카이 8", url: "https://www.musinsa.com/search/goods?keyword=%EB%AF%B8%EC%A6%88%EB%85%B8%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%208", isOfficial: false },
