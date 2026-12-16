@@ -57,7 +57,7 @@ import { MANUAL_SHOES, SHOES } from "./data";
 import { officialOf } from "./official";
 import type {
   BodyType, FootType, FootWidth, Gender, Recommendation,
-  RecommendableShoe, RunnerProfile, Shoe, WidthOption,
+  RecommendableShoe, RunnerProfile, Shoe, ShoeUse, WidthOption,
 } from "./types";
 import { getBodyType, INJURY_LABEL, isRecommendable, withFootTypes } from "./types";
 import { USE_NAME } from "./profileOptions";
@@ -338,14 +338,18 @@ export interface RecommendResult {
 /**
  * 공개 동점 규칙 (2026-10-06) — 잘리기 전 점수 → 정가 → id 순.
  * 2026-11-23 hyun 님 결정: 예산 「상관없음」이면 정가 높은 순(맞는 정도가 같으면 상위 모델 먼저), 예산을 고르면 정가 낮은 순.
+ * 2026-12-16 hyun 님 결정: 막 시작한 단계(beginner)는 예산을 고르지 않아도 정가 낮은 순(고른 조건 점수 → 가격 낮은 순).
+ *   「합리적인 가격」은 근거 있는 금액 기준이 없어 따로 두지 않았다(가운데 가격에 가까운 순과의 비교는 PR #80 본문).
+ *   달러 환산 가격(priceConvertedFromUsd, 추정값)도 이 정렬에 그대로 쓰인다.
  * 약관 3항에 같은 규칙을 적는다. 바꾸면 약관도 바꿀 것.
  */
-function rankBy(hasBudget: boolean) {
+function rankBy(cheapFirst: boolean) {
   return (a: Scored, b: Scored): number =>
     b.rawScore - a.rawScore ||
-    (hasBudget ? a.shoe.priceKrw - b.shoe.priceKrw : b.shoe.priceKrw - a.shoe.priceKrw) ||
+    (cheapFirst ? a.shoe.priceKrw - b.shoe.priceKrw : b.shoe.priceKrw - a.shoe.priceKrw) ||
     a.shoe.id.localeCompare(b.shoe.id);
 }
+const cheapFirstFor = (profile: RunnerProfile, budget: number | null) => budget !== null || profile.level === "beginner";
 
 /**
  * 상위 N개 고르기 (2026-10-06 hyun 결정)
@@ -356,6 +360,7 @@ function rankBy(hasBudget: boolean) {
  *  ② 1·2위 동점이 80% — 정가 낮은 순만 쓰면 같은 브랜드 싼 모델이 줄줄이 차지한다
  *     → **상위 N개는 브랜드가 겹치지 않게**(후보가 모자라면 그때만 겹침 허용).
  * 약관 3항에 같은 규칙을 적는다(2026-11-10 화면 문구에서는 뺐다). 바꾸면 거기도 바꿀 것.
+ * 2026-12-16: 용도를 고른 사람에게만 쓴다. 용도를 고르지 않으면 아래 pickBySlots(용도별 한 켤레씩)가 같은 규칙을 지키며 고른다.
  */
 function pickTop(sorted: Scored[], profile: RunnerProfile, limit: number): Scored[] {
   const isNeutral = (x: Scored) => x.shoe.stability === "neutral";
@@ -382,6 +387,59 @@ function pickTop(sorted: Scored[], profile: RunnerProfile, limit: number): Score
   return picked;
 }
 
+/**
+ * 용도를 고르지 않았을 때 — 용도별로 한 켤레씩 (2026-12-16 hyun 님 결정)
+ *
+ * 용도를 안 고르면 용도 점수(15)가 없어 대부분 동점이 되고, 동점을 가격이 풀어 성격이 같은 신발 4켤레(예: 대회화 4켤레)가 나왔다.
+ * 그래서 자리를 일상 · 장거리 · 빠른 훈련 · 대회 순으로 두고, 자리마다 그 용도가 있는 신발 중 순위가 가장 높은 것을 뽑는다.
+ * 막 시작한 단계는 대회 자리를 일상 한 켤레로 바꾼다(일상 2 · 장거리 1 · 빠른 훈련 1) — 2026-12-16 hyun 님 부재 중 정함,
+ * 「초보에게 대회 전용화를 먼저 내밀지 않는다」(PR #80)를 잇는 것.
+ * pickTop 의 규칙(브랜드 겹치지 않게 · 평발이면 안정화 최대 limit−1 + 중립 1)이 먼저다. 그 규칙 때문에 자리를 못 채우면
+ * 그 자리는 전체 순위 다음 신발로 채우고 자리 표시를 하지 않는다. 약관 3항에 같은 규칙을 적는다.
+ */
+const SLOT_LABEL: Record<ShoeUse, string> = { daily: "일상 달리기용", long: "장거리용", tempo: "빠른 훈련용", racing: "대회용" };
+export const SLOT_USES: Record<"beginner" | "default", ShoeUse[]> = {
+  default: ["daily", "long", "tempo", "racing"],
+  beginner: ["daily", "long", "tempo", "daily"],
+};
+function pickBySlots(sorted: Scored[], profile: RunnerProfile, limit: number): { picked: Scored[]; slot: (ShoeUse | null)[] } {
+  const isNeutral = (x: Scored) => x.shoe.stability === "neutral";
+  const flat = profile.footType === "flat";
+  const uses = (profile.level === "beginner" ? SLOT_USES.beginner : SLOT_USES.default).slice(0, limit);
+  const picked: (Scored | null)[] = uses.map(() => null);
+  const brands = new Set<string>();
+  const taken = () => picked.filter((p): p is Scored => p !== null);
+  const ok = (x: Scored, distinctBrand: boolean) =>
+    !taken().includes(x) &&
+    (!distinctBrand || !brands.has(x.shoe.brand)) &&
+    (!flat || isNeutral(x) || taken().filter((p) => !isNeutral(p)).length < limit - 1);
+  for (const distinctBrand of [true, false]) {
+    uses.forEach((u, i) => {
+      if (picked[i]) return;
+      const x = sorted.find((c) => c.shoe.uses.includes(u) && ok(c, distinctBrand));
+      if (x) { picked[i] = x; brands.add(x.shoe.brand); }
+    });
+  }
+  const slot: (ShoeUse | null)[] = picked.map((p, i) => (p ? uses[i] : null));
+  // 자리를 못 채운 칸 — 전체 순위 다음 신발(브랜드 구분 → 아무 조건 없이)
+  for (const distinctBrand of [true, false]) {
+    for (let i = 0; i < picked.length; i++) {
+      if (picked[i]) continue;
+      const x = sorted.find((c) => ok(c, distinctBrand));
+      if (x) { picked[i] = x; brands.add(x.shoe.brand); }
+    }
+  }
+  const out = picked.filter((p): p is Scored => p !== null);
+  const outSlot = picked.map((p, i) => (p ? slot[i] : null)).filter((_, i) => picked[i] !== null);
+  // 평발인데 중립화가 하나도 없으면 마지막 자리를 중립화로(pickTop 과 같은 규칙)
+  if (flat && limit >= 2 && out.length === limit && !out.some(isNeutral)) {
+    const n = sorted.find((x) => isNeutral(x) && !out.includes(x) && !brands.has(x.shoe.brand))
+      ?? sorted.find((x) => isNeutral(x) && !out.includes(x));
+    if (n) { out[limit - 1] = n; outSlot[limit - 1] = n.shoe.uses.includes(uses[limit - 1]) ? uses[limit - 1] : null; }
+  }
+  return { picked: out, slot: outSlot };
+}
+
 export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResult {
   const bodyType = getBodyType(profile.heightCm, profile.weightKg);
 
@@ -393,10 +451,20 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
   // 예산은 '하드 필터' — 선택 시 예산 초과 모델은 후보에서 제외
   const budget = profile.budgetKrw && profile.budgetKrw > 0 ? profile.budgetKrw : null;
   const scored = budget ? scoredAll.filter((s) => s.shoe.priceKrw <= budget) : scoredAll;
-  const byRank = rankBy(budget !== null);
+  const byRank = rankBy(cheapFirstFor(profile, budget));
 
   // 1차: 발볼 + 용도 통과
-  const pool = scored.filter((s) => s.widthOk && s.useOk);
+  let pool = scored.filter((s) => s.widthOk && s.useOk);
+  // 2026-12-16 [검토 필요] 막 시작한 사람이 용도를 고르지 않았으면 대회 전용 신발(uses 가 racing 하나뿐)은 상위에서 뺀다.
+  //   왜: 용도를 안 고르면 모든 신발이 용도 점수 없이 동점이 되고, 예산 「상관없음」은 정가 높은 순으로 동점을 풀어서(rankBy)
+  //   초보 486개 프로필 전부의 상위 4켤레가 대회 전용화(최고가 599,000원)였다(engine-snapshot 2026-12-16 실측).
+  //   점수(근거 정리된 가점)는 건드리지 않고, 사용자가 고른 적 없는 「대회」 용도를 초보에게 먼저 내밀지 않는 거르기만 한다.
+  //   남는 후보가 2켤레 미만이면 거르지 않는다. 용도를 고르면(대회 포함) 이 거르기는 없다.
+  if (profile.level === "beginner" && !profile.use) {
+    const raceOnly = (x: Scored) => x.shoe.uses.length > 0 && x.shoe.uses.every((u) => u === "racing");
+    const rest = pool.filter((x) => !raceOnly(x));
+    if (rest.length >= 2) pool = rest;
+  }
 
   const toRec = (s: typeof scoredAll[0], fb: boolean): Recommendation => ({
     shoe: s.shoe, score: s.score, reasons: s.reasons,
@@ -409,6 +477,18 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
   const analysisOf = (picked: Recommendation[]) => buildProfileComment(profile, scored.length, picked.map((r) => r.shoe), everyone);
 
   if (pool.length >= 2) {
+    // 2026-12-16: 용도를 고르지 않았으면 용도별로 한 켤레씩(pickBySlots). 카드 이유 첫 줄에 어느 자리인지 적는다
+    if (!profile.use) {
+      const { picked, slot } = pickBySlots(pool.sort(byRank), profile, limit);
+      const primary = picked.map((s, i) => {
+        const r = toRec(s, false);
+        const u = slot[i];
+        return u ? { ...r, reasons: [`${SLOT_LABEL[u]}으로 골랐어요`, ...r.reasons] } : r;
+      });
+      const analysis = analysisOf(primary);
+      analysis.notes = ["용도를 고르지 않아 용도별로 한 켤레씩 보여 드려요.", ...analysis.notes];
+      return { primary, usedFallback: false, fallbackNote: "", analysis, bodyType };
+    }
     const primary = pickTop(pool.sort(byRank), profile, limit)
       .map((s) => toRec(s, false));
     return { primary, usedFallback: false, fallbackNote: "", analysis: analysisOf(primary), bodyType };
@@ -595,7 +675,7 @@ export function rankAllShoes(
 ): { id: string; score: number; reason: string | null; fits: boolean }[] {
   const bodyType = getBodyType(profile.heightCm, profile.weightKg);
   const budget = profile.budgetKrw && profile.budgetKrw > 0 ? profile.budgetKrw : null;
-  const byRank = rankBy(budget !== null);
+  const byRank = rankBy(cheapFirstFor(profile, budget));
   return RECOMMENDABLE.map((shoe) => scoreShoe(shoe, profile, bodyType))
     .filter((s) => s.eligible)
     .sort(byRank)
