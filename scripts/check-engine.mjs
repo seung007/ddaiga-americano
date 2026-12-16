@@ -29,7 +29,7 @@ const SNAP = process.env.SNAP_PATH || path.join(ROOT, "lib/shoes/engine-snapshot
 const jiti = createJiti(import.meta.url);
 // 2026-11-10: 사람 원장(data.ts)만으로 잰다 — 수집기가 자동 추가하는 신발(lib/shoes/auto.json)이 스냅샷을 흔들지 않게
 process.env.ENGINE_MANUAL_ONLY = "1";
-const { recommendShoes } = await jiti.import(path.join(ROOT, "lib/shoes/recommend.ts"));
+const { recommendShoes, rankAllShoes, SLOT_USES } = await jiti.import(path.join(ROOT, "lib/shoes/recommend.ts"));
 const { MANUAL_SHOES } = await jiti.import(path.join(ROOT, "lib/shoes/data.ts"));
 const { isRecommendable, withFootTypes } = await jiti.import(path.join(ROOT, "lib/shoes/types.ts"));
 
@@ -87,6 +87,40 @@ for (const p of profiles) {
   if (p.level !== "beginner" || p.use) continue;
   const race = out[key(p)].filter((id) => { const u = byId.get(id)?.uses ?? []; return u.length > 0 && u.every((x) => x === "racing"); });
   if (race.length) { problems.push(`초보(용도 미선택) 상위 추천에 대회 전용 신발: ${key(p)} → ${race.join(",")}`); }
+}
+
+// 4. 불변식 — 용도를 고르지 않으면 상위 4켤레가 용도별 자리(일상·장거리·빠른 훈련·대회, 초보는 일상·장거리·빠른 훈련·일상)를 따른다 (2026-12-16)
+//    자리를 못 채운 칸은 전체 순위 다음 신발이 들어갈 수 있어(브랜드·평발 규칙이 먼저) 그 칸은 recommendShoes 가 「…용으로 골랐어요」를 달지 않는다.
+//    그래서 「자리 표시가 달린 카드는 그 용도가 있다」와 「자리 표시가 4칸 중 3칸 이상」을 함께 본다
+let slotShort = 0;
+for (const p of profiles) {
+  if (p.use) continue;
+  const S = SLOT_USES ?? { default: ["daily", "long", "tempo", "racing"], beginner: ["daily", "long", "tempo", "daily"] };
+  const slots = p.level === "beginner" ? S.beginner : S.default;
+  const recs = recommendShoes(p).primary;
+  let tagged = 0;
+  recs.forEach((r, i) => {
+    const tag = r.reasons[0] ?? "";
+    if (!tag.endsWith("용으로 골랐어요")) return;
+    tagged++;
+    const u = byId.get(r.shoe.id)?.uses ?? r.shoe.uses;
+    if (!u.includes(slots[i])) problems.push(`용도별 자리와 다름: ${key(p)} ${i + 1}번 자리 ${slots[i]} ← ${r.shoe.id}(${u.join("+")})`);
+  });
+  if (tagged < 3) slotShort++;
+}
+if (slotShort) problems.push(`용도별 자리 표시가 3칸 미만인 프로필 ${slotShort}개`);
+
+// 5. 불변식 — 막 시작한 단계는 점수가 같으면 싼 신발이 앞이다(예산을 고르지 않아도, 2026-12-16 hyun 님)
+//    rankAllShoes 순서에서 「맞음·점수」가 같은 이웃끼리 가격이 내려가지 않는다. 여성판 대표 카드 문제를 피하려고 성별 미선택만 본다
+for (const p of profiles) {
+  if (p.level !== "beginner" || p.gender) continue;
+  const list = rankAllShoes(p);
+  for (let i = 1; i < list.length; i++) {
+    const a = list[i - 1], b = list[i];
+    if (a.fits !== b.fits || a.score !== b.score) continue;
+    const pa = byId.get(a.id)?.priceKrw, pb = byId.get(b.id)?.priceKrw;
+    if (pa != null && pb != null && pa > pb) { problems.push(`초보인데 같은 점수에서 비싼 신발이 앞: ${key(p)} ${a.id}(${pa}) > ${b.id}(${pb})`); break; }
+  }
 }
 
 if (process.argv.includes("--write")) {
