@@ -58,6 +58,19 @@ export const READERS = [
   { file: "lib/shoes/official.json", reader: "ddaiga-pipeline 신발 반영(쓰는 쪽)", detectors: {} },
   { file: "lib/shoes/auto.json", reader: "ddaiga-pipeline 새 신발 반영(쓰는 쪽)", detectors: {} },
   { file: "lib/races.json", reader: "ddaiga-pipeline 대회 반영(쓰는 쪽)", detectors: {} },
+  // 2026-12-16 판매처 가격 파일 — 수집기가 쓰고 사이트는 읽기만(lib/shoes/market.ts)
+  { file: "lib/shoes/market.json", reader: "ddaiga-pipeline 판매처 가격 반영(쓰는 쪽)", detectors: {} },
+  {
+    file: "lib/shoes/market.contract.json",
+    reader: "ddaiga-pipeline 판매처 가격 계약 읽기(2026-12-16 — 사이트 main 에 이 파일이 없으면 수집기는 market.json 쓰기를 건너뛴다)",
+    detectors: {
+      "version 1": (t) => contract(t)?.version === 1,
+      "칸 이름(fields·required·sources·hosts·prices·booleans)": (t) => {
+        const c = contract(t);
+        return Boolean(c) && ["fields", "required", "sources", "hosts", "prices", "booleans"].every((k) => k in c);
+      },
+    },
+  },
   {
     file: "lib/shoes/auto.contract.json",
     reader: "ddaiga-pipeline 계약 파일 읽기(2026-12-04 도입 중 — version 이 바뀌면 수집기가 멈춘다)",

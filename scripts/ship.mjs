@@ -79,6 +79,8 @@ const msgArg = process.argv.slice(2).filter((a) => !a.startsWith("-")).join(" ")
 
 // ── 1. 검사 ────────────────────────────────────────────────
 process.stdout.write(dim("검사… "));
+// 2026-12-16 신발 id 잠금(lib/shoes/ids.lock.json)에 새 id 를 더한다 — 늘어나기만 하는 파일이라 자동으로 돌린다(손으로 npm run ids:lock 안 해도 되게)
+run("node", ["scripts/check-ids-lock.mjs", "--write"]);
 const check = run("npm", ["run", "--silent", "check"]);
 if (check.code !== 0) {
   console.log(red("실패\n"));

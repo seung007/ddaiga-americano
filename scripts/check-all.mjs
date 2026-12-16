@@ -73,6 +73,10 @@ const CHECKS = [
   { name: "대회일정", cmd: "node", args: ["scripts/check-races.mjs"],                  net: false },
   // 2026-11-02 신발 수집기가 사람 확인 없이 쓰는 lib/shoes/official.json 의 마지막 문
   { name: "공식몰확인", cmd: "node", args: ["scripts/check-official.mjs"],              net: false },
+  // 2026-12-16 수집기가 쓰는 판매처 가격 파일(lib/shoes/market.json)의 마지막 문 — 계약은 lib/shoes/market.contract.json
+  { name: "판매처가격", cmd: "node", args: ["scripts/check-market.mjs"],               net: false },
+  // 2026-12-16 신발은 지우지 않는다(소프트 딜리트) — lib/shoes/ids.lock.json 에 있던 id 가 사라지면 실패
+  { name: "신발id잠금", cmd: "node", args: ["scripts/check-ids-lock.mjs"],             net: false },
   // 2026-12-07 분류 전 신발의 RunRepeat 분류(lib/shoes/auto-class.json) — 칸마다 표 원문·주소, id 실재, 트레일 제외. 이 값으로 추천에 들어간다
   { name: "자동분류", cmd: "node", args: ["scripts/check-auto-class.mjs", "--selftest"], net: false },
   // 2026-11-02 새 가이드·블로그 원고가 질문형 소제목·FAQ·최종 수정일·작성 표시를 빠뜨리지 않게 (AGENTS.md 「새 글·페이지 규칙」)

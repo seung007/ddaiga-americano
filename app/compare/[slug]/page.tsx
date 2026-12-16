@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SHOES } from "@/lib/shoes/data";
 import { priceText } from "@/lib/shoes/labels";
+import { discontinuedLast, isDiscontinued } from "@/lib/shoes/market";
 import { withFootTypes } from "@/lib/shoes/types";
 import type { Shoe } from "@/lib/shoes/types";
 import AffiliateNotice from "@/components/AffiliateNotice";
@@ -335,6 +336,8 @@ function OtherCompares({ currentA, currentB }: { currentA: Shoe; currentB: Shoe 
   }
 
   if (pairs.length === 0) return null;
+  // 2026-12-16 단종(공식 판매처 목록에서 안 보임)이 낀 비교는 맨 뒤
+  const ordered = discontinuedLast(pairs, ([a, b]) => (isDiscontinued(a.id) ? a.id : b.id));
 
   return (
     <section className="mt-8">
@@ -342,7 +345,7 @@ function OtherCompares({ currentA, currentB }: { currentA: Shoe; currentB: Shoe 
         다른 비교 보기
       </h2>
       <div className="flex flex-col gap-2">
-        {pairs.map(([a, b]) => (
+        {ordered.map(([a, b]) => (
           <Link
             key={`${a.id}-${b.id}`}
             href={`/compare/${a.id}-vs-${b.id}`}

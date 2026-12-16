@@ -29,10 +29,14 @@ const SNAP = process.env.SNAP_PATH || path.join(ROOT, "lib/shoes/engine-snapshot
 const jiti = createJiti(import.meta.url);
 // 2026-11-10: 사람 원장(data.ts)만으로 잰다 — 수집기가 자동 추가하는 신발(lib/shoes/auto.json)이 스냅샷을 흔들지 않게
 process.env.ENGINE_MANUAL_ONLY = "1";
-const { recommendShoes, rankAllShoes, SLOT_USES, feelMatches: feelMatchesFn } = await jiti.import(path.join(ROOT, "lib/shoes/recommend.ts"));
+const { recommendShoes, rankAllShoes, SLOT_USES, feelMatches: feelMatchesFn, isPrevGen } = await jiti.import(path.join(ROOT, "lib/shoes/recommend.ts"));
 const { MANUAL_SHOES } = await jiti.import(path.join(ROOT, "lib/shoes/data.ts"));
 const { isRecommendable, withFootTypes } = await jiti.import(path.join(ROOT, "lib/shoes/types.ts"));
 const { officialOf } = await jiti.import(path.join(ROOT, "lib/shoes/official.ts"));
+// 2026-12-16 단종(소프트 딜리트) · 판매처 가격 파일(market.json) · 화면 가격(shownPrice)
+const { isDiscontinued } = await jiti.import(path.join(ROOT, "lib/shoes/market.ts"));
+const { pickPrice, priceKrwOf } = await jiti.import(path.join(ROOT, "lib/shoes/labels.ts"));
+const MARKET_EMPTY = Object.keys(JSON.parse(readFileSync(path.join(ROOT, "lib/shoes/market.json"), "utf8"))).length === 0;
 
 const HEIGHTS = [158, 170, 182];
 const WEIGHTS = [48, 68, 92];
@@ -97,6 +101,8 @@ for (const s of noPrice) {
 
 // 3. 불변식 — 막 시작한 사람이 용도를 고르지 않았으면 상위 4켤레에 대회 전용 신발(uses 가 racing 하나뿐)이 없다 (2026-12-16, recommend.ts 1차 거르기)
 const byId = new Map(MANUAL_SHOES.map((s) => [s.id, s]));
+// 이전 세대 판정은 엔진과 같은 함수(2026-12-16: successor 칸 + 공식몰 newerModel 이 추천 후보일 때)
+const prevGen = (id) => (byId.has(id) ? isPrevGen(byId.get(id)) : false);
 for (const p of profiles) {
   if (p.level !== "beginner" || p.use) continue;
   const race = out[key(p)].filter((id) => { const u = byId.get(id)?.uses ?? []; return u.length > 0 && u.every((x) => x === "racing"); });
@@ -133,40 +139,49 @@ for (const p of profiles) {
     const a = list[i - 1], b = list[i];
     // 2026-12-16: 동점은 순위 점수(rawScore)로 가린다. 보이는 score(%)는 반올림·100 상한·폭 모름 보정 때문에 같아 보여도 순위 점수가 달라,
     //   용도를 고른 프로필을 넣자 옛 코드·새 코드 모두에서 거짓 실패가 났다(예: 같은 % 인데 순위 점수가 높은 비싼 신발이 앞)
-    if (a.fits !== b.fits || a.rawScore !== b.rawScore) continue;
+    if (a.discontinued !== b.discontinued || a.fits !== b.fits || a.rawScore !== b.rawScore) continue;
     // 2026-12-16 hyun 님: 같은 점수면 현행 모델이 먼저(7번) — 가격 비교는 현행끼리 · 이전 세대끼리만
-    if (!!byId.get(a.id)?.successor !== !!byId.get(b.id)?.successor) continue;
+    if (prevGen(a.id) !== prevGen(b.id)) continue;
     // 2026-12-16: 느낌을 고른 프로필은 가격 앞에 「느낌에 맞는 개수 → (가벼움) 270mm 무게」가 온다(9번) — 그것까지 같은 이웃끼리만 가격을 본다
     if (p.feel?.length) {
       const sa = byId.get(a.id), sb = byId.get(b.id);
       if (feelMatchesFn(sa, p.feel).length !== feelMatchesFn(sb, p.feel).length) continue;
       if (p.feel.includes("light") && (sa.weightSizeMm === 270 ? sa.weightG : -1) !== (sb.weightSizeMm === 270 ? sb.weightG : -1)) continue;
     }
-    const pa = byId.get(a.id)?.priceKrw, pb = byId.get(b.id)?.priceKrw;
+    // 2026-12-16: 가격은 화면에 보이는 값(priceKrwOf) — 추천이 쓰는 값과 같다
+    const pa = byId.get(a.id) && priceKrwOf(byId.get(a.id)), pb = byId.get(b.id) && priceKrwOf(byId.get(b.id));
     if (pa != null && pb != null && pa > pb) { problems.push(`초보인데 같은 점수에서 비싼 신발이 앞: ${key(p)} ${a.id}(${pa}) > ${b.id}(${pb})`); break; }
   }
 }
 
-// 6. 불변식 — 공식몰에서 안 보이는 신발(official.json listed:false)은 추천 4켤레에 없다 (2026-12-16 hyun 님 「출시가 되어 있는 모델 위주」)
-//    후속 모델이 사이트에 있든 없든. 목록·상세에는 남는다(여기서는 추천만 본다)
+// 6. 불변식 — 단종(isDiscontinued: 공식몰 listed:false, 공식몰 기록이 없으면 판매처 available:false)은 추천 4켤레·더 보기에 없고,
+//    목록 순위(rankAllShoes)에서는 지우지 않고 맨 뒤 — 단종이 단종 아닌 신발 앞에 오지 않고, 「맞음」이 아니다 (2026-12-16 hyun 님 소프트 딜리트)
+let discInRec = 0, discBeforeLive = 0, discFits = 0;
 for (const p of profiles) {
-  const hit = recommendShoes(p).primary.find((r) => officialOf(r.shoe.id)?.listed === false);
-  if (hit) { problems.push(`공식몰에서 안 보이는 신발이 추천됨: ${key(p)} ${hit.shoe.id}`); }
+  const r = recommendShoes(p);
+  const hit = [...r.primary, ...r.more].find((x) => isDiscontinued(x.shoe.id));
+  if (hit) { discInRec++; if (discInRec <= 3) problems.push(`단종 신발이 추천·더 보기에 나옴: ${key(p)} ${hit.shoe.id}`); }
+  const list = rankAllShoes(p);
+  if (list.some((x, i) => i > 0 && list[i - 1].discontinued && !x.discontinued)) discBeforeLive++;
+  if (list.some((x) => x.discontinued && x.fits)) discFits++;
+  if (list.some((x) => x.discontinued !== isDiscontinued(x.id))) problems.push(`목록 순위의 단종 표시가 판정과 다름: ${key(p)}`);
 }
+if (discInRec > 3) problems.push(`…단종 신발이 추천·더 보기에 나온 프로필 모두 ${discInRec}개`);
+if (discBeforeLive) problems.push(`목록 순위에서 단종이 단종 아닌 신발 앞에 온 프로필 ${discBeforeLive}개`);
+if (discFits) problems.push(`목록 순위에서 단종이 「조건에 맞음」인 프로필 ${discFits}개`);
 
 // 7. 불변식 — 현행 모델 먼저 (2026-12-16 hyun 님)
 //    (가) 목록 순서(rankAllShoes): 맞음·순위 점수(rawScore)가 같은 이웃에서 이전 세대(successor 있음)가 현행 앞에 오지 않는다.
 //        여성판 대표 카드 문제를 피하려고 성별 미선택만 본다
 //    (나) 용도별 자리: 자리 표시가 달린 이전 세대 카드가 있으면, 그 용도의 현행 후보(맞음 · 아직 안 뽑힘)가 없어야 한다.
 //        평발은 안정화 상한 규칙이 현행 후보를 막을 수 있어 뺀다
-const prevGen = (id) => !!byId.get(id)?.successor;
 let curFirstOrder = 0, curFirstSlot = 0;
 for (const p of profiles) {
   if (p.gender) continue;
   const list = rankAllShoes(p);
   for (let i = 1; i < list.length; i++) {
     const a = list[i - 1], b = list[i];
-    if (a.fits !== b.fits || a.rawScore !== b.rawScore) continue;
+    if (a.discontinued !== b.discontinued || a.fits !== b.fits || a.rawScore !== b.rawScore) continue;
     if (prevGen(a.id) && !prevGen(b.id)) { curFirstOrder++; break; }
   }
   if (p.use || p.footType === "flat") continue;
@@ -190,9 +205,9 @@ if (curFirstSlot) problems.push(`용도별 자리에 현행 후보가 있는데 
 let prevWhileCurrent = 0;
 for (const p of profiles) {
   if (p.gender || !p.use) continue;
-  const prevIn = out[key(p)].filter((id) => byId.get(id)?.successor);
+  const prevIn = out[key(p)].filter((id) => prevGen(id));
   if (!prevIn.length) continue;
-  const fitsCurrent = rankAllShoes(p).filter((x) => x.fits && !byId.get(x.id)?.successor).length;
+  const fitsCurrent = rankAllShoes(p).filter((x) => x.fits && !prevGen(x.id)).length;
   if (fitsCurrent >= 4) { prevWhileCurrent++; if (prevWhileCurrent <= 3) problems.push(`현행 후보 ${fitsCurrent}켤레인데 이전 세대 추천: ${key(p)} → ${prevIn.join(",")}`); }
 }
 if (prevWhileCurrent > 3) problems.push(`…현행 후보가 4켤레 이상인데 이전 세대가 추천된 프로필 모두 ${prevWhileCurrent}개`);
@@ -208,15 +223,41 @@ for (const p of feelProfiles) {
   const list = rankAllShoes(p);
   for (let i = 1; i < list.length; i++) {
     const a = list[i - 1], b = list[i];
-    if (a.fits !== b.fits) continue;
+    if (a.discontinued !== b.discontinued || a.fits !== b.fits) continue;
     if (b.rawScore > a.rawScore) { scoreOrderBad++; break; }
-    if (a.rawScore !== b.rawScore || !!byId.get(a.id)?.successor !== !!byId.get(b.id)?.successor) continue;
+    if (a.rawScore !== b.rawScore || prevGen(a.id) !== prevGen(b.id)) continue;
     const ma = feelMatches(byId.get(a.id), p.feel).length, mb = feelMatches(byId.get(b.id), p.feel).length;
     if (mb > ma) { feelOrderBad++; if (feelOrderBad <= 3) problems.push(`느낌에 덜 맞는 신발이 앞: ${key(p)} ${a.id}(${ma}) > ${b.id}(${mb})`); break; }
   }
 }
 if (feelOrderBad > 3) problems.push(`…느낌에 덜 맞는 신발이 앞에 온 프로필 모두 ${feelOrderBad}개`);
 if (scoreOrderBad) problems.push(`느낌을 골랐는데 순위 점수가 높은 신발이 아래로 간 프로필 ${scoreOrderBad}개`);
+
+// 10. 가격 순서 단위 시험 — 판매처 파일(market.json)을 끼운 화면 가격 순서(labels.ts pickPrice, 2026-12-16)
+//     ① 공식몰 자동 확인 → ② 판매처 정가(숫자만) → ③ 원장(추정이면 「약」) → ④ 판매처 판매가(「약」) → ⑤ 없음
+{
+  const L = { id: "t", priceKrw: 150000, priceCheckedAt: "2026-12-01" };
+  const E = { id: "t", priceKrw: 150000, priceFromSeller: true, priceCheckedAt: "2026-12-01" };
+  const N = { id: "t" };
+  const cases = [
+    ["공식몰 값이 판매처 정가보다 먼저", L, { listed: true, priceKrw: 160000 }, { listPriceKrw: 170000 }, 160000, false],
+    ["공식몰 listed:false 면 공식몰 값을 쓰지 않음", L, { listed: false, priceKrw: 160000 }, null, 150000, false],
+    ["판매처 정가가 원장 값보다 먼저", E, null, { listPriceKrw: 170000, salePriceKrw: 120000 }, 170000, false],
+    ["판매처 정가가 없으면 원장(추정 「약」)", E, null, { salePriceKrw: 120000 }, 150000, true],
+    ["원장 값이 판매처 판매가보다 먼저", L, null, { salePriceKrw: 120000 }, 150000, false],
+    ["원장도 없으면 판매처 판매가(「약」)", N, null, { salePriceKrw: 120000 }, 120000, true],
+    ["아무것도 없으면 미확인", N, null, null, undefined, false],
+  ];
+  for (const [label, s, o, m, krw, est] of cases) {
+    const got = pickPrice(s, o, m);
+    if (got.krw !== krw || got.estimated !== est) problems.push(`가격 순서 시험 실패: ${label} — 기대 ${krw}/${est}, 결과 ${got.krw}/${got.estimated}`);
+  }
+}
+// 11. 판매처 파일이 비어 있으면 화면 가격 = 원장 가격(공식몰 값이 다른 신발 없음, 12-16 측정 0켤레) — 스냅샷 변화 0 의 전제
+if (MARKET_EMPTY) {
+  const drift = MANUAL_SHOES.filter((s) => priceKrwOf(s) !== s.priceKrw && !(officialOf(s.id)?.listed && officialOf(s.id)?.priceKrw));
+  if (drift.length) problems.push(`판매처 파일이 비었는데 화면 가격이 원장·공식몰과 다른 신발 ${drift.length}켤레: ${drift.slice(0, 3).map((s) => s.id).join(",")}`);
+}
 
 if (process.argv.includes("--write")) {
   if (problems.length) {

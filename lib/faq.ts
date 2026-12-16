@@ -3,6 +3,7 @@ import { currentStatus, daysUntil, distanceLabel, raceLink, type Race } from "@/
 import type { OfficialCheck } from "@/lib/shoes/official";
 import type { Shoe } from "@/lib/shoes/types";
 import { feelText } from "@/lib/shoes/labels";
+import { marketOf } from "@/lib/shoes/market";
 
 /**
  * 대회·러닝화 상세의 「자주 묻는 질문」 — **데이터에 있는 값만으로** 만든다 (2026-11-02)
@@ -150,8 +151,12 @@ export function shoeFaq(s: Shoe, official: OfficialCheck | null): FaqItem[] {
 
   // 2026-12-16 hyun 님: 답에 출처 이름·확인 날짜를 쓰지 않는다(원장 주석에만). 확인된 값은 숫자만, 환산·추정값은 「약」.
   const priceQ = `${name} 가격은 얼마인가요?`;
+  // 2026-12-16 판매처 파일(market.json)도 화면 가격(labels.ts shownPrice)과 같은 순서로 — 판매처 정가는 원장 값보다 먼저, 판매가는 맨 뒤
+  const market = marketOf(s.id);
   if (official?.listed && official.priceKrw) {
     items.push({ q: priceQ, a: `${official.priceKrw.toLocaleString("ko-KR")}원이에요. 할인·쿠폰가는 넣지 않았어요.` });
+  } else if (market?.listPriceKrw) {
+    items.push({ q: priceQ, a: `${market.listPriceKrw.toLocaleString("ko-KR")}원이에요. 지금 파는 값은 판매처마다 달라요.` });
   } else if (s.priceFromSeller && s.priceKrw !== undefined) {
     items.push({ q: priceQ, a: `판매처에서 약 ${s.priceKrw.toLocaleString("ko-KR")}원에 살 수 있어요. 판매처와 사이즈마다 달라요.` });
   } else if (s.priceConvertedFromUsd && s.priceKrw !== undefined) {
@@ -162,6 +167,8 @@ export function shoeFaq(s: Shoe, official: OfficialCheck | null): FaqItem[] {
     items.push({ q: priceQ, a: `${s.priceKrw.toLocaleString("ko-KR")}원이에요. 할인·쿠폰가는 넣지 않았어요.` });
   } else if (s.priceKrw) {
     items.push({ q: priceQ, a: `약 ${s.priceKrw.toLocaleString("ko-KR")}원이에요. 판매처마다 다를 수 있어요.` });
+  } else if (market?.salePriceKrw) {
+    items.push({ q: priceQ, a: `판매처에서 약 ${market.salePriceKrw.toLocaleString("ko-KR")}원에 살 수 있어요. 판매처와 사이즈마다 달라요.` });
   }
 
   const wide = s.widthOptions.filter((w) => w === "2E" || w === "4E");
