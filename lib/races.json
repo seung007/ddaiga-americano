@@ -439,7 +439,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/2027-jeonmahyeop-goheung-nuriho-marathon-cd28112a28d04ab7ac9141a02a466473",
     "officialUrl": "https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168",
     "factsFrom": "모음",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-19",
     "checkedBy": "수집기"
   },
   {
@@ -678,7 +678,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/2027-new-years-sunrise-run",
     "officialUrl": "http://새해일출런.kr/",
     "factsFrom": "모음",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-19",
     "checkedBy": "수집기"
   },
   {
@@ -1428,6 +1428,102 @@
     "officialUrl": "https://mastershalf.kr/join/register.asp",
     "factsFrom": "모음",
     "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "daegwallyeong-nude-marathon-2027",
+    "name": "2027 평창 대관령 알몸 마라톤대회",
+    "date": "2027-01-31",
+    "region": "강원",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "접수중",
+    "venue": "대관령눈꽃축제장",
+    "registrationStart": "2026-11-15",
+    "registrationEnd": "2026-12-30",
+    "organizer": "대관령면체육회 / 전국마라톤협회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-daegwallyeong-nude-marathon-42ea1c95d55e49c5ac957fe6da79f94c",
+    "officialUrl": "https://mara1080.com/event/d243ad5f-f193-4e72-9c7e-c46969437cf8/registration/apply",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-19",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "ec-84-9c-eb-8c-80-eb-ac-b8-eb-8f-85-eb-a6-bd-eb-af-2027",
+    "name": "서대문독립민주마라톤",
+    "date": "2027-03-01",
+    "region": "서울",
+    "distancesKm": [
+      3.1,
+      5,
+      10
+    ],
+    "status": "접수중",
+    "venue": "서대문형무소역사관(서울 서대문구 통일로 251)",
+    "registrationStart": "2026-12-17",
+    "registrationEnd": "2027-01-28",
+    "fees": [
+      {
+        "label": "3.1km",
+        "distanceKm": 3.1,
+        "krw": 40000
+      },
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 60000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 60000
+      }
+    ],
+    "organizer": "서대문독립민주마라톤 집행위원회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/%EC%84%9C%EB%8C%80%EB%AC%B8%EB%8F%85%EB%A6%BD%EB%AF%BC%EC%A3%BC%EB%A7%88%EB%9D%BC%ED%86%A4-a745ebd893c846ba800e7a43a7ba4bb0",
+    "officialUrl": "http://sdmrun.com",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-19",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "hwaseong-gungpyeonghang-winter-training-marathon-2027",
+    "name": "2027 화성 궁평항 동계 훈련마라톤대회",
+    "date": "2027-01-30",
+    "region": "경기",
+    "distancesKm": [
+      10,
+      21.0975,
+      32
+    ],
+    "status": "접수중",
+    "venue": "궁평항 에코팜 테마파크",
+    "registrationStart": "2026-12-01",
+    "registrationEnd": "2026-12-31",
+    "fees": [
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 60000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 60000
+      },
+      {
+        "label": "32km",
+        "distanceKm": 32,
+        "krw": 60000
+      }
+    ],
+    "organizer": "기호일보, 로드스포츠",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-hwaseong-gungpyeonghang-winter-training-marathon-d98b7e35700c44f68bd99a384dd2730c",
+    "officialUrl": "https://kihogprun.co.kr/apply",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-19",
     "checkedBy": "수집기"
   }
 ]
