@@ -4831,5 +4831,209 @@
     "factsFrom": "모음",
     "checkedAt": "2026-12-09",
     "checkedBy": "수집기"
+  },
+  {
+    "id": "jinju-2026",
+    "name": "제36회 진주마라톤대회",
+    "date": "2026-12-13",
+    "region": "경남",
+    "distancesKm": [
+      42.195,
+      21.0975,
+      10,
+      5
+    ],
+    "status": "마감",
+    "venue": "진주노을공원(남강댐 물문화관)",
+    "startTime": "풀코스 09:30 · 하프 09:40 · 10km 09:50 · 5km 10:00",
+    "fees": [
+      {
+        "label": "풀코스",
+        "distanceKm": 42.195,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 45000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 45000
+      },
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 25000
+      }
+    ],
+    "capacity": "5,000명 (선착순)",
+    "organizer": "진주시육상연맹",
+    "registrationStart": "2026-09-14",
+    "sourceUrl": "https://www.jinma.co.kr/",
+    "officialUrl": "https://www.jinma.co.kr/",
+    "factsFrom": "공식",
+    "checkedAt": "2026-09-28",
+    "note": "9/14 10시 선착순 접수가 열렸고, 공식 신청 페이지에 「참가신청 접수가 종료되었습니다」 표시. 매니아(기념품 없음)·학생 참가비는 따로 있습니다."
+  },
+  {
+    "id": "bamseom-2026",
+    "name": "제5회 밤섬 마라톤",
+    "date": "2026-12-13",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "상암 월드컵공원 평화광장",
+    "startTime": "08:00",
+    "registrationEnd": "2026-12-06",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 60000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 60000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 60000
+      }
+    ],
+    "organizer": "(사)대한생활체육연맹",
+    "sourceUrl": "https://bamseom.com/",
+    "officialUrl": "https://bamseom.com/",
+    "factsFrom": "공식",
+    "checkedAt": "2026-09-28",
+    "note": "매니아 참가비는 45,000원입니다. 환불 신청은 11/22까지(공식 참가비 안내)."
+  },
+  {
+    "id": "youth-relay-marathon-2026",
+    "name": "제2회 청춘 릴레이 마라톤",
+    "date": "2026-12-19",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "마감",
+    "venue": "상암월드컵공원 평화의광장",
+    "registrationStart": "2026-08-10",
+    "registrationEnd": "2026-12-09",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "(사)재한다문화총연합회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2nd-youth-relay-marathon",
+    "officialUrl": "https://youngrun.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-09",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "winter-run-2026",
+    "name": "겨울왕국 레이스",
+    "date": "2026-12-13",
+    "region": "서울",
+    "distancesKm": [
+      3,
+      10
+    ],
+    "status": "마감",
+    "venue": "안양천 신정교 하부 육상트랙구장",
+    "registrationStart": "2026-11-04",
+    "registrationEnd": "2026-11-11",
+    "fees": [
+      {
+        "label": "3km",
+        "distanceKm": 3,
+        "krw": 10000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 10000
+      }
+    ],
+    "sourceUrl": "https://www.kormarathon.com/ko/races/winter-run-ab2f3d202bcf42808e796eb00ab9b959",
+    "officialUrl": "https://play.google.com/store/apps/details?id=com.kaaf.krun&hl=ko&pli=1",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-29",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "gijang-county-athletics-federation-marathon-2026",
+    "name": "제5회 기장군육상연맹 마라톤대회",
+    "date": "2026-12-13",
+    "region": "부산",
+    "distancesKm": [
+      10
+    ],
+    "status": "마감",
+    "venue": "기장해안로 대변항 멸치광장",
+    "registrationStart": "2026-07-27",
+    "registrationEnd": "2026-10-31",
+    "fees": [
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 20000
+      }
+    ],
+    "organizer": "기장군 육상연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/5th-gijang-county-athletics-federation-marathon",
+    "officialUrl": "https://www.band.us/band/92697432",
+    "factsFrom": "모음",
+    "checkedAt": "2026-11-29",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "yi-sun-sin-run-festa-2026",
+    "name": "2026 이순신 런 페스타",
+    "date": "2026-12-13",
+    "region": "충남",
+    "distancesKm": [
+      6.4
+    ],
+    "status": "마감",
+    "venue": "신정호 국민관광지 야외음악당",
+    "registrationStart": "2026-11-01",
+    "registrationEnd": "2026-12-02",
+    "fees": [
+      {
+        "label": "6.4km",
+        "distanceKm": 6.4,
+        "krw": 10000
+      }
+    ],
+    "organizer": "(사)이순신백의종군길마라톤",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2026-yi-sun-sin-run-festa-09c5c89e2a2748e389a6a9c36b8ef321",
+    "officialUrl": "https://yssmarathon.com/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-01",
+    "checkedBy": "수집기"
   }
 ]
