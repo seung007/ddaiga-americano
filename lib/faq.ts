@@ -4,6 +4,7 @@ import type { OfficialCheck } from "@/lib/shoes/official";
 import type { Shoe } from "@/lib/shoes/types";
 import { feelText } from "@/lib/shoes/labels";
 import { marketOf } from "@/lib/shoes/market";
+import { josa } from "@/lib/josa";
 
 /**
  * 대회·러닝화 상세의 「자주 묻는 질문」 — **데이터에 있는 값만으로** 만든다 (2026-11-02)
@@ -19,17 +20,6 @@ import { marketOf } from "@/lib/shoes/market";
 
 const WEEKDAY = ["일", "월", "화", "수", "목", "금", "토"];
 const withWeekday = (iso: string) => `${iso}(${WEEKDAY[new Date(iso + "T00:00:00Z").getUTCDay()]})`;
-
-/** 받침 여부 — 한글은 글자로, 숫자는 읽는 소리(영·일·삼·육·칠·팔은 받침)로, 영문은 l·m·n 끝만 받침으로 본다 */
-function hasBatchim(word: string): boolean {
-  const ch = word.trim().slice(-1);
-  const code = ch.charCodeAt(0);
-  if (code >= 0xac00 && code <= 0xd7a3) return (code - 0xac00) % 28 !== 0;
-  if (/[0-9]/.test(ch)) return "013678".includes(ch);
-  return /[lmnLMN]/.test(ch);
-}
-/** 조사 붙이기: josa("고스트 18", "을", "를") */
-const josa = (word: string, withB: string, withoutB: string) => word + (hasBatchim(word) ? withB : withoutB);
 
 /** 한 번만 쓰는 용어 뜻 — 처음 나오는 곳에서 한 문장으로 */
 const HALF = "하프는 21.0975km, 풀코스는 42.195km입니다.";
