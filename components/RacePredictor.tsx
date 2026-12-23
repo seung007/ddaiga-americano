@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { gtagEvent } from "@/lib/gtag";
+import { fmtClock, FULL_KM, HALF_KM, isPlausibleRecord, riegel } from "@/lib/pace";
 import { TriangleAlert } from "lucide-react";
 
 /**
@@ -23,23 +24,16 @@ import { TriangleAlert } from "lucide-react";
 const BASES = [
   { label: "5K", km: 5 },
   { label: "10K", km: 10 },
-  { label: "하프", km: 21.0975 },
+  { label: "하프", km: HALF_KM },
 ] as const;
 const TARGETS = [
   { label: "5K", km: 5 },
   { label: "10K", km: 10 },
-  { label: "하프", km: 21.0975 },
-  { label: "풀", km: 42.195 },
+  { label: "하프", km: HALF_KM },
+  { label: "풀", km: FULL_KM },
 ] as const;
 
-function fmt(sec: number): string {
-  if (!Number.isFinite(sec) || sec <= 0) return "—";
-  const s = Math.round(sec);
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const ss = s % 60;
-  return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(ss).padStart(2, "0")}` : `${m}:${String(ss).padStart(2, "0")}`;
-}
+const fmt = (sec: number) => (sec <= 0 ? "—" : fmtClock(sec));
 
 export default function RacePredictor() {
   const [baseKm, setBaseKm] = useState<number>(10);
@@ -51,7 +45,7 @@ export default function RacePredictor() {
   const t1 = (parseInt(h) || 0) * 3600 + (parseInt(m) || 0) * 60 + (parseInt(s) || 0);
   const ready = t1 > 0;
   // 입력이 비현실적으로 작으면(5K 10분 미만 등) 계산은 하되 결과를 숨긴다 — 오타일 가능성이 크다
-  const plausible = t1 / baseKm >= 150; // km당 2분 30초보다 빠르면 오타로 본다
+  const plausible = isPlausibleRecord(t1, baseKm); // km당 2분 30초보다 빠르면 오타로 본다
 
   function onChange(set: (v: string) => void) {
     return (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -120,14 +114,14 @@ export default function RacePredictor() {
         <>
           <dl className="mt-4 divide-y divide-gray-100 rounded-xl border border-gray-100">
             {TARGETS.filter((t) => t.km !== baseKm).map((t) => {
-              const t2 = t1 * Math.pow(t.km / baseKm, 1.06);
+              const t2 = riegel(t1, baseKm, t.km);
               return (
                 <div key={t.label} className="flex items-baseline justify-between px-4 py-2.5">
                   <dt className="text-sm text-gray-600">{t.label}</dt>
                   <dd className="text-right">
                     <span className="font-semibold tabular-nums text-gray-900">{fmt(t2)}</span>
                     <span className="ml-2 text-xs text-gray-500">km당 {fmt(t2 / t.km)}</span>
-                    {t.km === 42.195 && <TriangleAlert size={14} strokeWidth={1.5} aria-hidden className="ml-1 inline align-[-2px] text-red-600" />}
+                    {t.km === FULL_KM && <TriangleAlert size={14} strokeWidth={1.5} aria-hidden className="ml-1 inline align-[-2px] text-red-600" />}
                   </dd>
                 </div>
               );

@@ -6,6 +6,7 @@ import ArticleMeta, { AuthorNote } from "@/components/ArticleMeta";
 import { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
 import TableOfContents from "@/components/TableOfContents";
 import { Lead, P, H2, H3, Warn, Num, KeyPoints, Steps, OneLine, Caveat, Sources, Src, Ref } from "@/components/guide/Read";
+import { GymRoutine, GymSetup } from "@/components/guide/GymRun";
 import { pageUrl } from "@/lib/site";
 
 /**
@@ -20,6 +21,7 @@ import { pageUrl } from "@/lib/site";
  *   · 인터벌은 스피드를 올리는 훈련이라는 줄: 심폐 지구력도 오른다(PMID 37927356 · 32485945)
  *   · 템포 달리기의 효과: 본문을 연 연구가 없다. 확인하면 채운다(PMID 17414804)
  *   · 어느 훈련이 체지방을 더 줄이는지, 경사가 평지보다 더 줄이는지: 근거를 못 찾았다
+ * 순서표·속도·열량·타이머: lib/guide/gymRoutines.ts(값) · lib/pace.ts(식) · components/guide/GymRun · GymTimer
  * 구성 값의 출처: 경사 걷기 = 국내 매체 기사 · 걷기-달리기 8번 = lib/guide/walkRun.ts A단계 ·
  *   나머지 = 운영자가 러닝 매체와 코치 글에서 고른 값 · 앞뒤 10분 = training-types 와 같은 사이트 기준
  */
@@ -52,32 +54,6 @@ const FAQ: FaqItem[] = [
 
 const linkCls = "text-emerald-700 underline";
 const td = "break-keep px-2 py-2 align-top";
-
-/** 훈련 한 가지의 순서표 — 위에서 아래로 따라 하면 되는 순서다 */
-function Plan({ rows }: { rows: { part: string; time: string; how: string }[] }) {
-  return (
-    <div className="mt-5 overflow-x-auto">
-      <table className="w-full border-collapse text-base">
-        <thead>
-          <tr className="bg-gray-100 text-left text-sm">
-            <th className="p-2.5">순서</th>
-            <th className="whitespace-nowrap p-2.5">시간·거리</th>
-            <th className="p-2.5">세기</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.part} className="border-t border-gray-100">
-              <td className={`${td} whitespace-nowrap font-medium text-gray-900`}>{r.part}</td>
-              <td className={`${td} whitespace-nowrap tabular-nums text-gray-800`}>{r.time}</td>
-              <td className={`${td} text-gray-600`}>{r.how}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
 
 export default function GymRunningPage() {
   return (
@@ -123,6 +99,8 @@ export default function GymRunningPage() {
           ]}
         />
 
+        <GymSetup />
+
         {/* ── 1 ─────────────────────────────────────────── */}
         <h2 id="fat" className={H2}>
           <Num n={1} />체지방 감소, 어떤 훈련을 하나요?
@@ -137,23 +115,13 @@ export default function GymRunningPage() {
         </P>
 
         <h3 id="incline-walk" className={`${H3} scroll-mt-20`}>경사 걷기는 오르막을 20~30분</h3>
-        <Plan
-          rows={[
-            { part: "준비 걷기", time: "5분", how: "경사 0~2%, 시속 3~4km" },
-            { part: "오르막 걷기", time: "20~30분", how: "경사 3~6%, 시속 4~5km" },
-            { part: "끝 걷기", time: "5분", how: "천천히" },
-          ]}
-        />
+        <GymRoutine id="incline-walk" />
         <P>
           걷기만 해도 배 쪽 지방이 줄었다는 작은 시험이 있어요. 비만인 여성 20명을 둘로 나눠 한쪽만 12주 동안 주 3회, 한 번에
           50~70분 걷게 했어요.
         </P>
         <P>
           경사를 올리면 같은 속도로 걸어도 운동이 세져요. 경사 8%로 걸을 때 심박수와 산소를 쓰는 양이 평지보다 높았어요.
-        </P>
-        <P>
-          <strong>몸무게 70kg인 사람이 경사 6%, 시속 5km로 30분 걸으면 약 219kcal</strong>예요. 쉬고 있을 때 쓰는 열량도
-          들어간 값이에요.
         </P>
         <Caveat>
           지방이 줄었다는 시험은 경사 없이 걸었어요. 경사가 평지보다 체지방을 더 줄이는지는 찾지 못했어요. 순서표는{" "}
@@ -162,14 +130,7 @@ export default function GymRunningPage() {
         </Caveat>
 
         <h3 id="walk-run" className={`${H3} scroll-mt-20`}>걷기-달리기는 1분 달리고 2분 걷기</h3>
-        <Plan
-          rows={[
-            { part: "준비 걷기", time: "5분", how: "편하게" },
-            { part: "달리기", time: "1분씩 6~8번", how: "말이 편하게 나옴" },
-            { part: "사이 걷기", time: "2분씩", how: "숨이 돌아오게" },
-            { part: "끝 걷기", time: "5분", how: "천천히" },
-          ]}
-        />
+        <GymRoutine id="walk-run" />
         <P>
           러닝머신에서 걷기와 조깅을 함께 한 시험에서 체중이 줄었어요. 과체중이거나 비만인 18~30세가 식사를 바꾸지 않고 주 5회,
           10개월 이어 간 결과예요.
@@ -191,13 +152,7 @@ export default function GymRunningPage() {
         </P>
 
         <h3 id="easy" className={`${H3} scroll-mt-20`}>가벼운 러닝(쉬운 달리기)은 이어서 20분</h3>
-        <Plan
-          rows={[
-            { part: "준비 걷기", time: "5분", how: "편하게" },
-            { part: "이어 달리기", time: "20분", how: "말이 편하게 나옴" },
-            { part: "끝 걷기", time: "5분", how: "천천히" },
-          ]}
-        />
+        <GymRoutine id="easy" />
         <P>
           운동하지 않던 어른도 달리기를 이어 가면 심장과 폐가 산소를 쓰는 능력이 올라요. 여러 시험을 모아 본 결과이고, 참가자는
           평균 일주일에 2.3시간 달렸어요.
@@ -205,7 +160,7 @@ export default function GymRunningPage() {
         <Caveat>20분은 러닝 매체와 코치 글에 나온 예예요. 편해지면 달리는 시간을 조금씩 늘려 보세요.</Caveat>
 
         <h3 id="long" className={`${H3} scroll-mt-20`}>장거리 달리기(LSD)는 쉬운 속도로 60분</h3>
-        <Plan rows={[{ part: "이어 달리기", time: "60분", how: "말이 편하게 나옴" }]} />
+        <GymRoutine id="long" />
         <P>
           처음부터 60분을 채우지 않아도 돼요. 운동하지 않던 30~50세 남성들의 시험에서는{" "}
           <strong>한 번에 35분부터 90분까지, 16주에 걸쳐</strong> 늘렸어요. 가볍게 이어 달린 사람들의 산소를 쓰는 능력이 평균
@@ -217,13 +172,7 @@ export default function GymRunningPage() {
         </Caveat>
 
         <h3 id="tempo" className={`${H3} scroll-mt-20`}>템포 달리기(템포런)는 말이 끊기기 시작하는 속도로 20분</h3>
-        <Plan
-          rows={[
-            { part: "준비 달리기", time: "10분", how: "말이 편하게 나옴" },
-            { part: "템포 달리기", time: "20분", how: "말이 끊기기 시작함" },
-            { part: "끝 달리기", time: "10분", how: "말이 편하게 나옴" },
-          ]}
-        />
+        <GymRoutine id="tempo" />
         <P>대화가 되는 속도로 30분을 꾸준히 뛸 수 있을 때 넣기를 권해요. 중간에 쉬지 않고 이어서 달려요.</P>
         <Caveat>
           20분은 러닝 매체와 코치 글에 나온 예이고, 앞뒤 10분은 저희가 정한 기준이에요. 템포 달리기의 효과는 아직 연구 본문을
@@ -247,38 +196,17 @@ export default function GymRunningPage() {
         <Caveat>달리기와 자전거 시험을 함께 모은 결과예요.</Caveat>
 
         <h3 id="km1" className={`${H3} scroll-mt-20`}>1km 인터벌은 5번, 사이에 2분 조깅</h3>
-        <Plan
-          rows={[
-            { part: "준비 달리기", time: "10분", how: "말이 편하게 나옴" },
-            { part: "빠르게", time: "1km씩 5번", how: "말이 거의 안 나옴" },
-            { part: "사이 조깅", time: "2분씩", how: "숨이 돌아오게" },
-            { part: "끝 달리기", time: "10분", how: "말이 편하게 나옴" },
-          ]}
-        />
+        <GymRoutine id="km1" />
 
         <h3 id="m400" className={`${H3} scroll-mt-20`}>400m 인터벌은 6~8번, 사이에 1분 30초 조깅</h3>
-        <Plan
-          rows={[
-            { part: "준비 달리기", time: "10분", how: "말이 편하게 나옴" },
-            { part: "빠르게", time: "400m씩 6~8번", how: "말이 거의 안 나옴" },
-            { part: "사이 조깅", time: "1분 30초씩", how: "숨이 돌아오게" },
-            { part: "끝 달리기", time: "10분", how: "말이 편하게 나옴" },
-          ]}
-        />
+        <GymRoutine id="m400" />
         <Caveat>
           1km와 400m 순서표는 러닝 매체와 코치 글에 나온 예예요. 그 거리와 횟수를 시험한 연구는 찾지 못했어요. 앞뒤 10분은 저희가
           정한 기준이에요.
         </Caveat>
 
         <h3 id="sprint" className={`${H3} scroll-mt-20`}>30초 전력은 4~6번, 사이에 3분 쉬기</h3>
-        <Plan
-          rows={[
-            { part: "준비 달리기", time: "10분", how: "말이 편하게 나옴" },
-            { part: "전력 달리기", time: "30초씩 4~6번", how: "말이 거의 안 나옴" },
-            { part: "사이 걷기", time: "3분씩", how: "숨이 돌아오게" },
-            { part: "끝 걷기", time: "5분", how: "천천히" },
-          ]}
-        />
+        <GymRoutine id="sprint" />
         <P>
           젊은 어른 25명을 나눈 시험에서 30초 전력을 8주 동안 주 3회 하자 산소를 쓰는 능력과 60m 달리기 기록이 함께 좋아졌어요.
           30~60분씩 이어 달린 사람들도 둘 다 좋아졌어요.
@@ -326,6 +254,10 @@ export default function GymRunningPage() {
             </tbody>
           </table>
         </div>
+        <P>
+          최근 기록이 있으면 <a href="#my-record" className={linkCls}>위 칸</a>에 넣어 보세요. 거기서 나온 속도로 시작하고, 말해
+          보면서 조금씩 바꾸면 돼요.
+        </P>
         <Steps
           items={[
             { t: "준비 시간에는 느리게 시작해요.", d: "걷기나 쉬운 달리기로 몸을 풀어요." },

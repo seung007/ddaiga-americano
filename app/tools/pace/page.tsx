@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import FinderCta from "@/components/FinderCta";
 import RacePredictor from "@/components/RacePredictor";
+import { evenSplits, fmtClock as fmt, FULL_KM, HALF_KM } from "@/lib/pace";
 
 /**
  * 러닝 페이스 계산기 — 2026-09-02
@@ -33,23 +34,12 @@ import RacePredictor from "@/components/RacePredictor";
 const PRESETS = [
   { label: "5K", km: 5 },
   { label: "10K", km: 10 },
-  { label: "하프", km: 21.0975 },
-  { label: "풀", km: 42.195 },
+  { label: "하프", km: HALF_KM },
+  { label: "풀", km: FULL_KM },
 ] as const;
 
-/** 초 → "h:mm:ss" 또는 "m:ss" */
-function fmt(sec: number, forceHours = false): string {
-  if (!Number.isFinite(sec) || sec < 0) return "—";
-  const s = Math.round(sec);
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const ss = s % 60;
-  if (h > 0 || forceHours) return `${h}:${String(m).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
-  return `${m}:${String(ss).padStart(2, "0")}`;
-}
-
 export default function PacePage() {
-  const [km, setKm] = useState<number>(21.0975);
+  const [km, setKm] = useState<number>(HALF_KM);
   const [custom, setCustom] = useState("");
   const [mode, setMode] = useState<"time" | "pace">("time");
 
@@ -73,11 +63,7 @@ export default function PacePage() {
   const ready = dist > 0 && usePace > 0;
 
   // 5km 단위 구간 + 마지막 결승선
-  const splits: { at: number; sec: number }[] = [];
-  if (ready) {
-    for (let d = 5; d < dist; d += 5) splits.push({ at: d, sec: usePace * d });
-    splits.push({ at: dist, sec: usePace * dist });
-  }
+  const splits = ready ? evenSplits(dist, usePace) : [];
 
   function fire() {
     const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
