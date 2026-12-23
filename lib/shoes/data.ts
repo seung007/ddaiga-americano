@@ -4301,7 +4301,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 6mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 37mm, 앞뒤 굽 차이 6mm예요. 앞뒤 굽 차이는 낮은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Ghost AMP 리뷰 검색", url: "https://www.youtube.com/results?search_query=brooks+ghost+amp+review" },
@@ -4509,7 +4509,7 @@ const ENTRIES: ShoeEntry[] = [
     stability: "neutral", // 「Neutral」 화면에서 읽음 · 2026-12-15 (Support 줄의 class pill active 칸)
     uses: ["daily"], // Best Use 「Daily Trainers」
     // hasCarbon 비움 — 상품 설명에 carbon · plate 가 함께 든 문장 없음
-    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 10mm예요. 무게는 가벼운 편이고 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
+    blurb: "일상 달리기용 중립 신발이에요. 무게 252g(270mm 사이즈), 밑창 39mm, 앞뒤 굽 차이 10mm예요. 앞뒤 굽 차이는 높은 편이에요.", // 틀 문장 — scripts/shoe-blurb.mjs
     scienceBasis: "",
     youtubeReviews: [
       { label: "Pegasus Plus 2 리뷰 검색", url: "https://www.youtube.com/results?search_query=nike+pegasus+plus+2+review" },
