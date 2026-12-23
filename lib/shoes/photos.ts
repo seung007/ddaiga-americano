@@ -24,3 +24,11 @@ const NOT_A_SHOE_PHOTO = new Set<string>([]);
 export function autoImageSrc(id: string, imageUrl: string | undefined): string | undefined {
   return NOT_A_SHOE_PHOTO.has(id) ? undefined : imageUrl;
 }
+
+/**
+ * 추천 결과·비교 화면의 사진 주소 — 원장 imageUrl, 비어 있으면 다듬은 사진(photoOf), 둘 다 없으면 undefined.
+ * 2026-12-23: 이 두 화면은 imageUrl 만 봐서, 다듬은 사진이 있는 현행 44켤레가 목록·상세에는 사진이 있고 여기에는 없었다
+ */
+export function photoSrc(s: { id: string; imageUrl: string }): string | undefined {
+  return s.imageUrl || (photoOf(s.id) ? `/shoes/photo/${s.id}.webp` : undefined);
+}

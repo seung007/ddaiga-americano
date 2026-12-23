@@ -9,6 +9,7 @@ import { History, Search, TriangleAlert, Store, ShoppingCart } from "lucide-reac
 import AffiliateNotice from "@/components/AffiliateNotice";
 import ChipRow, { Why } from "@/components/finder/ChipRow";
 import { affiliateFor, pickTwoBuyLinks, resolveBuyLinks } from "@/lib/shoes/affiliate";
+import { photoSrc } from "@/lib/shoes/photos";
 import { shoePlaceholder } from "@/lib/shoes/placeholder";
 import { SHOES } from "@/lib/shoes/data";
 import { recommendShoes } from "@/lib/shoes/recommend";
@@ -1091,7 +1092,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
           <div className="shrink-0 w-24 h-24 rounded-xl bg-gray-50 border border-gray-100 overflow-hidden flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={shoe.imageUrl}
+              src={photoSrc(shoe) ?? shoePlaceholder(shoe.brand, 96, 96)}
               alt={`${shoe.brand} ${shoe.model}`}
               referrerPolicy="no-referrer"
               className="w-full h-full object-contain p-1"

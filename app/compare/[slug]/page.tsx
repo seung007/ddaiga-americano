@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SHOES } from "@/lib/shoes/data";
 import { priceText } from "@/lib/shoes/labels";
+import { photoSrc } from "@/lib/shoes/photos";
 import { discontinuedLast, isDiscontinued } from "@/lib/shoes/market";
 import { withFootTypes } from "@/lib/shoes/types";
 import type { Shoe } from "@/lib/shoes/types";
@@ -129,7 +130,7 @@ export default async function ComparePage({
             className="rounded-2xl border border-gray-200 bg-white p-5 flex flex-col items-center text-center"
           >
             <ShoeImage
-              src={shoe.imageUrl}
+              src={photoSrc(shoe)}
               alt={`${shoe.brand} ${shoe.model}`}
               model={shoe.model}
               side={idx === 0 ? "A" : "B"}

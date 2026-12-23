@@ -16,7 +16,8 @@ export default function ShoeImage({
   model,
   side,
 }: {
-  src: string;
+  /** 없으면 처음부터 자체 SVG (ShoeThumb 와 같은 규칙) */
+  src?: string;
   alt: string;
   model: string;
   side: "A" | "B";
@@ -25,7 +26,7 @@ export default function ShoeImage({
     <div className="relative w-full aspect-square max-w-[140px]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={src}
+        src={src || shoePlaceholder(model, 280, 280)}
         alt={alt}
         referrerPolicy="no-referrer"
         className="w-full h-full object-contain rounded-xl"
