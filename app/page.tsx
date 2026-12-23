@@ -25,7 +25,7 @@ import { officialOf } from "@/lib/shoes/official";
 import { photoOf } from "@/lib/shoes/photos";
 import VERIFIED from "@/lib/shoes/verified.json";
 import { SHOES, LISTED_SHOES, SHOE_COUNT } from "@/lib/shoes/data";
-import { shownPrice } from "@/lib/shoes/labels";
+import { shownPrice, widthWords } from "@/lib/shoes/labels";
 import { discontinuedLast } from "@/lib/shoes/market";
 import { RECOMMENDABLE_COUNT } from "@/lib/shoes/recommend";
 import ShoeThumb from "@/components/ShoeThumb";
@@ -45,7 +45,7 @@ const FINDER_SHOES: FinderShoe[] = discontinuedLast(SHOES, (s) => s.id).map((s) 
     imageUrl: s.imageUrl,
     photo: ph ? { src: `/shoes/photo/${s.id}.webp`, w: ph.w, h: ph.h } : undefined,
     uses: s.uses,
-    widthOptions: s.widthOptions,
+    widthText: widthWords(s).join("·"),
     priceKrw: shownPrice(s).krw,
     officialPrice: shownPrice(s).estimated ? undefined : shownPrice(s).krw,
   };

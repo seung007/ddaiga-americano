@@ -51,6 +51,9 @@ import { pageUrl } from "@/lib/site";
  *       10년 단위 연령대(18-29 ~ 70-79). 18-29 그룹이 발너비·볼 둘레·짧은 뒤꿈치 둘레가 더 나이 많은 그룹보다 유의하게 작음
  *       (p<0.05, η²=0.042~0.056). 같은 사람을 추적한 설계가 아니다. 권·호·쪽 확인 못 함
  *     - Relph et al. 2022 코크런은 견본에서 이미 판정한 주장이라 다시 조회하지 않았다(판정요약 「확실」).
+ *
+ * 2026-12-23 1절 「2E, 4E는 무슨 뜻인가요?」: 「표시가 없으면 D」가 남성 기준이었다. 여성은 2A·B·D·2E 순서이고 B 가 표준이라
+ *   여성 독자에게 D 를 표준으로 읽게 했다. 문장을 남녀로 나누고 표를 남성·여성 두 열로 바꿨다(브룩스·아식스 폭 안내).
  */
 
 const PAGE_URL = pageUrl("/injury/wide-foot");
@@ -138,34 +141,44 @@ export default function WideFootPage() {
           <Num n={1} />2E, 4E는 무슨 뜻인가요?
         </h2>
         <P>
-          같은 길이라도 폭이 다른 규격으로 나와요. 미국 규격 기준으로 좁은 쪽부터 <strong>B, D, 2E, 4E</strong> 순서예요.
-          신발에 아무 표시가 없으면 D, 곧 표준 폭이에요.
+          같은 길이라도 폭이 다른 규격으로 나와요. 같은 기호라도 <strong>남성 신발과 여성 신발에서 뜻이 달라요.</strong> 신발에 아무
+          표시가 없으면 표준 폭인데, <strong>남성 신발은 D, 여성 신발은 B</strong>예요. 그래서 D는 남성 신발에서는 표준이고, 여성
+          신발에서는 넓은 폭이에요.
         </P>
         <P>같은 모델이라도 넓은 폭은 따로 나와요. 어느 모델에 넓은 폭이 있는지는 이 글 아래쪽 표에서 셌어요.</P>
         <div className="mt-5 overflow-x-auto">
           <table className="w-full overflow-hidden rounded-xl border border-gray-200 text-base">
             <thead className="bg-gray-50">
               <tr>
-                {["표시", "뜻"].map((h) => (
+                {["뜻", "남성", "여성"].map((h) => (
                   <th key={h} className="border-b border-gray-200 px-4 py-3 text-left text-sm font-semibold text-gray-700">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {[
-                ["B", "좁음"],
-                ["D", "표준 (표시가 없으면 이것)"],
-                ["2E", "넓음"],
-                ["4E", "매우 넓음"],
-              ].map(([code, width], i) => (
+                ["좁음", "B", "2A"],
+                ["표준 (표시가 없으면 이것)", "D", "B"],
+                ["넓음", "2E", "D"],
+                ["매우 넓음", "4E", "2E"],
+              ].map(([width, men, women], i) => (
                 <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
-                  <td className="px-4 py-3 font-mono font-bold text-blue-700">{code}</td>
                   <td className="break-keep px-4 py-3 text-gray-700">{width}</td>
+                  <td className="px-4 py-3 font-mono font-bold text-blue-700">{men}</td>
+                  <td className="px-4 py-3 font-mono font-bold text-blue-700">{women}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+
+        {/* 브랜드 안내라 「연구 N편」을 세는 출처 목록이 아니라 표 바로 아래에 둔다 */}
+        <Caveat>
+          표는 두 브랜드의 폭 안내를 따랐어요.{" "}
+          <a className="text-emerald-700 underline" href="https://support.brooksrunning.com/hc/en-us/articles/360016013931-How-do-I-know-which-width-to-choose" target="_blank" rel="noopener noreferrer">브룩스 폭 안내</a>
+          {" · "}
+          <a className="text-emerald-700 underline" href="https://www.asics.com/my/en-my/shoe-width-guide" target="_blank" rel="noopener noreferrer">아식스 폭 안내</a>
+        </Caveat>
 
         <OneLine>와이드는 길이가 아니라 폭 표시예요. 표시가 없으면 표준 폭이에요.</OneLine>
 

@@ -61,7 +61,7 @@ import type {
 } from "./types";
 import { getBodyType, INJURY_LABEL, isRecommendable, withFootTypes } from "./types";
 import { USE_NAME } from "./profileOptions";
-import { priceKrwOf, SOFT_KO, THICK_KO, thicknessOf, weightText } from "./labels";
+import { hasWide, priceKrwOf, SOFT_KO, THICK_KO, thicknessOf, weightText, widthLevel, widthWords } from "./labels";
 import { isDiscontinued } from "./market";
 
 /**
@@ -81,19 +81,19 @@ const RECOMMENDABLE: RecommendableShoe[] = POOL.map(withFootTypes).filter(isReco
 /** 추천 계산에 들어가는 신발 수 — 화면 문구(「러닝화 N종의 스펙 데이터로…」)는 이 값을 쓴다. 손으로 숫자를 적지 않는다 */
 export const RECOMMENDABLE_COUNT = RECOMMENDABLE.length;
 
-/** 폭 기호를 홈·카드 태그와 같은 말로(2026-11-10 카드 태그와 같은 표) */
-const WIDTH_NAME: Record<WidthOption, string> = { B: "좁게", D: "보통", "2E": "넓게", "4E": "아주 넓게" };
-
-const WIDTH_MATCH: Record<FootWidth, WidthOption[]> = {
-  narrow: ["B", "D"],
-  normal: ["D", "B"],
-  wide: ["2E", "4E"],
-};
+/**
+ * 발볼에 맞는 폭 — 넓은 발볼은 넓음·아주 넓음, 보통·좁은 발볼은 좁음·보통.
+ * 2026-12-23 기호(2E·4E) 대신 단계(labels.ts widthLevel)로 본다. 여성판은 D 가 넓은 폭이라, 전에는 D 폭이 있는 여성판이
+ * 넓은 발볼 추천에서 빠졌다. 남성·공용은 전과 같은 값이 나온다
+ */
+function matchingWidths(shoe: Shoe, fw: FootWidth): WidthOption[] {
+  return shoe.widthOptions.filter((w) => (widthLevel(shoe, w) >= 2) === (fw === "wide"));
+}
 
 /** 신발의 앞볼이 '넓은' 쪽인지 — forefootFit 우선, 없으면 폭 옵션으로 추론 */
 function isWideForefoot(shoe: Shoe): boolean {
   if (shoe.forefootFit) return shoe.forefootFit === "wide";
-  return shoe.widthOptions.includes("2E") || shoe.widthOptions.includes("4E");
+  return hasWide(shoe);
 }
 
 /**
@@ -173,7 +173,7 @@ function idealDropRange(heightCm: number): [number, number] {
 function hasMatchingWidth(shoe: Shoe, fw: FootWidth): boolean {
   // 2026-12-08 hyun 님 「발 폭이 없어도 다른 거 비교 가능하면 넣어도 좋다」 — 폭을 모르는 신발은 넓은 발볼에만 빼고 후보에 둔다(점수는 아래에서 0)
   if (shoe.widthUnknown) return fw !== "wide";
-  return shoe.widthOptions.some((w) => WIDTH_MATCH[fw].includes(w));
+  return matchingWidths(shoe, fw).length > 0;
 }
 
 interface Scored {
@@ -218,7 +218,7 @@ function scoreShoe(shoe: RecommendableShoe, profile: RunnerProfile, bodyType: Bo
   if (widthOk && !shoe.widthUnknown) {
     score += 20;
     // 2026-11-23 hyun 님 「카드마다 맞은 항목을 data.ts 실제 값으로」: 맞은 폭 값을 그대로 적는다
-    const widths = shoe.widthOptions.filter((w) => WIDTH_MATCH[profile.footWidth].includes(w)).map((w) => WIDTH_NAME[w]);
+    const widths = widthWords(shoe, "adverb", matchingWidths(shoe, profile.footWidth));
     reasons.push(`${profile.footWidth === "wide" ? "넓은" : profile.footWidth === "narrow" ? "좁은" : "보통"} 발볼에 맞는 폭(${widths.join("·")})이 있어요`);
   }
 

@@ -1,6 +1,6 @@
 import { KR_AVAILABILITY_LABEL, withFootTypes } from "@/lib/shoes/types";
 import type { Shoe } from "@/lib/shoes/types";
-import { NONE, SOFT_KO, dropText, sameWeightBasis, stackText, weightText, priceText } from "@/lib/shoes/labels";
+import { NONE, SOFT_KO, dropText, sameWeightBasis, stackText, weightText, priceText, widthHelp, widthLevel, widthWords } from "@/lib/shoes/labels";
 
 /**
  * 두 신발 스펙 비교 — 러닝화 찾기 비교 칸과 /compare 페이지가 같이 쓴다.
@@ -30,19 +30,18 @@ type Row = {
   word?: string; // 나은 쪽 차이 딱지 끝말(저렴·가벼움)
 };
 
-const WIDTH_KR: Record<string, string> = { B: "좁음", D: "보통", "2E": "넓음", "4E": "아주 넓음" };
 const STAB_KR: Record<string, string> = { neutral: "중립", stability: "안정화", motion_control: "모션컨트롤" };
 const FOOT_KR: Record<string, string> = { flat: "평발", neutral: "중립 아치", high_arch: "높은 아치" };
 const USE_KR: Record<string, string> = { daily: "데일리", long: "장거리", tempo: "템포", racing: "레이싱" };
 
 // 이어진 폭이 셋 이상이면 「좁음~아주 넓음」처럼 범위로 — 다 늘어놓으면 390px 에서 두 줄이 된다
-const WIDTH_ORDER = ["B", "D", "2E", "4E"];
-function widthText(opts: string[]): string {
-  if (!opts.length) return "—"; // 2026-12-08 폭을 확인 못 한 신발 — labels.ts NONE 과 같은 표시
-  const idx = opts.map(w => WIDTH_ORDER.indexOf(w)).filter(i => i >= 0).sort((x, y) => x - y);
-  const contiguous = idx.length === opts.length && idx.every((v, k) => k === 0 || v === idx[k - 1] + 1);
-  if (contiguous && idx.length >= 3) return `${WIDTH_KR[WIDTH_ORDER[idx[0]]]}~${WIDTH_KR[WIDTH_ORDER[idx[idx.length - 1]]]}`;
-  return opts.map(w => WIDTH_KR[w] ?? w).join("·");
+function widthText(s: Shoe): string {
+  if (!s.widthOptions.length) return "—"; // 2026-12-08 폭을 확인 못 한 신발 — labels.ts NONE 과 같은 표시
+  const words = widthWords(s, "noun");
+  const levels = s.widthOptions.map((w) => widthLevel(s, w));
+  const contiguous = Math.max(...levels) - Math.min(...levels) === words.length - 1;
+  if (contiguous && words.length >= 3) return `${words[0]}~${words[words.length - 1]}`;
+  return words.join("·");
 }
 
 function rowsFor(a: Shoe, b: Shoe): Row[] {
@@ -59,7 +58,7 @@ function rowsFor(a: Shoe, b: Shoe): Row[] {
     { label: "앞뒤 굽 차이", va: dropText(a), vb: dropText(b),
       na: a.heelDropMm, nb: b.heelDropMm, unit: "mm" },
     { label: "푹신함", va: a.softness ? SOFT_KO[a.softness] : NONE, vb: b.softness ? SOFT_KO[b.softness] : NONE },
-    { label: "발볼 폭", va: widthText(a.widthOptions), vb: widthText(b.widthOptions) },
+    { label: "발볼 폭", va: widthText(a), vb: widthText(b) },
     { label: "안정화", va: STAB_KR[a.stability] ?? "", vb: STAB_KR[b.stability] ?? "" },
     { label: "맞는 발", va: foot(a), vb: foot(b) },
     { label: "용도", va: a.uses.map(u => USE_KR[u] ?? u).join(" · "), vb: b.uses.map(u => USE_KR[u] ?? u).join(" · ") },
@@ -167,7 +166,7 @@ export default function ShoeCompareSpecs({ shoes, stickyTop = "top-[61px]" }: { 
           <li><strong>앞뒤 굽 차이(드롭)</strong> — 뒤꿈치가 앞발보다 높은 정도.</li>
           <li><strong>푹신함</strong> — 밑창을 눌렀을 때 들어가는 정도. 같은 두께라도 폼에 따라 달라요.</li>
           <li><strong>안정화</strong> — 발이 안쪽으로 쏠리는 걸 줄이는 구조.</li>
-          <li><strong>발볼 폭</strong> — D 보통 · 2E 넓음 · 4E 아주 넓음.</li>
+          <li><strong>발볼 폭</strong> — {[...new Set([a, b].map(widthHelp))].length > 1 ? `남성·공용은 ${widthHelp({ gender: "male" })}, 여성은 ${widthHelp({ gender: "female" })}` : widthHelp(a)}.</li>
         </ul>
       </details>
     </div>

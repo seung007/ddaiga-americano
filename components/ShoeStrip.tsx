@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { shoePlaceholder } from "@/lib/shoes/placeholder";
-import { THICK_KO, thicknessOf, weightText } from "@/lib/shoes/labels";
+import type { Shoe } from "@/lib/shoes/types";
+import { hasWide, THICK_KO, thicknessOf, weightText } from "@/lib/shoes/labels";
 
 /**
  * 홈 신발 띠 — 클릭 0회로 신발이 보인다
@@ -50,7 +51,8 @@ export interface StripShoe {
   /** 한 줄 특징 — 카드에 그대로 보인다 */
   tagline: string;
   uses: string[];
-  widthOptions: string[];
+  widthOptions: Shoe["widthOptions"];
+  gender: Shoe["gender"];
   hasCarbon: boolean;
   /** 후속 모델 이름 — 있으면 카드에 「후속 출시」 표시 */
   successor?: string;
@@ -81,8 +83,8 @@ const TABS: { key: TabKey; label: string; hint: string; match: (s: StripShoe) =>
   {
     key: "wide",
     label: "발볼 넓음",
-    hint: "2E 이상 폭이 나오는 모델",
-    match: (s) => s.widthOptions.some((w) => w === "2E" || w === "4E"),
+    hint: "넓은 폭이 나오는 모델",
+    match: hasWide,
   },
 ];
 

@@ -38,7 +38,7 @@ const { isRecommendable, withFootTypes } = await jiti.import(path.join(ROOT, "li
 const { officialOf } = await jiti.import(path.join(ROOT, "lib/shoes/official.ts"));
 // 2026-12-16 단종(소프트 딜리트) · 판매처 가격 파일(market.json) · 화면 가격(shownPrice)
 const { isDiscontinued } = await jiti.import(path.join(ROOT, "lib/shoes/market.ts"));
-const { pickPrice, priceKrwOf } = await jiti.import(path.join(ROOT, "lib/shoes/labels.ts"));
+const { pickPrice, priceKrwOf, hasWide, widthWords } = await jiti.import(path.join(ROOT, "lib/shoes/labels.ts"));
 const MARKET_EMPTY = Object.keys(JSON.parse(readFileSync(path.join(ROOT, "lib/shoes/market.json"), "utf8"))).length === 0;
 
 const HEIGHTS = [158, 170, 182];
@@ -262,6 +262,24 @@ if (scoreOrderBad) problems.push(`느낌을 골랐는데 순위 점수가 높은
     if (got.krw !== krw || got.estimated !== est) problems.push(`가격 순서 시험 실패: ${label} — 기대 ${krw}/${est}, 결과 ${got.krw}/${got.estimated}`);
   }
 }
+// 12. 발볼 폭은 성별로 읽는다 (2026-12-23, labels.ts widthLevel) — 여성은 B 보통 · D 넓음 · 2E 아주 넓음, 남성·공용은 D 보통 · 2E 넓음 · 4E 아주 넓음
+//     여성 표에 4E 는 없다. 여성판에 4E 가 있으면 남성 폭이 들어간 것(Guide 19 여성판이 D·2E·4E 로 적혀 있었다)
+{
+  const cases = [
+    ["female", ["B", "D"], true, "보통·넓게"], ["female", ["B"], false, "보통"], ["female", ["B", "D", "2E"], true, "보통·넓게·아주 넓게"],
+    ["male", ["B", "D"], false, "좁게·보통"], ["unisex", ["D", "2E"], true, "보통·넓게"], ["unisex", ["D"], false, "보통"], ["unisex", [], false, ""],
+  ];
+  for (const [gender, widthOptions, wide, words] of cases) {
+    const s = { gender, widthOptions };
+    if (hasWide(s) !== wide || widthWords(s).join("·") !== words) problems.push(`폭 판정 ${gender} ${widthOptions.join("·")} — ${hasWide(s)} 「${widthWords(s).join("·")}」 (${wide} 「${words}」 이어야)`);
+  }
+  const { SHOES } = await jiti.import(path.join(ROOT, "lib/shoes/data.ts"));
+  for (const s of SHOES) if (s.gender === "female" && s.widthOptions.includes("4E")) problems.push(`${s.id} — 여성판에 4E 가 있다(여성 폭 표에 없는 값)`);
+  const wideWomen = { heightCm: 170, weightKg: 68, footType: "neutral", footWidth: "wide", gender: "female" };
+  const fits = new Map(rankAllShoes(wideWomen).map((x) => [x.id, x.fits]));
+  for (const s of MANUAL_SHOES) if (s.variantOf && hasWide(s) && fits.get(s.variantOf) !== true) problems.push(`${s.id} — 넓은 폭이 있는데 넓은 발볼 여성에게 안 맞음으로 나온다`);
+}
+
 // 11. 판매처 파일이 비어 있으면 화면 가격 = 원장 가격(공식몰 값이 다른 신발 없음, 12-16 측정 0켤레) — 스냅샷 변화 0 의 전제
 if (MARKET_EMPTY) {
   const drift = MANUAL_SHOES.filter((s) => priceKrwOf(s) !== s.priceKrw && !(officialOf(s.id)?.listed && officialOf(s.id)?.priceKrw));

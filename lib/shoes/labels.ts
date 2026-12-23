@@ -1,4 +1,4 @@
-import type { Shoe, ShoeUse, Softness, StabilityType } from "./types";
+import type { Shoe, ShoeUse, Softness, StabilityType, WidthOption } from "./types";
 import VERIFIED from "./verified.json";
 import { officialOf, type OfficialCheck } from "./official";
 import { marketOf, type MarketEntry } from "./market";
@@ -77,9 +77,42 @@ export function sameWeightBasis(a: { weightSizeMm?: number }, b: { weightSizeMm?
   return a.weightSizeMm != null && a.weightSizeMm === b.weightSizeMm;
 }
 
-/** 넓은 발볼 옵션(2E·4E)이 있나 */
-export function hasWide(s: Shoe): boolean {
-  return s.widthOptions.some((w) => w === "2E" || w === "4E");
+/**
+ * ── 발볼 폭 — 기호의 뜻은 성별로 다르다. 판정과 말은 여기 한 곳 (2026-12-23) ──────────────
+ *   남성 · 공용: B 좁음 · D 보통 · 2E 넓음 · 4E 아주 넓음 / 여성: (2A 좁음) · B 보통 · D 넓음 · 2E 아주 넓음
+ *   근거: 브룩스 https://support.brooksrunning.com/hc/en-us/articles/360016013931-How-do-I-know-which-width-to-choose
+ *         아식스 https://www.asics.com/my/en-my/shoe-width-guide
+ * 전에는 여성판도 2E·4E 만 넓은 폭으로 봐서, D 폭이 있는 여성판에 「넓은 폭이 없어요」라고 답했다.
+ * 2A 는 widthOptions 에 칸이 없다(WidthOption). 여성 4E 는 두 표에 없는 값이라 가장 넓은 단계로만 읽는다.
+ */
+type WidthShoe = Pick<Shoe, "widthOptions" | "gender">;
+const WIDTH_LEVEL: Record<"men" | "women", Record<WidthOption, number>> = {
+  men: { B: 0, D: 1, "2E": 2, "4E": 3 },
+  women: { B: 1, D: 2, "2E": 3, "4E": 3 },
+};
+const WIDTH_NOUN = ["좁음", "보통", "넓음", "아주 넓음"];
+const WIDTH_ADVERB = ["좁게", "보통", "넓게", "아주 넓게"];
+
+/** 0 좁음 · 1 보통 · 2 넓음 · 3 아주 넓음 */
+export function widthLevel(s: Pick<Shoe, "gender">, w: WidthOption): number {
+  return WIDTH_LEVEL[s.gender === "female" ? "women" : "men"][w];
+}
+/** 넓은 폭(남성 2E·4E, 여성 D·2E)만 */
+export function wideWidths(s: WidthShoe): WidthOption[] {
+  return s.widthOptions.filter((w) => widthLevel(s, w) >= 2);
+}
+/** 넓은 발볼 옵션이 있나 */
+export function hasWide(s: WidthShoe): boolean {
+  return wideWidths(s).length > 0;
+}
+/** 고를 수 있는 폭을 좁은 쪽부터 말로 — adverb 「보통·넓게」(카드 태그) / noun 「보통·넓음」(비교표). `only` 로 일부만 */
+export function widthWords(s: WidthShoe, form: "adverb" | "noun" = "adverb", only: WidthOption[] = s.widthOptions): string[] {
+  const levels = [...new Set(only.map((w) => widthLevel(s, w)))].sort((a, b) => a - b);
+  return levels.map((l) => (form === "noun" ? WIDTH_NOUN : WIDTH_ADVERB)[l]);
+}
+/** 기호 옆에 붙이는 뜻 한 줄 */
+export function widthHelp(s: Pick<Shoe, "gender">): string {
+  return s.gender === "female" ? "B 보통 · D 넓음 · 2E 아주 넓음" : "D 보통 · 2E 넓음 · 4E 아주 넓음";
 }
 
 /** 스펙을 사람이 마지막으로 확인한 날. 원장은 `verified.json` */
