@@ -25,7 +25,7 @@ import { SHOES, LISTED_SHOES } from "@/lib/shoes/data";
 import { NEW_FAMILIES } from "@/lib/shoes/auto";
 import NewFamilyDetail from "@/components/NewFamilyDetail";
 import { hasWide, KRW_UNKNOWN, STABILITY_KO, USE_KO, shownPrice, priceText, stackText, dropText, weightText, feelText, SOFT_KO, NONE, positionOf, THICK_KO, thicknessOf } from "@/lib/shoes/labels";
-import { generationDiff, genDiffText, similarShoes } from "@/lib/shoes/related";
+import { generationDiff, genDiffText, genSummaryText, similarShoes, SUCCESSOR_ONLY_BLURB } from "@/lib/shoes/related";
 import { GENDER_FIT_LABEL, KR_AVAILABILITY_LABEL, withFootTypes } from "@/lib/shoes/types";
 import { pageUrl } from "@/lib/site";
 
@@ -69,9 +69,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       alternates: { canonical: `/shoes/${nf.id}` },
     };
   }
+  // 2026-12-23: 소개가 「…의 후속 모델이에요.」뿐이면 이전 세대와 달라진 점으로 바꾼다(lib/shoes/related.ts genSummaryText). 나머지는 그대로
+  const head = `${titleNameOf(s.brand, s.model)}: `;
+  const summary = SUCCESSOR_ONLY_BLURB.test(s.blurb) ? genSummaryText(s, 155 - head.length) : null;
   return {
     title: `${titleNameOf(s.brand, s.model)} 스펙·가격 — 무게 ${weightText(s)} · 앞뒤 굽 차이 ${dropText(s)} | 뛰다가 아메리카노`,
-    description: `${titleNameOf(s.brand, s.model)}: ${s.blurb}`.slice(0, 155),
+    description: summary ? head + summary : `${head}${s.blurb}`.slice(0, 155),
     alternates: { canonical: `/shoes/${s.id}` },
   };
 }

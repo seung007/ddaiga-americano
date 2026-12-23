@@ -4,6 +4,8 @@ import { predecessorOf } from "./lineage";
 import { isDiscontinued } from "./market";
 import { priceKrwOf, shownPrice, thicknessOf } from "./labels";
 import { isPrevGen } from "./recommend";
+import { koModelOf } from "./aliases";
+import { josa } from "../josa";
 
 /**
  * 신발 상세의 「비슷한 신발」·「이전 세대와 달라진 점」 (2026-12-17)
@@ -108,4 +110,47 @@ export function genDiffText(r: GenDiff): string {
     case "price":
       return same ? "가격은 이전 세대와 같아요" : `가격은 이전 세대보다 ${n}원 ${r.diff < 0 ? "싸요" : "비싸요"}`;
   }
+}
+
+/** 소개가 「○○의 후속 모델이에요.」 한 문장뿐인가 — 검색 설명문을 아래 요약으로 바꾸는 신발(app/shoes/[id]/page.tsx) */
+export const SUCCESSOR_ONLY_BLURB = /^(?:(?!\. ).)+의 후속 모델이에요\.$/;
+
+/**
+ * 검색 설명문용 한 문장 — 「트라이엄프 23보다 14g 가볍고 밑창이 1mm 두꺼워요.」 (2026-12-23)
+ *
+ * 왜: 설명문이 「○○의 후속 모델이에요.」뿐이던 신발에, 달라진 것만 짧게 말한다(2026-12-23 hyun 님 결정).
+ *   · 값은 generationDiff 의 rows 만. 같은 항목은 쓰지 않는다. 다른 항목이 없으면 「…와 무게 · 밑창 두께가 같아요.」로 값이 있는 항목만 든다
+ *   · 항목 순서는 rows 순서(무게 → 밑창 두께 → 앞뒤 굽 차이 → 가격) 고정, 크기를 비교해 고르지 않는다 [자리에 없어 이렇게 정함]
+ *   · max 글자를 넘으면 문장 중간에서 자르지 않고 뒤쪽 항목부터 뺀다. 한 항목도 안 들어가면 null
+ * 검사: scripts/check-related.mjs
+ */
+export function genSummaryText(s: Shoe, max = Infinity): string | null {
+  const g = generationDiff(s);
+  if (!g) return null;
+  const prev = koModelOf(g.prev.brand, g.prev.model) ?? g.prev.model;
+  const LABEL = { weight: "무게", stack: "밑창 두께", drop: "굽 차이", price: "가격" };
+  const changed = g.rows.filter((r) => r.diff !== 0);
+  const part = (r: GenDiff, last: boolean) => {
+    const n = Math.abs(r.diff).toLocaleString("ko-KR");
+    const say = (down: [string, string], up: [string, string]) => (r.diff < 0 ? down : up)[last ? 1 : 0];
+    switch (r.field) {
+      case "weight":
+        return `${n}g ${say(["가볍고", "가벼워요"], ["무겁고", "무거워요"])}`;
+      case "stack":
+        return `밑창이 ${n}mm ${say(["얇고", "얇아요"], ["두껍고", "두꺼워요"])}`;
+      case "drop":
+        return `굽 차이는 ${n}mm ${say(["낮고", "낮아요"], ["높고", "높아요"])}`;
+      case "price":
+        return `${n}원 ${say(["싸고", "싸요"], ["비싸고", "비싸요"])}`;
+    }
+  };
+  const sentence = (rows: GenDiff[]) =>
+    changed.length
+      ? `${prev}보다 ${rows.map((r, i) => part(r, i === rows.length - 1)).join(" ")}.`
+      : `${josa(prev, "과", "와")} ${josa(rows.map((r) => LABEL[r.field]).join(" · "), "이", "가")} 같아요.`;
+  for (let rows = changed.length ? changed : g.rows; rows.length; rows = rows.slice(0, -1)) {
+    const text = sentence(rows);
+    if (text.length <= max) return text;
+  }
+  return null;
 }
