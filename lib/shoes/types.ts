@@ -142,6 +142,8 @@ export interface Shoe {
    * 받는 값과 채택 조건은 docs/운영/출처_규칙.md 「공식몰 밖 출처 사다리」. 할인가·시세·환율 환산은 넣지 않는다
    */
   priceSource?: string;
+  /** priceKrw 를 읽은 상품 페이지 주소 — 2026-12-23. 다음에 그 주소만 다시 읽으려고 남긴다(원장 기록용, 화면에는 쓰지 않는다) */
+  priceSourceUrl?: string;
   /**
    * priceKrw 가 국내 발매가가 아니라 priceSource 가 미국 정가를 환율로 바꿔 적은 값일 때, 그 미국 정가(달러) — 2026-12-16 hyun 님.
    * 화면은 「약 N원」만 쓴다 — 출처·날짜는 원장에만(2026-12-16 hyun 님).
