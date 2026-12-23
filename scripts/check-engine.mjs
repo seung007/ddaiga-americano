@@ -92,6 +92,10 @@ for (const p of profiles) {
 
 // 2. 불변식 — 국내 정가를 모르는 신발(priceKrw 비어 있음, 2026-12-14)은 추천에 안 나오고, 정가가 들어오면 따로 켜지 않아도 후보가 된다
 const noPrice = MANUAL_SHOES.filter((s) => s.priceKrw === undefined);
+// 2026-12-23 priceSourceUrl: 가격을 읽은 상품 주소. 가격 · 확인일 없이 주소만 있거나 https 가 아니면 잡는다
+for (const s of MANUAL_SHOES)
+  if (s.priceSourceUrl !== undefined && (!/^https:\/\/[^\s"]+$/.test(s.priceSourceUrl) || s.priceKrw === undefined || !s.priceCheckedAt))
+    problems.push(`priceSourceUrl 이 https 주소가 아니거나 가격 · 확인일이 없음: ${s.id}`);
 for (const s of noPrice) {
   const hit = Object.entries(out).find(([, ids]) => ids.includes(s.id));
   if (hit) problems.push(`국내 정가 미확인인데 추천에 나옴: ${s.id} (${hit[0]})`);

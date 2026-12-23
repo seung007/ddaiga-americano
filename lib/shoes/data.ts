@@ -270,7 +270,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: ["화이트/화이트", "블랙/블랙"],
     widthOptions: ["D", "2E"],
     priceUsd: 175,
+    // 2026-12-23 온유어마크 정상 판매가 229,000(1162011BBLC). KREAM 발매가는 219,000(1162011-BBLC, products/425658) → 높은 값(hyun 님)
     priceKrw: 229000,
+    priceCheckedAt: "2026-12-23",
+    priceSource: "온유어마크",
+    priceSourceUrl: "https://onyourmark-running.com/product/%ED%98%B8%EC%B9%B4-%EB%B3%B8%EB%94%94-91162011bblc/5038/category/661/display/1/",
     krAvailability: "kr_official",
     buyLinks: [
       { label: "무신사 — 호카 본디 9", url: "https://www.musinsa.com/products/5868741", isOfficial: false },
@@ -716,7 +720,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: ["블랙/블랙", "화이트/화이트"],
     widthOptions: ["2E", "4E"],
     priceUsd: 175,
+    // 2026-12-23 온유어마크 정상 판매가 229,000(1162013SCCG). KREAM 발매가는 219,000(1162013-BBLC, products/425660) → 높은 값(hyun 님)
     priceKrw: 229000,
+    priceCheckedAt: "2026-12-23",
+    priceSource: "온유어마크",
+    priceSourceUrl: "https://onyourmark-running.com/product/%ED%98%B8%EC%B9%B4-%EB%B3%B8%EB%94%94-9-%EC%99%80%EC%9D%B4%EB%93%9C1162013sccg/4808/category/661/display/1/",
     krAvailability: "kr_official",
     buyLinks: [
       { label: "무신사 — 호카 본디 9 와이드", url: "https://www.musinsa.com/products/4703343", isOfficial: false },
@@ -1000,7 +1008,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: ["블랙/앤스라사이트", "화이트/퓨어플래티넘"],
     widthOptions: ["D", "2E"],
     priceUsd: 160,
-    priceKrw: 199000,
+    // 2026-12-23 KREAM 「리액트X 인피니티 런 4 블랙 앤트러사이트」 · 모델번호 DR2665-004 · 발매가 179,000원(여성 DR2670-102 도 같음). 전 값 199,000 은 확인 기록이 없던 추산
+    priceKrw: 179000,
+    priceCheckedAt: "2026-12-23",
+    priceSource: "KREAM",
+    priceSourceUrl: "https://kream.co.kr/products/201044",
     krAvailability: "kr_official",
     buyLinks: [
       // 2026-09-28 check:links:kr + 크롬: 나이키 코리아 검색(「인피니티런 4」「infinity run 4」)에 이 모델이 없다 → 공식몰 링크를 내렸다
@@ -3397,7 +3409,10 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["B", "D", "2E", "4E"],
     priceUsd: 140,
+    // 2026-12-23 뉴발란스 공식몰 「880 V15 (남성, 2E)」 정상가 189,000원(할인 129,000). 이날 공식몰 검색에 나온 880 V15 는 이 상품 하나. KREAM 발매가는 179,000(products/416388) → 높은 값(hyun 님)
     priceKrw: 189000,
+    priceCheckedAt: "2026-12-23",
+    priceSourceUrl: "https://www.nbkorea.com/product/productDetail.action?styleCode=NBPFGS107L&colCode=16&cIdx=1852",
     krAvailability: "kr_official",
     buyLinks: [
       { label: "뉴발란스 공식몰(nbkorea) — 880 v15", url: "https://www.nbkorea.com/product/searchResult.action?schWord=880", isOfficial: true },
@@ -3511,7 +3526,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D", "2E"],
     priceUsd: 160,
+    // 2026-12-23 그랜드스테이지 정상가가 색마다 189,000 · 179,000 두 가지 → 높은 값(hyun 님)
     priceKrw: 189000,
+    priceCheckedAt: "2026-12-23",
+    priceSource: "그랜드스테이지",
+    priceSourceUrl: "https://grandstage.a-rt.com/product?prdtNo=1020117854",
     krAvailability: "kr_official",
     buyLinks: [
       { label: "아디다스 공식몰 — 보스턴 13", url: "https://www.adidas.co.kr/search?q=boston", isOfficial: true },
@@ -3575,7 +3594,11 @@ const ENTRIES: ShoeEntry[] = [
     colorways: [],
     widthOptions: ["D"],
     priceUsd: 160,
+    // 2026-12-23 KREAM 「슈퍼노바 프리마 3 코어 블랙 클라우드 화이트」 · 모델번호 IH9625 · 발매가 199,000원
     priceKrw: 199000,
+    priceCheckedAt: "2026-12-23",
+    priceSource: "KREAM",
+    priceSourceUrl: "https://kream.co.kr/products/1089558",
     krAvailability: "kr_official",
     buyLinks: [
       { label: "아디다스 공식몰 — 슈퍼노바 프리마 3", url: "https://www.adidas.co.kr/search?q=supernova", isOfficial: true },
@@ -3743,6 +3766,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceCheckedAt: "2026-12-16",
     priceKrw: 170000, // KREAM 상품 「Hoka Clifton 11 Black」 · 모델번호 1176572-BBLC · 즉시구매가 170,000원(사이즈 중 최저 · 거래 29건) — https://kream.co.kr/products/1032517
+    priceSourceUrl: "https://kream.co.kr/products/1032517",
     priceSource: "KREAM",
     priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
@@ -3904,6 +3928,7 @@ const ENTRIES: ShoeEntry[] = [
     priceUsd: 144.95, // 「Price: $144.95」 — 할인 표시 없음
     priceCheckedAt: "2026-12-16",
     priceKrw: 193600, // KREAM 상품 「Hoka Mach 7 Bell Pepper」 · 모델번호 1171904-BLLP · 「발매가 $145 (약 193,600원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/948433
+    priceSourceUrl: "https://kream.co.kr/products/948433",
     priceSource: "KREAM",
     priceConvertedFromUsd: 145,
     buyLinks: [
@@ -3996,6 +4021,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: ["D"], // 「Men's D」
     priceCheckedAt: "2026-12-16",
     priceKrw: 210000, // KREAM 상품 「Hoka Clifton Pro Cosmic Grey Black - Regular」 · 모델번호 1176510-CMCGR · 즉시구매가 210,000원(체결 0건 · 발매가 칸은 「€150 (약 215,600원)」) · 와이드판(1177531-BKCS) 246,000원은 쓰지 않음 — https://kream.co.kr/products/968961
+    priceSourceUrl: "https://kream.co.kr/products/968961",
     priceSource: "KREAM",
     priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 164.95, // 「Price: $164.95」 — 할인 표시 없음
@@ -4056,6 +4082,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceCheckedAt: "2026-12-16",
     priceKrw: 167000, // KREAM 상품 「Hoka Arahi 9 Black - Regular」 · 모델번호 1176531-BBLC · 즉시구매가 167,000원(발매가는 「¥19,800」 일본 값이라 쓰지 않음) — https://kream.co.kr/products/1078479
+    priceSourceUrl: "https://kream.co.kr/products/1078479",
     priceSource: "KREAM",
     priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 154.95, // 「Price: $154.95」 — 할인 표시 없음
@@ -4318,6 +4345,7 @@ const ENTRIES: ShoeEntry[] = [
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
     priceCheckedAt: "2026-12-16",
     priceKrw: 267100, // KREAM 상품 「Brooks Running Glycerin Max 3 Blanc Techno Blue - D Medium」 · 모델번호 110516D070 · 「발매가 $200 (약 267,100원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/1181495
+    priceSourceUrl: "https://kream.co.kr/products/1181495",
     priceSource: "KREAM",
     priceConvertedFromUsd: 200,
     buyLinks: [
@@ -4381,6 +4409,7 @@ const ENTRIES: ShoeEntry[] = [
     priceUsd: 199.95, // 「Price: $199.95」 — 할인 표시 없음
     priceCheckedAt: "2026-12-16",
     priceKrw: 267100, // KREAM 상품 「Brooks Running Hyperion Max 4 Grey Black - D Medium」 · 모델번호 1104981D059 · 「발매가 $200 (약 267,100원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/1184039
+    priceSourceUrl: "https://kream.co.kr/products/1184039",
     priceSource: "KREAM",
     priceConvertedFromUsd: 200,
     buyLinks: [
@@ -4672,6 +4701,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: ["D"], // 「Men's D」
     priceCheckedAt: "2026-12-16",
     priceKrw: 134000, // KREAM 상품 「Asics Gel-Cumulus 28 Black Carrier Grey」 · 모델번호 1011C143-003 · 즉시구매가 134,000원(발매가는 「￡135」 영국 값이라 쓰지 않음) — https://kream.co.kr/products/956707
+    priceSourceUrl: "https://kream.co.kr/products/956707",
     priceSource: "KREAM",
     priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 145, // 「정가 칸 $145.00 · 판매가 $109.96 할인 중(판매가는 쓰지 않음)」
@@ -4816,6 +4846,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: ["D", "2E"], // 「Men's D, Men's 2E」
     priceCheckedAt: "2026-12-16",
     priceKrw: 219000, // 무신사 「(남성) 스피드고트 7 - 블랙:아우터 오르빗 / 1171928-BCKT」 정상가 219,000원 · 할인가 175,200원 — https://www.musinsa.com/products/6477848
+    priceSourceUrl: "https://www.musinsa.com/products/6477848",
     priceSource: "무신사",
     priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
     priceUsd: 164.95, // 「Price: $164.95」 — 할인 표시 없음
@@ -4847,6 +4878,7 @@ const ENTRIES: ShoeEntry[] = [
     widthOptions: ["D"], // 「Men's D」
     priceCheckedAt: "2026-12-16",
     priceKrw: 367300, // KREAM 상품 「호카 텍톤 X 4 프로스트 네온 탠저린」 · 모델번호 1176632-FNTN · 「발매가 $275 (약 367,300원)」 — 미국 정가를 KREAM 이 환율로 바꾼 값 — https://kream.co.kr/products/1050277
+    priceSourceUrl: "https://kream.co.kr/products/1050277",
     priceSource: "KREAM",
     priceConvertedFromUsd: 275,
     priceUsd: 274.95, // 「Price: $274.95」 — 할인 표시 없음
@@ -4876,10 +4908,11 @@ const ENTRIES: ShoeEntry[] = [
     imageUrl: "",
     colorways: [],
     widthOptions: ["D"], // 「Men's D」
-    priceCheckedAt: "2026-12-16",
-    priceKrw: 259000, // 무신사 「(남성) 마파테 5 - 시멘트:블랙」 · 1168722-CMNTB · 정상가 259,000원 · 할인가 181,300원 — https://www.musinsa.com/products/6477847
-    priceSource: "무신사",
-    priceFromSeller: true, // 판매처 가격(발매가 아님) — 화면은 「약 N원」. 2026-12-16 hyun 님: 공식 가격이 없으면 살 수 있는 곳 가격
+    // 2026-12-23 KREAM 「마파테 5 시멘트 블랙」 · 모델번호 1168722-CMNTB · 발매가 259,000원. 무신사 정상가(12-16, products/6477847)도 같은 값
+    priceKrw: 259000,
+    priceCheckedAt: "2026-12-23",
+    priceSource: "KREAM",
+    priceSourceUrl: "https://kream.co.kr/products/763738",
     priceUsd: 184.95, // 「Price: $184.95」 — 할인 표시 없음
     buyLinks: [
       { label: "무신사 — Mafate 5", url: "https://www.musinsa.com/search/goods?keyword=Hoka%20Mafate%205", isOfficial: false },
