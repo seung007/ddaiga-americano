@@ -311,6 +311,11 @@ export default function TrainingTypesPage() {
           연구는 찾지 못했어요.
         </Caveat>
 
+        <P>
+          러닝머신에서 한다면 <Link href="/injury/gym-running" className={linkCls}>헬스장 러닝 트레이닝</Link>에 훈련마다 순서표가
+          있어요.
+        </P>
+
         <OneLine>이어서 뛰면 템포런, 끊어서 반복하면 인터벌이에요. 둘 다 주 한 번부터 해 보세요.</OneLine>
 
         {/* ── 5 ─────────────────────────────────────────── */}
