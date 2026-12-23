@@ -1,9 +1,11 @@
-import { checkPw, clientIp, hashPw, NOT_READY, say, screen, serverDb } from "@/lib/talk/server";
+import { checkPw, clientIp, hashPw, NOT_READY, say, serverDb } from "@/lib/talk/server";
 import { isNick, isTab, PW_MAX, PW_MIN, TABS, TALK_MAX } from "@/lib/talk/shared";
+import { applyFlags, wordFlags } from "@/lib/talk/words";
 
 /**
  * 커뮤니티 쓰기 길 (2026-12-24) — post · comment · delete · like.
  * 전에는 브라우저가 공개 열쇠로 표에 바로 썼다. 원문 · IP · 비밀번호를 다루려면 서버를 지나야 한다.
+ * 욕설은 낱말 목록으로만 가린다. 글을 바깥 서비스로 보내지 않는다(2026-12-24 hyun 님 결정).
  */
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TOO_FAST = "글과 답글은 30초에 한 번 올릴 수 있어요. 잠시 뒤에 다시 눌러 주세요.";
@@ -31,23 +33,20 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
     if (action === "comment" && !UUID.test(postId)) return say("없는 글이에요.", 404);
 
     const ip = clientIp(req);
-    let recent: string[] = [];
     if (ip) {
-      // AI 를 부르기 전에 간격부터 본다. 마지막 판정은 DB 함수가 다시 한다
-      const { data, error } = await db.from("community_private").select("original, created_at")
-        .eq("ip", ip).order("created_at", { ascending: false }).limit(5);
+      // 비밀번호를 섞기 전에 간격부터 본다. 마지막 판정은 DB 함수가 다시 한다
+      const { data, error } = await db.from("community_private").select("created_at")
+        .eq("ip", ip).order("created_at", { ascending: false }).limit(1);
       if (error) {
         console.error("[community] 앞선 글 조회 실패", error.message);
         return say(NOT_READY, 503);
       }
       if (data[0] && Date.now() - Date.parse(data[0].created_at) < 30_000) return say(TOO_FAST, 429);
-      recent = data.map((r) => r.original as string);
     }
 
-    const [s, hash] = await Promise.all([screen(text, recent), hashPw(pw)]);
+    const flags = wordFlags(text);
     const common = {
-      p_nickname: b.nickname, p_text: s.text, p_original: text, p_ip: ip, p_pw_hash: hash,
-      p_hidden_reason: s.hidden, p_check_reason: s.check,
+      p_nickname: b.nickname, p_text: applyFlags(text, flags), p_original: text, p_ip: ip, p_pw_hash: await hashPw(pw),
     };
     const { data: id, error } = action === "post"
       ? await db.rpc("community_write_post", { p_tag: tab!.tag, ...common })
@@ -58,7 +57,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
       console.error("[community] 저장 실패", error.message);
       return say(NOT_READY, 500);
     }
-    return Response.json({ ok: true, id, masked: s.masked, held: Boolean(s.hidden) });
+    return Response.json({ ok: true, id, masked: flags.includes(true) });
   }
 
   const id = String(b.id ?? "");

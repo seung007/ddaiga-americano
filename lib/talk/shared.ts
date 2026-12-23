@@ -18,7 +18,7 @@ export type TalkTab = Exclude<TabKey, "notice">;
 
 export const isTab = (v: unknown): v is TabKey => TABS.some((t) => t.key === v);
 
-/** 옛 화면의 말머리로 들어온 글이 있으면 이 탭에 보인다. 디스코드 알림 SQL(2026-12-24)의 주소 규칙과 같아야 한다 */
+/** 옛 화면의 말머리로 들어온 글이 있으면 이 탭에 보인다. 디스코드 알림 SQL(2026-12-24_notify_no_content)의 주소 규칙과 같아야 한다 */
 const OLD_TAGS: Record<TalkTab, string[]> = {
   run: ["부상 고민", "기타"],
   shoe: ["신발 고민"],
@@ -63,7 +63,7 @@ export function talkDate(iso: string): string {
   return `${p.year}.${p.month}.${p.day} ${p.hour}:${p.minute}`;
 }
 
-export type WriteResult = { ok: true; id: string; masked: boolean; held: boolean } | { ok: false; message: string };
+export type WriteResult = { ok: true; id: string; masked: boolean } | { ok: false; message: string };
 
 /** 서버 길 호출. 실패는 화면에 그대로 보여 줄 문장으로 돌려준다 */
 export async function talkPost<T extends { ok: boolean }>(path: string, body: unknown): Promise<T | { ok: false; message: string }> {

@@ -8,9 +8,9 @@ import { postHref, tabOfTag, TALK_MAX, talkDate, talkPost } from "@/lib/talk/sha
 
 type Row = {
   type: "post" | "comment"; id: string; postId: string; tag: string | null; nickname: string; original: string; shown: string;
-  operator: boolean; deletedAt: string | null; hiddenAt: string | null; hiddenReason: string | null; checkReason: string | null; createdAt: string;
+  operator: boolean; deletedAt: string | null; hiddenAt: string | null; hiddenReason: string | null; createdAt: string;
 };
-const FILTERS = [["all", "전체"], ["hidden", "숨긴 글"], ["check", "확인 표시"]] as const;
+const FILTERS = [["all", "전체"], ["hidden", "숨긴 글"]] as const;
 type Filter = (typeof FILTERS)[number][0];
 
 const MAIN = "min-h-11 rounded-xl bg-emerald-600 px-4 font-bold text-white hover:bg-emerald-700 disabled:bg-gray-300";
@@ -116,9 +116,8 @@ export default function CommunityManage() {
                   <b className="text-[15px] text-[#171717]">{r.nickname}</b><span>{label}</span><span>{talkDate(r.createdAt)}</span>
                   {r.deletedAt && <span className="rounded bg-gray-200 px-1.5 font-semibold text-gray-800">지움</span>}
                   {r.hiddenAt && !r.deletedAt && <span className="rounded bg-[#d92d20] px-1.5 font-semibold text-white">숨김</span>}
-                  {r.checkReason && <span className="rounded bg-amber-200 px-1.5 font-semibold text-amber-950">확인 표시</span>}
                 </div>
-                {(r.hiddenReason || r.checkReason) && <p className="mt-1 text-sm text-[#b42318]">{r.hiddenReason ?? r.checkReason}</p>}
+                {r.hiddenReason && <p className="mt-1 text-sm text-[#b42318]">{r.hiddenReason}</p>}
                 <p className="mt-1 whitespace-pre-wrap">{r.deletedAt ? "화면에서는 지워졌어요" : r.shown}</p>
                 {(r.deletedAt || r.shown !== r.original) && (
                   <details className="mt-1">
@@ -127,9 +126,9 @@ export default function CommunityManage() {
                   </details>
                 )}
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {!r.deletedAt && (r.hiddenAt || r.checkReason) && (
-                    <button type="button" disabled={busy} className={SUB} onClick={() => act({ action: "restore", type: r.type, id: r.id }, r.hiddenAt ? "되살렸어요" : "확인 표시를 지웠어요")}>
-                      {r.hiddenAt ? "되살리기" : "확인했어요"}
+                  {!r.deletedAt && r.hiddenAt && (
+                    <button type="button" disabled={busy} className={SUB} onClick={() => act({ action: "restore", type: r.type, id: r.id }, "되살렸어요")}>
+                      되살리기
                     </button>
                   )}
                   {!r.hiddenAt && (

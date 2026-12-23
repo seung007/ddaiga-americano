@@ -117,13 +117,7 @@ gtag('config', '${GA_ID}');`}
             </Script>
           </>
         )}
-        <Script id="clarity-init" strategy="afterInteractive">
-          {`(function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-          })(window, document, "clarity", "script", "x43c7slqpi");`}
-        </Script>
+        {/* 2026-12-24: Microsoft Clarity 를 뺐다. 화면 글자(커뮤니티 글 포함)를 바깥 회사로 보내는 도구라서다(hyun 님 결정). 다시 넣지 않는다 */}
       </body>
     </html>
   );
