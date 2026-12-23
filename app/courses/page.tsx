@@ -309,7 +309,7 @@ export default function CoursesPage() {
       <div className="mt-10">
         <InlineAsk
           from="courses"
-          tag="기타"
+          tab="run"
           heading="한강에서 뛰는데 궁금한 게 있나요?"
           placeholder="예) 여의도에서 처음 5km 뛰려는데 어떤 신발이 좋을까요?"
         />

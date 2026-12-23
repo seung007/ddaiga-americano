@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { supabase, supabaseConfigured } from "@/lib/supabase";
-import { insertPost, rememberMyPost } from "@/lib/community";
+import { supabaseConfigured } from "@/lib/supabase";
+import { gtagEvent } from "@/lib/gtag";
+import { PW_MIN, rollNick, TABS, TALK_MAX, talkPost, type TalkTab, type WriteResult } from "@/lib/talk/shared";
 
 /**
  * 글 안에서 바로 질문하는 입력창 — 2026-09-06
@@ -44,99 +45,78 @@ import { insertPost, rememberMyPost } from "@/lib/community";
  *   · 미설정(`supabaseConfigured === false`)이면 **입력창을 아예 렌더하지 않는다** —
  *     눌러도 안 되는 버튼을 보여주는 게 더 나쁘다.
  *
- * 출처 추적
- * ─────────
- * `community_posts`에 `source` 컬럼이 없다. 컬럼을 추가하려면 마이그레이션이 필요하고
- * 그건 지금 배포를 막는다. 대신 **GA 이벤트에 `from`을 실어** 어느 글에서 질문이
- * 왔는지 가른다. 나중에 필요하면 컬럼을 추가한다.
+ * 2026-12-24: 서버 길(/api/community/post)로 옮겼다. 닉네임은 자동으로 붙고 비밀번호를 받는다.
+ * 어느 탭에 올릴지는 `tab` 으로 정한다. 어느 화면에서 왔는지는 GA 이벤트의 `from` 으로 가른다.
  */
-
-const DEFAULT_NICKNAME = "런린이";
 
 export default function InlineAsk({
   from,
-  tag,
+  tab,
   heading = "이 글, 어땠어요?",
   placeholder = "도움이 됐는지 / 틀린 것 같은 부분 / 다뤄줬으면 하는 주제 — 뭐든 좋아요",
 }: {
   /** 출처 페이지 슬러그. GA에서 어느 글이 질문을 만드는지 가른다 */
   from: string;
-  /** community_posts.tag 값. 이 글의 주제를 그대로 넣는다 */
-  tag: string;
+  /** 커뮤니티의 어느 탭에 올릴지 */
+  tab: TalkTab;
   heading?: string;
   placeholder?: string;
 }) {
-  const [question, setQuestion] = useState("");
-  const [nickname, setNickname] = useState("");
-  const [open, setOpen] = useState(false);
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
+  const [text, setText] = useState("");
+  const [pw, setPw] = useState("");
+  const [nick, setNick] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "done" | "held">("idle");
+  const [error, setError] = useState("");
   /** `board_write_start` 는 한 번만 보낸다. */
   const started = useRef(false);
+  // 서버가 그린 화면과 어긋나지 않게 닉네임은 화면이 뜬 뒤에 뽑는다
+  useEffect(() => setNick(rollNick()), []);
 
   // 설정이 안 됐으면 아무것도 그리지 않는다.
   // 눌러도 안 되는 입력창은 없는 것만 못하다.
   if (!supabaseConfigured) return null;
 
-  const tooShort = question.trim().length < 5;
+  const { tag, label } = TABS.find((t) => t.key === tab)!;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (tooShort || state === "sending") return;
+    if (state === "sending") return;
+    if (!text.trim()) return setError("내용을 한 줄이라도 적어 주세요.");
+    if (pw.length < PW_MIN) return setError("비밀번호를 4자 이상 넣어 주세요.");
     setState("sending");
-    setErrorMsg("");
-
-    // 2026-09-23: author_hash — 이 브라우저에서 쓴 글이면 댓글에 「글쓴이」 표시 + 새 댓글 배지 (lib/community.ts)
-    const { id: createdId, error } = await insertPost(supabase, {
-      nickname: nickname.trim() || DEFAULT_NICKNAME,
-      question: question.trim(),
-      body: null,
-      tag,
-    });
-
-    if (error) {
+    setError("");
+    const r = await talkPost<WriteResult>("post", { tab, text, nickname: nick, password: pw });
+    if (!r.ok) {
       // **입력을 지우지 않는다.** 다시 치게 만들면 그 사람은 떠난다.
-      setState("error");
-      setErrorMsg(error.message || "등록에 실패했어요.");
-      return;
+      setState("idle");
+      return setError(r.message);
     }
-
-    if (createdId) rememberMyPost(createdId);
-    setState("done");
-    setQuestion("");
-    setNickname("");
-    const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
-    if (typeof g === "function") {
-      // `inline_ask_submit` 은 **그대로 둔다** — §4-7 의 0건 기준선과 이어서 봐야 한다.
-      // `board_write_complete` 는 게시판 두 자리(여기 + /community)를 한 이름으로 합친다.
-      g("event", "inline_ask_submit", { from, tag });
-      g("event", "board_write_complete", { from, tag });
-    }
+    setState(r.held ? "held" : "done");
+    setText("");
+    setPw("");
+    setNick(rollNick(nick));
+    // `inline_ask_submit` 은 **그대로 둔다** — 0건 기준선과 이어서 봐야 한다.
+    gtagEvent("inline_ask_submit", { from, tag });
+    gtagEvent("board_write_complete", { from, tag });
   }
 
-  if (state === "done") {
+  if (state === "done" || state === "held") {
     return (
       <section className="my-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-        <p className="font-medium text-emerald-900">글이 올라갔어요.</p>
-        <p className="mt-1 text-sm leading-relaxed text-emerald-800">
-          게시판에 보여요. 답이 필요한 글은 운영자가 직접 답을 달아요.
+        <p className="font-medium text-emerald-900">
+          {state === "held" ? "글을 받았어요. 운영자가 확인한 뒤 보여요." : "글이 올라갔어요."}
         </p>
+        {state === "done" && <p className="mt-1 text-sm leading-relaxed text-emerald-800">커뮤니티의 {label} 탭에서 볼 수 있어요.</p>}
         <div className="mt-3 flex flex-wrap gap-2">
           <Link
-            href="/shoe-finder"
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+            href={`/community?tab=${tab}`}
+            className="flex min-h-11 items-center rounded-lg bg-emerald-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
           >
-            내 신발 찾기 →
-          </Link>
-          <Link
-            href="/community"
-            className="rounded-lg border border-emerald-300 px-4 py-2 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-100"
-          >
-            게시판 보기
+            커뮤니티 보기
           </Link>
           <button
             onClick={() => setState("idle")}
-            className="rounded-lg border border-emerald-300 px-4 py-2 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-100"
+            className="min-h-11 rounded-lg border border-emerald-300 px-4 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-100"
           >
             하나 더 남기기
           </button>
@@ -148,65 +128,51 @@ export default function InlineAsk({
   return (
     <section className="my-8 rounded-2xl border border-gray-200 bg-gray-50 p-5">
       <h2 className="mb-1 text-base font-bold text-gray-900">{heading}</h2>
-      <p className="mb-3 text-sm text-gray-500">
-        가입도 닉네임도 필요 없어요. 한 줄만 적으면 돼요.
-      </p>
+      <p className="mb-3 text-sm text-gray-500">가입 없이 쓸 수 있고, 커뮤니티의 {label} 탭에 올라가요.</p>
 
-      <form onSubmit={submit}>
-        <div className="flex flex-col gap-2 sm:flex-row">
+      <form onSubmit={submit} className="grid gap-2">
+        <textarea
+          rows={2}
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            if (!started.current && e.target.value.trim()) {
+              started.current = true;
+              gtagEvent("board_write_start", { from, tag });
+            }
+          }}
+          placeholder={placeholder}
+          maxLength={TALK_MAX}
+          aria-label="남길 내용"
+          className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base focus:border-emerald-500 focus:outline-none"
+        />
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="w-full whitespace-nowrap text-sm">
+            <b>{nick}</b>
+            <button type="button" onClick={() => setNick(rollNick(nick))} className="min-h-11 px-1.5 font-semibold text-emerald-600">
+              다시 뽑기
+            </button>
+          </span>
           <input
-            type="text"
-            value={question}
-            onChange={(e) => {
-              setQuestion(e.target.value);
-              if (state === "error") setState("idle");
-              if (!started.current && e.target.value.trim()) {
-                started.current = true;
-                const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
-                if (typeof g === "function") g("event", "board_write_start", { from, tag });
-              }
-            }}
-            placeholder={placeholder}
-            maxLength={300}
-            aria-label="남길 내용"
-            className="min-w-0 flex-1 rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none"
+            type="password"
+            autoComplete="new-password"
+            value={pw}
+            onChange={(e) => setPw(e.target.value)}
+            placeholder="비밀번호 4자 이상"
+            aria-label="비밀번호, 글을 지울 때 써요"
+            className="h-11 w-32 min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-3 text-base focus:border-emerald-500 focus:outline-none"
           />
+          <span className="text-sm tabular-nums text-gray-500">{text.length}/{TALK_MAX}</span>
           <button
             type="submit"
-            disabled={tooShort || state === "sending"}
-            className="shrink-0 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:bg-gray-300"
+            disabled={state === "sending"}
+            className="min-h-11 shrink-0 rounded-xl bg-emerald-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:bg-gray-300"
           >
-            {state === "sending" ? "올리는 중…" : "남기기 →"}
+            {state === "sending" ? "올리는 중" : "올리기"}
           </button>
         </div>
-
-        {!open ? (
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="mt-2 text-xs text-gray-500 underline hover:text-gray-700"
-          >
-            닉네임 남기기 (선택)
-          </button>
-        ) : (
-          <input
-            type="text"
-            value={nickname}
-            onChange={(e) => setNickname(e.target.value)}
-            placeholder={`비우면 '${DEFAULT_NICKNAME}'으로 표시돼요`}
-            maxLength={20}
-            aria-label="닉네임"
-            className="mt-2 w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-emerald-500 focus:outline-none sm:w-64"
-          />
-        )}
-
-        {state === "error" && (
-          <p role="alert" className="mt-2 text-xs text-red-600">
-            등록에 실패했어요 — {errorMsg} 입력한 내용은 지우지 않았으니 다시 눌러보세요.
-          </p>
-        )}
-
-        <p className="mt-2 text-xs text-gray-400">
+        {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+        <p className="text-xs text-gray-400">
           개인정보는 적지 마세요. 의료 상담이 아니고, 통증이 계속되면 병원 진료를 권해요.
         </p>
       </form>

@@ -49,6 +49,8 @@ export default function PrivacyPage() {
           <li><strong>30분 달리기 플랜</strong>(단계·회차·한 날짜): 진행 상황은 이 브라우저 저장소에만 보관, 서버 미저장. 「처음부터 다시」로 지우기 가능. 수료증에 넣는 이름은 저장하지 않습니다</li>
           <li><strong>도구 사용 통계</strong>: 가상 달리기의 목표 거리·페이스, 기록장에 더한 거리(숫자만), 두께 비교에서 고른 신발(목록 id), 30분 달리기 플랜의 단계·회차 번호, 가이드 글의 「근거 보기」를 연 횟수와 「도움이 됐나요?」 예/아니요(글 주소만), 찜한 신발(목록 id) 등. 직접 입력한 신발 이름은 보내지 않습니다</li>
           <li><strong>찜한 러닝화</strong>(목록 id): 이 브라우저 저장소에만 보관, 서버 미저장</li>
+          {/* 2026-12-24 초안 — 커뮤니티 문구는 운영자 확인 필요. 이 파일에서 커뮤니티가 나오는 줄 전부 */}
+          <li><strong>커뮤니티 글과 답글</strong>: 쓴 내용의 원문, 자동으로 붙은 닉네임, 쓴 시각, 접속 IP, 비밀번호(되돌릴 수 없게 섞은 값)를 Supabase에 저장합니다. IP와 원문은 화면에 보이지 않고 운영 목적으로만 씁니다</li>
           <li><strong>이용 통계</strong>(방문 페이지, 체류 시간, 기기·브라우저 종류, 대략적 지역, 유입 경로): 아래 3항의 분석 도구를 통해 자동 수집</li>
         </ul>
       </section>
@@ -57,6 +59,7 @@ export default function PrivacyPage() {
         <h2 className="text-base font-semibold text-gray-900 mb-3">2. 이용 목적</h2>
         <ul className="text-sm leading-relaxed text-gray-700 space-y-2 list-disc list-inside">
           <li>신체 데이터 기반 맞춤 러닝화 추천 결과 생성</li>
+          <li>커뮤니티 글 표시, 본인 확인 후 삭제, 욕설·광고·도배 거르기, 분쟁이나 신고가 있을 때 확인</li>
           <li>서비스 개선을 위한 방문·이용 패턴 분석(어떤 콘텐츠가 도움이 되는지 파악)</li>
         </ul>
         <p className="text-sm leading-relaxed text-gray-700 mt-3">
@@ -97,6 +100,8 @@ export default function PrivacyPage() {
         <ul className="text-sm leading-relaxed text-gray-700 space-y-2 list-disc list-inside">
           <li>추천기 통계(1항 상자): 12개월이 지난 줄은 지우고, 달마다 칸별로 합친 숫자(예: 그 달 「장거리」를 고른 횟수)만 남깁니다. 칸을 엮은 조합은 남기지 않습니다.</li>
           <li>「지난 추천 다시 보기」용 답: 이 브라우저에 30일 보관한 뒤 지웁니다.</li>
+          <li>커뮤니티 글과 답글의 원문, IP, 비밀번호 섞은 값: 5년 보관한 뒤 지웁니다. 글을 지우면 화면에서는 바로 사라지지만 원문과 IP는 이 기간 동안 남습니다.</li>
+          <li>커뮤니티 글을 올리면 욕설과 광고를 거르기 위해 글 내용이 AI 서비스(Anthropic, 미국)로 전달될 수 있습니다. IP와 비밀번호는 보내지 않습니다.</li>
           <li>이용 통계는 분석 도구 제공사(Google·Vercel)의 정책에 따라 보관됩니다.</li>
           <li>본 서비스는 이용자 정보를 제3자에게 판매·대여하지 않습니다.</li>
           <li>법령에 따른 요청이 있는 경우를 제외하고 외부에 제공하지 않습니다.</li>
@@ -115,8 +120,8 @@ export default function PrivacyPage() {
       <section className="mb-10">
         <h2 className="text-base font-semibold text-gray-900 mb-3">6. 이용자의 권리</h2>
         <p className="text-sm leading-relaxed text-gray-700">
-          본 서비스는 식별 가능한 개인정보를 저장하지 않으므로 별도의 열람·정정·삭제 절차가
-          필요하지 않습니다. 분석 데이터 수집을 원치 않으면 위 3항의 방법으로 차단할 수 있습니다.
+          커뮤니티 글과 답글은 쓸 때 넣은 비밀번호로 화면에서 지울 수 있습니다. 보관 중인 원문과 IP의 열람·정정·삭제는
+          운영팀에 요청할 수 있습니다. 그 밖에는 식별 가능한 개인정보를 저장하지 않습니다. 분석 데이터 수집을 원치 않으면 위 3항의 방법으로 차단할 수 있습니다.
           추천기 통계는 추천기 화면의 「통계에 포함하지 않기」로 끌 수 있습니다.
           14세 미만 아동의 개인정보는 수집하지 않습니다.
         </p>

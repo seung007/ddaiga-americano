@@ -1,614 +1,437 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
-import FinderCta from "@/components/FinderCta";
-import { insertPost, myPosts, rememberMyPost, type MyPost } from "@/lib/community";
-import RecentReactions from "@/components/RecentReactions";
-import type { ReactionNames } from "@/lib/reaction-names";
-import { Heart, MessageCircle } from "lucide-react";
+import { gtagEvent } from "@/lib/gtag";
+import { forgetReaction, hasReacted, rememberReaction } from "@/lib/community";
+import {
+  isTab, postHref, PW_MIN, rollNick, TABS, tabOfTag, tagsOf, TALK_MAX, talkDate, talkPost,
+  type TabKey, type WriteResult,
+} from "@/lib/talk/shared";
 
 /**
- * 2026-09-15: **Q&A → 자유게시판.** 태그 6개가 전부 증상이었다
- * (`신발추천 · 무릎 · 발볼 · 족저근막 · 아킬레스 · 기타`).
+ * 커뮤니티 (2026-12-24) — 묻고 운영자가 답하던 게시판을, 방문자끼리 이야기하는 화면으로 바꿨다.
  *
- * 그 자체가 "아픈 사람만, 질문만 쓰는 곳"이라는 신호였다. 글을 읽고 드는 생각은 대개
- * *"도움 됐어요" · "이건 틀린 것 같은데" · "○○도 다뤄주세요"* 인데 **쓸 자리가 없었다.**
- *
- * 왜 지금 바꾸나 — 원인 후보 셋 중 둘이 실측으로 제거됐다.
- *   · 거리: 입력창을 글 안으로 옮겨 클릭 0회로 만들었는데 `inline_ask_submit` 28일 **0건**
- *   · 문턱: 로그인 없음, 필수는 textarea 하나뿐 (2026-09-15 배포본 DOM 실측)
- * 남은 것이 형식이고, 그게 이 태그와 문구다.
- *
- * 바꿔도 되는 근거: 2026-09-15 로컬에서 목록을 열어 **글 0건**을 직접 확인했다
- * (조회 실패가 아니라 실제 0건 — 태그 카운트 전부 0). 마이그레이션할 기존 글이 없다.
+ * · 탭 4개: 공지 · 러닝 이야기 · 러닝화 이야기 · 사이트 이야기. 첫 화면은 공지. 글 수는 보여 주지 않는다
+ * · 이야기 탭은 눌러 들어가지 않는다. 글 전체와 답글이 한 화면에 있고 바로 아래에서 답글을 쓴다
+ * · 공지만 제목 목록 → /community/[id]. 그 화면도 이 파일이 그린다(noticeId)
+ * · 읽기는 공개 열쇠로 바로, 쓰기 · 지우기 · 추천은 서버 길(/api/community/*)로
+ * · 조회 실패를 글이 없는 것처럼 보이게 하지 않는다. 예시 글을 넣지 않는다
  */
-const TAGS = ["전체", "이런 게 있으면", "좋았던 점", "틀린 것 같아요", "신발 고민", "부상 고민", "기타"] as const;
-type Tag = (typeof TAGS)[number];
 
-/** 글 폼의 태그 선택지 — 목록 필터의 "전체"는 제외한다. */
-const FORM_TAGS = TAGS.filter((t) => t !== "전체");
-
-const QUESTION_MAX = 300;
-
-/** 닉네임을 비워도 등록되게 한다. community_posts.nickname 이 NOT NULL 이라 빈 값 대신 이걸 넣는다. */
-const DEFAULT_NICKNAME = "런린이";
-
-const TAG_COLORS: Record<string, string> = {
-  "이런 게 있으면":  "bg-blue-50 text-blue-600 border-blue-200",
-  "좋았던 점":       "bg-emerald-50 text-emerald-700 border-emerald-200",
-  "틀린 것 같아요":  "bg-amber-50 text-amber-700 border-amber-200",
-  "신발 고민":       "bg-purple-50 text-purple-600 border-purple-200",
-  "부상 고민":       "bg-red-50 text-red-600 border-red-200",
-  기타:              "bg-gray-100 text-gray-600 border-gray-200",
-};
-
+type Reply = { id: string; nickname: string; body: string; created_at: string; is_operator: boolean };
 type Post = {
-  id: string;
-  nickname: string;
-  question: string;
-  body: string | null;
-  tag: string;
-  height_cm: number | null;
-  weight_kg: number | null;
-  budget_krw: number | null;
-  created_at: string;
-  answer: string | null;
-  answered_at: string | null;
-  likes: number;
+  id: string; nickname: string; question: string; body: string | null; tag: string; created_at: string;
+  likes: number | null; is_operator: boolean; deleted_at: string | null; community_comments: Reply[];
+};
+type Target = { type: "post" | "comment"; id: string; replies: number };
+
+const COLS =
+  "id, nickname, question, body, tag, created_at, likes, is_operator, deleted_at, community_comments(id, nickname, body, created_at, is_operator)";
+const PAGE = 30;
+/** 알림 주소로 들어온 글을 찾을 때 한 번에 읽는 수 */
+const DEEP = 300;
+const HOUR = 3600_000;
+
+const ICON: Record<TabKey, React.ReactNode> = {
+  notice: <path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21a2 2 0 004 0" />,
+  run: <><circle cx="12" cy="13.5" r="7" /><path d="M12 13.5V10M10 3.5h4" /></>,
+  shoe: <path d="M3 18v-7l4 1.5L10 8l4.5 5.5 4.5 1a2 2 0 012 2V18z" />,
+  site: <path d="M4 5h16v11H10l-5 4v-4H4z" />,
 };
 
-/**
- * GA4 이벤트.
- *
- * ⚠️ 조용히 버리지 않는다. `recommend_form_start` 가 **gtag 로드 전에 발화해 통째로
- * 유실**된 적이 있다(`docs/운영/유입_설정_기준선.md §4-7` — 그래서 완주율을 계산할 수 없다).
- * gtag 가 아직 없으면 짧게 기다렸다 다시 시도하고, 5초를 넘기면 포기한다.
- */
-function sendGa(name: string, params: Record<string, string>, attempt = 0) {
-  const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
-  if (typeof g === "function") {
-    g("event", name, params);
-    return;
-  }
-  if (attempt < 10) setTimeout(() => sendGa(name, params, attempt + 1), 500);
-}
+const FIELD =
+  "rounded-[10px] border border-[#c9cdd2] bg-white px-3 text-base text-[#171717] placeholder:text-[#5f6368] focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-emerald-600";
+const MAIN =
+  "min-h-11 shrink-0 rounded-xl bg-emerald-600 px-4 text-base font-bold text-white hover:bg-emerald-700 disabled:bg-gray-300";
+const ACT = "min-h-11 pr-2.5 text-sm text-[#5f6368]";
 
-function timeAgo(dateStr: string) {
-  const diff = (Date.now() - new Date(dateStr).getTime()) / 1000;
-  if (diff < 60) return "방금";
-  if (diff < 3600) return `${Math.floor(diff / 60)}분 전`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}시간 전`;
-  return `${Math.floor(diff / 86400)}일 전`;
-}
+const Op = () => <span className="rounded bg-[#171717] px-1.5 text-[13px] font-semibold text-white">운영자</span>;
 
-/**
- * 2026-09-23 탭 — 「이야기」(게시판 글) · 「신발 후기」 · 「대회 후기」.
- * 후기 탭은 새 입력칸이 아니라 신발·대회 상세에서 남긴 한 줄을 모아 보여주는 뷰.
- * 마라톤온라인이 자유게시판 · 용품후기 · 대회참가기를 따로 두는 구조를 한 페이지 탭으로 줄임
- * (모바일 약 80% — 메뉴 항목을 늘리지 않으려고).
- */
-const VIEWS = [
-  ["talk", "이야기"],
-  ["shoe", "신발 후기"],
-  ["race", "대회 후기"],
-] as const;
-type View = (typeof VIEWS)[number][0];
-
-export default function CommunityBoard({ names }: { names: ReactionNames }) {
-  const [view, setView] = useState<View>("talk");
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadFailed, setLoadFailed] = useState(false);
-  const [activeTag, setActiveTag] = useState<Tag>("전체");
-  /** post_id → 댓글 수. 댓글 테이블 조회가 실패하면 비어 있고, 목록에 숫자를 안 띄운다(0으로 위장 안 함) */
-  const [commentCounts, setCommentCounts] = useState<Record<string, number> | null>(null);
-  /** 이 브라우저에서 쓴 글 (lib/community.ts) */
-  const [mine, setMine] = useState<MyPost[]>([]);
-  const reqSeq = useRef(0);
-  /** `board_write_start` 는 글 하나당 한 번만 보낸다. */
-  const writeStarted = useRef(false);
-
-  // 글 폼 상태
-  const [nickname, setNickname] = useState("");
-  const [question, setQuestion] = useState("");
-  const [body, setBody] = useState("");
-  // 기본 선택 없음(""). 전에는 "신발추천"이 미리 골라져 있어서 **안 고른 사람도 그 태그로
-  // 저장됐다** — 태그가 신호가 아니라 잡음이 된다. 비워 두고 저장 때만 "기타"로 채운다.
-  const [tag, setTag] = useState("");
-  const [heightCm, setHeightCm] = useState("");
-  const [weightKg, setWeightKg] = useState("");
-  const [budget, setBudget] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [formError, setFormError] = useState("");
-  const [showMore, setShowMore] = useState(false);
-  const questionRef = useRef<HTMLTextAreaElement>(null);
-
-  async function fetchPosts() {
-    const seq = ++reqSeq.current;
-    setLoading(true);
-    setLoadFailed(false);
-
-    if (!supabaseConfigured) {
-      setLoadFailed(true);
-      setPosts([]);
-      setLoading(false);
-      return;
-    }
-
-    try {
-      const { data, error } = await supabase
-        .from("community_posts")
-        .select("*")
-        .order("created_at", { ascending: false });
-      // 재시도를 연달아 누르면 요청이 경쟁한다. 마지막 요청의 결과만 반영한다.
-      if (seq !== reqSeq.current) return;
-      if (error || !data) {
-        // 실패를 "질문이 없음"으로 위장하지 않는다.
-        console.error("[community] 질문 목록 조회 실패", error);
-        setLoadFailed(true);
-        setPosts([]);
-      } else {
-        setPosts(data as Post[]);
-        // 2026-09-23 댓글 수 — 글 목록과 별개 경로. 실패해도 목록은 그대로 보여준다
-        const cc = await supabase.from("community_comments").select("post_id");
-        if (seq !== reqSeq.current) return;
-        if (cc.error || !cc.data) {
-          console.error("[community] 댓글 수 조회 실패", cc.error);
-          setCommentCounts(null);
-        } else {
-          const m: Record<string, number> = {};
-          for (const r of cc.data as { post_id: string }[]) m[r.post_id] = (m[r.post_id] ?? 0) + 1;
-          setCommentCounts(m);
-        }
-      }
-    } catch (e) {
-      if (seq !== reqSeq.current) return;
-      console.error("[community] 질문 목록 조회 중 예외", e);
-      setLoadFailed(true);
-      setPosts([]);
-    }
-    setLoading(false);
-  }
-
+/** 쓰는 만큼 늘어나는 칸 */
+function Grow({ value, onChange, label, placeholder, autoFocus }: {
+  value: string; onChange: (v: string) => void; label: string; placeholder: string; autoFocus?: boolean;
+}) {
+  const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
-    setMine(myPosts());
-    fetchPosts();
-  }, []);
+    const t = ref.current;
+    if (!t) return;
+    t.style.height = "auto";
+    t.style.height = `${t.scrollHeight + 2}px`;
+  }, [value]);
+  useEffect(() => {
+    if (autoFocus) ref.current?.focus();
+  }, [autoFocus]);
+  return (
+    <textarea
+      ref={ref} rows={1} maxLength={TALK_MAX} value={value} aria-label={label} placeholder={placeholder}
+      onChange={(e) => onChange(e.target.value)}
+      className={`${FIELD} block w-full resize-none overflow-hidden py-[9px] leading-relaxed placeholder:overflow-hidden placeholder:text-ellipsis placeholder:whitespace-nowrap`}
+    />
+  );
+}
 
-  /** 내 글 중 마지막으로 본 뒤 새 댓글이 달린 것 */
-  const newOnMine = commentCounts
-    ? mine
-        .map((m) => ({ ...m, now: commentCounts[m.id] ?? 0 }))
-        .filter((m) => m.now > m.seen && posts.some((p) => p.id === m.id))
-    : [];
+/** 글쓰기와 답글 쓰기가 같이 쓰는 칸 — 내용 · 자동 닉네임 · 비밀번호 */
+function WriteForm({ label, placeholder, button, autoFocus, send, className }: {
+  label: string; placeholder: string; button: string; autoFocus?: boolean; className?: string;
+  send: (v: { text: string; nickname: string; password: string }) => Promise<string | null>;
+}) {
+  const [text, setText] = useState("");
+  const [pw, setPw] = useState("");
+  const [nick, setNick] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  // 서버가 그린 화면과 어긋나지 않게 닉네임은 화면이 뜬 뒤에 뽑는다
+  useEffect(() => setNick(rollNick()), []);
 
-  const filtered = activeTag === "전체"
-    ? posts
-    : posts.filter(p => p.tag === activeTag);
-
-  async function handleSubmit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
-    // 필수는 글 하나뿐이다. 닉네임은 비워도 되고, 실패 시 해당 칸으로 포커스를 옮긴다.
-    if (!question.trim()) {
-      setFormError("내용을 입력해주세요.");
-      questionRef.current?.focus();
-      return;
-    }
-    setFormError("");
-    setSubmitting(true);
-    const finalTag = tag || "기타";
-    // 2026-09-23: insertPost — author_hash 를 붙이고 새 글 id 를 돌려줌 (lib/community.ts)
-    const { id: createdId, error } = await insertPost(supabase, {
-      nickname: nickname.trim() || DEFAULT_NICKNAME,
-      question: question.trim(),
-      body: body.trim() || null,
-      tag: finalTag,
-      height_cm: heightCm ? parseInt(heightCm) : null,
-      weight_kg: weightKg ? parseInt(weightKg) : null,
-      budget_krw: budget ? parseInt(budget) * 10000 : null,
-    });
-    setSubmitting(false);
-    if (error) {
-      // 폼을 치우지 않는다 — 사용자가 입력한 내용을 잃지 않게 그대로 두고 메시지만 보여준다.
-      console.error("[community] 글 등록 실패", error);
-      setFormError("글을 저장하지 못했어요. 잠시 후 다시 시도해주세요.");
-      return;
-    }
-    // 매개변수는 `from`·`tag` 를 재사용한다 — GA4 맞춤 측정기준에 이미 등록돼 있어서
-    // 새 이름을 쓰면 또 등록해야 하고 소급 적용이 안 된다 (2026-09-13).
-    sendGa("board_write_complete", { from: "community", tag: finalTag });
-    if (createdId) {
-      rememberMyPost(createdId);
-      setMine(myPosts());
-    }
-    setSubmitted(true);
-    setNickname(""); setQuestion(""); setBody(""); setHeightCm(""); setWeightKg(""); setBudget("");
-    fetchPosts();
-    setTimeout(() => setSubmitted(false), 4000);
+    if (busy) return;
+    if (!text.trim()) return setError("내용을 한 줄이라도 적어 주세요.");
+    if (pw.length < PW_MIN) return setError("비밀번호를 4자 이상 넣어 주세요.");
+    setError("");
+    setBusy(true);
+    const failed = await send({ text, nickname: nick, password: pw });
+    setBusy(false);
+    // 실패하면 적은 내용을 지우지 않는다
+    if (failed) return setError(failed);
+    setText("");
+    setPw("");
+    setNick(rollNick(nick));
   }
-
 
   return (
-    <main className="max-w-3xl mx-auto px-6 py-10">
-
-      {/* 헤더 */}
-      <header className="mb-8">
-        {/* 2026-09-23 사이트 주인 판단: 「런린이 이야기방 / 뭐든 남겨주세요」보다 「러닝 게시판」이 낫다 — 무엇을 하는 곳인지 바로 읽힘 */}
-        <h1 className="text-[32px] md:text-[40px] font-bold leading-tight text-gray-900 mb-2">러닝 게시판</h1>
-        <p className="text-gray-500 text-sm leading-relaxed">
-          질문도 좋고, 후기도 좋고, &ldquo;이런 게 있으면 좋겠다&rdquo;도 좋아요. 가입도, 닉네임도 필요 없어요.
-        </p>
-      </header>
-
-      {/* 글 폼 */}
-      <section className="mb-10 border border-gray-200 rounded-2xl p-6 bg-white shadow-sm">
-        <h2 className="text-base font-bold text-gray-900 mb-4">글 남기기</h2>
-        {submitted ? (
-          <div className="py-6 text-center">
-            <p className="font-semibold text-emerald-700">글이 올라갔어요!</p>
-            <p className="text-sm text-gray-500 mt-1">운영자가 직접 읽어요. 답이 필요한 글은 답을 달지만 기한은 약속드리기 어려워요.</p>
-            {/* 글을 쓴 사람을 실제 서비스로 보낸다. 여기서 끝나면 재방문할 이유가 없다. */}
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
-              <Link
-                href="/shoe-finder"
-                className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
-              >
-                내 신발 찾기 →
-              </Link>
-              <Link
-                href="/injury"
-                className="rounded-lg border border-gray-300 px-4 py-2 text-xs font-medium text-gray-700 transition-colors hover:border-gray-400"
-              >
-                러닝 가이드 보기
-              </Link>
-            </div>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            {/*
-              목록 조회가 실패해도 폼은 계속 연다. 조회 실패와 등록 실패는 별개이고,
-              등록이 실패하면 handleSubmit 이 입력 내용을 지우지 않고 메시지만 띄운다.
-            */}
-            {!loading && loadFailed && (
-              <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 leading-relaxed" role="status">
-                지금 기존 글 목록을 불러오지 못하고 있어요. 글 등록은 시도할 수 있지만,
-                저장에 실패하면 안내 메시지가 뜨고 입력하신 내용은 그대로 남아요.
-              </p>
-            )}
-            {/* 글 — 유일한 필수 항목.
-                ⚠️ placeholder 예시는 **질문이 아닌 것을 먼저** 둔다. 예시가 질문뿐이면
-                "질문만 쓰는 곳"으로 읽히고, 그게 지금까지 0건이던 이유로 지목된 형식이다. */}
-            <div>
-              <label htmlFor="q-question" className="text-sm font-semibold text-gray-800 mb-1.5 block">
-                무슨 얘기든 좋아요
-              </label>
-              <textarea
-                id="q-question"
-                ref={questionRef}
-                value={question}
-                onChange={e => {
-                  setQuestion(e.target.value);
-                  if (!writeStarted.current && e.target.value.trim()) {
-                    writeStarted.current = true;
-                    sendGa("board_write_start", { from: "community", tag: tag || "기타" });
-                  }
-                }}
-                required
-                aria-required="true"
-                aria-invalid={formError ? true : undefined}
-                aria-describedby="q-question-help"
-                rows={3}
-                maxLength={QUESTION_MAX}
-                placeholder={"예: 이 글 도움 됐어요\n예: 발볼 넓은 신발도 다뤄주세요\n예: 평발인데 10km 넘게 뛰면 무릎이 아파요"}
-                className="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-300 resize-y"
-              />
-              <div className="flex items-start justify-between gap-3 mt-1">
-                <p id="q-question-help" className="text-xs text-gray-400 leading-relaxed">
-                  이 칸만 채우면 등록돼요. 말하듯이 편하게 적어주세요.
-                </p>
-                <span className="text-xs text-gray-500 shrink-0 tabular-nums" aria-hidden="true">
-                  {question.length}/{QUESTION_MAX}
-                </span>
-              </div>
-            </div>
-
-            {/* 태그 — 클릭 한 번, **안 골라도 등록된다.** 문턱을 낮추려는 작업이라 새 문턱을 만들지 않는다. */}
-            <fieldset className="min-w-0">
-              <legend className="text-xs font-medium text-gray-500 mb-2">
-                어떤 글인가요? <span className="text-gray-400">(안 골라도 돼요)</span>
-              </legend>
-              <div className="flex flex-wrap gap-2">
-                {FORM_TAGS.map(t => (
-                  <label key={t} className="cursor-pointer">
-                    <input
-                      type="radio" name="tag" value={t}
-                      checked={tag === t}
-                      onChange={() => setTag(t)}
-                      className="sr-only peer"
-                    />
-                    <span
-                      className={`block px-3 py-1.5 rounded-full text-sm border transition-colors
-                        peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-300
-                        ${tag === t
-                          ? "bg-emerald-600 text-white border-emerald-600"
-                          : "bg-white text-gray-600 border-gray-200 hover:border-gray-300"}`}
-                    >
-                      {t}
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
-            {/* 나머지는 전부 선택 — 기본으로 접어둔다 */}
-            <div className="border-t border-gray-100 pt-3">
-              <button
-                type="button"
-                onClick={() => setShowMore(v => !v)}
-                aria-expanded={showMore}
-                aria-controls="q-more"
-                className="flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-emerald-600 transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-              >
-                <span aria-hidden="true">{showMore ? "▾" : "▸"}</span>
-                닉네임 · 상세 내용 · 체형 정보 <span className="text-gray-400">(선택)</span>
-              </button>
-
-              {showMore && (
-                <div id="q-more" className="flex flex-col gap-4 mt-4">
-                  <div>
-                    <label htmlFor="q-nickname" className="text-xs font-medium text-gray-500 mb-1 block">닉네임</label>
-                    <input
-                      id="q-nickname"
-                      value={nickname} onChange={e => setNickname(e.target.value)}
-                      placeholder={DEFAULT_NICKNAME}
-                      maxLength={20}
-                      className="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-300"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="q-body" className="text-xs font-medium text-gray-500 mb-1 block">상세 내용</label>
-                    <textarea
-                      id="q-body"
-                      value={body} onChange={e => setBody(e.target.value)}
-                      placeholder="지금 신고 있는 신발, 달리는 거리, 통증 위치 등을 알려주시면 더 정확하게 답변 드릴 수 있어요."
-                      rows={3} maxLength={500}
-                      className="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-300 resize-y"
-                    />
-                  </div>
-
-                  <fieldset>
-                    <legend className="text-xs font-medium text-gray-500 mb-2">
-                      체형 정보 <span className="text-gray-400">— 신발 추천에 도움이 돼요</span>
-                    </legend>
-                    <div className="grid grid-cols-3 gap-2">
-                      <div>
-                        <label htmlFor="q-height" className="text-xs text-gray-400 mb-1 block">키 (cm)</label>
-                        <input id="q-height" type="number" inputMode="numeric" value={heightCm} onChange={e => setHeightCm(e.target.value)}
-                          placeholder="170" min={140} max={220}
-                          className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-300" />
-                      </div>
-                      <div>
-                        <label htmlFor="q-weight" className="text-xs text-gray-400 mb-1 block">체중 (kg)</label>
-                        <input id="q-weight" type="number" inputMode="numeric" value={weightKg} onChange={e => setWeightKg(e.target.value)}
-                          placeholder="65" min={30} max={200}
-                          className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-300" />
-                      </div>
-                      <div>
-                        <label htmlFor="q-budget" className="text-xs text-gray-400 mb-1 block">예산 (만원)</label>
-                        <input id="q-budget" type="number" inputMode="numeric" value={budget} onChange={e => setBudget(e.target.value)}
-                          placeholder="20" min={5} max={100}
-                          className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-300" />
-                      </div>
-                    </div>
-                  </fieldset>
-                </div>
-              )}
-            </div>
-
-            {formError && (
-              <p className="text-sm text-red-500" role="alert">{formError}</p>
-            )}
-
-            <button
-              type="submit" disabled={submitting}
-              className="w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors disabled:bg-gray-200 disabled:text-gray-400"
-            >
-              {submitting ? "올리는 중…" : "남기기 →"}
-            </button>
-            <p className="text-xs text-gray-400 text-center -mt-1">
-              닉네임을 비우면 &lsquo;{DEFAULT_NICKNAME}&rsquo;으로 표시돼요. 개인정보는 입력하지 마세요.
-            </p>
-          </form>
-        )}
-      </section>
-
-      {/* 2026-09-23 내 글에 새 댓글 — 로그인 없이 이 브라우저 기록으로만 (lib/community.ts) */}
-      {newOnMine.length > 0 && (
-        <Link
-          href={`/community/${newOnMine[0].id}`}
-          className="mb-4 block rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 hover:bg-red-100"
-        >
-          <MessageCircle size={16} strokeWidth={1.5} aria-hidden className="mr-1 inline align-[-3px]" />내 글에 새 댓글이 {newOnMine.reduce((n, m) => n + (m.now - m.seen), 0)}개 달렸어요 →
-        </Link>
-      )}
-
-      {/* 2026-09-23 운영규정 — 마라톤온라인도 게시판 맨 위에 고정. 비로그인 게시판이라 규칙이 먼저 보여야 함 */}
-      <details className="mb-6 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-600">
-        <summary className="cursor-pointer font-medium text-gray-700">게시판 규칙</summary>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed">
-          <li>광고·홍보, 욕설·비방, 다른 사람의 개인정보는 운영자가 지워요.</li>
-          <li>연락처·주소 같은 내 개인정보도 적지 마세요.</li>
-          <li>부상·통증 이야기는 경험 공유예요. 진단이나 치료를 대신하지 않아요.</li>
-          <li>문제 있는 글·댓글은 「신고」를 눌러주세요. 운영자가 직접 확인해요.</li>
-        </ul>
-      </details>
-
-      <div className="mb-5 flex gap-1 border-b border-gray-200" role="tablist" aria-label="게시판 보기">
-        {VIEWS.map(([v, label]) => (
-          <button
-            key={v}
-            role="tab"
-            aria-selected={view === v}
-            onClick={() => setView(v)}
-            className={`-mb-px shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
-              view === v ? "border-emerald-600 text-emerald-700" : "border-transparent text-gray-500 hover:text-gray-800"
-            }`}
-          >
-            {label}
+    <form onSubmit={submit} className={`grid gap-2 ${className ?? ""}`}>
+      <Grow value={text} onChange={setText} label={label} placeholder={placeholder} autoFocus={autoFocus} />
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="whitespace-nowrap">
+          <b className="mr-0.5">{nick}</b>
+          <button type="button" onClick={() => setNick(rollNick(nick))} className="min-h-11 px-1.5 font-semibold text-emerald-600">
+            다시 뽑기
           </button>
-        ))}
+        </span>
+        <input
+          type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)}
+          aria-label="비밀번호, 지울 때 써요" placeholder="비밀번호 4자 이상"
+          className={`${FIELD} h-11 w-[168px] min-w-0`}
+        />
+        <span className="ml-auto text-sm tabular-nums text-[#5f6368]">{text.length}/{TALK_MAX}</span>
+        <button disabled={busy} className={MAIN}>{busy ? "올리는 중" : button}</button>
+      </div>
+      {error && <p role="alert" className="text-sm text-[#b42318]">{error}</p>}
+    </form>
+  );
+}
+
+export default function CommunityBoard({ noticeId }: { noticeId?: string }) {
+  const router = useRouter();
+  /** null = 주소를 아직 안 읽음 */
+  const [tab, setTab] = useState<TabKey | null>(noticeId ? "notice" : null);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [status, setStatus] = useState<"loading" | "failed" | "ok">("loading");
+  const [limit, setLimit] = useState(PAGE);
+  const [more, setMore] = useState(false);
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [replying, setReplying] = useState<string | null>(null);
+  const [liked, setLiked] = useState<Record<string, boolean>>({});
+  const [now, setNow] = useState(0);
+  const [toast, setToast] = useState("");
+  const [target, setTarget] = useState<Target | null>(null);
+  const [delPw, setDelPw] = useState("");
+  const [delError, setDelError] = useState("");
+  const [delBusy, setDelBusy] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const jump = useRef<string | null>(null);
+  const seq = useRef(0);
+
+  // 첫 화면은 공지. 알림 주소(?tab=run#post-…)로 오면 그 탭과 그 글
+  useEffect(() => {
+    if (noticeId) return;
+    const t = new URLSearchParams(window.location.search).get("tab");
+    const id = window.location.hash.match(/^#post-(.+)$/)?.[1];
+    if (id) {
+      jump.current = id;
+      setLimit(DEEP);
+      setOpen({ [id]: true });
+    }
+    setTab(isTab(t) ? t : "notice");
+  }, [noticeId]);
+
+  const load = useCallback(async () => {
+    if (!tab) return;
+    const my = ++seq.current;
+    if (!supabaseConfigured) return setStatus("failed");
+    const base = supabase.from("community_posts").select(COLS);
+    const { data, error } = await (noticeId ? base.eq("id", noticeId) : base.in("tag", tagsOf(tab)))
+      .order("created_at", { ascending: false })
+      .order("created_at", { referencedTable: "community_comments", ascending: true })
+      .limit(limit);
+    if (my !== seq.current) return;
+    if (error) {
+      // 주소가 글번호 모양이 아니면 없는 글이다
+      if (noticeId && error.code === "22P02") {
+        setPosts([]);
+        return setStatus("ok");
+      }
+      console.error("[community] 글 조회 실패", error);
+      return setStatus("failed");
+    }
+    const rows = data as unknown as Post[];
+    // 전에 나간 /community/글번호 알림이 이야기 글이면 그 탭의 그 자리로 보낸다
+    if (noticeId && rows[0] && tabOfTag(rows[0].tag) !== "notice") {
+      return router.replace(postHref(tabOfTag(rows[0].tag), rows[0].id));
+    }
+    setMore(rows.length === limit);
+    // 지운 글은 답글이 있을 때만 자리를 남긴다
+    setPosts(rows.filter((p) => !p.deleted_at || p.community_comments.length > 0));
+    setLiked(Object.fromEntries(rows.map((p) => [p.id, hasReacted(`like:${p.id}`)])));
+    setNow(Date.now());
+    setStatus("ok");
+  }, [tab, limit, noticeId, router]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  useEffect(() => {
+    if (status !== "ok" || !jump.current) return;
+    const el = document.getElementById(`post-${jump.current}`);
+    jump.current = null;
+    if (el) el.scrollIntoView({ block: "center" });
+    else setToast("찾는 글이 지워졌거나 아직 보이지 않아요");
+  }, [status, posts]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(""), 4000);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  function pick(k: TabKey) {
+    if (noticeId) return router.push(k === "notice" ? "/community" : `/community?tab=${k}`);
+    if (k === tab) return;
+    window.history.replaceState(null, "", k === "notice" ? "/community" : `/community?tab=${k}`);
+    setPosts([]);
+    setStatus("loading");
+    setLimit(PAGE);
+    setReplying(null);
+    setTab(k);
+  }
+
+  const done = (r: Extract<WriteResult, { ok: true }>, what: string) =>
+    setToast(
+      r.held ? `${what} 받았어요. 운영자가 확인한 뒤 보여요`
+        : r.masked ? "거친 말은 가리고 올렸어요"
+        : `${what} 올렸어요`
+    );
+
+  async function writePost(v: { text: string; nickname: string; password: string }) {
+    const r = await talkPost<WriteResult>("post", { ...v, tab });
+    if (!r.ok) return r.message;
+    // 매개변수 이름은 GA4 에 등록돼 있는 from · tag 를 그대로 쓴다 (2026-09-13)
+    gtagEvent("board_write_complete", { from: "community", tag: current.tag });
+    done(r, "글을");
+    await load();
+    return null;
+  }
+
+  async function writeReply(postId: string, v: { text: string; nickname: string; password: string }) {
+    const r = await talkPost<WriteResult>("comment", { ...v, postId });
+    if (!r.ok) return r.message;
+    gtagEvent("comment_submit", { from: "community", tag: current.tag });
+    done(r, "답글을");
+    setOpen((o) => ({ ...o, [postId]: true }));
+    setReplying(null);
+    await load();
+    return null;
+  }
+
+  async function like(p: Post) {
+    const on = !liked[p.id];
+    const apply = (yes: boolean, n: number) => {
+      setLiked((l) => ({ ...l, [p.id]: yes }));
+      setPosts((ps) => ps.map((x) => (x.id === p.id ? { ...x, likes: n } : x)));
+      (yes ? rememberReaction : forgetReaction)(`like:${p.id}`);
+    };
+    const before = p.likes ?? 0;
+    apply(on, Math.max(0, before + (on ? 1 : -1)));
+    const r = await talkPost<{ ok: true; likes: number | null }>("like", { id: p.id, on });
+    if (!r.ok) {
+      apply(!on, before);
+      setToast(r.message);
+    } else if (typeof r.likes === "number") apply(on, r.likes);
+  }
+
+  function askDelete(t: Target) {
+    setTarget(t);
+    setDelPw("");
+    setDelError("");
+    dialog.current?.showModal();
+  }
+
+  async function remove(e: React.FormEvent) {
+    e.preventDefault();
+    if (!target || delBusy) return;
+    if (!delPw) return setDelError("비밀번호를 넣어 주세요.");
+    setDelBusy(true);
+    const r = await talkPost<{ ok: true }>("delete", { type: target.type, id: target.id, password: delPw });
+    setDelBusy(false);
+    if (!r.ok) return setDelError(r.message);
+    dialog.current?.close();
+    setToast(target.type === "post" ? "글을 지웠어요" : "답글을 지웠어요");
+    await load();
+  }
+
+  const current = TABS.find((t) => t.key === (tab ?? "notice"))!;
+  const list = tab === "notice" && !noticeId;
+
+  return (
+    <main className="mx-auto w-full max-w-3xl px-5 pb-20 text-base leading-relaxed text-[#171717] [overflow-wrap:anywhere] [word-break:keep-all]">
+      {noticeId
+        ? <p className="mb-2 mt-8 text-[34px] font-bold leading-[1.15]">커뮤니티</p>
+        : <h1 className="mb-2 mt-8 text-[34px] font-bold leading-[1.15]">커뮤니티</h1>}
+      <p>러닝, 러닝화, 이 사이트까지 편하게 이야기하는 곳이에요.</p>
+
+      <div role="group" aria-label="이야기 종류" className="mt-5 flex flex-wrap gap-2">
+        {TABS.map((t) => {
+          const on = t.key === tab;
+          return (
+            <button
+              key={t.key} type="button" aria-pressed={on} onClick={() => pick(t.key)}
+              className={`flex min-h-11 items-center gap-1.5 rounded-xl pl-[11px] pr-3.5 transition-[transform,box-shadow] duration-100 motion-reduce:transition-none ${
+                on ? "bg-emerald-600 text-white shadow-[0_2px_0_#00543b]"
+                  : "bg-[#e6f4ee] text-emerald-600 shadow-[0_2px_0_#007a5533] hover:-translate-y-0.5 hover:shadow-[0_5px_0_#007a5533]"
+              }`}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[19px] w-[19px] shrink-0 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                {ICON[t.key]}
+              </svg>
+              <b className={`whitespace-nowrap text-[15px] ${on ? "" : "text-[#171717]"}`}>{t.label}</b>
+            </button>
+          );
+        })}
       </div>
 
-      {view === "talk" ? (
-        <>
-        {/* 태그 필터 — 조회 실패 시에는 전부 0으로 표시되므로 숨긴다 */}
-        <div className={`flex gap-2 flex-wrap mb-6 ${loadFailed ? "hidden" : ""}`}>
-          {TAGS.map(t => (
-            <button key={t} onClick={() => setActiveTag(t)}
-              className={`px-3 py-1.5 rounded-full text-sm font-medium border transition-colors
-                ${activeTag === t
-                  ? "bg-emerald-600 text-white border-emerald-600"
-                  : "bg-white text-gray-600 border-gray-200 hover:border-gray-300"}`}>
-              {t}
-              {t !== "전체" && <span className="ml-1 text-xs opacity-70">
-                {posts.filter(p => p.tag === t).length}
-              </span>}
-            </button>
-          ))}
-        </div>
+      {tab && tab !== "notice" && (
+        <WriteForm key={tab} label="글 내용" placeholder={current.placeholder} button="올리기" send={writePost}
+          className="mt-3.5 rounded-[14px] bg-[#f4f5f5] p-2.5" />
+      )}
 
-        {/* 질문 목록 */}
-        {loading ? (
-          <div className="text-center py-16 text-gray-400 text-sm">불러오는 중…</div>
-        ) : loadFailed ? (
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-10 text-center" role="alert">
-            <p className="text-sm font-semibold text-amber-800">글 목록을 불러오지 못했어요</p>
-            <p className="text-xs text-amber-700 mt-1 leading-relaxed">
-              일시적인 문제일 수 있어요. 새로고침해도 같으면 잠시 뒤에 다시 방문해 주세요.
-            </p>
-            <button
-              onClick={() => fetchPosts()}
-              disabled={loading}
-              className="mt-4 rounded-xl border border-amber-300 bg-white px-4 py-2 text-xs font-medium text-amber-800 hover:bg-amber-100 transition-colors disabled:opacity-50"
-            >
-              다시 시도
-            </button>
-          </div>
-        ) : posts.length === 0 ? (
-          <div className="text-center py-16">
-            <p className="text-gray-400 text-sm">아직 아무도 안 남겼어요. 첫 글을 남겨보세요!</p>
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="text-center py-16">
-            <p className="text-gray-400 text-sm">
-              <span className="font-medium text-gray-500">{activeTag}</span> 에는 아직 글이 없어요.
-            </p>
-            <button
-              onClick={() => setActiveTag("전체")}
-              className="mt-3 text-xs text-emerald-600 hover:underline"
-            >
-              전체 보기
-            </button>
-          </div>
-        ) : (
-          <ul className="flex flex-col gap-3">
-            {/*
-              2026-09-23: 펼침 → 글별 주소(/community/[id]). 특정 글로 링크·공유할 수 있게.
-              좋아요·답변·댓글은 상세에서. 경위는 app/community/[id]/page.tsx 주석.
-            */}
-            {filtered.map(post => {
-              const cc = commentCounts?.[post.id];
-              const isMine = mine.some(m => m.id === post.id);
-              const fresh = newOnMine.find(m => m.id === post.id);
-              return (
-              <li key={post.id}>
-                <Link
-                  href={`/community/${post.id}`}
-                  className="block border border-gray-100 rounded-2xl bg-white p-5 hover:border-emerald-200 transition-colors"
-                >
-                  <div className="flex items-center gap-2 mb-2 flex-wrap">
-                    <span className={`text-xs font-medium px-2 py-0.5 rounded-full border ${TAG_COLORS[post.tag] ?? TAG_COLORS["기타"]}`}>
-                      {post.tag}
-                    </span>
-                    {post.answer && (
-                      <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-600 text-white">
-                        ✓ 운영자 답변
-                      </span>
-                    )}
-                    {isMine && (
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">내 글</span>
-                    )}
-                    {fresh && (
-                      <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-500 text-white">
-                        새 댓글 {fresh.now - fresh.seen}
-                      </span>
-                    )}
-                  </div>
-                  <p className="font-semibold text-gray-900 leading-snug mb-1">{post.question}</p>
-                  {post.body && (
-                    <p className="text-sm text-gray-500 leading-relaxed line-clamp-2">{post.body}</p>
-                  )}
-                  <div className="flex items-center gap-2 mt-2 text-xs text-gray-400">
-                    <span>{post.nickname || "익명"}</span>
-                    <span className="text-gray-500">·</span>
-                    <span>{timeAgo(post.created_at)}</span>
-                    {cc !== undefined && cc > 0 && (
-                      <>
-                        <span className="text-gray-500">·</span>
-                        <span className="inline-flex items-center gap-1"><MessageCircle size={14} strokeWidth={1.5} aria-hidden />{cc}</span>
-                      </>
-                    )}
-                    {post.likes > 0 && (
-                      <>
-                        <span className="text-gray-500">·</span>
-                        <span className="inline-flex items-center gap-1"><Heart size={14} strokeWidth={1.5} aria-hidden />{post.likes}</span>
-                      </>
-                    )}
-                  </div>
-                </Link>
-              </li>
-              );
-            })}
-          </ul>
-        )}
+      {noticeId && (
+        <Link href="/community" className="mt-1.5 inline-flex min-h-11 items-center text-[#5f6368]">‹ 공지 목록으로</Link>
+      )}
 
-        </>
-      ) : (
-        <div className="mb-10">
-          <p className="mb-3 text-xs text-gray-500">
-            {view === "shoe"
-              ? "러닝화 상세 페이지 아래에 남긴 한 줄이에요. 발 모양마다 다르고, 추천 순위에는 반영하지 않아요."
-              : "대회 상세 페이지 아래에 남긴 한 줄이에요. 다녀온 대회가 있다면 그 대회 페이지에서 남겨주세요."}
-          </p>
-          <RecentReactions
-            names={names}
-            kind={view}
-            limit={30}
-            emptyText={
-              view === "shoe"
-                ? "아직 신발 후기가 없어요. 신어본 신발의 상세 페이지 아래에서 남길 수 있어요."
-                : "아직 대회 후기가 없어요. 다녀온 대회의 상세 페이지 아래에서 남길 수 있어요."
-            }
-          />
-          <Link
-            href={view === "shoe" ? "/shoes" : "/races"}
-            className="mt-4 inline-block text-sm text-emerald-600 hover:underline"
-          >
-            {view === "shoe" ? "러닝화 목록 →" : "대회 일정 →"}
-          </Link>
+      {status === "loading" && <p className="py-12 text-center text-[#5f6368]">불러오는 중이에요</p>}
+
+      {status === "failed" && (
+        <div role="alert" className="py-12 text-center">
+          <p className="font-semibold">글을 불러오지 못했어요</p>
+          <button type="button" onClick={() => { setStatus("loading"); void load(); }} className={`${MAIN} mt-3`}>다시 불러오기</button>
         </div>
       )}
 
-      {/* 글만 쓰고 끝나면 재방문할 이유가 없다. 목록 밑에서 실제 서비스로 보낸다. */}
-      <FinderCta
-        from="community"
-        headline="글 남기는 김에, 내 발에 맞는 신발도 찾아보세요"
-        sub="질문에 답하면 조건에 맞는 신발 4켤레를 골라 드려요. 가입 없이 무료예요."
-      />
+      {status === "ok" && posts.length === 0 && (
+        <p className="py-12 text-center text-[#5f6368]">
+          {noticeId ? "없는 글이거나 지워진 글이에요." : list ? "아직 공지가 없어요." : "아직 글이 없어요. 위 칸에 첫 이야기를 남겨 주세요."}
+        </p>
+      )}
+
+      {status === "ok" && list && posts.filter((p) => !p.deleted_at).map((p) => (
+        <Link key={p.id} href={postHref("notice", p.id)} className="group block border-b border-[#e5e7eb] py-4">
+          <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-[#5f6368]">
+            <Op /><time dateTime={p.created_at}>{talkDate(p.created_at)}</time><span>답글 {p.community_comments.length}</span>
+          </span>
+          <strong className="mt-0.5 block text-[17px] leading-snug group-hover:text-emerald-600">{p.question.split("\n")[0]}</strong>
+        </Link>
+      ))}
+
+      {status === "ok" && !list && posts.map((p) => {
+        const gone = Boolean(p.deleted_at);
+        const cs = open[p.id] ? p.community_comments : p.community_comments.slice(-2);
+        const older = p.community_comments.length - cs.length;
+        return (
+          <article key={p.id} id={`post-${p.id}`} className="scroll-mt-20 border-b border-[#e5e7eb] py-[18px]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-[#5f6368]">
+              {!gone && (p.is_operator ? <Op /> : <b className="text-[15px] text-[#171717]">{p.nickname}</b>)}
+              <time dateTime={p.created_at}>{talkDate(p.created_at)}</time>
+              {!gone && now - Date.parse(p.created_at) < HOUR && (
+                <span className="rounded bg-[#d92d20] px-[5px] font-bold text-white">새 글</span>
+              )}
+            </div>
+            <p className={`mb-0.5 mt-1.5 whitespace-pre-wrap text-[17px] leading-[1.7] ${gone ? "text-[#5f6368]" : ""}`}>
+              {gone ? "글쓴이가 삭제한 글이에요" : [p.question, p.body].filter(Boolean).join("\n\n")}
+            </p>
+            <div className="flex items-center gap-1">
+              {!gone && (
+                <button type="button" aria-pressed={Boolean(liked[p.id])} onClick={() => like(p)}
+                  className={`${ACT} ${liked[p.id] ? "font-bold !text-emerald-600" : ""}`}>
+                  추천 {p.likes ?? 0}
+                </button>
+              )}
+              <button type="button" aria-expanded={replying === p.id} onClick={() => setReplying(replying === p.id ? null : p.id)} className={ACT}>
+                답글 쓰기
+              </button>
+              {!gone && !p.is_operator && (
+                <button type="button" onClick={() => askDelete({ type: "post", id: p.id, replies: p.community_comments.length })} className={`${ACT} ml-auto !pr-0 pl-2.5`}>
+                  삭제
+                </button>
+              )}
+            </div>
+            {p.community_comments.length > 0 && (
+              <div className="ml-0.5 grid gap-2.5 border-l-[3px] border-[#e5e7eb] pl-3.5">
+                {older > 0 && (
+                  <button type="button" onClick={() => setOpen((o) => ({ ...o, [p.id]: true }))} className="min-h-11 text-left text-sm font-semibold text-emerald-600">
+                    이전 답글 {older}개 보기
+                  </button>
+                )}
+                {cs.map((c) => (
+                  <div key={c.id}>
+                    <div className="flex flex-wrap items-center gap-x-2.5 text-[13px] text-[#5f6368]">
+                      {c.is_operator ? <Op /> : <b className="text-[15px] text-[#171717]">{c.nickname}</b>}
+                      <time dateTime={c.created_at}>{talkDate(c.created_at)}</time>
+                      {!c.is_operator && (
+                        <button type="button" aria-label={`${c.nickname} 답글 삭제`} onClick={() => askDelete({ type: "comment", id: c.id, replies: 0 })} className="ml-auto min-h-11 min-w-11 text-right text-sm">
+                          삭제
+                        </button>
+                      )}
+                    </div>
+                    <p className="whitespace-pre-wrap">{c.body}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {replying === p.id && (
+              <WriteForm label="답글" placeholder="편하게 한마디 남겨 주세요" button="등록" autoFocus send={(v) => writeReply(p.id, v)} className="mt-2.5" />
+            )}
+          </article>
+        );
+      })}
+
+      {status === "ok" && more && !noticeId && (
+        <button type="button" onClick={() => setLimit((n) => n + PAGE)} className="mt-4 min-h-11 w-full rounded-xl border border-[#e5e7eb] font-semibold">
+          지난 글 더 보기
+        </button>
+      )}
+
+      <dialog ref={dialog} aria-labelledby="del-h" className="m-auto w-[min(440px,calc(100%-2rem))] rounded-[20px] px-5 py-6 text-[#171717] backdrop:bg-black/50">
+        <form onSubmit={remove} className="grid gap-3">
+          <h2 id="del-h" className="text-[21px] font-bold">지울까요?</h2>
+          <p>{target && target.replies > 0 ? "답글이 있어서 글 내용만 지워지고 답글은 남아요." : `지운 ${target?.type === "comment" ? "답글" : "글"}은 되돌릴 수 없어요.`}</p>
+          <input type="password" autoComplete="off" value={delPw} onChange={(e) => setDelPw(e.target.value)}
+            aria-label="쓸 때 넣은 비밀번호" placeholder="쓸 때 넣은 비밀번호" className={`${FIELD} h-11 w-full`} />
+          {delError && <p role="alert" className="text-sm text-[#b42318]">{delError}</p>}
+          <div className="flex gap-2">
+            <button type="button" onClick={() => dialog.current?.close()} className="min-h-11 flex-1 rounded-xl border border-[#e5e7eb]">취소</button>
+            <button disabled={delBusy} className={`${MAIN} flex-1`}>{delBusy ? "확인하는 중" : "지우기"}</button>
+          </div>
+        </form>
+      </dialog>
+
+      <div role="status" className={toast ? "fixed bottom-7 left-1/2 z-[1200] w-max max-w-[90vw] -translate-x-1/2 rounded-xl bg-[#171717] px-[18px] py-[11px] text-white" : "sr-only"}>
+        {toast}
+      </div>
     </main>
   );
 }

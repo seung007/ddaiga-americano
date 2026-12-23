@@ -49,7 +49,7 @@ export default function GuideSignals() {
               <>
                 부족했던 점은{" "}
                 <a href="/community" className="text-emerald-700 underline">
-                  게시판
+                  커뮤니티
                 </a>
                 에 남겨 주시면 고치겠습니다.
               </>

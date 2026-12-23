@@ -18,7 +18,7 @@ export default function SiteFooter() {
             <Link href="/tools"       className="text-xs text-gray-500 hover:text-gray-800 transition-colors">계산기</Link>
             <Link href="/injury"      className="text-xs text-gray-500 hover:text-gray-800 transition-colors">러닝 가이드</Link>
             <Link href="/courses"     className="text-xs text-gray-500 hover:text-gray-800 transition-colors">한강 코스</Link>
-            <Link href="/community"   className="text-xs text-gray-500 hover:text-gray-800 transition-colors">자유게시판</Link>
+            <Link href="/community"   className="text-xs text-gray-500 hover:text-gray-800 transition-colors">커뮤니티</Link>
             <a href="https://blog.naver.com/coffee_study_" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">블로그</a>
             <Link href="/terms"       className="text-xs text-gray-500 hover:text-gray-800 transition-colors">이용약관</Link>
             <Link href="/privacy"     className="text-xs text-gray-500 hover:text-gray-800 transition-colors">개인정보처리방침</Link>
