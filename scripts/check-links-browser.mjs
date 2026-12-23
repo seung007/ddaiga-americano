@@ -124,8 +124,14 @@ function loadShoes() {
 function todayKst() {
   return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 }
-/** lib/races.ts 의 currentStatus 와 같은 규칙 (마감임박 = 7일 이내) */
+/** lib/races.ts 의 currentStatus 와 같은 규칙 (마감임박 = 7일 이내 · 추가접수 회차 extraRounds) */
 function displayStatus(r, today) {
+  const main = mainStatus(r, today);
+  if (main !== "마감") return main;
+  const left = (r.extraRounds ?? []).filter((x) => x.end >= today);
+  return left.some((x) => x.start <= today) ? "추가접수 중" : left.length ? "접수예정" : main;
+}
+function mainStatus(r, today) {
   if (r.registrationEnd) {
     if (r.registrationEnd < today) return "마감";
     if (r.registrationStart && r.registrationStart > today) return "접수예정";

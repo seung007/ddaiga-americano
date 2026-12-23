@@ -12,6 +12,8 @@ export type RaceItem = {
   group: string;
   dday: number | null;
   distances: string;
+  /** 지금 상태가 말하는 접수의 끝 날짜(lib/races.ts openUntil) — 추가접수 중이면 그 회차의 끝 */
+  until: { label: string; end: string } | null;
 };
 
 const STATUS_FILTERS = ["전체", "접수중", "마감임박", "접수예정", "마감"] as const;
@@ -93,7 +95,8 @@ export default function RaceFilterList({ items }: { items: RaceItem[] }) {
    */
   const shown = items
     .filter((i) => {
-      if (status === "접수중" && !(i.status === "접수중" || i.status === "마감임박")) return false;
+      // 「접수중」 = 지금 신청할 수 있는 대회 전부. 「추가접수 중」도 여기에 든다(칩을 따로 만들지 않는다 — 대부분의 날에 0건)
+      if (status === "접수중" && !(i.status === "접수중" || i.status === "마감임박" || i.status === "추가접수 중")) return false;
       if (status !== "전체" && status !== "접수중" && i.status !== status) return false;
       if (month !== "전체" && !i.race.date?.startsWith(month)) return false;
       if (group !== "전체" && i.group !== group) return false;
@@ -211,7 +214,7 @@ export default function RaceFilterList({ items }: { items: RaceItem[] }) {
         </p>
       ) : (
         <ul className="mt-3 space-y-3">
-          {shown.map(({ race: r, status: s, dday, distances }) => (
+          {shown.map(({ race: r, status: s, dday, distances, until }) => (
             <li key={r.id}>
               <Link
                 href={`/races/${r.id}`}
@@ -237,10 +240,10 @@ export default function RaceFilterList({ items }: { items: RaceItem[] }) {
                 </p>
                 <p className="mt-1 text-sm text-gray-600">
                   {distances}
-                  {r.registrationEnd && s !== "마감" && (
+                  {until && (
                     <>
                       <span className="mx-1.5 text-gray-500">·</span>
-                      접수 ~{r.registrationEnd.slice(5).replace("-", "/")}
+                      {until.label} ~{until.end.slice(5).replace("-", "/")}
                     </>
                   )}
                 </p>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { upcomingRaces, daysUntil, distanceLabel, currentStatus, regionGroup } from "@/lib/races";
+import { upcomingRaces, daysUntil, distanceLabel, currentStatus, openUntil, regionGroup } from "@/lib/races";
 import RaceFilterList, { type RaceItem } from "@/components/RaceFilterList";
 import { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
 import FinderCta from "@/components/FinderCta";
@@ -43,6 +43,7 @@ export default function RacesPage() {
     group: regionGroup(r.region),
     dday: daysUntil(r.date),
     distances: r.distancesKm.map(distanceLabel).join(" / "),
+    until: openUntil(r),
   }));
 
   return (
