@@ -22,7 +22,6 @@
   "adidas-adizero-boston-13": {
     "source": "그랜드스테이지",
     "url": "https://grandstage.a-rt.com/product?prdtNo=1020116058",
-    "listPriceKrw": 189000,
     "salePriceKrw": 107000,
     "soldOut": false,
     "available": true,
@@ -48,6 +47,36 @@
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
+  },
+  "adidas-adizero-takumi-sen-11": {
+    "source": "그랜드스테이지",
+    "url": "https://grandstage.a-rt.com/product?prdtNo=1020130446",
+    "listPriceKrw": 219000,
+    "soldOut": true,
+    "available": true,
+    "firstSeen": "2026-12-23",
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
+  },
+  "adidas-hyperboost-edge": {
+    "source": "그랜드스테이지",
+    "url": "https://grandstage.a-rt.com/product?prdtNo=1020126881",
+    "salePriceKrw": 249000,
+    "soldOut": false,
+    "available": true,
+    "firstSeen": "2026-12-23",
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
+  },
+  "adidas-hyperboost-run": {
+    "source": "그랜드스테이지",
+    "url": "https://grandstage.a-rt.com/product?prdtNo=1020129185",
+    "salePriceKrw": 219000,
+    "soldOut": false,
+    "available": true,
+    "firstSeen": "2026-12-23",
     "lastSeen": "2026-12-23",
     "checkedAt": "2026-12-23"
   },
@@ -146,12 +175,50 @@
     "lastSeen": "2026-12-23",
     "checkedAt": "2026-12-23"
   },
+  "brooks-hyperion-elite-6": {
+    "source": "KREAM",
+    "url": "https://kream.co.kr/products/1094381",
+    "salePriceKrw": 223300,
+    "soldOut": false,
+    "available": true,
+    "firstSeen": "2026-12-23",
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
+  },
+  "brooks-hyperion-max-3": {
+    "source": "KREAM",
+    "url": "https://kream.co.kr/products/747553",
+    "salePriceKrw": 219000,
+    "soldOut": false,
+    "available": true,
+    "firstSeen": "2026-12-23",
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
+  },
   "hoka-bondi-9": {
     "source": "온유어마크",
     "url": "https://onyourmark-running.com/product/%ED%98%B8%EC%B9%B4-%EB%B3%B8%EB%94%94-91162011bblc/5038/category/661/display/1/",
     "soldOut": true,
     "available": true,
     "firstSeen": "2026-12-17",
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
+  },
+  "hoka-bondi-9-wide": {
+    "source": "온유어마크",
+    "url": "https://onyourmark-running.com/product/%ED%98%B8%EC%B9%B4-%EB%B3%B8%EB%94%94-9-%EC%99%80%EC%9D%B4%EB%93%9C1162013sccg/4808/category/661/display/1/",
+    "soldOut": true,
+    "available": true,
+    "firstSeen": "2026-12-23",
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
+  },
+  "hoka-cielo-x1-3-0": {
+    "source": "온유어마크",
+    "url": "https://onyourmark-running.com/product/%ED%98%B8%EC%B9%B4-%EC%94%A8%EC%97%98%EB%A1%9C-x1-301171927nyz/4379/category/659/display/1/",
+    "soldOut": true,
+    "available": true,
+    "firstSeen": "2026-12-23",
     "lastSeen": "2026-12-23",
     "checkedAt": "2026-12-23"
   },
@@ -171,6 +238,16 @@
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
+  },
+  "hoka-mach-6": {
+    "source": "온유어마크",
+    "url": "https://onyourmark-running.com/product/%ED%98%B8%EC%B9%B4-m-%EB%A7%88%ED%95%98-61147790flv/2378/category/661/display/1/",
+    "salePriceKrw": 185000,
+    "soldOut": false,
+    "available": true,
+    "firstSeen": "2026-12-23",
     "lastSeen": "2026-12-23",
     "checkedAt": "2026-12-23"
   },
