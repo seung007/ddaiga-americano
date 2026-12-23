@@ -26,7 +26,8 @@ export type FinderShoe = {
   /** 공식몰 옆모습 제품 사진(배경 지움, public/shoes/photo/) — 없으면 undefined. 출처는 lib/shoes/photos.json */
   photo?: { src: string; w: number; h: number };
   uses: string[];
-  widthOptions: string[];
+  /** 고를 수 있는 폭을 말로(labels.ts widthWords) — 「보통·넓게」. 모르면 빈 문자열 */
+  widthText: string;
   /** 확인된 가격(공식몰 자동 확인 · 원장 확인값) — 없으면 undefined */
   officialPrice?: number;
   /** data.ts 가격(추정 포함) — 비어 있으면 「국내 정가 미확인」(2026-12-14) */
@@ -51,8 +52,6 @@ const USE_TILES: { k: UseKey; label: string; desc: string; img: string; w: numbe
   { k: "racing", label: "대회용", desc: "기록을 줄일 때", img: "/shoes/photo/asics-metaspeed-sky-tokyo.webp", w: 594, h: 317 },
 ];
 const USE_BADGE: Record<string, string> = { daily: "일상", long: "장거리", tempo: "템포", racing: "대회용" };
-const WIDTH_WORD: Record<string, string> = { B: "좁게", D: "보통", "2E": "넓게", "4E": "아주 넓게" };
-const WIDTH_ORDER = ["B", "D", "2E", "4E"];
 
 function Arrow({ size = 16 }: { size?: number }) {
   return (
@@ -186,7 +185,6 @@ export default function HomeFinderCard({ shoes, count }: { shoes: FinderShoe[]; 
           <div ref={rowRef} onScroll={sync} className="finder-row flex gap-3 overflow-x-auto px-5 pb-2 pt-4">
             {shown.map((s) => {
               const badge = s.uses.map((x) => USE_BADGE[x]).filter(Boolean).join("·");
-              const widths = WIDTH_ORDER.filter((x) => s.widthOptions.includes(x)).map((x) => WIDTH_WORD[x]).join("·");
               return (
                 <Link
                   key={s.id}
@@ -210,7 +208,7 @@ export default function HomeFinderCard({ shoes, count }: { shoes: FinderShoe[]; 
                   )}
                   <span className="text-xs text-[#4B5059]">{s.brand}</span>
                   <span className="text-base font-bold">{s.model}</span>
-                  {widths && <span className="text-sm text-[#4B5059]">발볼 {widths}</span>}
+                  {s.widthText && <span className="text-sm text-[#4B5059]">발볼 {s.widthText}</span>}
                   {s.officialPrice ? (
                     <span className="text-base font-bold tabular-nums">
                       {s.officialPrice.toLocaleString()}원

@@ -25,7 +25,7 @@ const MARK = "// 틀 문장 — scripts/shoe-blurb.mjs";
 
 const jiti = createJiti(import.meta.url);
 const { MANUAL_SHOES, LISTED_SHOES } = await jiti.import(DATA);
-const { positionOf, thicknessOf, STABILITY_KO } = await jiti.import(path.join(ROOT, "lib/shoes/labels.ts"));
+const { positionOf, thicknessOf, STABILITY_KO, wideWidths } = await jiti.import(path.join(ROOT, "lib/shoes/labels.ts"));
 
 const USE_SENT = { daily: "일상 달리기", long: "장거리", tempo: "빠른 훈련", racing: "대회" };
 const eul = (word) => (/[g]$/.test(word) ? "이에요" : "예요"); // 단위로 끝난다: g(그램) → 이에요, mm·사이즈) → 예요
@@ -61,7 +61,7 @@ export function blurbOf(s, listed) {
   if (rel.length === 2) out.push(`${rel[0]}이고 ${rel[1]}이에요.`);
   if (rel.length === 3) out.push(`${rel[0]}, ${rel[1]}이고 ${rel[2]}이에요.`);
 
-  const wide = s.widthOptions.filter((w) => w === "2E" || w === "4E");
+  const wide = wideWidths(s);
   if (wide.length) out.push(`발볼이 넓은 ${wide.join("·")} 모델도 있어요.`);
   return out.join(" ");
 }

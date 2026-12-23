@@ -171,7 +171,6 @@ export const SPEC_HELP = {
   weight: "한 짝 무게 · mm 는 잰 신발 사이즈",
   softness: "밑창을 눌렀을 때 들어가는 정도",
   stability: "발이 안쪽으로 쏠리는 걸 잡는 구조가 있는지",
-  width: "D 보통 · 2E 넓음 · 4E 아주 넓음",
   priceEstimated: "달러 정가로 추산",
   priceKnown: "할인·쿠폰 적용 전 가격",
 } as const;

@@ -2,7 +2,7 @@ import type { FaqItem } from "@/components/FaqSection";
 import { currentStatus, daysUntil, distanceLabel, raceLink, type Race } from "@/lib/races";
 import type { OfficialCheck } from "@/lib/shoes/official";
 import type { Shoe } from "@/lib/shoes/types";
-import { feelText } from "@/lib/shoes/labels";
+import { feelText, wideWidths } from "@/lib/shoes/labels";
 import { marketOf } from "@/lib/shoes/market";
 import { josa } from "@/lib/josa";
 
@@ -161,14 +161,20 @@ export function shoeFaq(s: Shoe, official: OfficialCheck | null): FaqItem[] {
     items.push({ q: priceQ, a: `판매처에서 약 ${market.salePriceKrw.toLocaleString("ko-KR")}원에 살 수 있어요. 판매처와 사이즈마다 달라요.` });
   }
 
-  const wide = s.widthOptions.filter((w) => w === "2E" || w === "4E");
+  // 2026-12-23 넓은 폭은 성별로 다르다 — 여성판은 D·2E(labels.ts wideWidths)
+  const wide = wideWidths(s);
+  const women = s.gender === "female";
   items.push({
     q: `발볼이 넓어도 ${josa(s.model, "을", "를")} 신을 수 있나요?`,
     // 2026-12-15 폭 칸이 없는 출처(widthUnknown)는 「없다」가 아니라 「모른다」 — 확인 못 한 것을 없다고 쓰지 않는다
     a: s.widthUnknown
       ? "발볼 폭은 출처 페이지에 적혀 있지 않아 확인하지 못했어요."
       : wide.length
-      ? `넓은 폭(${wide.join("·")})이 있어요. 2E·4E는 보통 폭보다 발볼이 넓은 규격이고, 4E가 더 넓어요.`
+      ? women
+        ? `넓은 폭(${wide.join("·")})이 있어요. 여성 신발은 B가 보통 폭이고, D와 2E는 그보다 발볼이 넓은 규격이에요.`
+        : `넓은 폭(${wide.join("·")})이 있어요. 2E·4E는 보통 폭보다 발볼이 넓은 규격이고, 4E가 더 넓어요.`
+      : women
+      ? "이 사이트가 확인한 범위에서는 넓은 폭(D·2E)이 없어요. 여성 신발은 B가 보통 폭이고, D와 2E는 그보다 발볼이 넓은 규격이에요."
       : "이 사이트가 확인한 범위에서는 넓은 폭(2E·4E)이 없어요. 2E·4E는 보통 폭보다 발볼이 넓은 규격이에요.",
   });
 

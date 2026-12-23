@@ -22,7 +22,7 @@ import {
   type HeightRange, type SavedProfile, type WeightRange, SPEC_HELP, FEEL_OPTIONS, FEEL_OPPOSITE, cleanFeel } from "@/lib/shoes/profileOptions";
 import FeedbackForm from "@/components/FeedbackForm";
 import { finderEvent, knownShoeIds, sendFinderAction, sendFinderRun, setStatsOff, statsOff } from "@/lib/finderStats";
-import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, priceText, shownPrice, priceKrwOf } from "@/lib/shoes/labels";
+import { stackText, dropText, weightText, feelText, SOFT_KO, NONE, priceText, shownPrice, priceKrwOf, widthHelp, widthWords } from "@/lib/shoes/labels";
 /** 정렬 가격 — 화면 숫자와 같은 값(2026-12-16 판매처 파일 포함). 추천 후보는 모두 값이 있다 */
 const krwOf = (s: Shoe): number => priceKrwOf(s) ?? s.priceKrw ?? 0;
 
@@ -1148,7 +1148,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                 weightText(shoe),
                 // 2026-11-10: B·D·2E 기호 대신 홈과 같은 말(좁게·보통·넓게)
                 // 2026-12-08: 폭을 확인 못 한 신발(widthUnknown)은 발볼 태그를 뺀다
-                shoe.widthOptions.length ? `발볼 ${shoe.widthOptions.map(w => ({ B: "좁게", D: "보통", "2E": "넓게", "4E": "아주 넓게" } as Record<string, string>)[w] ?? w).join("·")}` : null,
+                shoe.widthOptions.length ? `발볼 ${widthWords(shoe).join("·")}` : null,
                 shoe.uses.map(u => USE_LABEL[u]).join("·"),
               ].filter((t): t is string => !!t).map((t, i) => <Tag key={i}>{t}</Tag>)}
             </div>
@@ -1252,7 +1252,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                 ["무게", weightText(shoe), SPEC_HELP.weight],
                 ["푹신함", shoe.softness ? SOFT_KO[shoe.softness] : NONE, SPEC_HELP.softness],
                 ["안정화", STABILITY_LABEL[shoe.stability], SPEC_HELP.stability],
-                ["발볼 폭", shoe.widthOptions.length ? shoe.widthOptions.join(" · ") : NONE, SPEC_HELP.width],
+                ["발볼 폭", shoe.widthOptions.length ? shoe.widthOptions.join(" · ") : NONE, widthHelp(shoe)],
                 // 2026-09-21: 판단 필드가 선택이 됐다. 추천 결과에는 값이 있는 신발만
                 // 오지만(recommend.ts 의 RECOMMENDABLE), 타입상 없을 수 있어 방어한다
                 // 2026-10-06: 「권장 체중」「권장 신장」 행을 뺐다 — 출처 없는 사이트 분류이고 체중은 추천에 안 쓴다.
@@ -1499,7 +1499,7 @@ const INJURY_GUIDE_MAP: Partial<Record<InjuryArea, GuideItem>> = {
 function RelatedGuides({ footType, footWidth, use, injuries }: { footType: FootType; footWidth: FootWidth; use: ShoeUse | ""; injuries: InjuryArea[] }) {
   const guides = [...(GUIDE_MAP[footType] ?? GUIDE_MAP["neutral"])];
   if (footWidth === "wide" && !guides.find(g => g.href === "/injury/wide-foot")) {
-    guides.unshift({ href: "/injury/wide-foot", tag: "발볼", title: "2E 와이드 뜻, 내 발볼도 넓은 편일까요?", desc: "2E·4E 규격이 필요한지 판단하는 방법." });
+    guides.unshift({ href: "/injury/wide-foot", tag: "발볼", title: "2E 와이드 뜻, 내 발볼도 넓은 편일까요?", desc: "와이드 규격이 필요한지 판단하는 방법." });
   }
   // 본인이 고른 부상이 가장 강한 신호다 — 맨 앞으로.
   for (const area of injuries) {

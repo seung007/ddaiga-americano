@@ -6,6 +6,7 @@
  *   → 각 분류마다 최적 신발이 다르게 설계됨
  */
 
+/** 발볼 폭 기호 — 출처에 적힌 그대로. 뜻(보통·넓음)은 성별로 다르다: labels.ts widthLevel */
 export type WidthOption = "B" | "D" | "2E" | "4E";
 export type FootWidth = "narrow" | "normal" | "wide";
 export type FootType = "flat" | "neutral" | "high_arch";

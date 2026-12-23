@@ -35,6 +35,11 @@ const GENDERS = ["male", "female", "unisex"];
 export const PACE = { "Daily running": "daily", Tempo: "tempo", Competition: "racing" };
 export const ARCH = { Neutral: "neutral", Stability: "stability" };
 export const WIDTH = { Narrow: "B", Normal: "D", Wide: "2E", "X-Wide": "4E" };
+/**
+ * 여성판 (2026-12-23) — RunRepeat 페이지 데이터의 여성 폭 이름: Narrow (A) · Normal (B) · Wide (D) · X-Wide (E+).
+ * 전에는 여성판도 남성 표로 바꿔 Guide 19 여성판이 D·2E·4E 로 적혔다. Narrow 는 WidthOption 에 칸(2A)이 없어 규칙에 없는 값으로 남긴다
+ */
+export const WIDTH_WOMEN = { Normal: "B", Wide: "D", "X-Wide": "2E" };
 export const TERRAIN = { Road: "road", Trail: "trail" };
 const FIELDS = ["terrain", "uses", "stability", "widthOptions", "hasCarbon"];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -56,8 +61,9 @@ export function widthsOf(quote, gender) {
   }
   const parts = line.split(",").map((s) => s.trim()).filter(Boolean);
   const order = ["B", "D", "2E", "4E"];
-  const value = order.filter((w) => parts.some((p) => WIDTH[p] === w));
-  return { value, unknown: parts.filter((p) => !WIDTH[p]) };
+  const map = gender === "female" ? WIDTH_WOMEN : WIDTH;
+  const value = order.filter((w) => parts.some((p) => map[p] === w));
+  return { value, unknown: parts.filter((p) => !map[p]) };
 }
 export const carbonOf = (quote) => quote.split("|").map((s) => s.trim()).includes("Carbon plate");
 
@@ -189,8 +195,9 @@ function selftest(cls, dataTs) {
   const fail = [];
   const rules = same(usesOf("Tempo, Daily running").value, ["daily", "tempo"]) &&
     same(widthsOf("Men: Narrow, Normal, Wide, X-Wide | Women: Normal, Wide, X-Wide", "unisex").value, ["B", "D", "2E", "4E"]) &&
-    same(widthsOf("Men: Narrow, Normal, Wide, X-Wide | Women: Normal, Wide, X-Wide", "female").value, ["D", "2E", "4E"]) &&
-    same(widthsOf("Normal, Wide", "female").value, ["D", "2E"]) &&
+    same(widthsOf("Men: Narrow, Normal, Wide, X-Wide | Women: Normal, Wide, X-Wide", "female").value, ["B", "D", "2E"]) &&
+    same(widthsOf("Normal, Wide", "female").value, ["B", "D"]) && same(widthsOf("Normal, Wide", "unisex").value, ["D", "2E"]) &&
+    same(widthsOf("Narrow, Normal", "female").unknown, ["Narrow"]) &&
     carbonOf("Orthotic friendly | Cushioned | Carbon plate | Removable insole") && !carbonOf("Cushioned | Rocker") &&
     same(usesOf("Daily running, Trail").unknown, ["Trail"]);
   if (!rules) fail.push("변환 규칙(usesOf · widthsOf · carbonOf)");

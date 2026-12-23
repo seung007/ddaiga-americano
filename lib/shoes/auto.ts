@@ -90,7 +90,7 @@ function recommendable(e: AutoEntry): boolean {
  * 분류 전 신발의 RunRepeat 분류 (2026-12-07, lib/shoes/auto-class.json — 머리말에 규칙·출처)
  *
  * 기존 신발(data.ts sourceUrl)과 같은 출처인 RunRepeat 상품 페이지 표에서 칸 값만 받았다.
- *   Pace → uses(Daily running·Tempo·Competition 만) · Arch support → stability · Widths available → widthOptions ·
+ *   Pace → uses(Daily running·Tempo·Competition 만) · Arch support → stability · Widths available → widthOptions(여성판은 여성 폭 표로) ·
  *   Features 의 「Carbon plate」 → hasCarbon(있을 때만 true) · Terrain 은 Road 만
  * 칸마다 표의 값 그대로(quote)·주소·확인한 날이 있다. 못 찾은 칸은 value 가 null 이고 이유(why)가 있다.
  * 검사: scripts/check-auto-class.mjs

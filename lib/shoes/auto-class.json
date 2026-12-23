@@ -8,7 +8,7 @@
       "페이지의 모델명·숫자 버전이 우리 신발과 정확히 같을 때만 쓴다. 한국몰 이름이 한글이면 스타일 번호가 붙은 브랜드 주소로 영문명을 확인했다(sameModelBy)",
       "Pace → uses: Daily running → daily · Tempo → tempo · Competition → racing. 다른 값은 대응시키지 않고 unmapped 로 남긴다. long 은 붙이지 않는다",
       "Arch support → stability: Neutral → neutral · Stability → stability",
-      "Widths available → widthOptions: Narrow → B · Normal → D · Wide → 2E · X-Wide → 4E. Men/Women 이 따로 있으면 공용·남성판은 Men 줄, 여성판은 Women 줄",
+      "Widths available → widthOptions: Narrow → B · Normal → D · Wide → 2E · X-Wide → 4E. Men/Women 이 따로 있으면 공용·남성판은 Men 줄, 여성판은 Women 줄. 여성판은 Normal → B · Wide → D · X-Wide → 2E (2026-12-23, RunRepeat 여성 폭 이름 Normal (B) · Wide (D) · X-Wide (E+))",
       "Features 에 「Carbon plate」 가 있을 때만 hasCarbon true. 없으면 비운다(false 로 적지 않는다)",
       "Terrain 이 Road 가 아니면 뺀다",
       "여성판은 공용판 값을 이어받는다(variantOf)",
@@ -1801,9 +1801,9 @@
       },
       "widthOptions": {
         "value": [
+          "B",
           "D",
-          "2E",
-          "4E"
+          "2E"
         ],
         "quote": "Normal, Wide, X-Wide",
         "url": "https://runrepeat.com/saucony-guide-19",

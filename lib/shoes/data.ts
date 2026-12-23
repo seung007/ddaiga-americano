@@ -1413,7 +1413,7 @@ const ENTRIES: ShoeEntry[] = [
     successor: "Gel-Kayano 33",
     imageUrl: "https://cdn.runrepeat.com/storage/gallery/product_primary/40809/asics-gel-kayano-32-23240127-720.jpg",
     colorways: ["화이트/로즈골드", "퓨어실버/핑크"],
-    widthOptions: ["B", "D", "2E"],
+    widthOptions: ["B", "D"],          // 2026-12-23 sourceUrl 의 Women 줄 「Normal, Wide」(여성 B·D) — 2E 는 없다
     priceUsd: 165,
     priceKrw: 199000,
     krAvailability: "kr_official",
@@ -1435,10 +1435,10 @@ const ENTRIES: ShoeEntry[] = [
     blurb: "Gel-Kayano 32의 여성용이에요. 안정화 신발이에요.",
     scienceBasis: "발 안쪽을 받쳐 주는 구조가 들어 있어요(브랜드 설명). 여성용 틀로 만들었어요.",
     genderFit: "womens_last",
-    womensWidths: ["B", "D", "2E"],
+    womensWidths: ["B", "D"],
     forefootFit: "standard",
     instepVolume: "standard",
-    genderNote: "여성용 틀로 만든 안정화 신발이에요. 앞볼이 넓으면 2E 폭이 있어요.",
+    genderNote: "여성용 틀로 만든 안정화 신발이에요. 앞볼이 넓으면 D 폭이 있어요.",
     youtubeReviews: [
       { label: "Gel-Kayano 32 여성 리뷰 검색", url: "https://www.youtube.com/results?search_query=asics+gel+kayano+32+women+review" },
       { label: "한국어 리뷰 검색", url: "https://www.youtube.com/results?search_query=아식스+카야노+32+여성+리뷰" },
