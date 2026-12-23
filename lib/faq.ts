@@ -115,7 +115,11 @@ export function raceFaq(r: Race): FaqItem[] {
     const [day, time] = r.refundDeadline.split(" ");
     items.push({
       q: `${name} 취소·환불은 언제까지 되나요?`,
-      a: `대회 측 공지 기준으로 ${withWeekday(day)}${time ? ` ${time}` : ""}까지입니다. 환불 금액·방법은 대회 측 공지를 확인하세요.`,
+      // 2026-12-23 기한이 지난 날부터는 지난 일로 말한다(서울마라톤 11/30 · 대구마라톤 12/10 이 지난 뒤에도 「까지입니다」로 남아 있었다)
+      a:
+        (daysUntil(day) ?? 0) < 0
+          ? `대회 측 공지 기준으로 ${withWeekday(day)}${time ? ` ${time}` : ""}까지였고, 지금은 끝났습니다.`
+          : `대회 측 공지 기준으로 ${withWeekday(day)}${time ? ` ${time}` : ""}까지입니다. 환불 금액·방법은 대회 측 공지를 확인하세요.`,
     });
   }
 
