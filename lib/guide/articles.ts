@@ -67,7 +67,9 @@ export const ARTICLES: GuideArticle[] = [
   { href: "/injury/advanced-guide", tag: "단계 가이드", tagColor: "text-emerald-700 bg-emerald-50", title: "마일리지 많이 뛰는 러너, 조심할 부상은 뭔가요?", desc: "풀코스와 기록을 준비하며 많이 뛰는 러너가 조심할 피로골절과 엉덩이 아래 힘줄 통증, 대회 전 훈련 줄이기, 심박변이도를 보는 법을 논문으로 확인해 정리했습니다.", stages: ["to-full", "faster"], updated: "2026-11-23" },
 
   // ── 훈련 방법 (2026-10-07) ─────────────────────────
-  { href: "/injury/training-types", tag: "훈련 방법", tagColor: "text-indigo-700 bg-indigo-50", title: "인터벌과 템포런, 뭐가 다르고 언제부터 하나요?", desc: "쉬었다 다시 달릴 때부터 인터벌과 템포런까지, 훈련마다 무엇이고 어떻게 하는지, 연구로 확인된 것과 언제부터 하면 되는지 담았습니다.", stages: "all", published: "2026-10-07", updated: "2026-11-18" },
+  { href: "/injury/training-types", tag: "훈련 방법", tagColor: "text-indigo-700 bg-indigo-50", title: "인터벌과 템포런, 뭐가 다르고 언제부터 하나요?", desc: "쉬었다 다시 달릴 때부터 인터벌과 템포런까지, 훈련마다 무엇이고 어떻게 하는지, 연구로 확인된 것과 언제부터 하면 되는지 담았습니다.", stages: "all", published: "2026-10-07", updated: "2026-12-23" },
+  // 2026-12-23: 운영자가 정한 제목이라 질문형이 아니다. 근거 판정 docs/판정/gym-running.jsonl. page.tsx 로 쓴 이유는 scripts/check-geo.mjs PAGE_KEEP
+  { href: "/injury/gym-running", tag: "훈련 방법", tagColor: "text-indigo-700 bg-indigo-50", title: "헬스장 러닝 트레이닝", desc: "러닝머신에서 체지방 감소, 심폐 지구력 향상, 인터벌 트레이닝을 할 때 몇 분을 어떻게 걷고 뛰는지 8가지로 나눠 담았어요. 연구에서 확인된 효과만 적었어요.", stages: "all", published: "2026-12-23", updated: "2026-12-23" },
   // 2026-11-07: 첫 내용 파일 글(lib/guide/content/heart-rate-zones.json) — AI 초안, 판정 2회 검증. 읽기 시간은 같은 규약(보이는 글자 1,958 ÷ 600)
   { href: "/injury/heart-rate-zones", tag: "훈련 방법", tagColor: "text-indigo-700 bg-indigo-50", title: "달릴 때 심박수가 너무 높아요, 괜찮을까요?", desc: "달리기만 하면 심박수가 높게 나와 불안하다면. 워치와 나이 공식이 얼마나 틀리는지, 존2를 어떻게 정하는지, 쉬운 달리기를 얼마나 섞는지 연구로 확인했어요.", stages: "all", published: "2026-11-07", updated: "2026-12-01" },
   // 2026-11-19: 내용 파일 글(lib/guide/content/cold-weather-running.json) — AI 초안(예약 작업), 판정 2회 검증
