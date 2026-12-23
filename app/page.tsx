@@ -29,7 +29,7 @@ import { shownPrice } from "@/lib/shoes/labels";
 import { discontinuedLast } from "@/lib/shoes/market";
 import { RECOMMENDABLE_COUNT } from "@/lib/shoes/recommend";
 import ShoeThumb from "@/components/ShoeThumb";
-import { upcomingRaces, daysUntil, distanceLabel, currentStatus, type Race } from "@/lib/races";
+import { upcomingRaces, daysUntil, distanceLabel, currentStatus, openUntil, type Race } from "@/lib/races";
 
 /**
  * 홈 추천 카드에 실을 신발 — 서버에서 최소 필드만 넘긴다 (전부 싣는다. 2026-09-16 ShoeStrip 과 같은 이유).
@@ -159,9 +159,10 @@ export default function Home() {
    */
   // 2026-12-08 hyun 님 「지금 신청 중인데 왜 두 개밖에 없나」 — 마감임박(7일 안)만 고르면 신청할 수 있는 대회가 16개여도 2개만 떴다.
   //   지금 신청할 수 있는 대회(마감임박 + 접수중)를 마감 순으로 4개. 빨간 남은 날은 마감임박에만(아래 카드)
+  //   2026-12-23 추가접수 중인 대회도 지금 신청할 수 있다 — 마감일은 그 회차의 끝(openUntil)
   const closingSoon = upcoming
-    .filter((r) => currentStatus(r) === "마감임박" || currentStatus(r) === "접수중")
-    .sort((a, b) => (a.registrationEnd ?? "").localeCompare(b.registrationEnd ?? ""))
+    .filter((r) => ["마감임박", "접수중", "추가접수 중"].includes(currentStatus(r)))
+    .sort((a, b) => (openUntil(a)?.end ?? "").localeCompare(openUntil(b)?.end ?? ""))
     .slice(0, 4);
 
   // 「공식 홈페이지에서 확인」만 쓰면 안 된다 — 다가오는 대회 115건 중 80건은 factsFrom 「모음」(2026-11-05 기준)
@@ -246,7 +247,8 @@ export default function Home() {
              */}
             <ul className="finder-row flex gap-3 overflow-x-auto px-5 pb-2 pt-4">
               {closingSoon.map((r) => {
-                const left = daysUntil(r.registrationEnd ?? null);
+                const until = openUntil(r);
+                const left = daysUntil(until?.end ?? null);
                 const fee = feeLabel(r.fees);
                 return (
                   <li key={r.id} className="w-64 shrink-0 snap-start">
@@ -257,7 +259,7 @@ export default function Home() {
                       {[["left-2.5", "top-2.5"], ["right-2.5", "top-2.5"], ["left-2.5", "bottom-2.5"], ["right-2.5", "bottom-2.5"]].map(([x, y]) => (
                         <span key={x + y} aria-hidden className={`absolute ${x} ${y} h-2 w-2 rounded-full border border-[#D5D8DD] bg-[#F4F5F7]`} />
                       ))}
-                      <span className="text-center text-xs text-[#4B5059]">접수 마감까지</span>
+                      <span className="text-center text-xs text-[#4B5059]">{until?.label ?? "접수"} 마감까지</span>
                       <span className={`mt-1 text-center text-2xl font-bold leading-none tabular-nums ${currentStatus(r) === "마감임박" ? "text-[#C9313F]" : "text-[#111111]"}`}>
                         {left === null ? "임박" : left === 0 ? "오늘" : `D-${left}`}
                       </span>
@@ -268,7 +270,7 @@ export default function Home() {
                         {[r.region, r.distancesKm.map(distanceLabel).join(", ")].filter(Boolean).join(" · ")}
                       </span>
                       <span className="mt-auto flex items-center justify-between pt-3 text-xs tabular-nums text-[#4B5059]">
-                        <span>{r.registrationEnd ? `${r.registrationEnd.slice(5).replace("-", "/")} 마감` : ""}</span>
+                        <span>{until ? `${until.end.slice(5).replace("-", "/")} 마감` : ""}</span>
                         <span>{fee}</span>
                       </span>
                     </Link>

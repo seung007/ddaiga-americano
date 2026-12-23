@@ -44,6 +44,16 @@ function extraEnd(r: Race): string | null {
   return `${year}-${String(month).padStart(2, "0")}-${String(Number(m[4])).padStart(2, "0")}`;
 }
 
+/** 추가접수 회차(extraRounds) 한 문장 — 상태는 currentStatus 와 같은 날짜로 말한다 */
+function roundsText(r: Race): string | null {
+  if (!r.extraRounds?.length) return null;
+  const list = (rs: typeof r.extraRounds) =>
+    rs.map((x) => `${x.name} ${x.start === x.end ? withWeekday(x.start) : `${withWeekday(x.start)}~${withWeekday(x.end)}`}`).join(", ");
+  const left = r.extraRounds.filter((x) => daysUntil(x.end)! >= 0);
+  if (!left.length) return `대회 측 공지 기준으로 추가 접수(${list(r.extraRounds)})가 있었고, 지금은 끝났습니다.`;
+  return `대회 측 공지 기준으로 남은 추가 접수는 ${list(left)}입니다. 신청 조건은 대회 측 공지를 확인하세요.`;
+}
+
 export function raceFaq(r: Race): FaqItem[] {
   const items: FaqItem[] = [];
   const name = r.name;
@@ -87,13 +97,17 @@ export function raceFaq(r: Race): FaqItem[] {
   }
 
   // 2026-11-10 네이버 검색어 「2027 동아마라톤 추가접수·취소 기간」「MBN 서울마라톤」 — 값이 있는 대회만(lib/races.ts 필드 주석)
+  // 2026-12-23 회차별 날짜(extraRounds)가 있으면 글자 칸(extraRegistration)보다 먼저 쓴다
+  const rounds = roundsText(r);
   if (r.soldOut) {
     items.push({
       q: `${name}, 지금 신청할 수 있나요?`,
-      a: `${josa(r.soldOut.what ?? "참가권", "이", "가")} ${withWeekday(r.soldOut.on)}에 매진됐다고 대회 측이 공지했습니다.${r.extraRegistration ? ` 추가 접수는 ${r.extraRegistration}입니다.` : " 추가 접수 공지는 확인한 자료가 없습니다."}`,
+      a: `${josa(r.soldOut.what ?? "참가권", "이", "가")} ${withWeekday(r.soldOut.on)}에 매진됐다고 대회 측이 공지했습니다.${rounds ? ` ${rounds}` : r.extraRegistration ? ` 추가 접수는 ${r.extraRegistration}입니다.` : " 추가 접수 공지는 확인한 자료가 없습니다."}`,
     });
   }
-  if (r.extraRegistration && !r.soldOut) {
+  if (rounds && !r.soldOut) {
+    items.push({ q: `${name} 추가 접수가 있나요?`, a: rounds });
+  } else if (r.extraRegistration && !r.soldOut) {
     // 2026-11-10 수집기도 이 칸을 채운다(ddaiga-pipeline 「추가 접수」 칸). 출처에 맞게 말한다 —
     //   수집기 값은 대회 측 공지가 아니라 공개된 대회 일정 자료에서 읽은 것이다.
     const basis = r.checkedBy === "수집기" ? "공개된 대회 일정 자료" : "대회 측 공지";

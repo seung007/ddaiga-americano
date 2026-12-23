@@ -277,7 +277,7 @@ export function judgeRacePage(page, race, displayStatus) {
   if (year && !ctext.includes(year) && !(race.officialKind === "접수폼" && nameHit))
     notes.push(`${year} 가 안 보임 — 작년 페이지일 수 있음`);
 
-  const open = displayStatus === "접수중" || displayStatus === "마감임박" || displayStatus === "접수예정";
+  const open = displayStatus === "접수중" || displayStatus === "마감임박" || displayStatus === "접수예정" || displayStatus === "추가접수 중";
   const closedWord = CLOSED.find((c) => ctext.includes(c));
   if (open && closedWord) return { verdict: "마감문구", note: `우리는 「${displayStatus}」, 페이지에 「${closedWord}」` + (notes.length ? ` · ${notes.join(" · ")}` : "") };
   if (!nameHit) return { verdict: "대회명없음", note: notes.join(" · ") };

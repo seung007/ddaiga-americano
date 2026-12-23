@@ -63,11 +63,15 @@ export async function generateMetadata({
   // 2026-11-04 네이버: 대회 페이지가 노출은 많은데 클릭이 거의 없었다(「대청호 걷기대회」 노출 693 · 클릭 1).
   // 검색 결과에서 날짜·장소·마감일이 바로 보이게 — 접수 「상태」는 빌드 시점에 굳으므로 쓰지 않고 마감 「날짜」를 쓴다.
   const fee = r.fees && r.fees.length ? `참가비 ${Math.min(...r.fees.map((f) => f.krw)).toLocaleString("ko-KR")}원${r.fees.length > 1 ? "부터" : ""}` : null;
+  const lastRound = r.extraRounds?.reduce((a, b) => (b.end > a.end ? b : a));
   const bits = [
     r.date ? withWeekday(r.date) : null,
     r.venue ?? r.region,
     r.distancesKm.map(distanceLabel).join("·"),
-    r.registrationEnd ? `접수 ${r.registrationEnd.slice(5).replace("-", "/")}까지` : null,
+    // 2026-12-23 추가접수가 있으면 마지막 회차의 끝 날짜 — 본접수 마감일만 보이면 그 뒤에 열린 접수를 놓친다
+    lastRound
+      ? `추가접수 ${lastRound.end.slice(5).replace("-", "/")}까지`
+      : r.registrationEnd ? `접수 ${r.registrationEnd.slice(5).replace("-", "/")}까지` : null,
     fee,
   ].filter(Boolean);
   // 2026-11-10 네이버 28일: 「대청호 걷기대회」 노출 743 · 클릭 1. 그 대회는 10/31 에 끝났는데 결과에는
@@ -178,6 +182,18 @@ export default async function RaceDetailPage({ params }: { params: Promise<{ id:
           {(r.registrationStart || r.registrationEnd) && (
             <Row label="접수">
               {r.registrationStart ?? ""} ~ {r.registrationEnd ?? ""}
+            </Row>
+          )}
+          {/* 2026-12-23 추가접수 회차 — 공식 공지에서 확인한 대회만(lib/races.ts extraRounds) */}
+          {r.extraRounds && (
+            <Row label="추가접수">
+              <ul className="space-y-0.5">
+                {r.extraRounds.map((x) => (
+                  <li key={x.name + x.start}>
+                    {x.name} <span className="text-gray-500">{x.start === x.end ? x.start : `${x.start} ~ ${x.end}`}</span>
+                  </li>
+                ))}
+              </ul>
             </Row>
           )}
           {/* 2026-09-26 제한시간 — 요강에서 확인한 대회만. 비어 있으면 줄 자체를 안 그린다 */}

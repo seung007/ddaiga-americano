@@ -25,6 +25,8 @@
  * ⑥ 거리 값이 0 이하이거나 100km 초과 — 오타 방지
  * ⑦ `app/races/<id>/page.tsx` 처럼 글로 쓴 대회 페이지의 id 가 races.json · races.past.json 어디에도 없음
  *    — 2026-10-04 자동 보관이 이 페이지의 대회를 빼서 빌드가 실패했고, 배포가 조용히 멈췄다
+ * ⑧ 추가접수 회차(extraRounds) 형식 — 이름 · 시작일 · 끝일이 없거나 틀림, 끝이 시작보다 빠름, 대회일 뒤,
+ *    수집기 항목에 있음(사람이 공식 공지에서 확인한 항목에만 넣는다) · 상태 계산 시험(기간 안 → 추가접수 중, 지남 → 마감)
  *
  * 경고만 하는 것 (실패 아님)
  * ────────────────────────
@@ -36,6 +38,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createJiti } from "jiti";
 
 const ROOT = process.cwd();
 const LIVE = process.argv.includes("--live");
@@ -51,6 +54,25 @@ function isRealDate(s) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
   const d = new Date(s + "T00:00:00Z");
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+}
+
+/** ⑧ 추가접수 회차 형식 — 틀린 이유 목록. 날짜가 틀리면 「추가접수 중」이 조용히 틀린다 */
+function roundProblems(r) {
+  if (r?.extraRounds === undefined) return [];
+  if (!Array.isArray(r.extraRounds) || r.extraRounds.length === 0) return ["extraRounds 는 회차가 하나 이상 든 배열이어야 합니다(없으면 칸을 비웁니다)"];
+  const out = [];
+  if (r.checkedBy === "수집기") out.push("extraRounds 는 사람이 공식 공지에서 확인한 항목에만 넣습니다(checkedBy 를 비웁니다)");
+  for (const x of r.extraRounds) {
+    const at = `extraRounds ${JSON.stringify(x)}`;
+    if (typeof x?.name !== "string" || !x.name.trim()) out.push(`${at} — 회차 이름(name)이 없습니다`);
+    const extra = Object.keys(x ?? {}).filter((k) => !["name", "start", "end"].includes(k));
+    if (extra.length) out.push(`${at} — 모르는 칸: ${extra.join(", ")}`);
+    const bad = ["start", "end"].filter((k) => typeof x?.[k] !== "string" || !isRealDate(x[k]));
+    if (bad.length) { out.push(`${at} — ${bad.join(" · ")} 가 실재하는 날짜(YYYY-MM-DD)가 아닙니다`); continue; }
+    if (x.start > x.end) out.push(`${at} — 시작이 끝보다 늦습니다`);
+    if (r.date && x.end > r.date) out.push(`${at} — 끝이 대회일(${r.date}) 뒤입니다`);
+  }
+  return out;
 }
 
 let races;
@@ -137,6 +159,7 @@ for (const [i, r] of races.entries()) {
     errors.push(`${at} — factsFrom 값이 이상합니다: ${r.factsFrom}`);
   if (r?.capacity !== undefined && typeof r.capacity !== "string")
     errors.push(`${at} — capacity 는 문자열입니다(「하프 20,000 / 10km 10,000」처럼 숫자 하나로 안 떨어지는 대회가 있다)`);
+  for (const p of roundProblems(r)) errors.push(`${at} — ${p}`);
   if ("hasDetail" in (r ?? {}))
     errors.push(`${at} — hasDetail 은 2026-09-16 에 없앴습니다. 전 대회가 상세 페이지를 가집니다`);
 
@@ -165,6 +188,43 @@ console.log(`\n대회 일정 ${races.length}건`);
     if (!seen.has(d.name) && !pastIds.has(d.name))
       errors.push(`app/races/${d.name}/page.tsx — 대회 id "${d.name}" 가 races.json · races.past.json 에 없음 (빌드 실패)`);
   }
+}
+
+// ⑧ 상태 계산·형식 시험 — 화면이 쓰는 lib/races.ts 를 그대로 불러 날짜만 바꿔 넣는다
+{
+  const { currentStatus, openUntil } = await createJiti(import.meta.url).import(join(ROOT, "lib", "races.ts"));
+  const rounds = [{ name: "2차", start: "2026-11-23", end: "2026-11-24" }, { name: "3차", start: "2026-12-22", end: "2026-12-22" }];
+  const base = { date: "2027-02-28", status: "마감", registrationStart: "2026-10-12", registrationEnd: "2026-11-01", extraRounds: rounds };
+  const { registrationStart: _s, registrationEnd: _e, ...noDates } = base;
+  const CASES = [
+    ["본접수 중에는 본접수 상태", base, "2026-10-15", "접수중", "2026-11-01"],
+    ["본접수 마감임박", base, "2026-10-30", "마감임박", "2026-11-01"],
+    ["2차 시작 전", base, "2026-11-10", "접수예정", "2026-11-24"],
+    ["2차 첫날", base, "2026-11-23", "추가접수 중", "2026-11-24"],
+    ["2차 끝날", base, "2026-11-24", "추가접수 중", "2026-11-24"],
+    ["2차와 3차 사이", base, "2026-12-01", "접수예정", "2026-12-22"],
+    ["3차 하루", base, "2026-12-22", "추가접수 중", "2026-12-22"],
+    ["3차 다음 날", base, "2026-12-23", "마감", undefined],
+    ["접수 날짜 없이 status 마감 + 기간 안", noDates, "2026-12-22", "추가접수 중", "2026-12-22"],
+    ["접수 날짜 없이 status 마감 + 지남", noDates, "2026-12-23", "마감", undefined],
+    ["회차 없음", { ...base, extraRounds: undefined }, "2026-12-22", "마감", undefined],
+  ];
+  for (const [label, r, day, want, until] of CASES) {
+    const got = currentStatus(r, day), end = openUntil(r, day)?.end;
+    if (got !== want || end !== until) errors.push(`상태 시험 「${label}」(${day}) — ${got}/${end} (${want}/${until} 이어야)`);
+  }
+  const BAD = [
+    ["빈 배열", { extraRounds: [] }],
+    ["이름 없음", { extraRounds: [{ start: "2026-12-22", end: "2026-12-22" }] }],
+    ["없는 날짜", { extraRounds: [{ name: "3차", start: "2026-02-30", end: "2026-12-22" }] }],
+    ["끝일 없음", { extraRounds: [{ name: "3차", start: "2026-12-22" }] }],
+    ["시작이 늦음", { extraRounds: [{ name: "3차", start: "2026-12-23", end: "2026-12-22" }] }],
+    ["대회일 뒤", { date: "2026-12-21", extraRounds: [rounds[1]] }],
+    ["모르는 칸", { extraRounds: [{ ...rounds[1], until: "2026-12-22" }] }],
+    ["수집기 항목", { checkedBy: "수집기", extraRounds: rounds }],
+  ];
+  for (const [label, r] of BAD) if (!roundProblems(r).length) errors.push(`형식 시험 「${label}」 — 통과해 버렸습니다`);
+  if (roundProblems(base).length || roundProblems({}).length) errors.push("형식 시험 — 바른 값을 막았습니다");
 }
 
 if (errors.length) {

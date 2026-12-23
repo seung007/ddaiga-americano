@@ -58,8 +58,8 @@ import PAST from "./races.past.json";
 
 export type RaceStatus = "접수중" | "접수예정" | "마감" | "예정";
 
-/** 화면에 내는 상태 — 저장값에 없는 「마감임박」을 날짜로 만든다 */
-export type DisplayStatus = RaceStatus | "마감임박";
+/** 화면에 내는 상태 — 저장값에 없는 「마감임박」「추가접수 중」을 날짜로 만든다 */
+export type DisplayStatus = RaceStatus | "마감임박" | "추가접수 중";
 
 export type Race = {
   /** URL 에 쓰는 짧은 id */
@@ -116,6 +116,8 @@ export type Race = {
    */
   /** 추가 접수 — 기간·방식 그대로 (예: 「9/18~9/22 선착순」) */
   extraRegistration?: string;
+  /** 추가접수 회차(2026-12-23) — `[{ name: "3차", start, end }]`, 날짜는 ISO 이고 양 끝 포함. 사람이 공식 공지에서 확인해 넣고 `currentStatus()` 가 이 날짜로 계산한다. 수집기는 쓰지 않는다 */
+  extraRounds?: { name: string; start: string; end: string }[];
   /** 취소·환불 기한 — 날짜(YYYY-MM-DD), 시각이 공지돼 있으면 「YYYY-MM-DD HH:mm」 */
   refundDeadline?: string;
   /** 참가권 매진 — 날짜(YYYY-MM-DD)와, 일부만 매진이면 무엇이 매진됐는지 (예: 「국내 참가권」) */
@@ -172,8 +174,11 @@ export function upcomingRaces(): Race[] {
 /** 남은 일수. 날짜가 없으면 null. */
 export function daysUntil(date: string | null): number | null {
   if (!date) return null;
-  const today = todayKst();
-  const ms = new Date(date + "T00:00:00Z").getTime() - new Date(today + "T00:00:00Z").getTime();
+  return daysBetween(todayKst(), date);
+}
+
+function daysBetween(from: string, to: string): number {
+  const ms = new Date(to + "T00:00:00Z").getTime() - new Date(from + "T00:00:00Z").getTime();
   return Math.round(ms / 86_400_000);
 }
 
@@ -211,17 +216,40 @@ export function distanceLabel(km: number): string {
 /** 마감 며칠 전부터 「마감임박」인가 */
 const CLOSING_SOON_DAYS = 7;
 
+/** 아직 안 끝난 추가접수 중 가장 이른 회차 */
+function nextRound(r: Race, today: string) {
+  return (r.extraRounds ?? []).filter((x) => x.end >= today).sort((a, b) => a.start.localeCompare(b.start))[0];
+}
+
 /**
  * 지금 접수 상태. `registrationEnd` 가 있으면 날짜로 계산하고, 없으면 저장된 `status`.
  * 대회 당일이 지난 것은 `upcomingRaces()` 가 이미 거른다.
+ *
+ * 2026-12-23 추가접수(`extraRounds`): 본접수가 끝났어도 회차 기간 안이면 「추가접수 중」, 회차가 다 지났으면 「마감」.
+ * 아직 시작 안 한 회차가 남아 있으면 「접수예정」 [자리에 없어 이렇게 정함] — 「마감」이면 곧 열리는 접수를 놓친다.
  */
-export function currentStatus(r: Race): DisplayStatus {
-  const today = todayKst();
+export function currentStatus(r: Race, today = todayKst()): DisplayStatus {
+  const main = mainStatus(r, today);
+  const round = main === "마감" ? nextRound(r, today) : undefined;
+  if (!round) return main;
+  return round.start <= today ? "추가접수 중" : "접수예정";
+}
+
+/** 지금 상태가 말하는 접수의 끝 날짜 — 본접수가 끝났고 회차가 남아 있으면 그 회차, 아니면 본접수. 목록·홈이 「~까지」로 쓴다 */
+export function openUntil(r: Race, today = todayKst()): { label: "접수" | "추가접수"; end: string } | null {
+  const main = mainStatus(r, today);
+  if (main === "마감") {
+    const round = nextRound(r, today);
+    return round ? { label: "추가접수", end: round.end } : null;
+  }
+  return r.registrationEnd ? { label: "접수", end: r.registrationEnd } : null;
+}
+
+function mainStatus(r: Race, today: string): Exclude<DisplayStatus, "추가접수 중"> {
   if (r.registrationEnd) {
     if (r.registrationEnd < today) return "마감";
     if (r.registrationStart && r.registrationStart > today) return "접수예정";
-    const left = daysUntil(r.registrationEnd);
-    if (left !== null && left <= CLOSING_SOON_DAYS) return "마감임박";
+    if (daysBetween(today, r.registrationEnd) <= CLOSING_SOON_DAYS) return "마감임박";
     return "접수중";
   }
   if (r.registrationStart && r.registrationStart > today) return "접수예정";
