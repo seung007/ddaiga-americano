@@ -4521,7 +4521,17 @@
         "checkedAt": "2026-12-08"
       }
     },
-    "weight": null,
+    "weight": {
+      "g": 295,
+      "sizeMm": 270,
+      "src": {
+        "from": "brand",
+        "url": "https://kor.mizuno.com/product/detail.html?product_no=12357",
+        "quote": "295g · 27.0cm 한쪽 기준",
+        "checkedAt": "2026-12-05",
+        "note": "수집기가 공식몰에서 읽은 값(auto.json weightG · weightBasis). 사양 그림에서 읽음"
+      }
+    },
     "softness": null
   },
   "on-cloudboom-volt": {
@@ -4672,7 +4682,18 @@
         "note": "여성 US 8 = 250mm"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 30.5,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-guide-19",
+        "quote": "Midsole softness 30.5 AC · Soft",
+        "checkedAt": "2026-11-24",
+        "note": "같은 모델 공용판 값(specs.ts 머리말)"
+      }
+    }
   },
   "saucony-paramount-max": {
     "stack": {
@@ -4725,7 +4746,17 @@
         "checkedAt": "2026-12-08"
       }
     },
-    "weight": null,
+    "weight": {
+      "g": 170,
+      "sizeMm": 270,
+      "src": {
+        "from": "brand",
+        "url": "https://kor.mizuno.com/product/detail.html?product_no=11319",
+        "quote": "170g · 270mm 한쪽 기준",
+        "checkedAt": "2026-12-05",
+        "note": "수집기가 공식몰에서 읽은 값(auto.json weightG · weightBasis). 사양 그림에서 읽음"
+      }
+    },
     "softness": null
   },
   "mizuno-hyperwarp-pro": {
@@ -4747,7 +4778,17 @@
         "checkedAt": "2026-12-08"
       }
     },
-    "weight": null,
+    "weight": {
+      "g": 200,
+      "sizeMm": 270,
+      "src": {
+        "from": "brand",
+        "url": "https://kor.mizuno.com/product/detail.html?product_no=11321",
+        "quote": "200g · 270mm 한쪽 기준",
+        "checkedAt": "2026-12-05",
+        "note": "수집기가 공식몰에서 읽은 값(auto.json weightG · weightBasis). 사양 그림에서 읽음"
+      }
+    },
     "softness": null
   },
   "mizuno-hyperwarp-pure": {
@@ -8564,5 +8605,254 @@
       }
     },
     "softness": null
+  },
+  "puma-deviate-nitro-4": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-4-%3Cbr%3Edeviate-nitro-4/312123.html",
+        "quote": "스택(Stack height) : 38mm/30mm",
+        "checkedAt": "2026-12-23",
+        "note": "푸마 한국 공식몰. 밑창 두께는 뒤꿈치(큰 값)"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-4-%3Cbr%3Edeviate-nitro-4/312123.html",
+        "quote": "드롭(Heel-to-Toe Drop) : 8mm",
+        "checkedAt": "2026-12-23"
+      }
+    },
+    "weight": {
+      "g": 250,
+      "sizeMm": 270,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-4-%3Cbr%3Edeviate-nitro-4/312123.html",
+        "quote": "무게 : 250g (UK 8 사이즈 기준)",
+        "checkedAt": "2026-12-23",
+        "note": "UK 8 = 270mm — 같은 페이지 사이즈별 표의 27cm 줄 중량이 이 무게와 같음"
+      }
+    },
+    "softness": null
+  },
+  "puma-deviate-nitro-elite-4": {
+    "stack": {
+      "mm": 40,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%EC%97%98%EB%A6%AC%ED%8A%B8-4-%3Cbr%3Edeviate-nitro-elite-4/312127.html",
+        "quote": "스택(Stack height) : 40mm/32mm",
+        "checkedAt": "2026-12-23",
+        "note": "푸마 한국 공식몰. 밑창 두께는 뒤꿈치(큰 값)"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%EC%97%98%EB%A6%AC%ED%8A%B8-4-%3Cbr%3Edeviate-nitro-elite-4/312127.html",
+        "quote": "드롭(Heel-to-Toe Drop) : 8mm",
+        "checkedAt": "2026-12-23"
+      }
+    },
+    "weight": {
+      "g": 170,
+      "sizeMm": 270,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%EC%97%98%EB%A6%AC%ED%8A%B8-4-%3Cbr%3Edeviate-nitro-elite-4/312127.html",
+        "quote": "무게 : 170g (UK 8 사이즈 기준)",
+        "checkedAt": "2026-12-23",
+        "note": "UK 8 = 270mm — 같은 페이지 사이즈별 표의 27cm 줄 중량이 이 무게와 같음"
+      }
+    },
+    "softness": null
+  },
+  "puma-deviate-pure-nitro": {
+    "stack": {
+      "mm": 38,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%ED%93%A8%EC%96%B4-%3Cbr%3Edeviate-pure-nitro/313904.html",
+        "quote": "스택하이츠(힐투토) : 38mm / 30mm",
+        "checkedAt": "2026-12-23",
+        "note": "푸마 한국 공식몰. 밑창 두께는 뒤꿈치(큰 값)"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%ED%93%A8%EC%96%B4-%3Cbr%3Edeviate-pure-nitro/313904.html",
+        "quote": "드롭 : 8mm",
+        "checkedAt": "2026-12-23"
+      }
+    },
+    "weight": {
+      "g": 220,
+      "sizeMm": 270,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%ED%93%A8%EC%96%B4-%3Cbr%3Edeviate-pure-nitro/313904.html",
+        "quote": "무게 : 220g (270mm) / 180g (235mm)",
+        "checkedAt": "2026-12-23"
+      }
+    },
+    "softness": null
+  },
+  "puma-fast-r-nitro-elite-3": {
+    "stack": {
+      "mm": 40,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%EC%97%98%EB%A6%AC%ED%8A%B8-3-%3Cbr%3Efast-r-nitro-elite-3/312060.html",
+        "quote": "스택(Stack height) : 40mm/32mm",
+        "checkedAt": "2026-12-23",
+        "note": "푸마 한국 공식몰. 밑창 두께는 뒤꿈치(큰 값)"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%EC%97%98%EB%A6%AC%ED%8A%B8-3-%3Cbr%3Efast-r-nitro-elite-3/312060.html",
+        "quote": "드롭(Heel-to-toe drop) : 8mm",
+        "checkedAt": "2026-12-23"
+      }
+    },
+    "weight": {
+      "g": 170,
+      "sizeMm": 270,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%95%8C-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%EC%97%98%EB%A6%AC%ED%8A%B8-3-%3Cbr%3Efast-r-nitro-elite-3/312060.html",
+        "quote": "무게 : 170g (UK 8 사이즈 기준)",
+        "checkedAt": "2026-12-23",
+        "note": "UK 8 = 270mm — 같은 페이지 사이즈별 표의 27cm 줄 중량이 이 무게와 같음"
+      }
+    },
+    "softness": null
+  },
+  "puma-magnify-nitro-3": {
+    "stack": {
+      "mm": 40,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%EB%A7%A4%EA%B7%B8%EB%8B%88%ED%8C%8C%EC%9D%B4-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-3-%3Cbr%3Emagnify-nitro-3/311046.html",
+        "quote": "스택(Stack height) : 40mm/30mm",
+        "checkedAt": "2026-12-23",
+        "note": "푸마 한국 공식몰. 밑창 두께는 뒤꿈치(큰 값)"
+      }
+    },
+    "drop": {
+      "mm": 10,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%EB%A7%A4%EA%B7%B8%EB%8B%88%ED%8C%8C%EC%9D%B4-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-3-%3Cbr%3Emagnify-nitro-3/311046.html",
+        "quote": "드롭(Heel-to-toe drop) : 10mm",
+        "checkedAt": "2026-12-23"
+      }
+    },
+    "weight": {
+      "g": 260,
+      "sizeMm": 270,
+      "src": {
+        "from": "brand",
+        "url": "https://kr.puma.com/kr/ko/pd/%EB%A7%A4%EA%B7%B8%EB%8B%88%ED%8C%8C%EC%9D%B4-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-3-%3Cbr%3Emagnify-nitro-3/311046.html",
+        "quote": "무게 : 260g (UK 8 사이즈 기준)",
+        "checkedAt": "2026-12-23",
+        "note": "UK 8 = 270mm — 이 페이지에는 사이즈별 중량이 없고, 푸마 한국몰 디비에이트 나이트로 4 페이지에서 확인(UK 8 기준 250g = 27cm 줄 250g)"
+      }
+    },
+    "softness": null
+  },
+  "saucony-endorphin-trainer": {
+    "stack": {
+      "mm": 41,
+      "src": {
+        "from": "brand",
+        "url": "https://saucony.co.kr/product/detail.html?product_no=213",
+        "quote": "OFFSET: 8mm (41/33mm)",
+        "checkedAt": "2026-12-23",
+        "note": "써코니 한국 공식몰 상품 페이지의 사양 그림(TECH SHEET)에서 읽음. 밑창 두께는 뒤꿈치(큰 값)"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "brand",
+        "url": "https://saucony.co.kr/product/detail.html?product_no=213",
+        "quote": "OFFSET: 8mm (41/33mm)",
+        "checkedAt": "2026-12-23",
+        "note": "써코니 한국 공식몰 상품 페이지의 사양 그림(TECH SHEET)에서 읽음"
+      }
+    },
+    "weight": null,
+    "softness": null
+  },
+  "nike-im9291": {
+    "stack": null,
+    "drop": null,
+    "weight": {
+      "g": 224,
+      "sizeMm": 250,
+      "src": {
+        "from": "brand",
+        "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%80%98%EC%8A%A4%ED%8A%B8-7-%EC%97%AC%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-Wfz4vY4W/IM9291-004",
+        "quote": "224g · 250mm 기준",
+        "checkedAt": "2026-12-07",
+        "note": "수집기가 공식몰에서 읽은 값(auto.json weightG · weightBasis)"
+      }
+    },
+    "softness": null
+  },
+  "asics-gel-kayano-33-w": {
+    "stack": {
+      "mm": 39,
+      "src": {
+        "from": "brand",
+        "url": "https://www.asics.com/us/en-us/blog/gt-2000-everything-you-need-to-know/",
+        "quote": "Stack Height M 32 – 40 mm | W 31 – 39 mm (GEL-KAYANO 33 열)",
+        "checkedAt": "2026-11-27",
+        "note": "아식스 공식 블로그. 2026-11-27 Chrome 으로 읽음. 밑창 두께는 뒤꿈치(큰 값). 여성 칸(W) 값"
+      }
+    },
+    "drop": {
+      "mm": 8,
+      "src": {
+        "from": "brand",
+        "url": "https://www.asics.com/us/en-us/gel-kayano-33/p/ANA_1011C167-002.html",
+        "quote": "HEEL DROP 8 mm",
+        "checkedAt": "2026-11-27",
+        "note": "같은 모델 공용판 값(specs.ts 머리말). 아식스 미국 공식몰. 2026-11-27 Chrome 으로 robots.txt 확인 뒤 읽음"
+      }
+    },
+    "weight": {
+      "g": 259,
+      "sizeMm": 250,
+      "src": {
+        "from": "brand",
+        "url": "https://www.asics.com/us/en-us/blog/gt-2000-everything-you-need-to-know/",
+        "quote": "Weight* M 298 g | W 259 g",
+        "checkedAt": "2026-11-27",
+        "note": "여성 칸(W) 값. 「based on men’s size 9 and women’s size 8」 여성 US 8 = 250mm. 한국 공식몰 무게(auto.json) 259g 과 같음"
+      }
+    },
+    "softness": {
+      "label": "soft",
+      "value": 32.8,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-kayano-33",
+        "quote": "Midsole softness 32.8 AC · Soft",
+        "checkedAt": "2026-11-24",
+        "note": "같은 모델 공용판 값(specs.ts 머리말)"
+      }
+    }
   }
 }
