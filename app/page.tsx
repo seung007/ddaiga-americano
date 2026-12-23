@@ -341,12 +341,12 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* 게시판 입구 */}
+      {/* 커뮤니티 입구 */}
       <section className="mx-auto max-w-3xl px-5 py-12">
         <Link href="/community" className="press flex items-center justify-between gap-4 rounded-2xl bg-[#F5F5F5] p-6 text-[#111111]">
           <span>
-            <span className="block text-xl font-semibold">추천이 애매했나요?</span>
-            <span className="mt-1 block text-sm text-[#4B5059]">게시판에 궁금한 점이나 문의 사항 적고 물어보세요</span>
+            <span className="block text-xl font-semibold">러닝 이야기, 여기서 나눠요</span>
+            <span className="mt-1 block text-sm text-[#4B5059]">커뮤니티에 오늘 뛴 이야기나 궁금한 신발을 편하게 적어 보세요</span>
           </span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />

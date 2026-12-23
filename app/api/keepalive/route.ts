@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { serverDb } from "@/lib/talk/server";
 
 /**
  * Supabase 자동 정지 방지 (2026-09-23) — Vercel Cron 이 하루 한 번 부른다 (`vercel.json`).
@@ -12,8 +13,10 @@ import { createClient } from "@supabase/supabase-js";
  * ⚠️ 한계: "하루 한 번 API 읽기가 정지를 막는다"는 건 널리 쓰이는 방법이지 Supabase 가
  *    보장한 조건이 아니다(정지 판정 기준은 공개되지 않음). 막히지 않으면 대시보드에서 직접 재개.
  *
- * 비밀값을 새로 만들지 않는다 — 브라우저에 이미 노출된 anon 키·URL 을 그대로 쓴다.
- * 누가 이 주소를 불러도 id 하나 읽는 것뿐이라 막을 이유가 없다.
+ * 읽기는 브라우저에 이미 노출된 anon 키·URL 을 그대로 쓴다.
+ *
+ * 2026-12-24: 커뮤니티의 5년 지난 원문과 IP 지우기를 여기에 붙였다(hyun 님 결정, 새 서비스 없이 하루 한 번).
+ * DB 함수 community_purge_old() 가 5년 지난 줄만 지운다. 누가 이 주소를 여러 번 불러도 결과가 같다.
  * `CRON_SECRET` 을 Vercel 에 설정하면 그때부터는 Cron 호출만 받는다.
  */
 export async function GET(request: Request) {
@@ -37,5 +40,14 @@ export async function GET(request: Request) {
     console.error("[keepalive] Supabase 조회 실패", error);
     return Response.json({ ok: false, error: error.message, code: error.code, ms }, { status: 500 });
   }
-  return Response.json({ ok: true, ms });
+
+  // 지우기가 실패해도 정지 방지 읽기는 이미 됐다. 그래도 Cron 로그에 보이게 500 으로 낸다
+  const db = serverDb();
+  if (!db) return Response.json({ ok: true, ms, purged: null, reason: "service key missing" });
+  const purge = await db.rpc("community_purge_old");
+  if (purge.error) {
+    console.error("[keepalive] 커뮤니티 5년 지난 원문 지우기 실패", purge.error);
+    return Response.json({ ok: false, step: "purge", ms }, { status: 500 });
+  }
+  return Response.json({ ok: true, ms, purged: purge.data });
 }
