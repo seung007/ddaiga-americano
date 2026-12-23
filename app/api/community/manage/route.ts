@@ -15,10 +15,9 @@ export async function GET(req: Request) {
   const filter = q.get("filter");
   const from = Math.max(0, Number(q.get("from")) || 0);
   let sel = db.from("community_private")
-    .select("target_type, target_id, nickname, original, hidden_reason, check_reason, created_at")
+    .select("target_type, target_id, nickname, original, hidden_reason, created_at")
     .order("created_at", { ascending: false }).range(from, from + PAGE - 1);
   if (filter === "hidden") sel = sel.not("hidden_reason", "is", null);
-  if (filter === "check") sel = sel.not("check_reason", "is", null);
   const { data: priv, error } = await sel;
   if (error) {
     console.error("[community] 운영자 목록 조회 실패", error.message);
@@ -42,7 +41,7 @@ export async function GET(req: Request) {
       type: r.target_type, id: r.target_id, postId: x?.post_id ?? r.target_id, tag: x?.tag ?? null,
       nickname: r.nickname, original: r.original, shown: x?.shown ?? "", operator: x?.is_operator ?? false,
       deletedAt: x?.deleted_at ?? null, hiddenAt: x?.hidden_at ?? null,
-      hiddenReason: r.hidden_reason, checkReason: r.check_reason, createdAt: r.created_at,
+      hiddenReason: r.hidden_reason, createdAt: r.created_at,
     };
   });
   return Response.json({ ok: true, rows, more: priv.length === PAGE });

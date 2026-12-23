@@ -115,7 +115,8 @@ export default function TermsPage() {
         <h2 className="text-base font-semibold text-gray-900 mb-3">7. 커뮤니티</h2>
         <ul className="text-sm leading-relaxed text-gray-700 space-y-2 list-disc list-inside">
           <li>글과 답글의 내용은 쓴 사람의 책임입니다. 부상·통증 이야기는 경험 공유이며 진단이나 치료를 대신하지 않습니다.</li>
-          <li>욕설은 가려져 올라갑니다. 혐오·비하, 협박, 다른 사람의 개인정보, 광고, 도배는 운영자가 확인할 때까지 보이지 않거나 지워질 수 있습니다.</li>
+          <li>정해 둔 욕설 낱말은 자동으로 가려져 올라갑니다. 그 밖의 글은 쓰는 즉시 보입니다.</li>
+          <li>혐오·비하, 협박, 다른 사람의 개인정보, 광고, 도배는 운영자가 확인한 뒤 지울 수 있습니다. 글과 답글의 신고 단추로 알려 주세요. 신고만으로 글이 사라지지는 않습니다.</li>
           <li>글과 답글은 쓸 때 넣은 비밀번호로 지웁니다. 비밀번호를 잊으면 직접 지울 수 없습니다.</li>
           <li>지운 글은 화면에서 사라지며, 원문과 IP의 보관은 <a href="/privacy" className="underline">개인정보 처리방침</a>을 따릅니다.</li>
         </ul>

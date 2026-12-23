@@ -2,6 +2,9 @@
 -- **2026-09-23_community.sql 을 먼저 실행한 뒤** SQL Editor 에서 실행.
 -- ✅ 2026-09-23 두 파일 모두 실DB 실행 완료. anon 역할로 글·댓글(글쓴이 판정)·공감·후기·신고·update 차단을 트랜잭션 안에서 확인 후 롤백
 --
+-- 2026-12-24: 알림에서 내용을 뺐다. 이 파일을 다시 돌려도 내용이 나가지 않게 여기도 고쳤다.
+--   지금 쓰는 함수는 2026-12-24_notify_no_content.sql. 이 파일을 돌렸으면 그 파일도 다시 돌린다.
+--
 -- 왜: 글·댓글·후기·신고가 들어와도 운영자가 알 경로가 없었음(2026-08 기록부터).
 --     마라톤온라인 최다 댓글 글은 글쓴이가 하루 안에 답례 — 답이 늦으면 대화가 끊김.
 --
@@ -45,15 +48,15 @@ begin
   --    댓글 insert 때 "record new has no field question" 으로 **insert 자체가 실패**함.
   --    그래서 테이블마다 IF 분기로 나눔.
   if tg_table_name = 'community_posts' then
-    v_msg := '📝 새 글: ' || left(new.question, 120) || E'\n' || v_base || '/community/' || new.id;
+    v_msg := '📝 새 글' || E'\n' || v_base || '/community/' || new.id;
   elsif tg_table_name = 'community_comments' then
-    v_msg := '💬 새 댓글: ' || left(new.body, 120) || E'\n' || v_base || '/community/' || new.post_id;
+    v_msg := '💬 새 답글' || E'\n' || v_base || '/community/' || new.post_id;
   elsif tg_table_name = 'shoe_reactions' then
-    v_msg := '👟 신발 후기 (' || new.shoe_id || '): ' || left(coalesce(new.note, ''), 120) || E'\n' || v_base || '/shoes/' || new.shoe_id;
+    v_msg := '👟 신발 후기' || E'\n' || v_base || '/shoes/' || new.shoe_id;
   elsif tg_table_name = 'race_reactions' then
-    v_msg := '🏅 대회 후기 (' || new.race_id || '): ' || left(coalesce(new.note, ''), 120) || E'\n' || v_base || '/races/' || new.race_id;
+    v_msg := '🏅 대회 후기' || E'\n' || v_base || '/races/' || new.race_id;
   elsif tg_table_name = 'reports' then
-    v_msg := '🚨 신고 ' || new.target_type || ' ' || new.target_id || ': ' || left(coalesce(new.reason, ''), 120);
+    v_msg := '🚨 신고' || E'\n' || v_base || '/community';
   end if;
 
   if v_msg is not null then

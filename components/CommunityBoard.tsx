@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
+import KeepNote from "@/components/KeepNote";
+import ReportButton from "@/components/ReportButton";
 import { gtagEvent } from "@/lib/gtag";
 import { forgetReaction, hasReacted, rememberReaction } from "@/lib/community";
 import {
@@ -18,6 +20,8 @@ import {
  * · 이야기 탭은 눌러 들어가지 않는다. 글 전체와 답글이 한 화면에 있고 바로 아래에서 답글을 쓴다
  * · 공지만 제목 목록 → /community/[id]. 그 화면도 이 파일이 그린다(noticeId)
  * · 읽기는 공개 열쇠로 바로, 쓰기 · 지우기 · 추천은 서버 길(/api/community/*)로
+ * · data-clarity-mask: 방문 기록 도구(Microsoft Clarity)가 화면 글자를 가져가므로, 이 화면의 글자는
+ *   브라우저에서 지운 뒤 보내게 한다. 글 내용을 바깥 회사로 보내지 않기로 했다(2026-12-24)
  * · 조회 실패를 글이 없는 것처럼 보이게 하지 않는다. 예시 글을 넣지 않는다
  */
 
@@ -121,6 +125,7 @@ function WriteForm({ label, placeholder, button, autoFocus, send, className }: {
         <button disabled={busy} className={MAIN}>{busy ? "올리는 중" : button}</button>
       </div>
       {error && <p role="alert" className="text-sm text-[#b42318]">{error}</p>}
+      <KeepNote />
     </form>
   );
 }
@@ -221,11 +226,7 @@ export default function CommunityBoard({ noticeId }: { noticeId?: string }) {
   }
 
   const done = (r: Extract<WriteResult, { ok: true }>, what: string) =>
-    setToast(
-      r.held ? `${what} 받았어요. 운영자가 확인한 뒤 보여요`
-        : r.masked ? "거친 말은 가리고 올렸어요"
-        : `${what} 올렸어요`
-    );
+    setToast(r.masked ? "거친 말은 가리고 올렸어요" : `${what} 올렸어요`);
 
   async function writePost(v: { text: string; nickname: string; password: string }) {
     const r = await talkPost<WriteResult>("post", { ...v, tab });
@@ -288,7 +289,7 @@ export default function CommunityBoard({ noticeId }: { noticeId?: string }) {
   const list = tab === "notice" && !noticeId;
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-5 pb-20 text-base leading-relaxed text-[#171717] [overflow-wrap:anywhere] [word-break:keep-all]">
+    <main data-clarity-mask="true" className="mx-auto w-full max-w-3xl px-5 pb-20 text-base leading-relaxed text-[#171717] [overflow-wrap:anywhere] [word-break:keep-all]">
       {noticeId
         ? <p className="mb-2 mt-8 text-[34px] font-bold leading-[1.15]">커뮤니티</p>
         : <h1 className="mb-2 mt-8 text-[34px] font-bold leading-[1.15]">커뮤니티</h1>}
@@ -378,6 +379,7 @@ export default function CommunityBoard({ noticeId }: { noticeId?: string }) {
                   삭제
                 </button>
               )}
+              {!gone && !p.is_operator && <ReportButton targetType="post" targetId={p.id} className={`${ACT} min-w-11 !pr-0 pl-2.5`} />}
             </div>
             {p.community_comments.length > 0 && (
               <div className="ml-0.5 grid gap-2.5 border-l-[3px] border-[#e5e7eb] pl-3.5">
@@ -396,6 +398,7 @@ export default function CommunityBoard({ noticeId }: { noticeId?: string }) {
                           삭제
                         </button>
                       )}
+                      {!c.is_operator && <ReportButton targetType="comment" targetId={c.id} className="min-h-11 min-w-11 text-right text-sm" />}
                     </div>
                     <p className="whitespace-pre-wrap">{c.body}</p>
                   </div>

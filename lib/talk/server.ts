@@ -1,8 +1,6 @@
 import { createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { isIP } from "node:net";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { readWithAi } from "@/lib/talk/ai";
-import { applyFlags, wordFlags } from "@/lib/talk/words";
 
 /**
  * 커뮤니티 서버 쪽 (2026-12-24) — 서버 열쇠를 쓰는 코드는 여기를 지난다. 클라이언트에서 import 하지 않는다.
@@ -48,36 +46,6 @@ export async function checkPw(pw: string, stored: string): Promise<boolean> {
   const want = Buffer.from(key, "base64");
   const got = await derive(pw, Buffer.from(salt, "base64"), Number(n), Number(r), Number(p));
   return want.length === got.length && timingSafeEqual(want, got);
-}
-
-// ─── 거르기 — 낱말 목록과 AI 가 표시한 자리만 가린다 ─────────────
-/** AI 가 낱말이 아니라 문장을 통째로 돌려주면 가리지 않고 확인 표시만 남긴다 */
-const AI_WORD_MAX = 20;
-/** 운영자가 가리지 말라고 정한 말. AI 가 골라도 가리지 않는다 */
-const KEEP = /죽을|죽겠|미쳤|미친\s?듯/;
-
-export type Screened = { text: string; masked: boolean; hidden: string | null; check: string | null };
-
-export async function screen(text: string, recent: string[]): Promise<Screened> {
-  const flags = wordFlags(text);
-  const v = await readWithAi(text, recent);
-  let check = v?.action === "check" ? v.reason || "애매함" : null;
-  if (v && v.action !== "check") {
-    for (const w of v.mask) {
-      if (KEEP.test(w)) continue;
-      if (w.length > AI_WORD_MAX) {
-        check ??= "AI 가 긴 구절을 골라 가리지 않음";
-        continue;
-      }
-      for (let i = text.indexOf(w); i >= 0; i = text.indexOf(w, i + w.length)) flags.fill(true, i, i + w.length);
-    }
-  }
-  return {
-    text: applyFlags(text, flags),
-    masked: flags.includes(true),
-    hidden: v?.action === "hold" ? v.reason || "운영자 확인" : null,
-    check,
-  };
 }
 
 // ─── 운영자 — 암호를 맞히면 서명한 쿠키를 준다. 암호를 바꾸면 전에 준 쿠키는 모두 못 쓴다 ───

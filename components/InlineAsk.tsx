@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { supabaseConfigured } from "@/lib/supabase";
+import KeepNote from "@/components/KeepNote";
 import { gtagEvent } from "@/lib/gtag";
 import { PW_MIN, rollNick, TABS, TALK_MAX, talkPost, type TalkTab, type WriteResult } from "@/lib/talk/shared";
 
@@ -65,7 +66,7 @@ export default function InlineAsk({
   const [text, setText] = useState("");
   const [pw, setPw] = useState("");
   const [nick, setNick] = useState("");
-  const [state, setState] = useState<"idle" | "sending" | "done" | "held">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
   /** `board_write_start` 는 한 번만 보낸다. */
   const started = useRef(false);
@@ -91,7 +92,7 @@ export default function InlineAsk({
       setState("idle");
       return setError(r.message);
     }
-    setState(r.held ? "held" : "done");
+    setState("done");
     setText("");
     setPw("");
     setNick(rollNick(nick));
@@ -100,13 +101,11 @@ export default function InlineAsk({
     gtagEvent("board_write_complete", { from, tag });
   }
 
-  if (state === "done" || state === "held") {
+  if (state === "done") {
     return (
       <section className="my-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-        <p className="font-medium text-emerald-900">
-          {state === "held" ? "글을 받았어요. 운영자가 확인한 뒤 보여요." : "글이 올라갔어요."}
-        </p>
-        {state === "done" && <p className="mt-1 text-sm leading-relaxed text-emerald-800">커뮤니티의 {label} 탭에서 볼 수 있어요.</p>}
+        <p className="font-medium text-emerald-900">글이 올라갔어요.</p>
+        <p className="mt-1 text-sm leading-relaxed text-emerald-800">커뮤니티의 {label} 탭에서 볼 수 있어요.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link
             href={`/community?tab=${tab}`}
@@ -172,6 +171,7 @@ export default function InlineAsk({
           </button>
         </div>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+        <KeepNote />
         <p className="text-xs text-gray-400">
           개인정보는 적지 마세요. 의료 상담이 아니고, 통증이 계속되면 병원 진료를 권해요.
         </p>
