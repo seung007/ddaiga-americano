@@ -61,9 +61,8 @@ export default function CommunityManage() {
     return r.ok;
   }
 
-  // data-clarity-mask: 방문 기록 도구(Microsoft Clarity)가 이 안의 글자를 브라우저에서 지운 뒤 보내게 한다
   return (
-    <main data-clarity-mask="true" className="mx-auto w-full max-w-3xl px-5 pb-20 text-base leading-relaxed text-[#171717] [overflow-wrap:anywhere] [word-break:keep-all]">
+    <main className="mx-auto w-full max-w-3xl px-5 pb-20 text-base leading-relaxed text-[#171717] [overflow-wrap:anywhere] [word-break:keep-all]">
       <h1 className="mb-2 mt-8 text-[28px] font-bold leading-tight">커뮤니티 운영</h1>
       <p role="status" className="min-h-6 text-sm text-[#5f6368]">{msg}</p>
 

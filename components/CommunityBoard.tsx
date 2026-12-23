@@ -20,8 +20,7 @@ import {
  * · 이야기 탭은 눌러 들어가지 않는다. 글 전체와 답글이 한 화면에 있고 바로 아래에서 답글을 쓴다
  * · 공지만 제목 목록 → /community/[id]. 그 화면도 이 파일이 그린다(noticeId)
  * · 읽기는 공개 열쇠로 바로, 쓰기 · 지우기 · 추천은 서버 길(/api/community/*)로
- * · data-clarity-mask: 방문 기록 도구(Microsoft Clarity)가 화면 글자를 가져가므로, 이 화면의 글자는
- *   브라우저에서 지운 뒤 보내게 한다. 글 내용을 바깥 회사로 보내지 않기로 했다(2026-12-24)
+ * · 글 내용을 바깥 회사로 보내지 않는다(2026-12-24)
  * · 조회 실패를 글이 없는 것처럼 보이게 하지 않는다. 예시 글을 넣지 않는다
  */
 
@@ -289,7 +288,7 @@ export default function CommunityBoard({ noticeId }: { noticeId?: string }) {
   const list = tab === "notice" && !noticeId;
 
   return (
-    <main data-clarity-mask="true" className="mx-auto w-full max-w-3xl px-5 pb-20 text-base leading-relaxed text-[#171717] [overflow-wrap:anywhere] [word-break:keep-all]">
+    <main className="mx-auto w-full max-w-3xl px-5 pb-20 text-base leading-relaxed text-[#171717] [overflow-wrap:anywhere] [word-break:keep-all]">
       {noticeId
         ? <p className="mb-2 mt-8 text-[34px] font-bold leading-[1.15]">커뮤니티</p>
         : <h1 className="mb-2 mt-8 text-[34px] font-bold leading-[1.15]">커뮤니티</h1>}
