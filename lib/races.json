@@ -288,7 +288,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/19th-national-new-year-shirtless-marathon-092b37aa38f04ab7bec53a1183237bfa",
     "officialUrl": "https://r.dgrunner.co.kr:9023/run/1100.asp?T=3&wgu=1",
     "factsFrom": "모음",
-    "checkedAt": "2026-12-06",
+    "checkedAt": "2026-12-23",
     "checkedBy": "수집기"
   },
   {
@@ -310,7 +310,7 @@
     "sourceUrl": "https://www.kormarathon.com/ko/races/hope-dream-24th-winter-international-marathon-2fa4f4185ca443e8b68f78819df2c113",
     "officialUrl": "https://dkrun.co.kr",
     "factsFrom": "모음",
-    "checkedAt": "2026-12-06",
+    "checkedAt": "2026-12-23",
     "checkedBy": "수집기"
   },
   {
@@ -670,7 +670,7 @@
       21.0975,
       31
     ],
-    "status": "접수중",
+    "status": "마감",
     "venue": "전주월드컵경기장",
     "registrationStart": "2026-11-30",
     "registrationEnd": "2026-12-20",

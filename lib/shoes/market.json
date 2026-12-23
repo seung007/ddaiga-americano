@@ -1,13 +1,23 @@
 {
   "adidas-adizero-adios-pro-4": {
     "source": "KREAM",
-    "url": "https://kream.co.kr/products/374412",
-    "salePriceKrw": 148000,
+    "url": "https://kream.co.kr/products/604673",
+    "salePriceKrw": 146000,
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
+  },
+  "adidas-adizero-adios-pro-5": {
+    "source": "KREAM",
+    "url": "https://kream.co.kr/products/1106902",
+    "salePriceKrw": 235000,
+    "soldOut": false,
+    "available": true,
+    "firstSeen": "2026-12-23",
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "adidas-adizero-boston-13": {
     "source": "그랜드스테이지",
@@ -17,40 +27,40 @@
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "adidas-adizero-evo-sl": {
     "source": "그랜드스테이지",
     "url": "https://grandstage.a-rt.com/product?prdtNo=1020120215",
     "listPriceKrw": 209000,
-    "salePriceKrw": 167000,
+    "salePriceKrw": 156000,
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "adidas-adizero-evo-sl-2": {
     "source": "KREAM",
-    "url": "https://kream.co.kr/products/1210869",
-    "salePriceKrw": 170000,
+    "url": "https://kream.co.kr/products/1210863",
+    "salePriceKrw": 159000,
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "adidas-supernova-rise-3": {
     "source": "그랜드스테이지",
-    "url": "https://grandstage.a-rt.com/product?prdtNo=1020131502",
+    "url": "https://grandstage.a-rt.com/product?prdtNo=1020131503",
     "listPriceKrw": 169000,
-    "salePriceKrw": 135000,
+    "salePriceKrw": 126000,
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "brooks-adrenaline-gts-25": {
     "source": "그랜드스테이지",
@@ -59,8 +69,8 @@
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "brooks-adrenaline-gts-25-w": {
     "source": "그랜드스테이지",
@@ -69,8 +79,8 @@
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "brooks-ghost-17": {
     "source": "그랜드스테이지",
@@ -79,18 +89,19 @@
     "soldOut": true,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "brooks-glycerin-22": {
     "source": "그랜드스테이지",
     "url": "https://grandstage.a-rt.com/product?prdtNo=1020119962",
-    "salePriceKrw": 209000,
+    "listPriceKrw": 209000,
+    "salePriceKrw": 125000,
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "brooks-glycerin-23": {
     "source": "KREAM",
@@ -99,38 +110,41 @@
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-07",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "brooks-glycerin-gts-22": {
     "source": "그랜드스테이지",
     "url": "https://grandstage.a-rt.com/product?prdtNo=1020119854",
-    "salePriceKrw": 209000,
+    "listPriceKrw": 209000,
+    "salePriceKrw": 125000,
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "brooks-glycerin-gts-23": {
     "source": "그랜드스테이지",
     "url": "https://grandstage.a-rt.com/product?prdtNo=1020127226",
-    "salePriceKrw": 209000,
+    "listPriceKrw": 209000,
+    "salePriceKrw": 146000,
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "brooks-glycerin-max-2": {
     "source": "그랜드스테이지",
     "url": "https://grandstage.a-rt.com/product?prdtNo=1020127231",
-    "salePriceKrw": 249000,
+    "listPriceKrw": 249000,
+    "salePriceKrw": 174000,
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "hoka-bondi-9": {
     "source": "온유어마크",
@@ -138,8 +152,8 @@
     "soldOut": true,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "hoka-clifton-10": {
     "source": "온유어마크",
@@ -147,8 +161,8 @@
     "soldOut": true,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "hoka-clifton-10-w": {
     "source": "온유어마크",
@@ -157,8 +171,8 @@
     "soldOut": false,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "hoka-rocket-x-2": {
     "source": "온유어마크",
@@ -166,8 +180,8 @@
     "soldOut": true,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   },
   "hoka-rocket-x-3": {
     "source": "온유어마크",
@@ -176,7 +190,7 @@
     "soldOut": true,
     "available": true,
     "firstSeen": "2026-12-17",
-    "lastSeen": "2026-12-19",
-    "checkedAt": "2026-12-19"
+    "lastSeen": "2026-12-23",
+    "checkedAt": "2026-12-23"
   }
 }
