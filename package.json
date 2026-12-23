@@ -60,6 +60,7 @@
     "check:races:live": "node scripts/check-races.mjs --live",
     "races:sweep": "node scripts/races-sweep.mjs",
     "race:add": "node scripts/race-add.mjs",
+    "gaps": "node scripts/shoe-gaps.mjs",
     "report": "node scripts/report.mjs"
   },
   "dependencies": {
