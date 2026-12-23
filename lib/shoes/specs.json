@@ -4650,7 +4650,17 @@
         "note": "남성 US 9 = 270mm"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 25.8,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/new-balance-ellipse",
+        "quote": "Midsole softness 25.8 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "saucony-guide-19-w": {
     "stack": {
@@ -4725,7 +4735,17 @@
         "note": "남성 US 9 = 270mm"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 28.3,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-paramount-max",
+        "quote": "Midsole softness 28.3 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "mizuno-hyperwarp-elite": {
     "stack": {
@@ -5008,7 +5028,17 @@
         "checkedAt": "2026-12-14"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 31.1,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-clifton-11",
+        "quote": "Midsole softness 31.1 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "brooks-adrenaline-gts-26": {
     "stack": {
@@ -5070,7 +5100,17 @@
         "checkedAt": "2026-12-14"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 30.3,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-adios-pro-5",
+        "quote": "Midsole softness 30.3 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "saucony-endorphin-speed-6": {
     "stack": {
@@ -5101,7 +5141,17 @@
         "checkedAt": "2026-12-14"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 33.5,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-endorphin-speed-6",
+        "quote": "Midsole softness 33.5 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "adidas-adizero-evo-sl-2": {
     "stack": {
@@ -5132,7 +5182,17 @@
         "checkedAt": "2026-12-14"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 35.6,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-evo-sl-2",
+        "quote": "Midsole softness 35.6 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "hoka-mach-7": {
     "stack": {
@@ -5163,7 +5223,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 41.7,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-mach-7",
+        "quote": "Midsole softness 41.7 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "hoka-cielo-x1-3-0": {
     "stack": {
@@ -5194,7 +5264,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 32.9,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-cielo-x-1-3-0",
+        "quote": "Midsole softness 32.9 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "hoka-rocket-x-3": {
     "stack": {
@@ -5225,7 +5305,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 34.3,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-rocket-x-3",
+        "quote": "Midsole softness 34.3 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "hoka-clifton-pro": {
     "stack": {
@@ -5256,7 +5346,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 37.0,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-clifton-pro",
+        "quote": "Midsole softness 37.0 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "hoka-mach-x-3": {
     "stack": {
@@ -5287,7 +5387,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 32.5,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-mach-x-3",
+        "quote": "Midsole softness 32.5 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "hoka-arahi-9": {
     "stack": {
@@ -5318,7 +5428,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 32.9,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-arahi-9",
+        "quote": "Midsole softness 32.9 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "hoka-gaviota-6": {
     "stack": {
@@ -5349,7 +5469,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 32.6,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-gaviota-6",
+        "quote": "Midsole softness 32.6 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "hoka-skyward-x-2": {
     "stack": {
@@ -5380,7 +5510,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 31.9,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-skyward-x-2",
+        "quote": "Midsole softness 31.9 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "adidas-hyperboost-edge": {
     "stack": {
@@ -5411,7 +5551,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 32.5,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-hyperboost-edge",
+        "quote": "Midsole softness 32.5 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "adidas-hyperboost-run": {
     "stack": {
@@ -5442,7 +5592,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 38.7,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-hyperboost-run",
+        "quote": "Midsole softness 38.7 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "adidas-adizero-adios-pro-evo-3": {
     "stack": {
@@ -5473,7 +5633,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 21.0,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-adios-pro-evo-3",
+        "quote": "Midsole softness 21.0 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "adidas-adizero-prime-x-evo": {
     "stack": {
@@ -5535,7 +5705,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 36.1,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-prime-x-3-strung",
+        "quote": "Midsole softness 36.1 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "brooks-ghost-amp": {
     "stack": {
@@ -5566,7 +5746,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 34.0,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-ghost-amp",
+        "quote": "Midsole softness 34.0 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "brooks-glycerin-max-3": {
     "stack": {
@@ -5597,7 +5787,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 25.0,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-glycerin-max-3",
+        "quote": "Midsole softness 25.0 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "brooks-hyperion-elite-6": {
     "stack": {
@@ -5628,7 +5828,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 28.3,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-hyperion-elite-6",
+        "quote": "Midsole softness 28.3 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "brooks-hyperion-max-4": {
     "stack": {
@@ -5659,7 +5869,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 24.6,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-hyperion-max-4",
+        "quote": "Midsole softness 24.6 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "brooks-beast-gts-26": {
     "stack": {
@@ -5690,7 +5910,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "firm",
+      "value": 42.9,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-beast-gts-26",
+        "quote": "Midsole softness 42.9 AC · Firm",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "asics-gel-nimbus-29": {
     "stack": {
@@ -5752,7 +5982,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": null,
+      "value": 22.9,
+      "unit": "HA",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-s-4-yogiri",
+        "quote": "Midsole softness (old method) 22.9 HA",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "nike-pegasus-plus-2": {
     "stack": {
@@ -5783,7 +6023,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 29.8,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-pegasus-plus-2",
+        "quote": "Midsole softness 29.8 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "mizuno-wave-horizon-9": {
     "stack": {
@@ -5938,7 +6188,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 37.3,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-launch-12",
+        "quote": "Midsole softness 37.3 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "asics-gel-cumulus-28": {
     "stack": {
@@ -5969,7 +6229,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 31.9,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gel-cumulus-28",
+        "quote": "Midsole softness 31.9 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "asics-dynablast-6": {
     "stack": {
@@ -6000,7 +6270,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 36.5,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-dynablast-6",
+        "quote": "Midsole softness 36.5 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "asics-gt-1000-15": {
     "stack": {
@@ -6031,7 +6311,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 33.6,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-gt-1000-15",
+        "quote": "Midsole softness 33.6 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "adidas-terrex-agravic-speed-ultra-2": {
     "stack": {
@@ -6062,7 +6352,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 33.7,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-terrex-agravic-speed-ultra-2",
+        "quote": "Midsole softness 33.7 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "new-balance-fresh-foam-x-hierro-v9": {
     "stack": {
@@ -6093,7 +6393,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 29.7,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/new-balance-fresh-foam-x-hierro-v9",
+        "quote": "Midsole softness 29.7 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "hoka-speedgoat-7": {
     "stack": {
@@ -6124,7 +6434,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 38.5,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-speedgoat-7",
+        "quote": "Midsole softness 38.5 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "hoka-tecton-x-4": {
     "stack": {
@@ -6155,7 +6475,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 35.5,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-tecton-x-4",
+        "quote": "Midsole softness 35.5 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "hoka-mafate-5": {
     "stack": {
@@ -6186,7 +6516,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 38.7,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/hoka-mafate-5",
+        "quote": "Midsole softness 38.7 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "brooks-cascadia-20": {
     "stack": {
@@ -6217,7 +6557,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 39.6,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/brooks-cascadia-20",
+        "quote": "Midsole softness 39.6 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "asics-trabuco-15": {
     "stack": {
@@ -6310,7 +6660,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 37.6,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-adios-9",
+        "quote": "Midsole softness 37.6 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "adidas-adizero-takumi-sen-11": {
     "stack": {
@@ -6341,7 +6701,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 28.9,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/adidas-adizero-takumi-sen-11",
+        "quote": "Midsole softness 28.9 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "brooks-hyperion-elite-5": {
     "stack": {
@@ -6434,7 +6804,17 @@
         "checkedAt": "2026-12-15"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "firm",
+      "value": 48.3,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-cloudflow-5",
+        "quote": "Midsole softness 48.3 AC · Firm",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "puma-magmax-nitro": {
     "stack": {
@@ -8637,7 +9017,17 @@
         "note": "UK 8 = 270mm — 같은 페이지 사이즈별 표의 27cm 줄 중량이 이 무게와 같음"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 33.2,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-deviate-nitro-4",
+        "quote": "Midsole softness 33.2 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "puma-deviate-nitro-elite-4": {
     "stack": {
@@ -8670,7 +9060,17 @@
         "note": "UK 8 = 270mm — 같은 페이지 사이즈별 표의 27cm 줄 중량이 이 무게와 같음"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 37.0,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-deviate-nitro-elite-4",
+        "quote": "Midsole softness 37.0 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "puma-deviate-pure-nitro": {
     "stack": {
@@ -8702,7 +9102,17 @@
         "checkedAt": "2026-12-23"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 38.6,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-deviate-pure-nitro",
+        "quote": "Midsole softness 38.6 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "puma-fast-r-nitro-elite-3": {
     "stack": {
@@ -8735,7 +9145,17 @@
         "note": "UK 8 = 270mm — 같은 페이지 사이즈별 표의 27cm 줄 중량이 이 무게와 같음"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 36.1,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-fast-r-nitro-elite-3",
+        "quote": "Midsole softness 36.1 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "puma-magnify-nitro-3": {
     "stack": {
@@ -8768,7 +9188,17 @@
         "note": "UK 8 = 270mm — 이 페이지에는 사이즈별 중량이 없고, 푸마 한국몰 디비에이트 나이트로 4 페이지에서 확인(UK 8 기준 250g = 27cm 줄 250g)"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 32.3,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/puma-magnify-nitro-3",
+        "quote": "Midsole softness 32.3 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "saucony-endorphin-trainer": {
     "stack": {
@@ -8792,7 +9222,17 @@
       }
     },
     "weight": null,
-    "softness": null
+    "softness": {
+      "label": "soft",
+      "value": 19.6,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/saucony-endorphin-trainer",
+        "quote": "Midsole softness 19.6 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "nike-im9291": {
     "stack": null,
@@ -8808,7 +9248,17 @@
         "note": "수집기가 공식몰에서 읽은 값(auto.json weightG · weightBasis)"
       }
     },
-    "softness": null
+    "softness": {
+      "label": "balanced",
+      "value": 34.1,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/nike-quest-7",
+        "quote": "Midsole softness 34.1 AC · Balanced",
+        "checkedAt": "2026-12-23"
+      }
+    }
   },
   "asics-gel-kayano-33-w": {
     "stack": {
@@ -8852,6 +9302,86 @@
         "quote": "Midsole softness 32.8 AC · Soft",
         "checkedAt": "2026-11-24",
         "note": "같은 모델 공용판 값(specs.ts 머리말)"
+      }
+    }
+  },
+  "asics-21213": {
+    "weight": null,
+    "stack": null,
+    "drop": null,
+    "softness": {
+      "label": "soft",
+      "value": 32.8,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-glideride-max-2",
+        "quote": "Midsole softness 32.8 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
+  },
+  "asics-22447": {
+    "weight": null,
+    "stack": null,
+    "drop": null,
+    "softness": {
+      "label": "soft",
+      "value": 31.1,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-sonicblast-2",
+        "quote": "Midsole softness 31.1 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
+  },
+  "asics-new-22247": {
+    "weight": null,
+    "stack": null,
+    "drop": null,
+    "softness": {
+      "label": "soft",
+      "value": 30.8,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/asics-megablast",
+        "quote": "Midsole softness 30.8 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
+  },
+  "on-lightspray-cloudboom-strike-2": {
+    "weight": null,
+    "stack": null,
+    "drop": null,
+    "softness": {
+      "label": "soft",
+      "value": 30.3,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/on-light-spray-cloudboom-strike-2",
+        "quote": "Midsole softness 30.3 AC · Soft",
+        "checkedAt": "2026-12-23"
+      }
+    }
+  },
+  "salomon-l49228800": {
+    "weight": null,
+    "stack": null,
+    "drop": null,
+    "softness": {
+      "label": "balanced",
+      "value": 38.5,
+      "unit": "AC",
+      "src": {
+        "from": "runrepeat",
+        "url": "https://runrepeat.com/salomon-aero-glide-4",
+        "quote": "Midsole softness 38.5 AC · Balanced",
+        "checkedAt": "2026-12-23"
       }
     }
   }
