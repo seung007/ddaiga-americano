@@ -71,12 +71,11 @@ function pinLayer(add: (p: Pin) => PinBox) {
 // ── 카카오 ──────────────────────────────────────────────────
 
 const kakaoMaps = () => (window as any).kakao?.maps;
-/** SDK 가 실리고 장소 검색까지 있을 때만 부른다. 없으면 fail */
+export const kakaoLoaded = () => typeof kakaoMaps()?.load === "function";
+/** 장소 검색까지 있을 때만 done. 없으면 fail */
 export function whenKakaoReady(done: () => void, fail: () => void) {
   try {
-    const maps = kakaoMaps();
-    if (!maps?.load) return fail();
-    maps.load(() => (kakaoMaps()?.services?.Places ? done() : fail()));
+    kakaoMaps().load(() => (kakaoMaps()?.services?.Places ? done() : fail()));
   } catch {
     fail();
   }

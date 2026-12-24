@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Script from "next/script";
 import { ChevronDown, LocateFixed, X } from "lucide-react";
 import BrandSheet from "@/components/shoe-map/BrandSheet";
-import { kakaoEngine, kakaoSearchPage, leafletEngine, whenKakaoReady, type MapEngine } from "@/components/shoe-map/engines";
+import { kakaoEngine, kakaoLoaded, kakaoSearchPage, leafletEngine, whenKakaoReady, type MapEngine } from "@/components/shoe-map/engines";
 import { gtagEvent } from "@/lib/gtag";
 import {
   ALL, NAMES, PAGE_SIZE, SEOUL, distanceM, distanceText, listNear, nameOf, pageCount, pageOf, pageWindow, placeUrl, routeUrl, savedStores,
@@ -156,14 +156,22 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
   useEffect(() => {
     cancelledRef.current = false;
     const t = setTimeout(startLeaflet, KAKAO_KEY ? SDK_TIMEOUT_MS : 0);
+    // next/script 의 onReady 를 믿지 않고 SDK 가 있는지 직접 본다. 코스 페이지에서 지도가 뜨자마자 넘어오면 같은 주소의
+    // onReady 가 안 불려, 카카오가 멀쩡한데 10초 뒤 예비 목록이 떴다(2026-12-24 재현: 32번 중 7번)
+    const look = setInterval(() => {
+      if (!kakaoLoaded()) return;
+      clearInterval(look);
+      startKakao();
+    }, 100);
     return () => {
       cancelledRef.current = true;
+      clearInterval(look);
       clearTimeout(t);
       clearTimeout(timerRef.current);
       engineRef.current?.destroy();
       engineRef.current = null;
     };
-  }, [startLeaflet]);
+  }, [startKakao, startLeaflet]);
 
   // 핀 = 목록 전체. 지금 쪽은 검은 핀, 다른 쪽은 흰 핀
   useEffect(() => {
@@ -234,7 +242,7 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
 
   return (
     <>
-      {KAKAO_KEY && <Script src={KAKAO_SDK} strategy="afterInteractive" onReady={startKakao} onError={startLeaflet} />}
+      {KAKAO_KEY && <Script src={KAKAO_SDK} strategy="afterInteractive" onError={startLeaflet} />}
 
       <div className="mt-3 flex items-center gap-2">
         <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className={`${pill} ${brand === ALL ? OFF : ON}`}>
