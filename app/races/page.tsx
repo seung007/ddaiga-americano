@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { upcomingRaces, daysUntil, distanceLabel, currentStatus, openUntil, regionGroup } from "@/lib/races";
+import { upcomingRaces, racesTitle, daysUntil, distanceLabel, currentStatus, openUntil, regionGroup } from "@/lib/races";
 import RaceFilterList, { type RaceItem } from "@/components/RaceFilterList";
 import { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
 import FinderCta from "@/components/FinderCta";
@@ -20,12 +20,15 @@ import { pageUrl } from "@/lib/site";
 
 const PAGE_URL = pageUrl("/races");
 
-export const metadata: Metadata = {
-  title: "2026 마라톤 대회 일정 — 10·11월 접수중 대회 정리 | 뛰다가 아메리카노",
-  description:
-    "전국 마라톤·러닝 대회 일정을 접수 상태·참가비와 함께 정리하고, 대회 공식 홈페이지로 바로 연결합니다.",
-  alternates: { canonical: "/races" },
-};
+/** 2026-12-24: 제목의 연도와 달이 글자로 박혀 있어 2027년 대회가 나오는 화면에 「2026 · 10·11월」이 남았다. 요청마다 대회 목록에서 계산한다 */
+export function generateMetadata(): Metadata {
+  return {
+    title: `${racesTitle()} | 뛰다가 아메리카노`,
+    description:
+      "전국 마라톤·러닝 대회 일정을 접수 상태·참가비와 함께 정리하고, 대회 공식 홈페이지로 바로 연결합니다.",
+    alternates: { canonical: "/races" },
+  };
+}
 
 /**
  * 2026-11-06: `revalidate = 21600` 을 뺐다. 「하루 네 번 다시 만든다」고 적어 뒀지만 실제로는

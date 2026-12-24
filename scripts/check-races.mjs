@@ -192,7 +192,7 @@ console.log(`\n대회 일정 ${races.length}건`);
 
 // ⑧ 상태 계산·형식 시험 — 화면이 쓰는 lib/races.ts 를 그대로 불러 날짜만 바꿔 넣는다
 {
-  const { currentStatus, openUntil } = await createJiti(import.meta.url).import(join(ROOT, "lib", "races.ts"));
+  const { currentStatus, openUntil, racesTitle } = await createJiti(import.meta.url).import(join(ROOT, "lib", "races.ts"));
   const rounds = [{ name: "2차", start: "2026-11-23", end: "2026-11-24" }, { name: "3차", start: "2026-12-22", end: "2026-12-22" }];
   const base = { date: "2027-02-28", status: "마감", registrationStart: "2026-10-12", registrationEnd: "2026-11-01", extraRounds: rounds };
   const { registrationStart: _s, registrationEnd: _e, ...noDates } = base;
@@ -212,6 +212,21 @@ console.log(`\n대회 일정 ${races.length}건`);
   for (const [label, r, day, want, until] of CASES) {
     const got = currentStatus(r, day), end = openUntil(r, day)?.end;
     if (got !== want || end !== until) errors.push(`상태 시험 「${label}」(${day}) — ${got}/${end} (${want}/${until} 이어야)`);
+  }
+  // 목록 화면 제목 — 연도·달이 대회 목록을 따라가는지 (2026-12-24, 글자로 박힌 「2026 · 10·11월」이 남았던 일)
+  const open = (date) => ({ date, status: "접수중" }), closed = (date) => ({ date, status: "마감" });
+  const TITLES = [
+    ["가까운 두 달", [open("2027-03-01"), open("2027-01-10"), open("2027-02-14"), open("2027-01-03")], "2027 마라톤 대회 일정 — 1·2월 접수중 대회 정리"],
+    ["한 달", [closed("2026-12-26"), open("2027-01-10")], "2027 마라톤 대회 일정 — 1월 접수중 대회 정리"],
+    ["해가 바뀜", [open("2026-12-27"), open("2027-01-10")], "2026·2027 마라톤 대회 일정 — 12·1월 접수중 대회 정리"],
+    ["추가접수 중", [{ ...base, extraRounds: [{ name: "4차", start: "2026-12-24", end: "2026-12-24" }] }], "2027 마라톤 대회 일정 — 2월 접수중 대회 정리"],
+    ["접수 중 없음", [closed("2027-02-28"), { date: "2027-03-01", status: "접수예정" }], "2027 마라톤 대회 일정"],
+    ["날짜 없음", [{ date: null, status: "예정" }], "마라톤 대회 일정"],
+    ["지난 대회만", [open("2026-11-01")], "마라톤 대회 일정"],
+  ];
+  for (const [label, list, want] of TITLES) {
+    const got = racesTitle(list, "2026-12-24");
+    if (got !== want) errors.push(`제목 시험 「${label}」 — ${got} (${want} 이어야)`);
   }
   const BAD = [
     ["빈 배열", { extraRounds: [] }],

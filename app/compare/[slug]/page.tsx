@@ -241,7 +241,7 @@ export default async function ComparePage({
                   key={link.label}
                   href={link.url}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={link.isAffiliate ? "noopener noreferrer sponsored" : "noopener noreferrer"}
                   className={`flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg transition-colors ${
                     link.isOfficial
                       ? "bg-emerald-600 hover:bg-emerald-700 text-white"
