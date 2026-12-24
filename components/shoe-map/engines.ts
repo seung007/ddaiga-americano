@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- 카카오맵 SDK 는 타입 정의를 배포하지 않는다. 이 파일 안에서만 any 를 쓴다 */
-import { distanceM, type LatLng, type View } from "@/lib/shoe-map/core";
+import { distanceM, type LatLng, type Region, type View } from "@/lib/shoe-map/core";
 import type { SearchPage } from "@/lib/shoe-map/search";
 import { pinSize, spread, type Box, type Pt } from "@/lib/shoe-map/spread";
 
@@ -15,7 +15,8 @@ export type MapEngine = {
   /** 내 위치로 — 동네가 보이는 배율로 */
   zoomTo: (p: LatLng) => void;
   setPins: (pins: Pin[]) => void;
-  setMe: (p: LatLng | null) => void;
+  /** 내 위치 점과 오차 원. accuracy 는 브라우저가 준 오차(m) */
+  setMe: (p: (LatLng & { accuracy: number }) | null) => void;
   destroy: () => void;
 };
 export type EngineOptions = { center: LatLng; onIdle: () => void; onPin: (key: string) => void };
@@ -120,10 +121,16 @@ function pinLayer(host: PinHost) {
     clear() { for (const o of all.values()) drop(o); all.clear(); order = []; },
   };
 }
+/**
+ * 오차 원 — 카카오맵 휴대폰(m.map.kakao.com, 2026-12-24 잼)처럼 점과 같은 색, 투명도 15%, 테두리 없음.
+ * 카카오맵 원은 오차와 상관없이 30px 이지만, 여기서는 위치가 틀릴 수 있다는 걸 알리려고 반지름을 실제 오차로 한다
+ */
+const ME = "#2563eb";
+const ME_FILL = 0.15;
 function meElement() {
   const el = document.createElement("div");
   el.setAttribute("aria-label", "내 위치");
-  el.style.cssText = "width:18px;height:18px;box-sizing:border-box;border-radius:9px;background:#2563eb;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)";
+  el.style.cssText = `width:18px;height:18px;box-sizing:border-box;border-radius:9px;background:${ME};border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)`;
   return el;
 }
 const boxIn = (el: Element | null, box: HTMLElement): Box[] => {
@@ -236,7 +243,7 @@ export function kakaoEngine(box: HTMLElement, { center, onIdle, onPin }: EngineO
     const to = map.getLevel() - n;
     if (to >= 1 && to <= FAR) map.setLevel(to, { animate: true, anchor: map.getProjection().coordsFromContainerPoint(new k.Point(at.x, at.y)) });
   });
-  let me: any = null;
+  let me: any = null, around: any = null;
   const ro = new ResizeObserver(() => { map.relayout(); pins.layout(); });
   ro.observe(box);
   return {
@@ -249,9 +256,11 @@ export function kakaoEngine(box: HTMLElement, { center, onIdle, onPin }: EngineO
     setPins: pins.set,
     setMe(p) {
       me?.setMap(null);
+      around?.setMap(null);
+      around = p ? new k.Circle({ map, center: LL(p), radius: p.accuracy, strokeWeight: 0, strokeOpacity: 0, fillColor: ME, fillOpacity: ME_FILL }) : null;
       me = p ? new k.CustomOverlay({ map, position: LL(p), content: meElement(), xAnchor: 0.5, yAnchor: 0.5, zIndex: 3000 }) : null;
     },
-    destroy() { release(); ro.disconnect(); pins.clear(); me?.setMap(null); box.replaceChildren(); },
+    destroy() { release(); ro.disconnect(); pins.clear(); me?.setMap(null); around?.setMap(null); box.replaceChildren(); },
   };
 }
 
@@ -273,6 +282,23 @@ export const kakaoSearchPage: SearchPage = (term, center, radius, page) =>
       );
     } catch {
       end({ ok: false });
+    }
+  });
+
+const REGION_TIMEOUT_MS = 3_000;
+/** 좌표가 있는 행정동(카카오맵이 보여 주는 이름과 같은 것). 못 받으면 null. 돌려줄 뿐 어디에도 남기지 않는다 */
+export const kakaoRegion = (p: LatLng): Promise<Region | null> =>
+  new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(null), REGION_TIMEOUT_MS);
+    const end = (r: Region | null) => { clearTimeout(timer); resolve(r); };
+    try {
+      const s = kakaoMaps().services;
+      new s.Geocoder().coord2RegionCode(p.lng, p.lat, (data: any, status: any) => {
+        const r = status === s.Status.OK ? (data.find((x: any) => x.region_type === "H") ?? data[0]) : null;
+        end(r ? { city: r.region_1depth_name, name: `${r.region_2depth_name} ${r.region_3depth_name}`.trim() } : null);
+      });
+    } catch {
+      end(null);
     }
   });
 
@@ -304,7 +330,7 @@ export async function leafletEngine(box: HTMLElement, { center, onIdle, onPin }:
   map.on("zoomend", pins.layout);
   map.on("moveend", onIdle);
   const release = keepZoomInside(box, false, (n, at) => map.setZoomAround(L.point(at.x, at.y), map.getZoom() + n));
-  let me: import("leaflet").Marker | null = null;
+  let me: import("leaflet").Marker | null = null, around: import("leaflet").Circle | null = null;
   const ro = new ResizeObserver(() => { map.invalidateSize({ pan: false }); pins.layout(); });
   ro.observe(box);
   return {
@@ -317,6 +343,8 @@ export async function leafletEngine(box: HTMLElement, { center, onIdle, onPin }:
     setPins: pins.set,
     setMe(p) {
       me?.remove();
+      around?.remove();
+      around = p ? L.circle([p.lat, p.lng], { radius: p.accuracy, stroke: false, fillColor: ME, fillOpacity: ME_FILL, interactive: false }).addTo(map) : null;
       me = p ? L.marker([p.lat, p.lng], { icon: icon(meElement(), 18), keyboard: false, interactive: false, zIndexOffset: 40_000 }).addTo(map) : null;
     },
     destroy() { release(); ro.disconnect(); pins.clear(); map.remove(); },

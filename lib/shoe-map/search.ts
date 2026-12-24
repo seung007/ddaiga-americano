@@ -7,7 +7,7 @@
  *     45곳에 걸리면 마지막 곳까지의 거리만 「다 본 범위」로 친다.
  *   · 받은 결과는 SearchCache(메모리)에만 있다. 화면을 떠나면 함께 사라진다. 저장하지 않는다(core.ts 머리 주석).
  */
-import { attachHours, distanceM, keepPlace, toStore, type LatLng, type MapStore, type Name, type Place, type SavedRow, type View } from "./core";
+import { SEOUL, attachHours, distanceM, keepPlace, toStore, type LatLng, type MapStore, type Name, type Place, type SavedRow, type View } from "./core";
 
 export type PageResult = { ok: true; places: Place[]; hasNext: boolean } | { ok: false };
 export type SearchPage = (term: string, center: LatLng, radius: number, page: number) => Promise<PageResult>;
@@ -95,4 +95,63 @@ export async function searchView(
     limited: [...got.values()].some((e) => e.limited),
     failed: bad === 0 ? "none" : got.size === 0 ? "all" : "some",
   };
+}
+
+export type NearestOutcome = { store: MapStore | null; distance: number; calls: number; failed: boolean };
+
+/**
+ * 고른 브랜드가 지도에 하나도 없을 때 — 가장 가까운 한 곳 (2026-12-24)
+ *
+ *   ① 받아 둔 결과로 답이 나오면 부르지 않는다  ② 지도 가운데에서 20km(카카오 상한)로 찾는다. 가까운 순이라 거르고 남는 첫 곳을 만나면 멈춘다
+ *   ③ 그래도 없으면 서울 가운데에서 20km 로 한 번 더. 지도가 서울 끝에 있으면 ②가 반대쪽 끝에 못 닿는다
+ * 받은 범위는 searchView 와 같은 메모리에 넣어, 이어서 지도를 옮겨도 다시 부르지 않는다.
+ */
+export async function nearestStore(
+  name: Name,
+  center: LatLng,
+  cache: SearchCache,
+  searchPage: SearchPage,
+  stale: () => boolean = () => false,
+): Promise<NearestOutcome> {
+  let calls = 0, failed = false;
+  const best = (places: Place[]) =>
+    places
+      .filter((p) => keepPlace(name, p))
+      .map((p) => ({ store: toStore(name, p), distance: distanceM(center, { lat: Number(p.y), lng: Number(p.x) }) }))
+      .sort((a, b) => a.distance - b.distance)[0];
+
+  /** at 에서 20km. 남는 곳이 나올 때까지만 쪽을 넘긴다 */
+  const wide = async (term: string, at: LatLng) => {
+    const places: Place[] = [];
+    let far = 0, more = true;
+    for (let page = 1; more && page <= MAX_PAGES && !best(places); page++) {
+      if (stale()) return;
+      calls++;
+      const r = await searchPage(term, at, MAX_RADIUS, page);
+      if (!r.ok) { failed = true; return; }
+      places.push(...r.places);
+      for (const p of r.places) far = Math.max(far, distanceM(at, { lat: Number(p.y), lng: Number(p.x) }));
+      more = r.hasNext && r.places.length > 0;
+    }
+    const covered = more ? Math.min(far, MAX_RADIUS) : MAX_RADIUS;
+    cache.set(term, [{ center: at, asked: covered, covered, limited: false, places }, ...(cache.get(term) ?? [])].slice(0, KEEP_PER_TERM));
+  };
+  /** 받아 둔 것 가운데 이보다 가까운 곳이 있을 수 없는 답 */
+  const known = (term: string) =>
+    (cache.get(term) ?? [])
+      .map((e) => ({ e, b: best(e.places) }))
+      .filter(({ e, b }) => b && distanceM(e.center, center) + b.distance <= e.covered + 1)
+      .map(({ b }) => b)[0];
+  const seoulDone = (term: string) => (cache.get(term) ?? []).some((e) => distanceM(e.center, SEOUL) < 1000 && e.covered >= MAX_RADIUS);
+
+  const found = (list: (ReturnType<typeof best> | undefined)[]) => list.filter((x) => !!x).sort((a, b) => a.distance - b.distance)[0];
+  const all = (term: string) => best((cache.get(term) ?? []).flatMap((e) => e.places));
+
+  for (const term of name.terms) if (!known(term) && !(seoulDone(term) && !all(term))) await wide(term, center);
+  let hit = found(name.terms.map((t) => known(t) ?? all(t)));
+  if (!hit && !failed) {
+    for (const term of name.terms) if (!seoulDone(term)) await wide(term, SEOUL);
+    hit = found(name.terms.map(all));
+  }
+  return { store: hit?.store ?? null, distance: hit?.distance ?? 0, calls, failed: failed && !hit };
 }

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Shoe Map 검사 (2026-12-24) — 거르기 · 영업 시간 붙이기 · 순서 · 호출 수 · 메뉴 · 저장 금지.
- * 카카오 응답은 여기 넣지 않는다(저장할 수 없다). 아래 가짜 응답의 이름·좌표·번호는 전부 지어낸 시험용 값이다.
+ * 카카오 응답은 여기 넣지 않는다(저장할 수 없다). 아래 가짜 응답의 이름·좌표·번호는 지어낸 시험용 값이다.
+ * 예외 하나: 온 규칙의 이름 8개는 운영자가 화면에서 보고 검사에 넣으라고 적어 준 글자다(2026-12-24). 주소·좌표는 지어냈다.
  */
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
@@ -10,7 +11,7 @@ import { createJiti } from "jiti";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const jiti = createJiti(import.meta.url);
 const C = await jiti.import(path.join(ROOT, "lib/shoe-map/core.ts"));
-const { searchView } = await jiti.import(path.join(ROOT, "lib/shoe-map/search.ts"));
+const { nearestStore, searchView } = await jiti.import(path.join(ROOT, "lib/shoe-map/search.ts"));
 const { spread, pinSize } = await jiti.import(path.join(ROOT, "lib/shoe-map/spread.ts"));
 const read = (f) => readFileSync(path.join(ROOT, f), "utf8");
 const data = JSON.parse(read("lib/shoe-map/stores.json"));
@@ -25,7 +26,7 @@ for (const r of data.stores) {
   const at = `stores.json n=${r.n} ${r.name}`;
   ok(`${at}: brand 「${r.brand}」가 이름 목록에 없음`, NAME_IDS.has(C.rowBrand(r.brand)));
   ok(`${at}: 서울 주소가 아님`, /^서울특별시 /.test(r.address));
-  if (r.lat != null) ok(`${at}: 좌표가 서울 밖`, r.lat > 37.4 && r.lat < 37.72 && r.lng > 126.75 && r.lng < 127.2);
+  if (r.lat != null) ok(`${at}: 좌표가 서울 밖`, C.inSeoul(r, null));
   if (r.hours) ok(`${at}: 영업 시간에 기준 날짜나 출처가 없음`, /^\d{4}-\d{2}-\d{2}$/.test(r.hoursAsOf ?? "") && !!r.hoursSource);
   for (const k of ["place_url", "place_name", "category_name", "road_address_name", "address_name"]) ok(`${at}: 카카오 응답 칸 ${k} 이 들어 있음`, !(k in r));
 }
@@ -73,10 +74,11 @@ for (const [name, W, H] of [["휴대폰", 390, 490], ["넓은 화면", 984, 528]
 const P = (place_name, category_name = "가정,생활 > 패션 > 신발", road = "서울 중구 시험로 1", over = {}) => ({
   id: place_name + road, place_name, category_name, phone: "", address_name: "서울 중구 시험동 1", road_address_name: road, x: "126.978", y: "37.5665", place_url: "http://place.map.kakao.com/1", ...over,
 });
+const ON_SHOP = "스포츠,레저 > 스포츠용품";
 const keep = (id, ...a) => C.keepPlace(C.nameOf(id), P(...a));
 for (const [id, n, c] of [
   ["나이키", "나이키 시험점"], ["나이키", "NIKE 시험"], ["ABC마트", "ABC마트 시험점"], ["ABC마트", "ABC 마트 시험점"], ["무신사 킥스", "무신사킥스 시험"],
-  ["온", "온러닝 시험점"], ["온", "On 스토어 시험"], ["온", "온 시험점"], ["SOW", "SOW 시험점"], ["브룩스", "브룩스 시험점"], ["호카", "호카 시험점"],
+  ["온", "온러닝 시험점"], ["온", "On 스토어 시험"], ["온", "온스토어 한남", ON_SHOP], ["온", "온스토어 롯데월드몰", ON_SHOP], ["온", "온 스토어 더현대 서울", ON_SHOP], ["온", "온스토어 도산", ON_SHOP], ["SOW", "SOW 시험점"], ["브룩스", "브룩스 시험점"], ["호카", "호카 시험점"],
   ["온유어마크", "온유어마크 시험점", "음식점 > 카페"], ["아디다스", "아디다스 시험점"],
 ]) ok(`보여야 함: ${id} ← ${n}`, keep(id, n, c));
 for (const [id, n, c, road] of [
@@ -84,6 +86,8 @@ for (const [id, n, c, road] of [
   ["아디다스", "아디다스 오리지널스 시험점"], ["아디다스", "아디다스오리지널 시험점"], ["아식스", "오니츠카타이거 아식스 시험점"], ["아식스", "아식스 스윔 시험점"], ["푸마", "라푸마 시험점"], ["푸마", "푸마 세탁"],
   ["브룩스", "브룩스브라더스 시험점"], ["브룩스", "브룩스피자"], ["브룩스", "브룩스 시험", "음식점 > 카페"], ["호카", "호카상점"], ["써코니", "소코니"], ["살로몬", "살로몬 스키대여"],
   ["온", "온유어마크 시험점"], ["온", "온 유어 마크"], ["온", "온누리약국", "의료,건강 > 약국"], ["온", "온 카페", "음식점 > 카페"], ["온", "온천 신발"], ["온", "온 옷가게", "가정,생활 > 패션 > 의류판매"],
+  // 분류까지 맞아도 이름에서 걸러야 한다
+  ...["온더리스트", "온더스팟OTS", "온앤더뷰티", "온더타임라인"].flatMap((n) => [["온", n], ["온", n, ON_SHOP], ["온", n, "가정,생활 > 패션 > 의류판매"]]),
   ["SOW", "Sowon 신발"], ["SOW", "SOW 카페", "음식점 > 카페"], ["폴더", "폴더 사진관", "서비스,산업 > 사진"], ["나이키", "나이키코리아", "서비스,산업 > 제조업"],
 ]) ok(`빠져야 함: ${id} ← ${n} (${c ?? "신발"})`, !keep(id, n, c, road));
 
@@ -130,7 +134,7 @@ const fake = (perTerm, fail = () => false) => {
   const cache = new Map(), f = fake(3);
   const terms = C.NAMES.reduce((n, x) => n + x.terms.length, 0);
   const a = await searchView(C.NAMES, view(37.5665, 3000), rows, cache, f);
-  eq("전체는 검색어마다 한 번", [a.calls, terms, a.failed, a.limited], [28, 28, "none", false]);
+  eq("전체는 검색어마다 한 번", [a.calls, terms, a.failed, a.limited], [27, 27, "none", false]);
   eq("조금 옮기면 다시 부르지 않음", (await searchView(C.NAMES, view(37.5695, 3000), rows, cache, f)).calls, 0);
   eq("확대하면 다시 부르지 않음", (await searchView(C.NAMES, view(37.5665, 1000), rows, cache, f)).calls, 0);
   eq("브랜드 하나로 좁히면 다시 부르지 않음", (await searchView([C.nameOf("나이키")], view(37.5665, 3000), rows, cache, f)).calls, 0);
@@ -151,6 +155,44 @@ const fake = (perTerm, fail = () => false) => {
   const b = await searchView(C.NAMES, view(37.5665, 3000), rows, new Map(), fake(3, (t) => t === "푸마"));
   eq("하나만 실패", [b.failed, b.stores.some((s) => s.brand === "나이키")], ["some", true]);
 }
+
+// ── 브랜드가 지도에 없을 때 가장 가까운 곳 ──
+{
+  const on = C.nameOf("온"), M = 111_195, mid = C.SEOUL;
+  const town = (list) => {
+    const log = [];
+    const all = list.map(([name, lat, cat = ON_SHOP]) => P(name, cat, undefined, { id: name, y: String(lat) }));
+    const fn = async (term, c, radius, page) => {
+      log.push(`${term} ${radius} ${page}`);
+      const d = (p) => Math.abs(Number(p.y) - c.lat) * M;
+      const hit = all.filter((p) => d(p) <= radius).sort((a, b) => d(a) - d(b)).slice(0, 45);
+      return { ok: true, places: hit.slice((page - 1) * 15, page * 15), hasNext: page * 15 < hit.length };
+    };
+    return Object.assign(fn, { log });
+  };
+  const at = (lat) => ({ lat, lng: mid.lng });
+  const cache = new Map(), f = town([["온더리스트", mid.lat + 0.01, "가정,생활 > 패션 > 의류판매"], ["온스토어 가", mid.lat - 0.035], ["온스토어 나", mid.lat - 0.06]]);
+  await searchView([on], view(mid.lat, 3000), rows, cache, f);
+  const a = await nearestStore(on, mid, cache, f);
+  eq("가장 가까운 한 곳(섞인 가게는 건너뜀)", [a.store?.name, Math.round(a.distance / 100), a.calls, a.failed], ["온스토어 가", 39, 1, false]);
+  eq("이어서 옮겨도 다시 부르지 않음", (await nearestStore(on, at(mid.lat + 0.03), cache, f)).calls, 0);
+  eq("그 매장으로 가도 다시 부르지 않음", (await searchView([on], view(mid.lat - 0.035, 1500), rows, cache, f)).calls, 0);
+  const b = await nearestStore(on, at(mid.lat + 0.13), new Map(), town([["온스토어 끝", mid.lat - 0.12]]));
+  eq("서울 끝에서는 서울 가운데로 한 번 더", [b.store?.name, b.calls], ["온스토어 끝", 2]);
+  const none = new Map(), g = town([["온더리스트", mid.lat]]);
+  const c = await nearestStore(on, at(mid.lat + 0.05), none, g);
+  eq("넓게 찾아도 없음", [c.store, c.calls, c.failed], [null, 2, false]);
+  eq("없다는 것을 안 뒤에는 부르지 않음", (await nearestStore(on, at(mid.lat - 0.05), none, g)).calls, 0);
+  const d = await nearestStore(on, mid, new Map(), async () => ({ ok: false }));
+  eq("실패는 없음과 다르게", [d.store, d.failed, d.calls], [null, true, 1]);
+}
+
+// ── 내 위치 ──
+eq("서울인지: 동 이름이 먼저, 없으면 네모", [
+  C.inSeoul({ lat: 37.51, lng: 127.1 }, { city: "서울특별시", name: "" }), C.inSeoul({ lat: 37.594, lng: 127.13 }, { city: "경기도", name: "" }),
+  C.inSeoul({ lat: 37.2, lng: 127.1 }, null), C.inSeoul({ lat: 37.51, lng: 127.1 }, null),
+], [true, false, false, true]);
+ok("내 위치는 높은 정확도로, 예전 위치를 다시 쓰지 않음", /enableHighAccuracy: true, timeout: [\d_]+, maximumAge: 0 /.test(read("components/shoe-map/ShoeMap.tsx")));
 
 // ── 저장 금지 — 카카오 응답이 지나가는 파일에 저장·전송 코드가 없는지 ──
 const files = [...readdirSync(path.join(ROOT, "lib/shoe-map")).filter((f) => f.endsWith(".ts")).map((f) => `lib/shoe-map/${f}`), ...readdirSync(path.join(ROOT, "components/shoe-map")).map((f) => `components/shoe-map/${f}`), "app/shoe-map/page.tsx"];

@@ -5,14 +5,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Script from "next/script";
 import { ChevronDown, LocateFixed, X } from "lucide-react";
 import BrandSheet from "@/components/shoe-map/BrandSheet";
-import { kakaoEngine, kakaoLoaded, kakaoSearchPage, leafletEngine, whenKakaoReady, type MapEngine } from "@/components/shoe-map/engines";
+import { kakaoEngine, kakaoLoaded, kakaoRegion, kakaoSearchPage, leafletEngine, whenKakaoReady, type MapEngine } from "@/components/shoe-map/engines";
 import { gtagEvent } from "@/lib/gtag";
 import {
-  ALL, NAMES, PAGE_SIZE, SEOUL, distanceM, distanceText, listNear, nameOf, pageCount, pageOf, pageWindow, placeUrl, routeUrl, savedStores,
+  ALL, NAMES, PAGE_SIZE, SEOUL, distanceM, distanceText, inSeoul, listNear, nameOf, pageCount, pageOf, pageWindow, placeUrl, routeUrl, savedStores,
   type LatLng, type Listed, type MapStore, type SavedRow, type View,
 } from "@/lib/shoe-map/core";
 import { KAKAO_KEY, KAKAO_SDK } from "@/lib/shoe-map/kakaoSdk";
-import { searchView, type SearchCache } from "@/lib/shoe-map/search";
+import { nearestStore, searchView, type SearchCache } from "@/lib/shoe-map/search";
 
 /**
  * Shoe Map 화면 (2026-12-24) — 위는 지도, 아래는 가까운 매장 목록.
@@ -22,12 +22,16 @@ import { searchView, type SearchCache } from "@/lib/shoe-map/search";
  *   · 지도가 멈춘 뒤(idle + 짧은 기다림)에만 찾는다. 찾는 동안 옛 목록을 그대로 두고, 목록 자리는 10줄 높이를 지켜 화면이 튀지 않는다.
  *   · 목록을 눌러 지도가 옮겨 간 것은 「지도를 옮긴 것」으로 치지 않는다. 그러지 않으면 누른 매장이 1번으로 올라가며 번호가 전부 바뀐다.
  *   · 카카오가 안 뜨거나 검색이 다 실패하면 저장소의 예비 목록(좌표가 있는 줄)을 보여 준다. 지도는 카카오가 떴으면 카카오, 아니면 Leaflet.
+ *   · 고른 브랜드가 지도에 없으면 가장 가까운 한 곳을 지도 위 상자로 알린다. 지도를 말없이 옮기지 않고, 누르면 간다.
+ *   · 내 위치는 서울일 때만 지도를 옮긴다. 받은 동 이름을 보여 줘 틀린 위치를 바로 알아보게 한다. 위치 · 오차 · 동 이름은 메모리에만 있다.
  *   · 바깥으로 나가는 단추는 a 가 아니라 button 이다. GA4 는 바깥으로 가는 a 의 주소를 자동으로 모으는데, 그 주소에 매장 이름·좌표·장소 번호가 있다.
  */
 
 const SDK_TIMEOUT_MS = 10_000;
 const SETTLE_MS = 300;
 const ACT = "h-11 whitespace-nowrap rounded-xl border border-gray-300 bg-white px-2 text-sm font-semibold text-gray-900 hover:border-gray-500 disabled:border-gray-200 disabled:text-gray-400";
+/** 고른 브랜드가 지도에 없을 때 */
+type Near = { state: "looking" | "none" | "failed" } | { state: "found"; store: MapStore; distance: number };
 const NO_MAP: View = { center: SEOUL, radius: 0, bounds: { south: -90, north: 90, west: -180, east: 180 } };
 
 export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
@@ -54,7 +58,8 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
   const [brand, setBrand] = useState(ALL);
   const [sheet, setSheet] = useState(false);
   const [me, setMe] = useState<"off" | "asking" | "on">("off");
-  const [meError, setMeError] = useState("");
+  const [meText, setMeText] = useState("");
+  const [near, setNear] = useState<Near | null>(null);
 
   const listRef = useRef<Listed[]>([]);
   const openRef = useRef<string | null>(null);
@@ -70,12 +75,14 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
     if (at < 0) openStore(null);
     setPage(at < 0 ? 1 : pageOf(at));
     setList(next);
+    setNear(null);
     setBusy(false);
     if (reportRef.current) {
       reportRef.current = false;
       const count = next.length, picked = brandRef.current;
       gtagEvent("shoe_map_search", { brand: picked, count: count });
     }
+    return next.length;
   }, [openStore]);
 
   const refresh = useCallback(async () => {
@@ -85,7 +92,13 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
     const mine = ++seqRef.current;
     const stale = () => mine !== seqRef.current || cancelledRef.current;
     const picked = brandRef.current;
-    const showSaved = () => { setNote(""); show(picked === ALL ? spare : spare.filter((s) => s.brand === picked), view); };
+    const showSaved = () => {
+      setNote("");
+      const mineOnly = picked === ALL ? spare : spare.filter((s) => s.brand === picked);
+      if (show(mineOnly, view) || picked === ALL) return;
+      const to = mineOnly.map((store) => ({ store, distance: distanceM(view.center, store) })).sort((a, b) => a.distance - b.distance)[0];
+      setNear(to ? { state: "found", ...to } : { state: "none" });
+    };
     if (savedRef.current) return showSaved();
     setBusy(true);
     const names = picked === ALL ? NAMES : [nameOf(picked)!];
@@ -97,7 +110,11 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
       return showSaved();
     }
     setNote(r.failed === "some" ? "some" : r.limited ? "limited" : "");
-    show(r.stores, view);
+    if (show(r.stores, view) || picked === ALL) return;
+    setNear({ state: "looking" });
+    const n = await nearestStore(names[0], view.center, cacheRef.current, kakaoSearchPage, stale);
+    if (stale()) return;
+    setNear(n.store ? { state: "found", store: n.store, distance: n.distance } : { state: n.failed ? "failed" : "none" });
   }, [rows, show, spare]);
 
   const schedule = useCallback(() => {
@@ -189,33 +206,49 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
   }, [openStore, refresh]);
   const closeSheet = useCallback(() => setSheet(false), []);
 
-  const toggleMe = () => {
-    setMeError("");
-    if (me === "on") {
-      meRef.current = null;
-      engineRef.current?.setMe(null);
-      setMe("off");
-      return schedule();
-    }
-    if (!navigator.geolocation) return setMeError("이 브라우저에서는 내 위치를 쓸 수 없어요. 지도를 옮겨서 찾아보세요.");
+  const meOff = () => {
+    meRef.current = null;
+    engineRef.current?.setMe(null);
+    setMeText("");
+    setMe("off");
+    schedule();
+  };
+  const askMe = () => {
+    if (!navigator.geolocation) return setMeText("이 브라우저에서는 내 위치를 쓸 수 없어요. 지도를 옮겨서 찾아보세요.");
+    setMeText("내 위치를 찾고 있어요.");
     setMe("asking");
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      async (pos) => {
+        const p = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy };
+        const region = engine === "kakao" ? await kakaoRegion(p) : null;
+        if (cancelledRef.current) return;
+        if (!inSeoul(p, region)) {
+          setMe("off");
+          return setMeText(`받은 위치가 서울 밖이에요${region ? `(${region.name})` : ""}.\n지금은 서울 매장만 보여 드려요.`);
+        }
         meRef.current = p;
         expectRef.current = null;
         engineRef.current?.setMe(p);
         engineRef.current?.zoomTo(p);
+        setMeText(region ? `지금 위치: ${region.name}` : "내 위치로 옮겼어요.");
         setMe("on");
         openStore(null);
         schedule();
       },
       (err) => {
         setMe("off");
-        setMeError(err.code === err.PERMISSION_DENIED ? "위치 권한이 꺼져 있어요. 지도를 옮겨서 찾아보세요." : "내 위치를 못 찾았어요. 지도를 옮겨서 찾아보세요.");
+        setMeText(err.code === err.PERMISSION_DENIED ? "위치 권한이 꺼져 있어요. 지도를 옮겨서 찾아보세요." : "내 위치를 못 찾았어요. 지도를 옮겨서 찾아보세요.");
       },
-      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300_000 },
+      // 휴대폰은 GPS 를 켜고, 예전 위치를 다시 쓰지 않는다. GPS 가 잡힐 때까지 기다리느라 15초
+      { enableHighAccuracy: true, timeout: 15_000, maximumAge: 0 },
     );
+  };
+
+  /** 지도에 없던 브랜드의 가장 가까운 매장으로. 지도가 멈추면 그 근처 목록이 뜨고 그 매장이 펼쳐진다 */
+  const goNear = (s: MapStore) => {
+    openStore(s.key);
+    expectRef.current = null;
+    engineRef.current?.panTo(s);
   };
 
   const retry = () => {
@@ -256,12 +289,21 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
             <X size={18} aria-hidden />
           </button>
         )}
-        <button type="button" onClick={toggleMe} aria-pressed={me === "on"} disabled={me === "asking" || !ready} className={`${pill} ml-auto disabled:opacity-50 ${me === "on" ? ON : OFF}`}>
+        <button type="button" onClick={me === "on" ? meOff : askMe} aria-pressed={me === "on"} disabled={me === "asking" || !ready} className={`${pill} ml-auto disabled:opacity-50 ${me === "on" ? ON : OFF}`}>
           <LocateFixed size={16} aria-hidden />
-          {me === "asking" ? "찾는 중" : me === "on" ? "내 위치 끄기" : "내 위치"}
+          {me === "asking" ? "찾는 중" : "내 위치"}
         </button>
       </div>
-      {meError && <p role="status" className="mt-2 text-sm text-gray-700">{meError}</p>}
+      {/* 찾는 중 → 결과로 글이 바뀌어도 지도가 밀리지 않게 두 줄 높이를 지킨다 */}
+      {meText && (
+        <div className="mt-2 flex min-h-11 items-center gap-3">
+          <p role="status" className="min-w-0 flex-1 whitespace-pre-line text-sm leading-5 text-gray-700">
+            <span className={me === "on" ? "font-semibold text-gray-900" : ""}>{meText}</span>
+            {me === "on" && <span className="block">위치가 다르면 끄고 지도를 직접 옮겨 주세요.</span>}
+          </p>
+          {me === "on" && <button type="button" onClick={meOff} aria-label="내 위치 끄기" className="h-11 shrink-0 px-1 text-sm font-semibold text-gray-900 underline underline-offset-4">끄기</button>}
+        </div>
+      )}
       {saved && (
         <p role="status" className="mt-2 text-sm text-gray-700">
           지금은 저장해 둔 목록을 보여 드려요.
@@ -276,6 +318,8 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
         {/* 지도 전용 — React 는 여기에 자식을 렌더하지 않는다(CourseMapLive 머리 주석) */}
         <div ref={boxRef} className="absolute inset-0" />
         {!ready && <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-gray-600">지도를 불러오고 있어요</p>}
+        {/* 카카오 로고와 OSM 저작자 표시(아래쪽), 확대 단추(오른쪽)를 가리지 않는 자리 */}
+        {near && <NearCard near={near} brand={brand} saved={saved} onGo={goNear} />}
         {engine === "none" && <p className="absolute inset-0 flex items-center justify-center text-sm text-gray-600">지도를 못 불러왔어요. 아래 목록은 볼 수 있어요.</p>}
       </div>
 
@@ -294,7 +338,8 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
       <div className="min-h-[441px] border-t border-gray-200">
         {!busy && list.length === 0 && (
           <p className="py-10 text-center text-sm leading-6 text-gray-700">
-            지도에 보이는 곳에는 {brand === ALL ? "" : `${brand} `}매장이 없어요.<br />지도를 옮기거나 축소해 보세요. 서울 매장만 나와요.
+            {brand === ALL && <>지도에 보이는 곳에는 매장이 없어요.<br /></>}
+            지도를 옮기거나 축소해 보세요. 서울 매장만 나와요.
           </p>
         )}
         <ol start={first + 1}>
@@ -326,6 +371,25 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
 
       {sheet && <BrandSheet value={brand} onPick={pickBrand} onClose={closeSheet} />}
     </>
+  );
+}
+
+function NearCard({ near, brand, saved, onGo }: { near: Near; brand: string; saved: boolean; onGo: (s: MapStore) => void }) {
+  return (
+    <div role="status" className="absolute left-3 right-16 top-3 rounded-xl bg-white p-3 text-sm leading-5 text-gray-700 shadow-md sm:right-auto sm:w-80" style={{ zIndex: 5000 }}>
+      <p>
+        {near.state === "none"
+          ? saved ? `저장해 둔 목록에서 ${brand} 매장을 못 찾았어요.` : `서울에서 ${brand} 매장을 못 찾았어요.`
+          : `지도에 보이는 곳에는 ${brand} 매장이 없어요.`}
+        {near.state === "looking" && " 가까운 곳을 찾고 있어요."}
+      </p>
+      {near.state === "found" && (
+        <button type="button" onClick={() => onGo(near.store)} className="mt-2 block min-h-11 w-full rounded-lg bg-gray-900 px-3 py-2 text-left text-white">
+          <span className="block font-semibold">{near.store.name}</span>
+          <span className="block text-xs leading-5">지도 가운데에서 {distanceText(near.distance)} · 여기로 가기</span>
+        </button>
+      )}
+    </div>
   );
 }
 

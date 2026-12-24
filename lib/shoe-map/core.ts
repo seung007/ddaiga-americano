@@ -73,6 +73,8 @@ export type MapStore = {
 
 export const SEOUL: LatLng = { lat: 37.5665, lng: 126.978 };
 export const PAGE_SIZE = 10;
+/** 서울을 감싸는 네모. 시 경계가 아니라 구리 · 과천 일부도 들어온다 — 동 이름을 못 받았을 때만 이걸로 가른다 */
+export const SEOUL_BOX: Bounds = { south: 37.4, north: 37.72, west: 126.75, east: 127.2 };
 /** 영업 시간을 붙일 때 두 좌표가 이 거리 안이어야 한다 */
 export const SAME_PLACE_M = 75;
 
@@ -92,10 +94,7 @@ export type Name = {
 const WEAR = /신발|의류|패션|스포츠용품|스포츠웨어|아웃도어/;
 const SHOES_OR_SPORTS = /신발|스포츠/;
 
-/**
- * 온 · SOW 는 이름이 짧다. 카카오 실제 응답을 못 본 채 정한 규칙이다(개발 환경에서 카카오가 막혀 있었다) —
- * 배포 화면에서 빠지거나 섞이는 곳이 보이면 여기 한 줄만 고친다.
- */
+/** 온 · SOW 는 이름이 짧아 다른 가게가 섞이기 쉽다. 2026-12-24 운영자가 미리 보기에서 실제 결과로 확인했다 */
 export const NAMES: Name[] = [
   { id: "나이키", kind: "brand", terms: ["나이키"], match: /나이키|nike/ },
   { id: "아디다스", kind: "brand", terms: ["아디다스"], match: /아디다스|adidas/ },
@@ -107,8 +106,8 @@ export const NAMES: Name[] = [
   { id: "살로몬", kind: "brand", terms: ["살로몬"], match: /살로몬|salomon/ },
   { id: "써코니", kind: "brand", terms: ["써코니"], match: /써코니|saucony/ },
   { id: "브룩스", kind: "brand", terms: ["브룩스"], match: /브룩스|brooks/, strict: WEAR },
-  // 「온러닝 …」 「On 스토어 …」 또는 「온 한남」처럼 한 글자 뒤를 띄운 이름. 「온 유어 마크」는 따로 있다
-  { id: "온", kind: "brand", terms: ["온러닝", "On 스토어"], match: /^(온|on) ?(러닝|running|스토어|store)|^(온|on)( (?!유어|your)|$)/, strict: SHOES_OR_SPORTS },
+  // 매장 이름이 모두 「온스토어 …」 꼴이다. 처음에 쓴 검색어 온러닝 · On 스토어는 한 곳씩 빠뜨렸고, 온만 넣으면 온으로 시작하는 다른 가게가 45곳까지 섞인다
+  { id: "온", kind: "brand", terms: ["온스토어"], match: /^(온|on) ?(스토어|store|러닝|running)/, strict: SHOES_OR_SPORTS },
   { id: "데카트론", kind: "brand", terms: ["데카트론"], match: /데카트론|decathlon/ },
   { id: "ABC마트", kind: "shop", terms: ["ABC마트"], match: /abc-?마트|abc-?mart|에이비씨마트/ },
   { id: "슈마커", kind: "shop", terms: ["슈마커"], match: /슈마커|shoemarker/ },
@@ -166,6 +165,17 @@ export function distanceM(a: LatLng, b: LatLng): number {
 }
 
 export const distanceText = (m: number) => (m < 995 ? `${Math.max(10, Math.round(m / 10) * 10)}m` : `${(m / 1000).toFixed(1)}km`);
+
+// ── 내 위치 ─────────────────────────────────────────────────
+
+/** 좌표가 있는 행정동. 화면 메모리에만 둔다 */
+export type Region = { city: string; name: string };
+
+/** 브라우저가 준 위치가 서울인지. PC 는 GPS 가 없어 딴 도시를 주기도 한다(2026-12-24 운영자 PC) */
+export function inSeoul(p: LatLng, region: Region | null): boolean {
+  if (region) return /^서울/.test(region.city);
+  return p.lat >= SEOUL_BOX.south && p.lat <= SEOUL_BOX.north && p.lng >= SEOUL_BOX.west && p.lng <= SEOUL_BOX.east;
+}
 
 // ── 영업 시간 붙이기 ─────────────────────────────────────────
 
