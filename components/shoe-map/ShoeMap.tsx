@@ -6,7 +6,6 @@ import Script from "next/script";
 import { ChevronDown, LocateFixed, X } from "lucide-react";
 import BrandSheet from "@/components/shoe-map/BrandSheet";
 import { kakaoEngine, kakaoLoaded, kakaoRegion, kakaoSearchPage, leafletEngine, whenKakaoReady, type MapEngine } from "@/components/shoe-map/engines";
-import { gtagEvent } from "@/lib/gtag";
 import {
   ALL, NAMES, PAGE_SIZE, SEOUL, distanceM, distanceText, inSeoul, listNear, nameOf, pageCount, pageOf, pageWindow, placeUrl, routeUrl, savedStores,
   type LatLng, type Listed, type MapStore, type SavedRow, type View,
@@ -24,6 +23,7 @@ import { nearestStore, searchView, type SearchCache } from "@/lib/shoe-map/searc
  *   · 카카오가 안 뜨거나 검색이 다 실패하면 저장소의 예비 목록(좌표가 있는 줄)을 보여 준다. 지도는 카카오가 떴으면 카카오, 아니면 Leaflet.
  *   · 고른 브랜드가 지도에 없으면 가장 가까운 한 곳을 지도 위 상자로 알린다. 지도를 말없이 옮기지 않고, 누르면 간다.
  *   · 내 위치는 서울일 때만 지도를 옮긴다. 받은 동 이름을 보여 줘 틀린 위치를 바로 알아보게 한다. 위치 · 오차 · 동 이름은 메모리에만 있다.
+ *   · 분석 이벤트를 따로 보내지 않는다. 고른 브랜드와 결과 수도 보내지 않는다(2026-12-24 운영자 결정, 처리방침에 적지 않기로 함).
  *   · 바깥으로 나가는 단추는 a 가 아니라 button 이다. GA4 는 바깥으로 가는 a 의 주소를 자동으로 모으는데, 그 주소에 매장 이름·좌표·장소 번호가 있다.
  */
 
@@ -46,7 +46,6 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
   const brandRef = useRef(ALL);
   const meRef = useRef<LatLng | null>(null);
   const savedRef = useRef(false);
-  const reportRef = useRef(true); // 처음과 브랜드를 고른 뒤 한 번만 이벤트를 보낸다
 
   const [engine, setEngine] = useState<"loading" | "kakao" | "leaflet" | "none">("loading");
   const [saved, setSaved] = useState(false);
@@ -77,11 +76,6 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
     setList(next);
     setNear(null);
     setBusy(false);
-    if (reportRef.current) {
-      reportRef.current = false;
-      const count = next.length, picked = brandRef.current;
-      gtagEvent("shoe_map_search", { brand: picked, count: count });
-    }
     return next.length;
   }, [openStore]);
 
@@ -199,7 +193,6 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
     setSheet(false);
     if (id === brandRef.current) return;
     brandRef.current = id;
-    reportRef.current = true;
     setBrand(id);
     openStore(null);
     refresh();

@@ -90,7 +90,7 @@ export default function PrivacyPage() {
           일반적인 접속 정보가 그 회사의 방침에 따라 처리됩니다. 「가까운 코스 찾기」의
           위치는 브라우저 안에서만 계산하고 어디에도 보내지 않습니다.
         </p>
-        {/* 2026-12-24 초안: Shoe Map 문장은 운영자 확인 필요. 매장을 찾을 때 지도 가운데 좌표와 찾는 반경이 카카오로 간다(components/shoe-map/engines.ts kakaoSearchPage) */}
+        {/* 2026-12-24 Shoe Map 문장 — 운영자 확인. 매장을 찾을 때 지도 가운데 좌표와 찾는 반경이 카카오로 간다(components/shoe-map/engines.ts kakaoSearchPage) */}
         <p className="text-sm leading-relaxed text-gray-700 mt-3">
           <strong>Shoe Map 매장 찾기</strong>: 지도에 보이는 곳이나 그 근처의 매장을 찾을 때 이용자의 브라우저가 지도 가운데 좌표와 찾는 범위, 브랜드 이름을
           카카오로 보냅니다. 내 위치 단추를 누르고 브라우저의 위치 권한을 허용하면, 그 위치의 동 이름을 알아내려고 좌표를 카카오로

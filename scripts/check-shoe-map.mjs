@@ -200,7 +200,7 @@ for (const f of files) {
   const src = read(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/[^\n]*/g, "");
   const hit = src.match(/localStorage|sessionStorage|indexedDB|document\.cookie|\bfetch\(|sendBeacon|XMLHttpRequest|supabase|console\.|dataLayer|\bgtag\(|\bcaches\b/i);
   if (hit) fails.push(`${f}: 저장하거나 보내는 코드 「${hit[0]}」 — 카카오 응답은 화면 메모리에만 둔다`);
-  for (const m of src.matchAll(/gtagEvent\(([\s\S]*?)\);/g)) if (!/^"shoe_map_search", \{ brand: [\w.]+, count: [\w.]+ \}$/.test(m[1].trim())) fails.push(`${f}: 분석 이벤트에는 고른 브랜드와 결과 수만 — ${m[1]}`);
+  if (/gtag|track\(|@vercel\/analytics|va\(/i.test(src)) fails.push(`${f}: 분석 이벤트를 보내는 코드 — Shoe Map 은 분석 이벤트를 따로 보내지 않는다`);
   // GA4 는 바깥 주소로 가는 a 링크의 주소를 자동으로 모은다(향상된 측정). 그 주소에 매장 이름·좌표·장소 ID 가 들어 있다
   if (/<a\b/.test(src.replace(/<a href="https:\/\/www\.openstreetmap\.org\/copyright">/, ""))) fails.push(`${f}: a 링크 대신 button + window.open — GA4 가 바깥 링크 주소를 모은다`);
 }
