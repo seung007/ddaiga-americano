@@ -1339,5 +1339,838 @@
     "factsFrom": "모음",
     "checkedAt": "2026-12-19",
     "checkedBy": "수집기"
+  },
+  {
+    "id": "buan-beach-marathon-2027",
+    "name": "2027 부안해변마라톤대회",
+    "date": "2027-04-11",
+    "region": "전북",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수예정",
+    "venue": "변산해수욕장",
+    "registrationStart": "2026-12-30",
+    "registrationEnd": "2027-02-28",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 35000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 40000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 45000
+      }
+    ],
+    "organizer": "부안군체육회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-buan-beach-marathon-011cc4770a9741db91c513d549932aef",
+    "officialUrl": "http://buan.myrunup.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "asan-hope-sharing-marathon-2027",
+    "name": "2027 아산희망나눔마라톤대회",
+    "date": "2027-03-21",
+    "region": "충남",
+    "distancesKm": [
+      2.5,
+      5,
+      10
+    ],
+    "status": "접수중",
+    "venue": "아산 은행나무길",
+    "registrationStart": "2026-12-04",
+    "registrationEnd": "2027-03-20",
+    "fees": [
+      {
+        "label": "2.5km",
+        "distanceKm": 2.5,
+        "krw": 21000
+      },
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 45000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 45000
+      }
+    ],
+    "organizer": "초록우산",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-asan-hope-sharing-marathon-0e42010dd6764e908e8afba5aeff1bf8",
+    "officialUrl": "https://asanhope2027.imweb.me/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "baegyangsan-forest-trail-run-2027",
+    "name": "2027 백양산 숲길 건강달리기 대회",
+    "date": "2027-05-30",
+    "region": "부산",
+    "distancesKm": [
+      6,
+      10,
+      21
+    ],
+    "status": "접수예정",
+    "venue": "부산학생교육문화회관 앞 광장 (부산진구 성지곡로 15)",
+    "registrationStart": "2027-01-01",
+    "registrationEnd": "2027-04-30",
+    "fees": [
+      {
+        "label": "6km",
+        "distanceKm": 6,
+        "krw": 40000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "21km",
+        "distanceKm": 21,
+        "krw": 50000
+      }
+    ],
+    "organizer": "(사)부산아마츄어마라톤클럽연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-baegyangsan-forest-trail-run-11bc6788480d48178cd3555aa2955161",
+    "officialUrl": "http://www.bsama.co.kr/run/1001.asp?T=3&wma=1",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "ulsan-couple-marathon-2027",
+    "name": "제25회 울산커플마라톤대회",
+    "date": "2027-04-25",
+    "region": "울산",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "접수예정",
+    "venue": "울산대공원 남문광장",
+    "registrationStart": "2027-01-06",
+    "registrationEnd": "2027-03-25",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 25000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 25000
+      }
+    ],
+    "organizer": "경상일보",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/25th-ulsan-couple-marathon-2b8d95c847f74257b2a803672a4426e8",
+    "officialUrl": "https://run.ksilbo.co.kr/main.html",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "mudeungsan-double-heart-trail-run-2027",
+    "name": "2027 제4회 무등산 더블하트 국제 트레일런",
+    "date": "2027-04-18",
+    "region": "광주",
+    "distancesKm": [
+      16,
+      40,
+      50
+    ],
+    "status": "접수중",
+    "venue": "조선대학교 대운동장 및 무등산 일대",
+    "registrationStart": "2026-12-04",
+    "registrationEnd": "2027-03-30",
+    "fees": [
+      {
+        "label": "16km",
+        "distanceKm": 16,
+        "krw": 90000
+      },
+      {
+        "label": "40km",
+        "distanceKm": 40,
+        "krw": 120000
+      },
+      {
+        "label": "50km",
+        "distanceKm": 50,
+        "krw": 150000
+      }
+    ],
+    "organizer": "CUK스포츠·한국백혈병소아암협회 광주전남지회·화순체육회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/mudeungsan-double-heart-trail-run-2ba9c1c15aae479393a006e88208a290",
+    "officialUrl": "https://www.cuk-sports.com/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "anyangcheon-spring-marathon-2027",
+    "name": "2027 안양천 새봄맞이 마라톤",
+    "date": "2027-03-06",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "신정교 하부 영롱이 억새구장 (영등포구 문래동5가 31)",
+    "registrationStart": "2026-12-15",
+    "registrationEnd": "2027-02-28",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "(사)국민성공시대",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-anyangcheon-spring-marathon-318b7be82f8845669706085d74ef9cd9",
+    "officialUrl": "https://new-spring.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "pohang-marathon-2027",
+    "name": "제25회 통일기원 포항 마라톤대회",
+    "date": "2027-04-25",
+    "region": "경북",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "포항 종합운동장",
+    "registrationStart": "2026-12-17",
+    "registrationEnd": "2027-02-28",
+    "fees": [
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 35000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 40000
+      }
+    ],
+    "organizer": "민주평화통일자문회의 포항시협의회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/pohang-marathon-3616715d44e44b2cb9744fb63ee9d2bf",
+    "officialUrl": "https://www.phrun.co.kr/main",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "ahn-jung-geun-peace-marathon-2027",
+    "name": "제15회 안중근 평화 마라톤 대회",
+    "date": "2027-03-07",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "여의도한강공원 물빛광장",
+    "registrationStart": "2026-12-15",
+    "registrationEnd": "2027-02-28",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "안중근청년아카데미·안중근평화재단·안중근정신찾기 중국본부",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/ahn-jung-geun-peace-marathon-377b5a66ad864f5caf5a579e6ad433f9",
+    "officialUrl": "https://ajgrun.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "anyangcheon-cherry-blossom-marathon-2027",
+    "name": "제2회 안양천 벚꽃 마라톤",
+    "date": "2027-04-11",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "신정교 하부 안양천 영롱이 억새구장 (영등포구 문래동5가 31)",
+    "registrationStart": "2026-12-15",
+    "registrationEnd": "2027-04-04",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "(사)대한생활체육연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2nd-anyangcheon-cherry-blossom-marathon-40a350a55f704d60a6458f9dd208f873",
+    "officialUrl": "https://flowerrun.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "jeonmahyeop-muan-sunsetroad-marathon-2027",
+    "name": "2027 전마협 무안 해안 노을길 전국 걷기 및 마라톤대회",
+    "date": "2027-04-17",
+    "region": "전남",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "무안 낙지공원",
+    "registrationStart": "2026-12-15",
+    "registrationEnd": "2027-03-01",
+    "organizer": "전국마라톤협회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-jeonmahyeop-muan-sunsetroad-marathon-463ef82d4f8e45858873d84db6742f69",
+    "officialUrl": "https://mara1080.com/event/8f263431-f721-425d-b16a-e20727c3e11e",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "burning-run-2027",
+    "name": "버닝런 2027",
+    "date": "2027-04-03",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      7,
+      10
+    ],
+    "status": "접수예정",
+    "venue": "여의도 한강공원 너른들판 (물빛무대 앞)",
+    "registrationStart": "2027-01-04",
+    "registrationEnd": "2027-03-02",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 45000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      }
+    ],
+    "organizer": "비즈한국(일요신문사)",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/burning-run-2027-62ded8f475db4b2fb4972c67c47d44a8",
+    "officialUrl": "https://www.burningrun.co.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "world-run-marathon-festa-2027",
+    "name": "2027 월드런 마라톤 페스타",
+    "date": "2027-04-10",
+    "region": "충남",
+    "distancesKm": [
+      4,
+      10,
+      21.0975,
+      42.195
+    ],
+    "status": "접수중",
+    "venue": "금산 인삼 엑스포 주차장·광장",
+    "registrationStart": "2026-12-15",
+    "registrationEnd": "2027-03-31",
+    "organizer": "전국마라톤협회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-world-run-marathon-festa-66346a8bb6c447aea083431779d3169f",
+    "officialUrl": "https://mara1080.com/event/3dfc6737-6633-40a0-bffb-0d07c69d638a",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "ec-9a-b8-ec-82-b0-eb-9f-b0-ed-8e-98-ec-8a-a4-ed-83-2027",
+    "name": "2027 울산런페스타 U-RUN",
+    "date": "2027-05-16",
+    "region": "울산",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "문수국제양궁장",
+    "registrationStart": "2026-12-22",
+    "registrationEnd": "2027-02-26",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 40000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 45000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "울산MBC",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-%EC%9A%B8%EC%82%B0%EB%9F%B0%ED%8E%98%EC%8A%A4%ED%83%80-u-run-66cfcfa824324e37b5a3ef4883b61cf8",
+    "officialUrl": "https://www.ulsanrunfesta.com/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "asan-lee-bong-ju-hope-sharing-marathon-2027",
+    "name": "2027 아산 이봉주 희망나눔 마라톤",
+    "date": "2027-05-16",
+    "region": "충남",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "접수중",
+    "venue": "선문대학교 아산캠퍼스",
+    "registrationStart": "2026-12-15",
+    "registrationEnd": "2027-04-16",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 45000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 45000
+      }
+    ],
+    "organizer": "선문대학교",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-asan-lee-bong-ju-hope-sharing-marathon-681bcb5d37164cbea3225b4cedcd1719",
+    "officialUrl": "https://sunmoonrun2027.imweb.me/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "3-15-marathon-2027",
+    "name": "제34회 3.15 마라톤대회",
+    "date": "2027-03-28",
+    "region": "경남",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "접수중",
+    "venue": "마산 3.15 해양누리공원",
+    "registrationStart": "2026-12-15",
+    "registrationEnd": "2027-02-28",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 18000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 28000
+      }
+    ],
+    "organizer": "3.15 의거 기념사업회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/3-15-marathon-6f1112df3bf94b43b569af1d4250a250",
+    "officialUrl": "https://www.masanmarathon.or.kr/marathon34/main.php",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "anyangcheon-rose-festival-marathon-2027",
+    "name": "제2회 안양천 장미꽃 축제 마라톤",
+    "date": "2027-05-22",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "신정교 하부 영롱이 억새구장 (영등포구 문래동5가 31)",
+    "registrationStart": "2026-12-15",
+    "registrationEnd": "2027-05-16",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "(사)행복한가게",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2nd-anyangcheon-rose-festival-marathon-8aad98dbf1a64a0b978d6fa5a1c40695",
+    "officialUrl": "https://roserun.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "cheongnamdae-ultra-marathon-2027",
+    "name": "제23회 청남대 울트라 마라톤 대회",
+    "date": "2027-04-10",
+    "region": "충북",
+    "distancesKm": [
+      100
+    ],
+    "status": "접수예정",
+    "venue": "청남대 (청주시 상당구 문의면 청남대길 646)",
+    "registrationStart": "2027-01-01",
+    "registrationEnd": "2027-02-28",
+    "organizer": "청남대 울트라마라톤 조직위원회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/23rd-cheongnamdae-ultra-marathon-939fd71a6722400a943aaf70cbe467b0",
+    "officialUrl": "https://cndu.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "seocheon-marathon-2027",
+    "name": "2027 서천 마라톤대회",
+    "date": "2027-04-24",
+    "region": "충남",
+    "distancesKm": [
+      3,
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "서천종합운동장 일원",
+    "registrationStart": "2026-12-22",
+    "registrationEnd": "2027-02-28",
+    "fees": [
+      {
+        "label": "3km",
+        "distanceKm": 3,
+        "krw": 30000
+      },
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 35000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 45000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "서천군체육회·서천군육상연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/seocheon-marathon-9c0591ace79a49afb73b53a4aaab34a3",
+    "officialUrl": "https://scrun.co.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "hope-dream-dawn-riverside-international-marathon-2027",
+    "name": "제24회 희망드림 새벽강변 국제마라톤대회",
+    "date": "2027-05-23",
+    "region": "서울",
+    "distancesKm": [
+      3,
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수예정",
+    "venue": "여의도한강공원 물빛광장 (영등포구 여의도동 84-9 일대)",
+    "registrationStart": "2027-01-25",
+    "registrationEnd": "2027-03-02",
+    "fees": [
+      {
+        "label": "3km",
+        "distanceKm": 3,
+        "krw": 40000
+      }
+    ],
+    "organizer": "세계일보·(사)한국마라톤협회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/24th-hope-dream-dawn-riverside-international-marathon-ba739a007123474d891362c155a20e82",
+    "officialUrl": "https://amarunsb.com/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "yeongdeok-beach-national-marathon-2027",
+    "name": "제23회 영덕해변전국마라톤대회",
+    "date": "2027-06-13",
+    "region": "경북",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수예정",
+    "venue": "고래불해수욕장 일원 해안도로 (영덕군 병곡면)",
+    "registrationStart": "2027-01-01",
+    "registrationEnd": "2027-03-25",
+    "organizer": "영덕군육상연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/23rd-yeongdeok-beach-national-marathon-dca63def1cc24bc48b5d8368f3688f69",
+    "officialUrl": "http://www.runmp.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "yeouido-cherry-blossom-marathon-2027",
+    "name": "제17회 여의도 벚꽃 마라톤대회",
+    "date": "2027-03-20",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "신정교하부육상트랙구장 (영등포구 영등포로2길 62)",
+    "registrationStart": "2026-12-16",
+    "registrationEnd": "2027-02-22",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "(사)대한생활체육회",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/the-17th-yeouido-cherry-blossom-marathon-decfceceaf164d5a85c2ab1b9dc6b704",
+    "officialUrl": "http://xn--js0bk9fwvdgzcd5e88r2kcx06a.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "song-do-lee-bong-ju-marathon-2027",
+    "name": "2027 송도 이봉주마라톤",
+    "date": "2027-04-18",
+    "region": "인천",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "인천대학교 송도캠퍼스 (연수구 아카데미로 119)",
+    "registrationStart": "2026-12-22",
+    "registrationEnd": "2027-03-05",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 45000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 50000
+      }
+    ],
+    "organizer": "인천육상연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/2027-song-do-lee-bong-ju-marathon-eab77b1d142f492787ae5c1073516c65",
+    "officialUrl": "https://runsongdo.co.kr/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "chuncheon-soyanggang-marathon-2027",
+    "name": "제2회 입춘대길(入春大吉) 춘천 소양강마라톤대회",
+    "date": "2027-03-27",
+    "region": "강원",
+    "distancesKm": [
+      5,
+      10
+    ],
+    "status": "접수중",
+    "venue": "춘천 소양강댐 하류 주차장 (신샘밭로 860)",
+    "registrationStart": "2026-12-02",
+    "registrationEnd": "2027-02-12",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 50000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 50000
+      }
+    ],
+    "organizer": "강원도민일보",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/the-2nd-chuncheon-soyanggang-marathon-2027-f76ff77155c04838bb4a86a9294898a4",
+    "officialUrl": "https://ccpmarathon.kr/spring",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "ulsan-whale-marathon-2027",
+    "name": "2027 고래마라톤",
+    "date": "2027-04-11",
+    "region": "울산",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "울산 태화강 둔치 (태화교 아래)",
+    "registrationStart": "2026-12-21",
+    "registrationEnd": "2027-03-11",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 25000
+      },
+      {
+        "label": "10km",
+        "distanceKm": 10,
+        "krw": 30000
+      },
+      {
+        "label": "하프",
+        "distanceKm": 21.0975,
+        "krw": 35000
+      }
+    ],
+    "organizer": "울산광역시 남구육상연맹",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/ulsan-whale-marathon-f7ff0d24d29e48f1a6d2ece35c58f36b",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
+  },
+  {
+    "id": "korea-open-race-2027",
+    "name": "제5회 코리아오픈레이스",
+    "date": "2027-03-13",
+    "region": "서울",
+    "distancesKm": [
+      5,
+      10,
+      21.0975
+    ],
+    "status": "접수중",
+    "venue": "뚝섬한강공원 수변광장",
+    "registrationStart": "2026-12-18",
+    "registrationEnd": "2027-02-13",
+    "fees": [
+      {
+        "label": "5km",
+        "distanceKm": 5,
+        "krw": 40000
+      }
+    ],
+    "organizer": "굿피플착한사람들",
+    "sourceUrl": "https://www.kormarathon.com/ko/races/korea-open-race-fa305d7772744bfebfe9466a5d01437e",
+    "officialUrl": "https://www.koreaopenrace.com/",
+    "factsFrom": "모음",
+    "checkedAt": "2026-12-24",
+    "checkedBy": "수집기"
   }
 ]
