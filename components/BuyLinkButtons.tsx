@@ -30,7 +30,7 @@ export default function BuyLinkButtons({
           key={link.label}
           href={link.url}
           target="_blank"
-          rel="noopener noreferrer"
+          rel={link.isAffiliate ? "noopener noreferrer sponsored" : "noopener noreferrer"}
           onClick={() =>
             gtagEvent("buy_link_click", {
               shoe: shoeName,

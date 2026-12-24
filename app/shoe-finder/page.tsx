@@ -1610,7 +1610,7 @@ function CompareTable({ shoes, userWidth, userFootType }: { shoes: Shoe[]; userW
               key={shoe.id}
               href={link.url}
               target="_blank"
-              rel="noopener noreferrer"
+              rel={link.isAffiliate ? "noopener noreferrer sponsored" : "noopener noreferrer"}
               onClick={() => buyClick(shoe, link)}
               aria-label={`${shoe.brand} ${shoe.model} 구매 (새 창)`}
               className={`flex min-h-11 items-center justify-center rounded-xl px-3 py-2 text-center text-sm font-semibold text-white transition-colors ${COMPARE_BUTTON_COLORS[i]}`}
