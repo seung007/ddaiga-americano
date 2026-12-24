@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
@@ -140,6 +141,9 @@ export default function PrivacyPage() {
         <p className="text-sm leading-relaxed text-gray-700">
           본 방침은 서비스 운영 상황에 따라 변경될 수 있으며, 변경 시 본 페이지 상단의 업데이트
           일자로 효력이 발생합니다. 개인정보 관련 문의는 운영팀으로 연락해 주세요.
+        </p>
+        <p className="text-sm leading-relaxed text-gray-700 mt-3">
+          문의 메일 : <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-gray-900">{CONTACT_EMAIL}</a>
         </p>
       </section>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
@@ -25,7 +26,10 @@ export default function SiteFooter() {
             <Link href="/privacy"     className="text-xs font-semibold text-gray-500 hover:text-gray-800 transition-colors">개인정보처리방침</Link>
           </nav>
         </div>
-        <p className="text-xs text-gray-400 mt-6">
+        <p className="text-xs text-gray-500 mt-6">
+          문의 메일 : <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-gray-800">{CONTACT_EMAIL}</a>
+        </p>
+        <p className="text-xs text-gray-400 mt-2">
           © 2026 뛰다가 아메리카노. 이 사이트는 의료 조언이 아니에요.{" "}
           <Link href="/terms" className="underline hover:text-gray-600">면책 고지</Link>
         </p>
