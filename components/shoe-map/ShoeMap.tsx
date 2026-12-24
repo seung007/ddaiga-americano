@@ -272,7 +272,7 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
       {/* isolate: 지도 안 요소의 z-index 가 머리글과 고르기 창 위로 올라오지 않게.
           높이(2026-12-24 운영자: 지도가 화면의 중심): 화면 높이의 58%, 넓은 화면은 66%. svh 라 주소창이 숨어도 높이가 안 바뀐다.
           휴대폰은 좌우 여백 없이 꽉 채운다. 지도 위에서는 페이지가 안 밀리므로 아래에 손으로 내릴 자리를 남긴다 */}
-      <div className="relative isolate -mx-5 mt-3 h-[58svh] max-h-[640px] min-h-[340px] overflow-hidden border-y border-gray-200 bg-gray-50 sm:mx-0 sm:h-[66svh] sm:max-h-[760px] sm:rounded-2xl sm:border-x">
+      <div className="shoe-map relative isolate -mx-5 mt-3 h-[58svh] max-h-[640px] min-h-[340px] overflow-hidden border-y border-gray-200 bg-gray-50 sm:mx-0 sm:h-[66svh] sm:max-h-[760px] sm:rounded-2xl sm:border-x">
         {/* 지도 전용 — React 는 여기에 자식을 렌더하지 않는다(CourseMapLive 머리 주석) */}
         <div ref={boxRef} className="absolute inset-0" />
         {!ready && <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-gray-600">지도를 불러오고 있어요</p>}

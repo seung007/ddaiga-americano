@@ -79,6 +79,13 @@ body {
   border-bottom-color: #eef2f6;
   font-weight: 600;
 }
+/* Shoe Map 예비 지도의 확대 단추 — 카카오맵 단추와 같은 36px (2026-12-24 잼) */
+.shoe-map .leaflet-touch .leaflet-bar a,
+.shoe-map .leaflet-bar a {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+}
 .leaflet-bar a:hover {
   background: #f1f5f9;
   color: #0f172a;
