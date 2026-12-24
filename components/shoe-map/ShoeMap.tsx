@@ -37,8 +37,8 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
   const seqRef = useRef(0);
   const cancelledRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-  /** 우리가 옮긴 지도의 도착점 — 여기서 멈춘 것은 목록을 바꾸지 않는다 */
-  const expectRef = useRef<LatLng | null>(null);
+  /** 우리가 옮긴 지도의 도착점과 배율 — 여기서 멈춘 것은 목록을 바꾸지 않는다 */
+  const expectRef = useRef<(LatLng & { radius: number }) | null>(null);
   const brandRef = useRef(ALL);
   const meRef = useRef<LatLng | null>(null);
   const savedRef = useRef(false);
@@ -109,7 +109,7 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
     const to = expectRef.current;
     expectRef.current = null;
     const v = engineRef.current?.view();
-    if (to && v && distanceM(to, v.center) < v.radius * 0.03) return;
+    if (to && v && distanceM(to, v.center) < v.radius * 0.03 && Math.abs(to.radius - v.radius) < v.radius * 0.03) return;
     schedule();
   }, [schedule]);
 
@@ -227,8 +227,10 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
   const tapRow = (s: Listed) => {
     if (open === s.key) return openStore(null);
     openStore(s.key);
-    expectRef.current = { lat: s.lat, lng: s.lng };
-    engineRef.current?.panTo(s);
+    const eng = engineRef.current;
+    if (!eng) return;
+    expectRef.current = { lat: s.lat, lng: s.lng, radius: eng.view().radius };
+    eng.panTo(s);
   };
   const go = (n: number) => { setPage(n); openStore(null); };
   const out = (url: string) => window.open(url, "_blank", "noopener,noreferrer");
@@ -267,8 +269,10 @@ export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
         </p>
       )}
 
-      {/* isolate: 지도 안 요소의 z-index 가 머리글과 고르기 창 위로 올라오지 않게 */}
-      <div className="relative isolate mt-3 h-[300px] w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 sm:h-[420px]">
+      {/* isolate: 지도 안 요소의 z-index 가 머리글과 고르기 창 위로 올라오지 않게.
+          높이(2026-12-24 운영자: 지도가 화면의 중심): 화면 높이의 58%, 넓은 화면은 66%. svh 라 주소창이 숨어도 높이가 안 바뀐다.
+          휴대폰은 좌우 여백 없이 꽉 채운다. 지도 위에서는 페이지가 안 밀리므로 아래에 손으로 내릴 자리를 남긴다 */}
+      <div className="relative isolate -mx-5 mt-3 h-[58svh] max-h-[640px] min-h-[340px] overflow-hidden border-y border-gray-200 bg-gray-50 sm:mx-0 sm:h-[66svh] sm:max-h-[760px] sm:rounded-2xl sm:border-x">
         {/* 지도 전용 — React 는 여기에 자식을 렌더하지 않는다(CourseMapLive 머리 주석) */}
         <div ref={boxRef} className="absolute inset-0" />
         {!ready && <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-gray-600">지도를 불러오고 있어요</p>}

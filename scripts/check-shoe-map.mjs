@@ -11,6 +11,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const jiti = createJiti(import.meta.url);
 const C = await jiti.import(path.join(ROOT, "lib/shoe-map/core.ts"));
 const { searchView } = await jiti.import(path.join(ROOT, "lib/shoe-map/search.ts"));
+const { spread, pinSize } = await jiti.import(path.join(ROOT, "lib/shoe-map/spread.ts"));
 const read = (f) => readFileSync(path.join(ROOT, f), "utf8");
 const data = JSON.parse(read("lib/shoe-map/stores.json"));
 
@@ -32,7 +33,41 @@ eq("이름 개수", [C.NAMES.length, NAME_IDS.size], [27, 27]);
 const rows = C.slimRows(data.stores);
 const saved = C.savedStores(rows);
 eq("예비 목록 수 = 좌표가 있는 줄", saved.length, data.stores.filter((r) => r.lat != null).length);
-for (const s of saved) ok(`예비 목록 이름 「${s.name}」에 브랜드가 없음`, C.nameOf(s.brand).match.test(s.name.toLowerCase()) || C.nameOf(s.brand).match.test(s.name.toLowerCase().replace(/\s/g, "")));
+// 이름은 「브랜드 지점」 꼴 — 브랜드만 있는 이름은 매장이 하나뿐인 곳만, 한 브랜드 안에서 같은 이름은 없어야 한다
+const perBrand = (b) => rows.filter((r) => r.brand === b).length;
+for (const r of rows) {
+  ok(`이름 「${r.name}」이 브랜드로 시작하지 않음`, r.name === r.brand || r.name.startsWith(`${r.brand} `));
+  ok(`이름 「${r.name}」에 지점이 없음`, r.name !== r.brand || perBrand(r.brand) === 1);
+  ok(`이름 「${r.name}」에 등록용 약자나 메모가 남음`, !/BCC|BCS|OCC|OCS|ISC|\/|코리아|등록/.test(r.name));
+  ok(`이름 「${r.name}」이 두 번 나옴`, rows.filter((x) => x.name === r.name).length === 1);
+}
+
+// ── 겹친 핀 ──
+const crowd = (name, pts, W, H, blocked = []) => {
+  const size = pinSize(pts.length), out = spread(pts, size, W, H, blocked);
+  let hit = 0;
+  for (let i = 0; i < out.length; i++) for (let j = 0; j < i; j++) if (Math.hypot(out[i].x - out[j].x, out[i].y - out[j].y) < size) hit++;
+  eq(`${name}: 겹친 핀`, hit, 0);
+  ok(`${name}: 화면 밖으로 잘린 번호`, out.every((p) => p.x >= size / 2 && p.y >= size / 2 && p.x <= W - size / 2 && p.y <= H - size / 2));
+  ok(`${name}: 확대 단추나 로고를 가림`, out.every((p) => !blocked.some((b) => p.x > b.x && p.x < b.x + b.w && p.y > b.y && p.y < b.y + b.h)));
+  return out;
+};
+const same = Array.from({ length: 9 }, () => ({ x: 200, y: 240 }));
+const nine = crowd("한 건물에 9곳", same, 390, 490);
+eq("한 건물: 1번은 제자리", nine[0], { x: 200, y: 240 });
+ok("한 건물: 나머지는 가까이", nine.every((p) => Math.hypot(p.x - 200, p.y - 240) < 70));
+eq("떨어진 핀은 움직이지 않음", spread([{ x: 100, y: 100 }, { x: 140, y: 100 }], 26, 390, 490), [{ x: 100, y: 100 }, { x: 140, y: 100 }]);
+// 저장한 매장을 가장 멀리 본 배율로 — 확대 단추와 로고 자리를 피하고, 제자리에서 너무 밀리지 않아야 한다
+for (const [name, W, H] of [["휴대폰", 390, 490], ["넓은 화면", 984, 528]]) {
+  const mpp = 32, m = 111_195, k = Math.cos((37.55 * Math.PI) / 180);
+  const pts = saved
+    .map((s) => ({ x: W / 2 + ((s.lng - 126.978) * m * k) / mpp, y: H / 2 - ((s.lat - 37.5665) * m) / mpp }))
+    .filter((p) => p.x > 0 && p.y > 0 && p.x < W && p.y < H)
+    .sort((a, b) => Math.hypot(a.x - W / 2, a.y - H / 2) - Math.hypot(b.x - W / 2, b.y - H / 2));
+  const out = crowd(`가장 먼 배율 ${name}`, pts, W, H, [{ x: W - 44, y: 10, w: 34, h: 66 }, { x: 0, y: H - 26, w: 90, h: 26 }]);
+  const moved = out.map((p, i) => Math.hypot(p.x - pts[i].x, p.y - pts[i].y)).sort((a, b) => a - b);
+  ok(`가장 먼 배율 ${name}: 핀이 너무 밀림(${Math.round(moved[moved.length >> 1])}px)`, pts.length > 40 && moved[moved.length >> 1] < 45);
+}
 
 // ── 거르기 ──
 const P = (place_name, category_name = "가정,생활 > 패션 > 신발", road = "서울 중구 시험로 1", over = {}) => ({

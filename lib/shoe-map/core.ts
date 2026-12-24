@@ -17,7 +17,10 @@ export type View = { center: LatLng; radius: number; bounds: Bounds };
 export type StoreRow = {
   n: number;
   brand: string;
-  /** 화면용으로 다듬은 이름. 완전하지 않다(파일 _주의) — 카카오 이름이 있으면 그쪽 */
+  /**
+   * 「브랜드 지점 이름」. 카카오 이름이 있으면 그쪽을 쓴다.
+   * 2026-12-24 등록 이름을 그대로 옮겨 어색하던 63줄을 고쳤다. 지점 이름을 알 수 없는 줄은 「브랜드 도로명」이다(원래 이름은 registeredName)
+   */
   name: string;
   registeredName: string;
   address: string;
@@ -227,25 +230,11 @@ export function toStore(name: Name, p: Place): MapStore {
 
 // ── 예비 목록 ───────────────────────────────────────────────
 
-/**
- * 파일의 name 에는 「노량진점」처럼 브랜드가 빠졌거나 「업종은 행사 대행으로 등록됨」처럼 메모가 들어간 줄이 있다.
- * 브랜드 글자가 없으면 등록된 이름, 그것도 없으면 브랜드를 앞에 붙인다. 브랜드만 있는 이름은 구를 붙여 서로 갈리게 한다.
- */
-export function savedName(r: Pick<StoreRow, "brand" | "name" | "registeredName" | "address">): string {
-  const brand = rowBrand(r.brand);
-  const m = nameOf(brand)?.match;
-  const has = (s: string) => !!m && (m.test(s.toLowerCase()) || m.test(squeeze(s)));
-  const first = (s: string) => s.split(" / ")[0].trim();
-  const base = (has(r.name) ? first(r.name) : has(r.registeredName) ? first(r.registeredName) : `${brand} ${first(r.name)}`).replace(/^무신사무신사/, "무신사 ");
-  const gu = r.address.match(/([가-힣]+구)\s/)?.[1];
-  return base === brand && gu ? `${brand} (${gu})` : base;
-}
-
 export function slimRows(rows: StoreRow[]): SavedRow[] {
   return rows.map((r) => ({
     n: r.n,
     brand: rowBrand(r.brand),
-    name: savedName(r),
+    name: r.name,
     address: r.address,
     lat: r.lat,
     lng: r.lng,

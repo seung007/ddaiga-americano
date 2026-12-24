@@ -14,9 +14,12 @@ export default function ShoeMapPage() {
   return (
     <>
       <BreadcrumbJsonLd trail={[["Shoe Map", "/shoe-map"]]} />
-      <main className="mx-auto w-full min-w-0 max-w-3xl px-5 pb-12 pt-5 text-gray-800">
-        <h1 className="text-[28px] font-bold leading-tight text-gray-900">Shoe Map</h1>
-        <p className="mt-1 text-sm text-gray-600">서울 러닝화 매장 찾기</p>
+      <main className="mx-auto w-full min-w-0 max-w-5xl px-5 pb-12 pt-4 text-gray-800">
+        {/* 제목과 설명을 한 줄로 — 지도가 위로 올라온다 */}
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <h1 className="text-2xl font-bold leading-tight text-gray-900">Shoe Map</h1>
+          <p className="text-sm text-gray-600">서울 러닝화 매장 찾기</p>
+        </div>
         <ShoeMap rows={slimRows(data.stores as StoreRow[])} />
       </main>
     </>
