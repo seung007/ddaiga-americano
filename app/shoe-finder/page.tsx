@@ -1175,7 +1175,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
 
               <div className="flex flex-wrap items-center gap-2">
                 {buyLinks.map((link, li) => (
-                  <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer"
+                  <a key={link.label} href={link.url} target="_blank" rel={link.isAffiliate ? "noopener noreferrer sponsored" : "noopener noreferrer"}
                     onClick={() => buyClick(shoe, link)}
                     className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-lg transition-colors
                       ${link.isOfficial || (!hasOfficial && li === 0) ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-gray-700 hover:bg-gray-800 text-white"}`}>
@@ -1316,7 +1316,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
             */}
             <div className="flex flex-wrap gap-2 mb-3">
               {resolveBuyLinks(shoe.id, shoe.buyLinks).map(link => (
-                <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer"
+                <a key={link.label} href={link.url} target="_blank" rel={link.isAffiliate ? "noopener noreferrer sponsored" : "noopener noreferrer"}
                   onClick={() => buyClick(shoe, link)}
                   className={`inline-flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors
                     ${link.isOfficial ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-gray-700 hover:bg-gray-800 text-white"}`}>
