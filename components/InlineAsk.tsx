@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { supabaseConfigured } from "@/lib/supabase";
-import KeepNote from "@/components/KeepNote";
 import { gtagEvent } from "@/lib/gtag";
 import { PW_MIN, rollNick, TABS, TALK_MAX, talkPost, type TalkTab, type WriteResult } from "@/lib/talk/shared";
 
@@ -171,7 +170,6 @@ export default function InlineAsk({
           </button>
         </div>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-        <KeepNote />
         <p className="text-xs text-gray-400">
           개인정보는 적지 마세요. 의료 상담이 아니고, 통증이 계속되면 병원 진료를 권해요.
         </p>
