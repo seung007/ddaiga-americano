@@ -1088,8 +1088,10 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
   return (
     <li className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
       <div className="p-5">
-        <div className="flex gap-4">
-          <div className="shrink-0 w-24 h-24 rounded-xl bg-gray-50 border border-gray-100 overflow-hidden flex items-center justify-center">
+        {/* 2026-12-24: 휴대폰은 첫 줄에 사진·이름·적합도, 설명부터 구매 버튼까지는 그 아래 카드 안쪽 폭 전체.
+            전에는 사진 오른쪽 단에만 놓여 너비 390 에서 설명 문단 폭이 91 이었다. md 이상은 사진 오른쪽 단 그대로 */}
+        <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] md:grid-rows-[auto_1fr_auto]">
+          <div className="mr-4 w-24 h-24 self-start md:row-span-3 rounded-xl bg-gray-50 border border-gray-100 overflow-hidden flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={photoSrc(shoe) ?? shoePlaceholder(shoe.brand, 96, 96)}
@@ -1107,38 +1109,36 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
             />
           </div>
 
-          <div className="flex-1 min-w-0">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
-                  <span className="text-xs font-bold text-gray-400">#{rank}</span>
-                  {shoe.genderFit === "womens_last" && <span className="text-xs bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full">여성용 틀</span>}
-                  {rec.isFallback && <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">근접 추천</span>}
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 leading-tight">{shoe.brand} {shoe.model}</h3>
-                <p className="text-sm text-gray-500 mt-0.5 leading-relaxed">{shoe.blurb}</p>
-              </div>
-              <div className="shrink-0 text-right flex flex-col items-end gap-1.5">
-                <div className="text-[40px] leading-none font-bold tabular-nums text-emerald-600">{score}<span className="text-xl font-semibold">%</span></div>
-                <div className="text-xs text-gray-400">적합도</div>
-                <button
-                  onClick={onToggleCompare}
-                  disabled={!canAddCompare}
-                  className={
-                    `text-sm font-semibold px-3 py-1.5 rounded-lg border-2 transition-colors ${
-                      inCompare
-                        ? "border-emerald-500 bg-emerald-500 text-white"
-                        : canAddCompare
-                        ? "border-emerald-400 bg-white text-emerald-600 hover:bg-emerald-50"
-                        : "border-gray-200 bg-gray-50 text-gray-500 cursor-not-allowed"
-                    }`
-                  }
-                >
-                  {inCompare ? "✓ 비교중" : "비교"}
-                </button>
-              </div>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span className="text-xs font-bold text-gray-400">#{rank}</span>
+              {shoe.genderFit === "womens_last" && <span className="text-xs bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full">여성용 틀</span>}
+              {rec.isFallback && <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">근접 추천</span>}
             </div>
+            <h3 className="text-xl font-bold text-gray-900 leading-tight">{shoe.brand} {shoe.model}</h3>
+          </div>
+          <div className="ml-2 md:row-span-2 text-right flex flex-col items-end gap-1.5">
+            <div className="text-[40px] leading-none font-bold tabular-nums text-emerald-600">{score}<span className="text-xl font-semibold">%</span></div>
+            <div className="text-xs text-gray-400">적합도</div>
+            <button
+              onClick={onToggleCompare}
+              disabled={!canAddCompare}
+              className={
+                `text-sm font-semibold px-3 py-1.5 rounded-lg border-2 transition-colors ${
+                  inCompare
+                    ? "border-emerald-500 bg-emerald-500 text-white"
+                    : canAddCompare
+                    ? "border-emerald-400 bg-white text-emerald-600 hover:bg-emerald-50"
+                    : "border-gray-200 bg-gray-50 text-gray-500 cursor-not-allowed"
+                }`
+              }
+            >
+              {inCompare ? "✓ 비교중" : "비교"}
+            </button>
+          </div>
+          <p className="col-span-3 mt-3 text-sm text-gray-500 leading-relaxed md:col-span-1 md:col-start-2 md:row-start-2 md:mt-0.5">{shoe.blurb}</p>
 
+          <div className="col-span-3 min-w-0 md:col-span-2 md:col-start-2 md:row-start-3">
             {/* 2026-11-24: 밑창 두께 + 푹신함 한 줄(lib/shoes/labels.ts feelText) */}
             {feelText(shoe) && <p className="mt-3 text-sm text-gray-800">{feelText(shoe)}</p>}
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -1177,7 +1177,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                 {buyLinks.map((link, li) => (
                   <a key={link.label} href={link.url} target="_blank" rel={link.isAffiliate ? "noopener noreferrer sponsored" : "noopener noreferrer"}
                     onClick={() => buyClick(shoe, link)}
-                    className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-lg transition-colors
+                    className={`inline-flex w-full justify-center md:w-auto min-h-11 items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-lg transition-colors
                       ${link.isOfficial || (!hasOfficial && li === 0) ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-gray-700 hover:bg-gray-800 text-white"}`}>
                     {link.isOfficial ? <Store size={16} strokeWidth={1.5} aria-hidden /> : <ShoppingCart size={16} strokeWidth={1.5} aria-hidden />} {link.label}{link.isAffiliate ? " · 제휴" : ""} ↗
                   </a>

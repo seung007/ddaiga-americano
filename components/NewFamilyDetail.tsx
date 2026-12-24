@@ -42,7 +42,7 @@ export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }
             ← 러닝화 목록
           </Link>
           <header className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
-            <div className="grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden rounded-2xl bg-gray-50 p-6 md:w-[55%] md:p-10">
+            <div className="grid aspect-[4/3] w-full shrink-0 grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-2xl bg-gray-50 p-6 md:w-[55%] md:p-10">
               {/* 2026-12-07: 공식몰 옆모습 사진을 다듬어 둔 게 있으면 그것(목록·홈 사진과 같은 방식), 없으면 공식몰 주소 사진 */}
               {(() => {
                 const ph = photoOf(s.id);

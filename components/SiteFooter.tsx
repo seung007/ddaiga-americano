@@ -21,7 +21,7 @@ export default function SiteFooter() {
             <Link href="/community"   className="text-xs text-gray-500 hover:text-gray-800 transition-colors">커뮤니티</Link>
             <a href="https://blog.naver.com/coffee_study_" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">블로그</a>
             <Link href="/terms"       className="text-xs text-gray-500 hover:text-gray-800 transition-colors">이용약관</Link>
-            <Link href="/privacy"     className="text-xs text-gray-500 hover:text-gray-800 transition-colors">개인정보처리방침</Link>
+            <Link href="/privacy"     className="text-xs font-semibold text-gray-500 hover:text-gray-800 transition-colors">개인정보처리방침</Link>
           </nav>
         </div>
         <p className="text-xs text-gray-400 mt-6">

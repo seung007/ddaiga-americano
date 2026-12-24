@@ -189,9 +189,10 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
           */}
         <header className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
           {(() => {
+            // 2026-12-24: 줄 높이를 상자에 묶는다(grid-rows). 안 묶으면 세로형 사진이 상자를 넘어 아래가 잘렸다
             const ph = photoOf(s.id);
             return (
-              <div className="grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden rounded-2xl bg-gray-50 p-6 md:w-[55%] md:p-10">
+              <div className="grid aspect-[4/3] w-full shrink-0 grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-2xl bg-gray-50 p-6 md:w-[55%] md:p-10">
                 {ph ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={`/shoes/photo/${s.id}.webp`} alt={name} width={ph.w} height={ph.h} fetchPriority="high" className="h-auto w-full" />
