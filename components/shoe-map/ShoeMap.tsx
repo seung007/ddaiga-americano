@@ -27,6 +27,7 @@ import { searchView, type SearchCache } from "@/lib/shoe-map/search";
 
 const SDK_TIMEOUT_MS = 10_000;
 const SETTLE_MS = 300;
+const ACT = "h-11 whitespace-nowrap rounded-xl border border-gray-300 bg-white px-2 text-sm font-semibold text-gray-900 hover:border-gray-500 disabled:border-gray-200 disabled:text-gray-400";
 const NO_MAP: View = { center: SEOUL, radius: 0, bounds: { south: -90, north: 90, west: -180, east: 180 } };
 
 export default function ShoeMap({ rows }: { rows: SavedRow[] }) {
@@ -327,7 +328,6 @@ function PageButton({ label, current, disabled, onClick, children }: { label: st
 
 function Detail({ s, out }: { s: Listed; out: (url: string) => void }) {
   const lines: [string, string | undefined][] = [["위치", s.address], ["영업 시간", s.hours], ["매장 번호", s.phone], ["휴무일", s.closed]];
-  const act = "h-11 whitespace-nowrap rounded-xl border border-gray-300 bg-white px-2 text-sm font-semibold text-gray-900 hover:border-gray-500 disabled:border-gray-200 disabled:text-gray-400";
   return (
     <div className="pb-4 pl-9">
       <dl className="space-y-1.5 text-sm leading-5">
@@ -339,9 +339,9 @@ function Detail({ s, out }: { s: Listed; out: (url: string) => void }) {
         ))}
       </dl>
       <div className="mt-3 grid grid-cols-[auto_auto_1fr] gap-2 sm:max-w-md">
-        <button type="button" disabled={!s.phone} onClick={() => { window.location.href = `tel:${s.phone!.replace(/[^\d+]/g, "")}`; }} className={`${act} px-4`}>전화</button>
-        <button type="button" onClick={() => out(routeUrl(s))} className={`${act} px-4`}>길찾기</button>
-        <button type="button" onClick={() => out(placeUrl(s))} className={act}>카카오맵에서 보기</button>
+        <button type="button" disabled={!s.phone} onClick={() => { window.location.href = `tel:${s.phone!.replace(/[^\d+]/g, "")}`; }} className={`${ACT} px-4`}>전화</button>
+        <button type="button" onClick={() => out(routeUrl(s))} className={`${ACT} px-4`}>길찾기</button>
+        <button type="button" onClick={() => out(placeUrl(s))} className={ACT}>카카오맵에서 보기</button>
       </div>
     </div>
   );
