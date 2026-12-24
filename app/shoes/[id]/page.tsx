@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AffiliateNotice from "@/components/AffiliateNotice";
@@ -41,6 +41,12 @@ export function generateStaticParams() {
   return [...SHOES.map((s) => ({ id: s.id })), ...NEW_FAMILIES.map((s) => ({ id: s.id }))];
 }
 export const dynamicParams = false;
+
+/** 아래 구매 버튼이 있는 신발만 화면 끝까지 쓴다(viewport-fit). 그래야 아이폰이 아래 안전 영역 값을 준다. 가로로 들었을 때의 좌우 여백은 globals.css 맨 끝 */
+export async function generateViewport({ params }: { params: Promise<{ id: string }> }): Promise<Viewport> {
+  const { id } = await params;
+  return SHOES.some((x) => x.id === id) ? { viewportFit: "cover" } : {};
+}
 
 const PAGE = (id: string) => pageUrl(`/shoes/${id}`);
 
@@ -175,7 +181,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
     <>
       <BreadcrumbJsonLd trail={[["러닝화", "/shoes"], [name, `/shoes/${s.id}`]]} />
       <ShoeJsonLd shoes={[s]} name={name} url={PAGE(s.id)} />
-      <main className="pb-24 text-gray-800 md:pb-0">
+      <main className="text-gray-800">
       <div className="mx-auto max-w-5xl px-6 pt-8 md:pt-12">
         <AffiliateNotice show={!!affiliateFor(s.id)} />
         <Link href="/shoes" className="-mt-3 mb-1 inline-flex min-h-11 items-center text-sm text-emerald-600 hover:underline md:mt-0 md:mb-4">
@@ -498,12 +504,15 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
           />
         </div>
       </article>
-      {/* 2026-11-10 디자인 점검(패턴 34): 구매가 페이지 맨 아래였다 → 휴대폰은 아래 고정 버튼으로 구매 구역에 바로 간다 */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 px-5 py-3 backdrop-blur md:hidden">
-        <a href="#buy" className="flex h-12 items-center justify-center rounded-full bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700">
-          구매처 보기 →
-        </a>
-      </div>
+      {/* 2026-11-10 디자인 점검(패턴 34): 구매가 페이지 맨 아래였다 → 휴대폰은 아래 고정 버튼으로 구매 구역에 바로 간다
+          2026-12-24: 높이 56 · 폭 가득, 아래 안전 영역까지 같은 색. fixed 대신 sticky 라 본문이 끝나면 제자리에 멈춰 본문 끝과 바닥글을 가리지 않는다 */}
+      <a
+        id="buy-bar"
+        href="#buy"
+        className="sticky bottom-0 z-40 block bg-emerald-600 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 text-center text-base font-semibold text-white hover:bg-emerald-700 focus-visible:-outline-offset-4 focus-visible:outline-white md:hidden"
+      >
+        구매처 보기 →
+      </a>
       </main>
     </>
   );
