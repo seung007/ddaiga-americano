@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
-import KeepNote from "@/components/KeepNote";
 import ReportButton from "@/components/ReportButton";
 import { gtagEvent } from "@/lib/gtag";
 import { forgetReaction, hasReacted, rememberReaction } from "@/lib/community";
@@ -124,7 +123,6 @@ function WriteForm({ label, placeholder, button, autoFocus, send, className }: {
         <button disabled={busy} className={MAIN}>{busy ? "올리는 중" : button}</button>
       </div>
       {error && <p role="alert" className="text-sm text-[#b42318]">{error}</p>}
-      <KeepNote />
     </form>
   );
 }
