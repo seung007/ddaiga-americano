@@ -2,6 +2,7 @@ import Link from "next/link";
 import ShoeHeroPhoto from "@/components/ShoeHeroPhoto";
 import ShoeHeading from "@/components/ShoeHeading";
 import { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
+import ShoeDetailMotion from "@/components/ShoeDetailMotion";
 import { isTrail, sourceLabel, type AutoEntry } from "@/lib/shoes/auto";
 import { priceText, shownPrice } from "@/lib/shoes/labels";
 import { autoImageSrc, photoOf } from "@/lib/shoes/photos";
@@ -34,7 +35,7 @@ export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }
   const name = `${s.brand} ${s.model}`;
   const src = sourceLabel(s);
   return (
-    <>
+    <ShoeDetailMotion>
       <BreadcrumbJsonLd trail={[["러닝화", "/shoes"], [name, `/shoes/${s.id}`]]} />
       <main className="pb-24 text-gray-800 md:pb-0">
         <div className="mx-auto max-w-5xl px-6 pt-8 md:pt-12">
@@ -83,6 +84,6 @@ export default function NewFamilyDetail({ s }: { s: AutoEntry & { id: string } }
           </a>
         </article>
       </main>
-    </>
+    </ShoeDetailMotion>
   );
 }

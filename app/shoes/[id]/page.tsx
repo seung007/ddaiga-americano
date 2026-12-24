@@ -8,6 +8,7 @@ import ShoeJsonLd, { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
 import ShoeHeroPhoto from "@/components/ShoeHeroPhoto";
 import FinderCta from "@/components/FinderCta";
 import FaqSection from "@/components/FaqSection";
+import ShoeDetailMotion from "@/components/ShoeDetailMotion";
 import ShoeGuideLinks from "@/components/ShoeGuideLinks";
 import { shoeFaq } from "@/lib/faq";
 import ShoeReactions from "@/components/ShoeReactions";
@@ -188,7 +189,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
   };
 
   return (
-    <>
+    <ShoeDetailMotion>
       <BreadcrumbJsonLd trail={[["러닝화", "/shoes"], [name, `/shoes/${s.id}`]]} />
       <ShoeJsonLd shoes={[s]} name={name} url={PAGE(s.id)} />
       <main className="text-gray-800">
@@ -524,6 +525,6 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
         구매처 보기 →
       </a>
       </main>
-    </>
+    </ShoeDetailMotion>
   );
 }
