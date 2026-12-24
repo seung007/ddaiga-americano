@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+/**
+ * Shoe Map 검사 (2026-12-24) — 거르기 · 영업 시간 붙이기 · 순서 · 호출 수 · 메뉴 · 저장 금지.
+ * 카카오 응답은 여기 넣지 않는다(저장할 수 없다). 아래 가짜 응답의 이름·좌표·번호는 전부 지어낸 시험용 값이다.
+ */
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { createJiti } from "jiti";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const jiti = createJiti(import.meta.url);
+const C = await jiti.import(path.join(ROOT, "lib/shoe-map/core.ts"));
+const { searchView } = await jiti.import(path.join(ROOT, "lib/shoe-map/search.ts"));
+const read = (f) => readFileSync(path.join(ROOT, f), "utf8");
+const data = JSON.parse(read("lib/shoe-map/stores.json"));
+
+const fails = [];
+const eq = (what, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`${what}: ${JSON.stringify(got)} (기대 ${JSON.stringify(want)})`); };
+const ok = (what, v) => { if (!v) fails.push(what); };
+
+// ── 자료 파일 ──
+const NAME_IDS = new Set(C.NAMES.map((n) => n.id));
+for (const r of data.stores) {
+  const at = `stores.json n=${r.n} ${r.name}`;
+  ok(`${at}: brand 「${r.brand}」가 이름 목록에 없음`, NAME_IDS.has(C.rowBrand(r.brand)));
+  ok(`${at}: 서울 주소가 아님`, /^서울특별시 /.test(r.address));
+  if (r.lat != null) ok(`${at}: 좌표가 서울 밖`, r.lat > 37.4 && r.lat < 37.72 && r.lng > 126.75 && r.lng < 127.2);
+  if (r.hours) ok(`${at}: 영업 시간에 기준 날짜나 출처가 없음`, /^\d{4}-\d{2}-\d{2}$/.test(r.hoursAsOf ?? "") && !!r.hoursSource);
+  for (const k of ["place_url", "place_name", "category_name", "road_address_name", "address_name"]) ok(`${at}: 카카오 응답 칸 ${k} 이 들어 있음`, !(k in r));
+}
+eq("이름 개수", [C.NAMES.length, NAME_IDS.size], [27, 27]);
+const rows = C.slimRows(data.stores);
+const saved = C.savedStores(rows);
+eq("예비 목록 수 = 좌표가 있는 줄", saved.length, data.stores.filter((r) => r.lat != null).length);
+for (const s of saved) ok(`예비 목록 이름 「${s.name}」에 브랜드가 없음`, C.nameOf(s.brand).match.test(s.name.toLowerCase()) || C.nameOf(s.brand).match.test(s.name.toLowerCase().replace(/\s/g, "")));
+
+// ── 거르기 ──
+const P = (place_name, category_name = "가정,생활 > 패션 > 신발", road = "서울 중구 시험로 1", over = {}) => ({
+  id: place_name + road, place_name, category_name, phone: "", address_name: "서울 중구 시험동 1", road_address_name: road, x: "126.978", y: "37.5665", place_url: "http://place.map.kakao.com/1", ...over,
+});
+const keep = (id, ...a) => C.keepPlace(C.nameOf(id), P(...a));
+for (const [id, n, c] of [
+  ["나이키", "나이키 시험점"], ["나이키", "NIKE 시험"], ["ABC마트", "ABC마트 시험점"], ["ABC마트", "ABC 마트 시험점"], ["무신사 킥스", "무신사킥스 시험"],
+  ["온", "온러닝 시험점"], ["온", "On 스토어 시험"], ["온", "온 시험점"], ["SOW", "SOW 시험점"], ["브룩스", "브룩스 시험점"], ["호카", "호카 시험점"],
+  ["온유어마크", "온유어마크 시험점", "음식점 > 카페"], ["아디다스", "아디다스 시험점"],
+]) ok(`보여야 함: ${id} ← ${n}`, keep(id, n, c));
+for (const [id, n, c, road] of [
+  ["나이키", "나이키골프 시험점"], ["나이키", "나이키 키즈 시험점"], ["나이키", "나이키 물류창고"], ["나이키", "시험 신발 가게"], ["나이키", "나이키 시험점", undefined, "경기 성남시 분당구 시험로 1"],
+  ["아디다스", "아디다스 오리지널스 시험점"], ["아디다스", "아디다스오리지널 시험점"], ["아식스", "오니츠카타이거 아식스 시험점"], ["아식스", "아식스 스윔 시험점"], ["푸마", "라푸마 시험점"], ["푸마", "푸마 세탁"],
+  ["브룩스", "브룩스브라더스 시험점"], ["브룩스", "브룩스피자"], ["브룩스", "브룩스 시험", "음식점 > 카페"], ["호카", "호카상점"], ["써코니", "소코니"], ["살로몬", "살로몬 스키대여"],
+  ["온", "온유어마크 시험점"], ["온", "온 유어 마크"], ["온", "온누리약국", "의료,건강 > 약국"], ["온", "온 카페", "음식점 > 카페"], ["온", "온천 신발"], ["온", "온 옷가게", "가정,생활 > 패션 > 의류판매"],
+  ["SOW", "Sowon 신발"], ["SOW", "SOW 카페", "음식점 > 카페"], ["폴더", "폴더 사진관", "서비스,산업 > 사진"], ["나이키", "나이키코리아", "서비스,산업 > 제조업"],
+]) ok(`빠져야 함: ${id} ← ${n} (${c ?? "신발"})`, !keep(id, n, c, road));
+
+// ── 주소 · 영업 시간 ──
+eq("도로명 열쇠", ["서울 강남구 시험대로 401", "서울특별시 강남구 시험대로 401 7층", "서울 송파구 시험로34길 67-1", "서울 강남구 시험대로 지하 396", "서울 종로구 시험동 4", "서울 강남구 시험대로12길 3"].map(C.roadKey),
+  ["강남구 시험대로 401", "강남구 시험대로 401", "송파구 시험로34길 67-1", "강남구 시험대로 지하396", null, "강남구 시험대로12길 3"]);
+eq("영업 시간 글", [C.hoursText({ hours: "10:30~20:00", hoursAsOf: "2026-03-27" }), C.hoursText({ hours: "10:30-20:00" }), C.hoursText({})], ["10:30~20:00 (2026년 3월 기준)", "10:30~20:00", undefined]);
+const store = (o = {}) => C.toStore(C.nameOf(o.brand ?? "나이키"), P(o.name ?? "나이키 시험점", undefined, o.road ?? "서울 중구 시험로 1", { id: o.id ?? "a", ...o.over }));
+const row = (o = {}) => ({ n: 1, brand: "나이키", name: "x", address: "서울특별시 중구 시험로 1", hours: "10:00~20:00", hoursAsOf: "2026-03-01", closed: "명절", phone: "02-000-0000", ...o });
+const near = { lat: 37.5665, lng: 126.978 }, far = { lat: 37.5675, lng: 126.978 }; // 약 111m
+const h = (s, r) => C.attachHours(s, r).map((x) => x.hours ?? null);
+eq("주소가 같으면 붙는다", h([store()], [row()]), ["10:00~20:00 (2026년 3월 기준)"]);
+eq("75m 안이면 붙는다", h([store()], [row(near)]), ["10:00~20:00 (2026년 3월 기준)"]);
+eq("75m 밖이면 안 붙는다", h([store()], [row(far)]), [null]);
+eq("브랜드가 다르면 안 붙는다", h([store()], [row({ brand: "푸마" })]), [null]);
+eq("건물번호가 다르면 안 붙는다", h([store()], [row({ address: "서울특별시 중구 시험로 12" })]), [null]);
+eq("파일에 후보가 둘이면 안 붙는다", h([store()], [row(), row({ n: 2 })]), [null]);
+eq("카카오에 같은 매장 후보가 둘이면 안 붙는다", h([store(), store({ id: "b" })], [row()]), [null, null]);
+eq("오리지널스 줄의 시간은 안 붙는다", h([store()], [row({ skipHours: true })]), [null]);
+ok("오리지널스 줄에 표시가 없음", rows.filter((r) => /오리지널/.test(r.name)).length > 0 && rows.filter((r) => /오리지널/.test(r.name)).every((r) => r.skipHours));
+eq("전화는 카카오 값이 먼저", C.attachHours([store({ over: { phone: "02-111-1111" } })], [row()])[0].phone, "02-111-1111");
+eq("카카오맵 주소", [C.placeUrl(store()), C.placeUrl({ ...store(), placeUrl: undefined, name: "가,나" })], ["https://place.map.kakao.com/1", `https://map.kakao.com/link/map/${encodeURIComponent("가 나")},37.5665,126.978`]);
+
+// ── 순서 · 쪽 ──
+const box = { south: 37.5, north: 37.6, west: 126.9, east: 127.1 };
+const at = (key, lat) => ({ key, brand: "나이키", name: key, address: "", lat, lng: 126.978 });
+eq("가까운 순, 화면 밖은 뺌", C.listNear([at("멀다", 37.59), at("밖", 37.7), at("가깝다", 37.567)], box, near).map((s) => s.key), ["가깝다", "멀다"]);
+eq("쪽", [C.pageCount(0), C.pageCount(10), C.pageCount(11), C.pageOf(9), C.pageOf(10), C.pageWindow(1, 3), C.pageWindow(6, 9), C.pageWindow(9, 9)], [1, 1, 2, 1, 2, [1, 2, 3], [4, 5, 6, 7, 8], [5, 6, 7, 8, 9]]);
+eq("거리 글", [C.distanceText(4), C.distanceText(324), C.distanceText(994), C.distanceText(996), C.distanceText(1249)], ["10m", "320m", "990m", "1.0km", "1.2km"]);
+
+// ── 호출 수 ──
+const view = (lat, radius) => ({ center: { lat, lng: 126.978 }, radius, bounds: box });
+const fake = (perTerm, fail = () => false) => {
+  const log = [];
+  const fn = async (term, center, radius, page) => {
+    log.push(term);
+    if (fail(term, log.length)) return { ok: false };
+    const all = Array.from({ length: perTerm }, (_, i) => P(`${term} ${i}`, undefined, undefined, { id: `${term}${i}`, y: String(center.lat + (i / perTerm) * (radius / 111_195)) }));
+    return { ok: true, places: all.slice((page - 1) * 15, page * 15), hasNext: page * 15 < Math.min(45, perTerm) || (page === 3 && perTerm > 45) };
+  };
+  return Object.assign(fn, { log });
+};
+{
+  const cache = new Map(), f = fake(3);
+  const terms = C.NAMES.reduce((n, x) => n + x.terms.length, 0);
+  const a = await searchView(C.NAMES, view(37.5665, 3000), rows, cache, f);
+  eq("전체는 검색어마다 한 번", [a.calls, terms, a.failed, a.limited], [28, 28, "none", false]);
+  eq("조금 옮기면 다시 부르지 않음", (await searchView(C.NAMES, view(37.5695, 3000), rows, cache, f)).calls, 0);
+  eq("확대하면 다시 부르지 않음", (await searchView(C.NAMES, view(37.5665, 1000), rows, cache, f)).calls, 0);
+  eq("브랜드 하나로 좁히면 다시 부르지 않음", (await searchView([C.nameOf("나이키")], view(37.5665, 3000), rows, cache, f)).calls, 0);
+  eq("멀리 옮기면 다시 부름", (await searchView([C.nameOf("나이키")], view(37.62, 3000), rows, cache, f)).calls, 1);
+  eq("돌아오면 다시 부르지 않음", (await searchView([C.nameOf("나이키")], view(37.5665, 3000), rows, cache, f)).calls, 0);
+}
+{
+  const cache = new Map(), f = fake(60), one = [C.nameOf("나이키")];
+  const a = await searchView(one, view(37.5665, 3000), rows, cache, f);
+  eq("45곳 한도에 걸리면 알림", [a.calls, a.limited, a.stores.length], [3, true, 45]);
+  eq("한도에 걸려도 조금 옮긴 것은 다시 부르지 않음", (await searchView(one, view(37.5695, 3000), rows, cache, f)).calls, 0);
+  ok("한도에 걸린 뒤 확대하면 다시 불러야 함", (await searchView(one, view(37.5665, 2800), rows, cache, f)).calls > 0);
+}
+{
+  const f = fake(3, () => true);
+  const a = await searchView(C.NAMES, view(37.5665, 3000), rows, new Map(), f);
+  ok(`전부 실패하면 나머지를 부르지 않아야 함(부른 수 ${a.calls})`, a.failed === "all" && a.calls <= 9);
+  const b = await searchView(C.NAMES, view(37.5665, 3000), rows, new Map(), fake(3, (t) => t === "푸마"));
+  eq("하나만 실패", [b.failed, b.stores.some((s) => s.brand === "나이키")], ["some", true]);
+}
+
+// ── 저장 금지 — 카카오 응답이 지나가는 파일에 저장·전송 코드가 없는지 ──
+const files = [...readdirSync(path.join(ROOT, "lib/shoe-map")).filter((f) => f.endsWith(".ts")).map((f) => `lib/shoe-map/${f}`), ...readdirSync(path.join(ROOT, "components/shoe-map")).map((f) => `components/shoe-map/${f}`), "app/shoe-map/page.tsx"];
+for (const f of files) {
+  const src = read(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/[^\n]*/g, "");
+  const hit = src.match(/localStorage|sessionStorage|indexedDB|document\.cookie|\bfetch\(|sendBeacon|XMLHttpRequest|supabase|console\.|dataLayer|\bgtag\(|\bcaches\b/i);
+  if (hit) fails.push(`${f}: 저장하거나 보내는 코드 「${hit[0]}」 — 카카오 응답은 화면 메모리에만 둔다`);
+  for (const m of src.matchAll(/gtagEvent\(([\s\S]*?)\);/g)) if (!/^"shoe_map_search", \{ brand: [\w.]+, count: [\w.]+ \}$/.test(m[1].trim())) fails.push(`${f}: 분석 이벤트에는 고른 브랜드와 결과 수만 — ${m[1]}`);
+  // GA4 는 바깥 주소로 가는 a 링크의 주소를 자동으로 모은다(향상된 측정). 그 주소에 매장 이름·좌표·장소 ID 가 들어 있다
+  if (/<a\b/.test(src.replace(/<a href="https:\/\/www\.openstreetmap\.org\/copyright">/, ""))) fails.push(`${f}: a 링크 대신 button + window.open — GA4 가 바깥 링크 주소를 모은다`);
+}
+
+// ── 메뉴 여섯 개 — 머리글과 휴대폰이 같은 순서인지 ──
+const menu = (f, v) => [...(read(f).match(new RegExp(`const ${v}:[^=]*= \\[([\\s\\S]*?)\\n\\];`))?.[1] ?? "").matchAll(/^\s*\["(\/[a-z-]+)", "([^"]+)"\]/gm)].map((m) => `${m[1]} ${m[2]}`);
+const want = ["/shoes 러닝화", "/races 대회", "/injury 가이드", "/community 커뮤니티", "/courses 코스", "/shoe-map Shoe Map"];
+eq("머리글 메뉴", menu("components/SiteHeader.tsx", "NAV"), want);
+eq("휴대폰 메뉴", menu("components/MobileNav.tsx", "LINKS"), want);
+
+if (fails.length) {
+  console.log(`실패 ${fails.length}건\n` + fails.join("\n"));
+  process.exit(1);
+}
+console.log(`통과 — 매장 ${data.stores.length}줄 · 예비 목록 ${saved.length}곳 · 이름 ${C.NAMES.length}개`);

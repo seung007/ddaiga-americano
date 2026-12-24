@@ -56,6 +56,8 @@ const LINKS: [string, string][] = [
   ["/community", "커뮤니티"],
   // 2026-11-10 운영자 「코스 페이지가 왜 화면에 없지?」 — 11-04 H01 적용 때 머리글에서 빠지고 바닥글에만 남았다. 다시 넣는다
   ["/courses", "코스"],
+  // 2026-12-24 운영자: 서울 러닝화 매장 지도
+  ["/shoe-map", "Shoe Map"],
 ];
 
 export default function MobileNav() {

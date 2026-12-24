@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import type { HangangCourse } from "@/lib/courses";
+import { KAKAO_KEY, KAKAO_SDK } from "@/lib/shoe-map/kakaoSdk";
 import {
   KINDS,
   RANK,
@@ -35,12 +36,10 @@ import {
  *   · 카카오 로고·저작권 표시는 SDK 가 지도 안에 그린다. 가리지 않는다.
  */
 
-// next 는 process.env.NEXT_PUBLIC_* 를 글자 그대로 찾아 빌드 때 바꿔 넣는다 — 두 이름을 각각 적어야 한다
-const KEY = process.env.NEXT_PUBLIC_KAKAO_MAP_KEY || process.env.NEXT_PUBLIC_KAKAO_JS_KEY || "";
-const SDK = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KEY}&autoload=false`;
+// 2026-12-24: SDK 주소를 Shoe Map 과 같은 줄로(장소 검색 libraries=services 포함). 이유는 lib/shoe-map/kakaoSdk.ts
 const TIMEOUT_MS = 10_000;
 
-export const kakaoEnabled = () => KEY.length > 0;
+export const kakaoEnabled = () => KAKAO_KEY.length > 0;
 
 export default function CourseMapKakao({
   course,
@@ -223,7 +222,7 @@ export default function CourseMapKakao({
   return (
     <div ref={wrapRef} className="overflow-hidden rounded-2xl border border-gray-200">
       {visible && (
-        <Script src={SDK} strategy="afterInteractive" onReady={() => setSdkReady(true)} onError={onFail} />
+        <Script src={KAKAO_SDK} strategy="afterInteractive" onReady={() => setSdkReady(true)} onError={onFail} />
       )}
       <div className="relative h-[340px] w-full bg-gray-50 sm:h-[400px]">
         {/* 카카오맵 전용 — React 는 여기에 자식을 렌더하지 않는다(Leaflet 때 같은 노드를 둘이 다퉜다) */}
