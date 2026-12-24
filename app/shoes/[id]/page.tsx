@@ -12,6 +12,7 @@ import ShoeGuideLinks from "@/components/ShoeGuideLinks";
 import { shoeFaq } from "@/lib/faq";
 import ShoeReactions from "@/components/ShoeReactions";
 import ShoeReviews from "@/components/ShoeReviews";
+import ShoeSectionTabs from "@/components/ShoeSectionTabs";
 import LikeButton from "@/components/LikeButton";
 import { enNameOf, koNameOf, nicknamesOf } from "@/lib/shoes/aliases";
 import ShoeHeading from "@/components/ShoeHeading";
@@ -171,6 +172,15 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
 
   const name = `${s.brand} ${s.model}`;
   const official = officialOf(s.id);
+  const similar = similarShoes(s);
+  const thick = thicknessOf(s.stackHeightMm);
+  /** 구역 이동 탭 — 아래에 실제로 그리는 구역만, 이름은 그 구역 제목 그대로 */
+  const tabs = [
+    { id: "spec", label: "스펙" },
+    ...(similar.length && thick ? [{ id: "similar", label: "비슷한 신발" }] : []),
+    { id: "faq", label: "자주 묻는 질문" },
+    { id: "buy", label: "구매" },
+  ];
   const compares = COMPARE_SLUGS.filter((slug) => slug.split("-vs-").includes(s.id));
   const nameOf = (sid: string) => {
     const x = SHOES.find((y) => y.id === sid);
@@ -225,6 +235,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
           </div>
         </header>
       </div>
+      <ShoeSectionTabs tabs={tabs} />
       <article className="mx-auto max-w-5xl px-6 pb-12 [&>*]:max-w-2xl">
 
         {s.auto && (
@@ -335,7 +346,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
 
         <p className="mt-6 text-base leading-relaxed text-gray-700">{s.blurb}</p>
 
-        <section className="mt-8">
+        <section id="spec" className="mt-8 scroll-mt-32">
           <h2 className="mb-3 text-xl font-bold text-gray-900">스펙</h2>
           {/* 2026-11-24: 밑창 두께와 푹신함을 한 줄로(lib/shoes/labels.ts feelText). 화면에는 값만 — 출처는 lib/shoes/specs.json */}
           {feelText(s) && <p className="mb-3 text-base font-medium text-gray-900">{feelText(s)}</p>}
@@ -410,17 +421,15 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
         {/* 2026-12-17 비슷한 신발 — 같은 용도 · 같은 밑창 두께 구간의 지금 모델, 브랜드마다 한 켤레(lib/shoes/related.ts similarShoes).
             값은 각 신발의 원장 값 그대로. 좋고 나쁨·추천 문구는 붙이지 않는다 */}
         {(() => {
-          const sim = similarShoes(s);
-          const t = thicknessOf(s.stackHeightMm);
-          if (!sim.length || !t) return null;
+          if (!similar.length || !thick) return null;
           return (
-            <section className="mt-8">
+            <section id="similar" className="mt-8 scroll-mt-32">
               <h2 className="mb-3 text-xl font-bold text-gray-900">비슷한 신발</h2>
               <p className="mb-3 text-sm text-gray-600">
-                {s.terrain === "trail" ? "같은 트레일 신발이고" : "같은 용도가 있고"} 밑창 두께가 같은 구간({THICK_KO[t]})인 지금 모델이에요. 브랜드마다 한 켤레씩 골랐어요.
+                {s.terrain === "trail" ? "같은 트레일 신발이고" : "같은 용도가 있고"} 밑창 두께가 같은 구간({THICK_KO[thick]})인 지금 모델이에요. 브랜드마다 한 켤레씩 골랐어요.
               </p>
               <ul className="divide-y divide-gray-100 rounded-2xl border border-gray-200">
-                {sim.map((x) => (
+                {similar.map((x) => (
                   <li key={x.id} className="px-4 py-3 text-sm">
                     <Link href={`/shoes/${x.id}`} className="font-semibold text-gray-900 underline underline-offset-2">
                       {x.brand} {x.model}
@@ -457,7 +466,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
         <ShoeGuideLinks shoes={[s]} className="mt-8" />
 
         {/* 2026-11-02 — 스펙·가격 표의 값을 질문-답으로. 값이 없는 질문은 만들지 않는다 (lib/faq.ts) */}
-        <div className="mt-8">
+        <div id="faq" className="mt-8 scroll-mt-32">
           <FaqSection
             items={shoeFaq(s, official)}
             title={`${s.model}, 자주 묻는 질문`}
@@ -465,7 +474,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
           />
         </div>
 
-        <section id="buy" className="mt-8 scroll-mt-20">
+        <section id="buy" className="mt-8 scroll-mt-32">
           <h2 className="mb-3 text-xl font-bold text-gray-900">구매</h2>
           <BuyLinkButtons shoeId={s.id} shoeName={name} links={s.buyLinks} from="shoe-detail" />
           {/* 2026-12-16 hyun 님: 출처·날짜 대신 한 줄. 가격은 한국 판매처 기준으로 확인한 값이고, 시세·할인으로 바뀔 수 있다 */}
