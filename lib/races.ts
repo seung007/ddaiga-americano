@@ -245,6 +245,23 @@ export function openUntil(r: Race, today = todayKst()): { label: "접수" | "추
   return r.registrationEnd ? { label: "접수", end: r.registrationEnd } : null;
 }
 
+/** 지금 신청할 수 있는 상태 */
+const OPEN: DisplayStatus[] = ["접수중", "마감임박", "추가접수 중"];
+
+/**
+ * 대회 목록 화면의 제목 — 「2027 마라톤 대회 일정 — 1·2월 접수중 대회 정리」.
+ * 달은 접수 중인 대회가 열리는 달 가운데 가까운 두 달, 연도는 그 달의 연도다(12월·1월로 갈리면 「2026·2027」).
+ * 접수 중인 대회가 없으면 달을 빼고 가장 가까운 대회의 연도만, 날짜가 있는 대회가 하나도 없으면 연도도 뺀다.
+ */
+export function racesTitle(races: Race[] = upcomingRaces(), today = todayKst()): string {
+  const months = (list: Race[]) =>
+    [...new Set(list.flatMap((r) => (r.date && r.date >= today ? [r.date.slice(0, 7)] : [])))].sort();
+  const open = months(races.filter((r) => OPEN.includes(currentStatus(r, today)))).slice(0, 2);
+  const years = [...new Set((open.length ? open : months(races).slice(0, 1)).map((m) => m.slice(0, 4)))].join("·");
+  const base = `${years} 마라톤 대회 일정`.trim();
+  return open.length ? `${base} — ${open.map((m) => Number(m.slice(5))).join("·")}월 접수중 대회 정리` : base;
+}
+
 function mainStatus(r: Race, today: string): Exclude<DisplayStatus, "추가접수 중"> {
   if (r.registrationEnd) {
     if (r.registrationEnd < today) return "마감";
