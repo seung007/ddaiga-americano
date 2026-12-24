@@ -263,7 +263,7 @@ export default function ShoeReactions({ shoeId, shoeName }: { shoeId: string; sh
                 type="button"
                 onClick={submit}
                 disabled={sending}
-                className="mt-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:bg-gray-200 disabled:text-gray-400"
+                className="mt-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:bg-gray-200 disabled:text-gray-400"
               >
                 {sending ? "남기는 중…" : "남기기"}
               </button>

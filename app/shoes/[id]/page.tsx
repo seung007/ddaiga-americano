@@ -211,15 +211,16 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
               <p className="text-xl text-gray-800">{shownPrice(s).krw === undefined ? <span className="text-base text-gray-600">{KRW_UNKNOWN}</span> : priceText(s)}</p>
               <LikeButton id={s.id} name={name} />
             </div>
+            {/* 이 화면의 모서리는 세 가지만 쓴다 (2026-12-24): 상자 2xl(16) · 버튼과 안쪽 칸 xl(12) · 꼬리표 full */}
             <div className="mt-2 flex flex-wrap gap-1.5">
               {s.uses.map((u) => (
-                <span key={u} className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
+                <span key={u} className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
                   {USE_KO[u]}
                 </span>
               ))}
-              {hasWide(s) && <span className="rounded bg-blue-50 px-2 py-0.5 text-xs text-blue-700">와이드 있음</span>}
-              {s.hasCarbon && <span className="rounded bg-gray-900 px-2 py-0.5 text-xs text-white">카본 플레이트</span>}
-              {s.terrain === "trail" && <span className="rounded border border-gray-300 px-2 py-0.5 text-xs font-medium text-gray-700">트레일</span>}
+              {hasWide(s) && <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs text-blue-700">와이드 있음</span>}
+              {s.hasCarbon && <span className="rounded-full bg-gray-900 px-2 py-0.5 text-xs text-white">카본 플레이트</span>}
+              {s.terrain === "trail" && <span className="rounded-full border border-gray-300 px-2 py-0.5 text-xs font-medium text-gray-700">트레일</span>}
             </div>
           </div>
         </header>
