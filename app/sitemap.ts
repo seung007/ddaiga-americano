@@ -61,6 +61,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/tools/run-30`,     changeFrequency: "monthly", priority: 0.7 },
     // 2026-09-06: 코스 페이지. 계산기 때 사이트맵 등재를 빠뜨린 실패를 반복하지 않는다.
     { url: `${BASE_URL}/courses`,     changeFrequency: "monthly", priority: 0.7 },
+    // 2026-12-24: 서울 러닝화 매장 지도
+    { url: `${BASE_URL}/shoe-map`,    changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/injury`,      changeFrequency: "weekly",  priority: 0.8 },
     // 2026-09-08: 브랜드 비교. 네이버 실측 유입 검색어 1위가 `호카 브룩스 비교`(11.36%)다.
     // 정적 라우트라 COMPARE_SLUGS 에 안 들어가므로 여기에 직접 적는다.

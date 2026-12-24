@@ -40,8 +40,11 @@ import { join, relative } from "node:path";
 
 const ROOT = process.cwd();
 
-/** 전역 네비게이션 — 여기 링크는 인바운드로 세지 않는다. */
-const CHROME = ["components/SiteHeader.tsx", "components/SiteFooter.tsx"];
+/**
+ * 전역 네비게이션 — 여기 링크는 인바운드로 세지 않는다.
+ * 2026-12-24: 휴대폰 메뉴(MobileNav)가 빠져 있어, 메뉴에만 있는 새 페이지(/shoe-map)가 본문 링크 없이 통과했다. 넣었다.
+ */
+const CHROME = ["components/SiteHeader.tsx", "components/SiteFooter.tsx", "components/MobileNav.tsx"];
 
 /**
  * **일부러 연결하지 않은 라우트.** 이유를 반드시 적는다.

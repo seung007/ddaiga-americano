@@ -16,7 +16,7 @@ import Link from "next/link";
  * **그 사람들은 이 사이트의 메뉴를 본 적이 없다.**
  *
  * ⚠️ `md:` 를 되돌리지 마라. 그 값은 playwright 로 폭별로 재서 정했다
- * (`SiteHeader.tsx` 56~73행). 항목을 6개로 늘리면 640·672px 에서 두 줄로 쪼개진다.
+ * (`SiteHeader.tsx` 56~73행). 머리글 글자 메뉴를 768px 아래로 내리면 640·672px 에서 두 줄로 쪼개진다.
  * *"읽을 수 없는 메뉴는 없는 메뉴보다 나쁘다"* 는 2026-09-08 의 판단은 지금도 맞다.
  *
  * ─────────────────────────────────────────────────────────────
@@ -41,14 +41,16 @@ import Link from "next/link";
  * 햄버거는 JS·열림 상태·바깥 클릭·포커스 처리가 붙고, **클릭이 한 번 더 는다.**
  * 이 저장소는 *"클릭 한 번에서 대부분을 잃는다"* 를 여러 번 기록했다.
  *
- * ⚠️ **항목을 5개로 늘리지 마라.** 375px 에서 4개가 딱 1줄(높이 34px)이다.
- * (예전) 「코스」를 뺐었다 — 2026-11-10 운영자 요청으로 다시 넣었다.
+ * ⚠️ **항목은 여섯 개까지다.** 2026-12-24 운영자가 Shoe Map 을 넣어 여섯으로 정하고 간격을 다시 맞췄다.
+ * 16px · 간격 24 그대로면 여섯 개가 437px 라 414px 까지 마지막 항목이 화면 밖으로 나간다. 그래서 폭마다 글자를 줄이고
+ * 남는 자리를 똑같이 나눈다(360~389px 14px · 390~479px 15px · 480px 부터 예전 값). 360px 에서 남는 자리가 항목 사이 12px 라
+ * 일곱 번째는 못 들어간다 — 넣으려면 하나를 뺀다. 개수와 순서는 scripts/check-shoe-map.mjs 가 본다.
  *
  * ⚠️ **`sticky` 를 붙이지 마라.** 스크롤 내내 따라다니면 모바일 세로를 상시로 먹는다.
  * 헤더(`sticky top-0`)만 따라다니고 이 줄은 위로 흘려보낸다.
  */
 
-/** 헤더 메뉴와 같은 다섯 개. 순서는 홈 히어로에 있던 것을 그대로 옮겼다 */
+/** 헤더 메뉴와 같은 여섯 개. 순서도 같다 */
 const LINKS: [string, string][] = [
   ["/shoes", "러닝화"],
   ["/races", "대회"],
@@ -56,6 +58,8 @@ const LINKS: [string, string][] = [
   ["/community", "커뮤니티"],
   // 2026-11-10 운영자 「코스 페이지가 왜 화면에 없지?」 — 11-04 H01 적용 때 머리글에서 빠지고 바닥글에만 남았다. 다시 넣는다
   ["/courses", "코스"],
+  // 2026-12-24 운영자: 서울 러닝화 매장 지도
+  ["/shoe-map", "Shoe Map"],
 ];
 
 export default function MobileNav() {
@@ -65,13 +69,13 @@ export default function MobileNav() {
       className="border-b border-gray-100 bg-white md:hidden"
     >
       {/* px-5 는 SiteHeader 로고 왼쪽 여백(pl-5)과 같은 값이다 (좌측 정렬을 맞춘다) */}
-      {/* 2026-11-05 디자인 「H01 수정안」: 알약 칩 → 글자 메뉴, 높이 44 · 간격 24 · 16px */}
-      <div className="mx-auto flex h-11 max-w-3xl gap-6 overflow-x-auto px-5 max-[359px]:gap-4">
+      {/* 2026-11-05 디자인 「H01 수정안」: 알약 칩 → 글자 메뉴, 높이 44 · 간격 24 · 16px (480px 미만은 머리 주석의 값) */}
+      <div className="mx-auto flex h-11 max-w-3xl justify-between gap-2 overflow-x-auto px-5 max-[359px]:px-4 min-[480px]:justify-start min-[480px]:gap-6">
         {LINKS.map(([href, label]) => (
           <Link
             key={href}
             href={href}
-            className="flex shrink-0 items-center whitespace-nowrap text-base text-[#111111]"
+            className="flex shrink-0 items-center whitespace-nowrap text-sm text-[#111111] max-[359px]:text-[13px] min-[390px]:text-[15px] min-[480px]:text-base"
           >
             {label}
           </Link>

@@ -50,6 +50,15 @@ body {
    한국 지도 서비스에 익숙한 사람에게는 낯설게 보인다.
    기능은 그대로 두고 모양만 바꾼다.
    ───────────────────────────────────────────────────────────── */
+/* Shoe Map 예비 지도의 흰 줄 격자 (2026-12-24)
+   화면 배율이 125% · 150% 처럼 소수면 256px 조각의 가장자리가 화소 중간에 걸린다. Leaflet 은 조각을 plus-lighter 로 섞어서
+   맞닿은 줄의 색이 더해져 흰색이 된다(단색 조각으로 재서 확인: 배율 1.25 에서 255,255,255). 섞기를 끄고 0.5px 겹친다.
+   코스 지도는 그대로 둔다 */
+.leaflet-container .shoe-map-tiles img.leaflet-tile {
+  mix-blend-mode: normal;
+  width: 256.5px !important;
+  height: 256.5px !important;
+}
 .leaflet-container {
   font-family: inherit;
   background: #eef2f5;
@@ -69,6 +78,13 @@ body {
   color: #334155;
   border-bottom-color: #eef2f6;
   font-weight: 600;
+}
+/* Shoe Map 예비 지도의 확대 단추 — 카카오맵 단추와 같은 36px (2026-12-24 잼) */
+.shoe-map .leaflet-touch .leaflet-bar a,
+.shoe-map .leaflet-bar a {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
 }
 .leaflet-bar a:hover {
   background: #f1f5f9;

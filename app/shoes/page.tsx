@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ShoesBrowser from "@/components/ShoesBrowser";
 import { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
 import { SHOE_COUNT } from "@/lib/shoes/data";
@@ -28,6 +29,10 @@ export default function ShoesPage() {
         {/* 2026-09-17: 설명 문단·링크 3개를 뺐다. 목록과 필터가 첫 화면에 바로 보이게 */}
         {/* 2026-12-07: 분류 전 신발(자동 확인)을 맨 아래 따로 두지 않고 본 목록에 합쳤다 — ShoesBrowser 머리 주석 */}
         <ShoesBrowser />
+        {/* 2026-12-24: 목록을 다 본 사람에게 신어 볼 곳을 잇는다. 첫 화면은 그대로 둔다 */}
+        <p className="mt-10 text-sm text-gray-700">
+          신어 보고 사고 싶다면 <Link href="/shoe-map" className="font-semibold text-emerald-700 underline">Shoe Map</Link>에서 서울 매장을 찾아보세요.
+        </p>
       </main>
     </>
   );

@@ -94,6 +94,8 @@ const CHECKS = [
   { name: "신발검색", cmd: "node", args: ["scripts/check-search.mjs"],                  net: false },
   // 2026-12-24: 커뮤니티 욕설 낱말 목록 — 발·새끼발가락 같은 말이 가려지지 않는지 (lib/talk/words.ts)
   { name: "커뮤니티낱말", cmd: "node", args: ["scripts/check-talk.mjs"],                net: false },
+  // 2026-12-24: 매장 지도 — 거르기·영업 시간 붙이기·호출 수(가짜 응답), 카카오 응답을 저장하는 코드가 없는지, 메뉴 여섯 개
+  { name: "매장지도", cmd: "node", args: ["scripts/check-shoe-map.mjs"],                net: false },
   // 2026-10-14: 루트·outputs/ 에 문서가 쌓이는 것을 막는다. 자리는 docs/README.md
   { name: "루트정리", cmd: "node", args: ["scripts/check-root.mjs"],                    net: false },
   // 2026-10-14: 사이트 주소를 lib/site.ts 한 곳으로 모았다. 다시 글자로 박히면 막는다 (도메인 교체 대비)
