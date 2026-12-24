@@ -4,13 +4,14 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { postHref, tabOfTag, TALK_MAX, talkDate, talkPost } from "@/lib/talk/shared";
 
-/** 커뮤니티 운영자 화면 (2026-12-24) — 공지 쓰기 · 운영자 답글 · 삭제 · 원문 보기 · 되살리기. IP 는 여기에도 오지 않는다 */
+/** 커뮤니티 운영자 화면 (2026-12-24) — 공지 쓰기 · 운영자 답글 · 삭제 · 원문 보기 · 되살리기 · 신고 확인. IP 는 여기에도 오지 않는다 */
 
 type Row = {
   type: "post" | "comment"; id: string; postId: string; tag: string | null; nickname: string; original: string; shown: string;
   operator: boolean; deletedAt: string | null; hiddenAt: string | null; hiddenReason: string | null; createdAt: string;
+  report: { count: number; lastAt: string; reasons: { reason: string | null; at: string }[] } | null;
 };
-const FILTERS = [["all", "전체"], ["hidden", "숨긴 글"]] as const;
+const FILTERS = [["all", "전체"], ["reports", "신고"], ["hidden", "숨긴 글"]] as const;
 type Filter = (typeof FILTERS)[number][0];
 
 const MAIN = "min-h-11 rounded-xl bg-emerald-600 px-4 font-bold text-white hover:bg-emerald-700 disabled:bg-gray-300";
@@ -22,6 +23,8 @@ export default function CommunityManage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [rows, setRows] = useState<Row[]>([]);
   const [more, setMore] = useState(false);
+  /** 확인 안 한 신고. null = 못 셈 */
+  const [open, setOpen] = useState<{ targets: number; reports: number } | null>({ targets: 0, reports: 0 });
   const [pw, setPw] = useState("");
   const [notice, setNotice] = useState("");
   const [replyTo, setReplyTo] = useState<string | null>(null);
@@ -33,13 +36,14 @@ export default function CommunityManage() {
     try {
       const r = await fetch(`/api/community/manage?filter=${filter}&from=${from}`, { cache: "no-store" });
       if (r.status === 401) return setState("locked");
-      const d = (await r.json()) as { ok: boolean; rows: Row[]; more: boolean; message?: string };
+      const d = (await r.json()) as { ok: boolean; rows: Row[]; more: boolean; reports: { targets: number; reports: number } | null; message?: string };
       if (!d.ok) {
         setMsg(d.message ?? "");
         return setState("failed");
       }
       setRows((old) => (from ? [...old, ...d.rows] : d.rows));
       setMore(d.more);
+      setOpen(d.reports);
       setState("open");
     } catch (e) {
       console.error("[community] 운영자 목록 실패", e);
@@ -86,6 +90,13 @@ export default function CommunityManage() {
 
       {state === "open" && (
         <>
+          {open === null && <p role="alert" className="mb-3 text-sm text-[#b42318]">신고 수를 불러오지 못했어요.</p>}
+          {open !== null && open.reports > 0 && (
+            <button type="button" onClick={() => setFilter("reports")}
+              className="mb-3 min-h-11 w-full rounded-xl bg-[#d92d20] px-4 py-2 text-left font-bold text-white">
+              확인 안 한 신고 {open.reports}건 (글과 답글 {open.targets}개)
+            </button>
+          )}
           <form className="grid gap-2 rounded-[14px] bg-[#f4f5f5] p-2.5" onSubmit={async (e) => {
             e.preventDefault();
             if (await act({ action: "notice", text: notice }, "공지를 올렸어요")) setNotice("");
@@ -107,7 +118,7 @@ export default function CommunityManage() {
             <button type="button" className={`${SUB} ml-auto`} onClick={() => { setRows([]); void act({ action: "logout" }, "잠갔어요"); }}>잠그기</button>
           </div>
 
-          {rows.length === 0 && <p className="py-12 text-center text-[#5f6368]">해당하는 글이 없어요.</p>}
+          {rows.length === 0 && <p className="py-12 text-center text-[#5f6368]">{filter === "reports" ? "확인할 신고가 없어요." : "해당하는 글이 없어요."}</p>}
           {rows.map((r) => {
             const label = r.type === "post" ? r.tag ?? "글" : "답글";
             return (
@@ -116,6 +127,7 @@ export default function CommunityManage() {
                   <b className="text-[15px] text-[#171717]">{r.nickname}</b><span>{label}</span><span>{talkDate(r.createdAt)}</span>
                   {r.deletedAt && <span className="rounded bg-gray-200 px-1.5 font-semibold text-gray-800">지움</span>}
                   {r.hiddenAt && !r.deletedAt && <span className="rounded bg-[#d92d20] px-1.5 font-semibold text-white">숨김</span>}
+                  {r.report && <span className="rounded bg-[#d92d20] px-1.5 font-semibold text-white">신고 {r.report.count}건</span>}
                 </div>
                 {r.hiddenReason && <p className="mt-1 text-sm text-[#b42318]">{r.hiddenReason}</p>}
                 <p className="mt-1 whitespace-pre-wrap">{r.deletedAt ? "화면에서는 지워졌어요" : r.shown}</p>
@@ -125,7 +137,23 @@ export default function CommunityManage() {
                     <p className="whitespace-pre-wrap rounded-lg bg-[#f4f5f5] p-3">{r.original}</p>
                   </details>
                 )}
+                {r.report && (
+                  <ul aria-label="신고 이유" className="mt-2 grid gap-1 rounded-lg bg-[#fef3f2] p-3 text-sm">
+                    {r.report.reasons.map((x, i) => (
+                      <li key={i} className="flex flex-wrap gap-x-2.5">
+                        <time dateTime={x.at} className="text-[#5f6368]">{talkDate(x.at)}</time>
+                        <span>{x.reason || "이유를 적지 않았어요"}</span>
+                      </li>
+                    ))}
+                    {r.report.count > r.report.reasons.length && <li className="text-[#5f6368]">이전 신고 {r.report.count - r.report.reasons.length}건 더 있음</li>}
+                  </ul>
+                )}
                 <div className="mt-2 flex flex-wrap gap-2">
+                  {r.report && (
+                    <button type="button" disabled={busy} className={SUB} onClick={() => act({ action: "checked", type: r.type, id: r.id, until: r.report!.lastAt }, "신고를 확인했어요")}>
+                      확인했어요
+                    </button>
+                  )}
                   {!r.deletedAt && r.hiddenAt && (
                     <button type="button" disabled={busy} className={SUB} onClick={() => act({ action: "restore", type: r.type, id: r.id }, "되살렸어요")}>
                       되살리기
