@@ -5,7 +5,7 @@ import AffiliateNotice from "@/components/AffiliateNotice";
 import BuyLinkButtons from "@/components/BuyLinkButtons";
 import { photoOf } from "@/lib/shoes/photos";
 import ShoeJsonLd, { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
-import ShoeThumb from "@/components/ShoeThumb";
+import ShoeHeroPhoto from "@/components/ShoeHeroPhoto";
 import FinderCta from "@/components/FinderCta";
 import FaqSection from "@/components/FaqSection";
 import ShoeGuideLinks from "@/components/ShoeGuideLinks";
@@ -178,30 +178,17 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
       <main className="pb-24 text-gray-800 md:pb-0">
       <div className="mx-auto max-w-5xl px-6 pt-8 md:pt-12">
         <AffiliateNotice show={!!affiliateFor(s.id)} />
-        <Link href="/shoes" className="mb-4 inline-flex min-h-11 items-center text-sm text-emerald-600 hover:underline">
+        <Link href="/shoes" className="-mt-3 mb-1 inline-flex min-h-11 items-center text-sm text-emerald-600 hover:underline md:mt-0 md:mb-4">
           ← 러닝화 목록
         </Link>
 
         {/**
           * 2026-11-10 디자인 점검(패턴 30): PC 에서 사진이 220px 칸 하나라 작았다.
-          * → 넓은 화면은 사진 왼쪽 크게(약 55%)·정보 오른쪽, 휴대폰은 화면 폭 4:3.
+          * → 넓은 화면은 사진 왼쪽 크게(약 55%)·정보 오른쪽, 휴대폰은 화면 폭 가득(components/ShoeHeroPhoto).
           *   공식몰 옆모습 사진(lib/shoes/photos.json)이 있으면 그것을 쓴다. 여러 장(3~5장)은 아직 모으지 않았다.
           */}
         <header className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
-          {(() => {
-            // 2026-12-24: 줄 높이를 상자에 묶는다(grid-rows). 안 묶으면 세로형 사진이 상자를 넘어 아래가 잘렸다
-            const ph = photoOf(s.id);
-            return (
-              <div className="grid aspect-[4/3] w-full shrink-0 grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-2xl bg-gray-50 p-6 md:w-[55%] md:p-10">
-                {ph ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={`/shoes/photo/${s.id}.webp`} alt={name} width={ph.w} height={ph.h} fetchPriority="high" className="h-auto w-full" />
-                ) : (
-                  <ShoeThumb src={s.imageUrl} alt={name} model={s.model} className="h-full w-full" />
-                )}
-              </div>
-            );
-          })()}
+          <ShoeHeroPhoto src={photoOf(s.id) ? `/shoes/photo/${s.id}.webp` : s.imageUrl} cutout={!!photoOf(s.id)} alt={name} model={s.model} />
           <div className="min-w-0">
             <p className="text-sm text-gray-500">{s.brand}</p>
             <ShoeHeading brand={s.brand} model={s.model} />
