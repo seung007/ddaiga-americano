@@ -871,6 +871,20 @@
     "checkedAt": "2026-12-04",
     "checkedBy": "수집기"
   },
+  "salomon-6159": {
+    "kind": "newFamily",
+    "category": "road",
+    "brand": "Salomon",
+    "model": "그래블 컨셉",
+    "gender": "unisex",
+    "priceKrw": 360000,
+    "url": "https://salomon.co.kr/shop/detail.php?pno=AC1AE6A547BF25A11284C7595EFF6DF7",
+    "imageUrl": "https://cdn.salomon.co.kr/_data/product/202612/09/458f70cee5b24df93a7ef0f3b9f975f9.png",
+    "weightG": 246,
+    "dropMm": 6,
+    "checkedAt": "2026-12-25",
+    "checkedBy": "수집기"
+  },
   "salomon-l45388500": {
     "kind": "newFamily",
     "category": "trail",
