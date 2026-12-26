@@ -3,7 +3,7 @@
 입력: 수집기 python -m pipeline.gear.photos files 가 만든 폴더(index.json: {id: {file, src, at, brand}}). 네트워크를 쓰지 않는다.
 처리: 신발 사진과 같다 — import-official.py 의 clear_white(흰 바탕 지우기)·tidy(여백 6%, 가로 800 이하), webp 품질 88.
 신발 사진 파일과 목록(public/shoes/photo, lib/shoes/photos.json)은 건드리지 않는다.
-목록 꼴도 신발과 같다: {"<id>": {"src", "w", "h", "checkedAt"}}. 목록에 없는 옛 사진 파일은 지운다.
+목록 꼴도 신발과 같다: {"<id>": {"src", "w", "h", "checkedAt"}}. 폴더에 없는 상품의 사진과 목록 줄은 그대로 둔다(브랜드마다 나눠 받을 수 있다). 빼기로 한 사진과 목록에 없는 파일은 지운다.
 
 빼는 사진은 scripts/photos/gear-skip.json 에 {id: 이유} 로 적는다 — 격자 그림을 눈으로 보고 정한 것.
 
@@ -58,8 +58,10 @@ def main(argv: list[str]) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     index = json.loads((folder / "index.json").read_text("utf-8"))
     jobs = [(gid, folder / v["file"], tol if tol is not None else TOL.get(v["brand"], 4)) for gid, v in sorted(index.items()) if gid not in skip]
+    kept = json.loads(LEDGER.read_text("utf-8")) if LEDGER.exists() else {}
     with ProcessPoolExecutor() as pool:
-        ledger = {gid: {"src": index[gid]["src"], "w": w, "h": h, "checkedAt": day(index[gid]["at"])} for gid, w, h in pool.map(make, jobs)}
+        made = {gid: {"src": index[gid]["src"], "w": w, "h": h, "checkedAt": day(index[gid]["at"])} for gid, w, h in pool.map(make, jobs)}
+    ledger = {gid: v for gid, v in sorted({**kept, **made}.items()) if gid not in skip}
     for old in OUT.glob("*.webp"):
         if old.stem not in ledger:
             old.unlink()
@@ -75,7 +77,7 @@ def main(argv: list[str]) -> None:
             page.paste(t, (x + (cell - t.width) // 2, y + 14 + (cell - t.height) // 2), t)
             draw.text((x + 4, y + 1), gid, fill="#111827")
         page.save(sheet)
-    print("사진", len(ledger), "뺀 것", len(skip))
+    print("만든 사진", len(made), "전체", len(ledger), "뺀 것", len(skip))
 
 
 if __name__ == "__main__":
