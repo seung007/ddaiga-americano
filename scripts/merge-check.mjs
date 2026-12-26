@@ -148,7 +148,7 @@ export function judge({ pr, behindBy, files, breaks, overlaps = [], running = []
 
 // ── GitHub 조회 ──
 function gh(path, raw = false) {
-  const r = spawnSync("gh", ["api", ...(raw ? ["-H", "Accept: application/vnd.github.raw"] : []), path], { encoding: "utf8" });
+  const r = spawnSync("gh", ["api", ...(raw ? ["-H", "Accept: application/vnd.github.raw"] : []), path], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }); // 2026-12-26: 기본 1MB 를 파일 많은 PR(111)의 compare 답이 넘어 판정을 못 했다
   if (r.status !== 0) {
     const e = new Error(`gh api ${path} 실패: ${(r.stderr || "").trim().split("\n")[0]}`);
     e.cause = { code: r.status };
