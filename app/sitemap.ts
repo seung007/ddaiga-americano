@@ -7,6 +7,7 @@ import { SHOES } from "@/lib/shoes/data";
 import { NEW_FAMILIES } from "@/lib/shoes/auto";
 import { verifiedAt } from "@/lib/shoes/labels";
 import { officialOf } from "@/lib/shoes/official";
+import { ITEMS, PARTS, itemSlug } from "@/lib/gear/data";
 import { ARTICLES } from "@/lib/guide/articles";
 import { contentSlugs } from "@/lib/guide/content";
 import { TOPIC_SLUG, latestEnabled, topicsWithPage } from "@/lib/guide/listRules";
@@ -63,6 +64,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/courses`,     changeFrequency: "monthly", priority: 0.7 },
     // 2026-12-24: 서울 러닝화 매장 지도
     { url: `${BASE_URL}/shoe-map`,    changeFrequency: "monthly", priority: 0.7 },
+    // 2026-12-26: 러닝 복장·용품 첫 화면과 부위·품목 목록. 상품 상세(/gear/품목/상품)는 noindex 라 넣지 않는다
+    { url: `${BASE_URL}/gear`,        changeFrequency: "weekly",  priority: 0.7 },
+    ...[...PARTS.map((p) => p.slug), ...ITEMS.map((i) => itemSlug(i.id))].map((slug) => ({
+      url: `${BASE_URL}/gear/${slug}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    })),
     { url: `${BASE_URL}/injury`,      changeFrequency: "weekly",  priority: 0.8 },
     // 2026-09-08: 브랜드 비교. 네이버 실측 유입 검색어 1위가 `호카 브룩스 비교`(11.36%)다.
     // 정적 라우트라 COMPARE_SLUGS 에 안 들어가므로 여기에 직접 적는다.

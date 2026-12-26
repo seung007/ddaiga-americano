@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "about": "lib/gear/gear.json 과 lib/gear/products/*.json 의 계약 — 수집기(ddaiga-pipeline, pipeline/gear/export.py)가 쓰고 사이트는 읽기만 한다. 검사기 scripts/check-gear.mjs 와 수집기가 같은 파일을 읽는다(2026-12-26)",
+  "fields": ["id", "brand", "model", "nameKo", "itemId", "part", "gender", "tempBands", "tempMinC", "tempMaxC", "tempBasis", "listPriceKrw", "tags", "material", "photo", "buyLinks", "officialUrl", "onSaleKr", "firstSeen", "listed", "listRank"],
+  "required": ["id", "brand", "model", "itemId", "tempBands"],
+  "genders": ["m", "w", "u"],
+  "tempBasis": ["품목", "품목 구간", "계절 말", "숫자", "날씨 말"],
+  "levels": ["need", "nice"],
+  "parts": ["상체", "하체", "머리·목", "손·팔", "발", "소품"],
+  "bands": ["b16", "b10", "b4", "bm1", "bm7", "bmx"],
+  "hosts": ["www.asics.co.kr", "www.nbkorea.com", "saucony.co.kr", "kor.mizuno.com", "salomon.co.kr", "onyourmark-running.com", "www.thenorthfacekorea.co.kr", "outofall.co.kr", "37degrees.co.kr", "rnrn.co.kr", "racement.co.kr", "www.decathlon.co.kr", "www.k-village.co.kr", "www.kolonmall.com", "www.kolonsport.com", "plus.shoemarker.co.kr", "grandstage.a-rt.com", "www.fila.co.kr", "tune.kr", "kream.co.kr", "www.coupang.com", "search.danawa.com"],
+  "urlScheme": "https:",
+  "datePattern": "^\\d{4}-\\d{2}-\\d{2}$",
+  "idPattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+  "photoPath": "/gear/photo/",
+  "maxBytes": 1000000
+}
