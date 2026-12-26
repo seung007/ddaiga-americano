@@ -34,4 +34,7 @@ export const AUTHOR_NOTE = "글쓴이 · 러닝을 좋아하고 AI로 체계적�
 // 2026-11-10 운영자 「세 문장이면 보기도 전에 거부감」 → 한 줄. 책임 문장 전체는 약관 5항
 export const SELLER_NOTE = "공식몰 외 판매처의 정품·교환은 각 판매처 기준이에요.";
 
+/** 문의 메일 (2026-12-24 hyun 님) — 바닥글과 개인정보 처리방침 7항이 같이 쓴다 */
+export const CONTACT_EMAIL = "ddaiga_americano@naver.com";
+
 export const pageUrl =(path: string) => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;

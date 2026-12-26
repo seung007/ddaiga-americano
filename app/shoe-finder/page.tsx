@@ -5,7 +5,7 @@ import ShoeSideProfile from "@/components/ShoeSideProfile";
 import { SELLER_NOTE } from "@/lib/site";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { History, Search, TriangleAlert, Store, ShoppingCart } from "lucide-react";
+import { ChevronDown, History, Search, TriangleAlert, Store, ShoppingCart } from "lucide-react";
 import AffiliateNotice from "@/components/AffiliateNotice";
 import ChipRow, { Why } from "@/components/finder/ChipRow";
 import { affiliateFor, pickTwoBuyLinks, resolveBuyLinks } from "@/lib/shoes/affiliate";
@@ -117,6 +117,9 @@ const FIELDS: { label: string; screen: number }[] = [
 // ── 재방문 · 공유: 프로필 저장/복원 ─────────────────────────────
 
 
+/** 병원 진료 안내인가 — 「내 분석 결과」를 접어도 이 문장은 늘 보인다. 문장은 recommend.ts buildProfileComment 의 notes */
+const isClinicNote = (note: string) => /병원|진료/.test(note);
+
 /** 내 분석 결과의 한 줄 — 골라 드린 것/할 일(굵게)이 먼저, 이유는 뒤 */
 function FindingLine({ f }: { f: Finding }) {
   return (
@@ -219,6 +222,8 @@ export default function ShoeFinderPage() {
   const [feel,      setFeel]      = useState<FeelPref[]>([]);
   /** 「조건에 맞는 신발 더 보기」를 펼친 추천(4켤레 id 묶음) — 조건을 고쳐 추천이 바뀌면 저절로 접힌다 */
   const [moreOpenFor, setMoreOpenFor] = useState<string | null>(null);
+  /** 「내 분석 결과」를 펼쳤나 — 기본은 접힘 (2026-12-24 hyun 님) */
+  const [analysisOpen, setAnalysisOpen] = useState(false);
   const [savedProfile, setSavedProfile] = useState<SavedProfile | null>(null);
   /**
    * 2026-12-03 신발 찾기 통계(lib/finderStats.ts). 페이지를 연 뒤 **첫 결과에서만 한 줄** 보낸다.
@@ -934,43 +939,58 @@ export default function ShoeFinderPage() {
         <section className="mt-10">
 
           <div className="mb-5 rounded-2xl border border-blue-200 bg-blue-50 px-5 py-4">
-            <div className="flex items-center gap-2 mb-2">
-              <Search size={18} strokeWidth={1.5} aria-hidden className="text-blue-900" />
-              <h3 className="text-sm font-bold text-blue-900">내 분석 결과</h3>
-            </div>
-
             {/* 2026-11-10 운영자 「왜 이렇게 길어」로 체형·케이던스 설명을 뺐다.
                 2026-11-23 ① 「후킹이 너무 약하다」: 고른 답 · 켤레 수 · 연구가 본 것
                 2026-11-23 ② 「고르는 데 도움이 되게」 + 가이드 글 규칙: 줄마다 골라 드린 것/할 일이 먼저, 이유는 뒤 한 문장.
-                   연구 대상·인원은 문장에 쓰지 않고 가이드 글과 같은 접힌 「근거와 출처」(<Sources>)에만. 문장은 recommend.ts buildProfileComment */}
-            <p className="text-base font-semibold leading-relaxed text-blue-950">{result.analysis.headline}</p>
+                   연구 대상·인원은 문장에 쓰지 않고 가이드 글과 같은 접힌 「근거와 출처」(<Sources>)에만. 문장은 recommend.ts buildProfileComment
+                2026-12-24 hyun 님: 기본은 접는다. 제목 · 첫 문장 · 화살표만 보이고, 제목이나 첫 문장을 누르면 펼쳐진다.
+                   병원 진료 안내는 접지 않는다. 「알아 두면 고르기 쉬워요」는 펼치면 같이 열린다. 「근거와 출처」는 가이드 글과 같이 한 줄로 접힌 채 */}
+            <div className="relative">
+              <h3 className="mb-2">
+                {/* after 로 누르는 자리를 첫 문장까지 넓힌다 */}
+                <button type="button" aria-expanded={analysisOpen} aria-controls="analysis-body" aria-describedby="analysis-headline"
+                  onClick={() => setAnalysisOpen(o => !o)}
+                  className="flex w-full items-center gap-2 text-left text-sm font-bold text-blue-900 after:absolute after:inset-0">
+                  <Search size={18} strokeWidth={1.5} aria-hidden />
+                  <span className="flex-1">내 분석 결과</span>
+                  <ChevronDown size={20} strokeWidth={2} aria-hidden className={`shrink-0 transition-transform ${analysisOpen ? "rotate-180" : ""}`} />
+                </button>
+              </h3>
+              <p id="analysis-headline" className="text-base font-semibold leading-relaxed text-blue-950">{result.analysis.headline}</p>
+            </div>
 
-            {result.analysis.findings.length > 0 && (
-              <ul className="mt-3 space-y-3">
-                {result.analysis.findings.map((f) => <FindingLine key={f.pick} f={f} />)}
-              </ul>
-            )}
-
-            {result.analysis.notes.map((n) => (
+            {result.analysis.notes.filter(isClinicNote).map((n) => (
               <p key={n} className="mt-3 text-sm leading-relaxed text-blue-900">{n}</p>
             ))}
 
-            <ul className="mt-3 border-t border-blue-100 pt-3">
-              <FindingLine f={result.analysis.closing} />
-            </ul>
+            <div id="analysis-body" hidden={!analysisOpen}>
+              {result.analysis.findings.length > 0 && (
+                <ul className="mt-3 space-y-3">
+                  {result.analysis.findings.map((f) => <FindingLine key={f.pick} f={f} />)}
+                </ul>
+              )}
 
-            <details className="mt-3 text-sm">
-              <summary className="flex min-h-11 cursor-pointer items-center font-medium text-blue-900">알아 두면 고르기 쉬워요</summary>
-              <ul className="mt-1 space-y-3">
-                {result.analysis.tips.map((f) => <FindingLine key={f.pick} f={f} />)}
+              {result.analysis.notes.filter((n) => !isClinicNote(n)).map((n) => (
+                <p key={n} className="mt-3 text-sm leading-relaxed text-blue-900">{n}</p>
+              ))}
+
+              <ul className="mt-3 border-t border-blue-100 pt-3">
+                <FindingLine f={result.analysis.closing} />
               </ul>
-            </details>
 
-            {/* 가이드 글과 같은 부품 — 접힌 한 줄, 펼치면 「저자 (연도) 확인한 결과 / 학술지 · 링크」 */}
-            <div className="[&>section]:mt-3 [&>section]:border-blue-100">
-              <Sources>
-                {result.analysis.sources.map((k, i) => <React.Fragment key={k}>{SRC[k](i + 1)}</React.Fragment>)}
-              </Sources>
+              <details open className="mt-3 text-sm">
+                <summary className="flex min-h-11 cursor-pointer items-center font-medium text-blue-900">알아 두면 고르기 쉬워요</summary>
+                <ul className="mt-1 space-y-3">
+                  {result.analysis.tips.map((f) => <FindingLine key={f.pick} f={f} />)}
+                </ul>
+              </details>
+
+              {/* 가이드 글과 같은 부품 — 접힌 한 줄, 펼치면 「저자 (연도) 확인한 결과 / 학술지 · 링크」 */}
+              <div className="[&>section]:mt-3 [&>section]:border-blue-100">
+                <Sources>
+                  {result.analysis.sources.map((k, i) => <React.Fragment key={k}>{SRC[k](i + 1)}</React.Fragment>)}
+                </Sources>
+              </div>
             </div>
           </div>
 
