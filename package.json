@@ -48,6 +48,7 @@
     "check:races": "node scripts/check-races.mjs",
     "check:official": "node scripts/check-official.mjs",
     "check:market": "node scripts/check-market.mjs",
+    "check:gear": "node scripts/check-gear.mjs",
     "check:ids": "node scripts/check-ids-lock.mjs",
     "check:related": "node scripts/check-related.mjs",
     "seo:overlap": "node scripts/shoe-page-overlap.mjs",

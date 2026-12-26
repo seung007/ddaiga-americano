@@ -33,6 +33,10 @@ export default function ShoesPage() {
         <p className="mt-10 text-sm text-gray-700">
           신어 보고 사고 싶다면 <Link href="/shoe-map" className="font-semibold text-emerald-700 underline">Shoe Map</Link>에서 서울 매장을 찾아보세요.
         </p>
+        {/* 2026-12-26: 용품 화면으로 가는 길은 여기 하나만 둔다(상단 메뉴는 그대로) */}
+        <p className="mt-3 text-sm text-gray-700">
+          입을 옷과 용품은 <Link href="/gear" className="font-semibold text-emerald-700 underline">러닝 복장·용품</Link>에서 기온으로 골라 보세요.
+        </p>
       </main>
     </>
   );

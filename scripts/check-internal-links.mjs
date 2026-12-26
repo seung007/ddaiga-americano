@@ -105,6 +105,25 @@ const DYNAMIC = [
     expand: () => [],
     templates: [/\/community\/\$\{/],
   },
+  // 2026-12-26: 용품 부위·품목 목록 — gear.json 의 품목(상품이 있는 것)과 lib/gear/data.ts 의 부위 주소
+  {
+    route: "/gear/[slug]",
+    expand: () => {
+      const g = JSON.parse(readFileSync(join(ROOT, "lib/gear/gear.json"), "utf8"));
+      const parts = readFileSync(join(ROOT, "lib/gear/data.ts"), "utf8").match(/PART_SLUG[^{]*\{([^}]*)\}/)[1];
+      return [
+        ...[...parts.matchAll(/: "([a-z-]+)"/g)].map((m) => `/gear/${m[1]}`),
+        ...g.items.filter((i) => g.counts[i.id].all).map((i) => `/gear/${i.id.replaceAll("_", "-")}`),
+      ];
+    },
+    templates: [/\/gear\/\$\{/, /itemPath\(/],
+  },
+  // 2026-12-26: 용품 상세 — noindex, sitemap 에 넣지 않고 요청이 올 때 만든다(운영자 기본값). 그래서 빈 목록으로 편다
+  {
+    route: "/gear/[slug]/[id]",
+    expand: () => [],
+    templates: [/itemPath\([^)]*\)\}\/\$\{/],
+  },
   // 2026-10-13: 가이드 주제 페이지 — 한 주제가 lib/guide/listRules.ts 의 TOPIC_INLINE_MAX 를 넘을 때만 생긴다(지금 0개).
   // 이 검사는 .mjs 라 TS 규칙을 못 읽으므로 빈 목록으로 편다. 생기는 페이지는 허브의 「모두 보기」 링크와
   // sitemap.ts 가 **같은 함수(topicsWithPage)** 로 만든다 — 링크·사이트맵·페이지가 따로 놀 수 없다.

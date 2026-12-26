@@ -75,6 +75,8 @@ const CHECKS = [
   { name: "공식몰확인", cmd: "node", args: ["scripts/check-official.mjs"],              net: false },
   // 2026-12-16 수집기가 쓰는 판매처 가격 파일(lib/shoes/market.json)의 마지막 문 — 계약은 lib/shoes/market.contract.json
   { name: "판매처가격", cmd: "node", args: ["scripts/check-market.mjs"],               net: false },
+  // 2026-12-26 수집기가 쓰는 러닝 복장·용품 파일(lib/gear)의 마지막 문 — 계약은 lib/gear/gear.contract.json
+  { name: "용품",       cmd: "node", args: ["scripts/check-gear.mjs"],                 net: false },
   // 2026-12-16 신발은 지우지 않는다(소프트 딜리트) — lib/shoes/ids.lock.json 에 있던 id 가 사라지면 실패
   { name: "신발id잠금", cmd: "node", args: ["scripts/check-ids-lock.mjs"],             net: false },
   // 2026-12-17 신발 상세 「비슷한 신발」·「이전 세대와 달라진 점」 — 숫자가 원장 값(또는 두 값의 차이)인지, 고르는 규칙을 지키는지

@@ -1,0 +1,755 @@
+{
+ "updated": "2026-12-24",
+ "bands": [
+  {
+   "id": "b16",
+   "label": "16도 이상",
+   "minC": 16,
+   "maxC": null,
+   "seasons": [
+    "봄",
+    "여름",
+    "가을"
+   ]
+  },
+  {
+   "id": "b10",
+   "label": "10~15도",
+   "minC": 10,
+   "maxC": 15,
+   "seasons": [
+    "봄",
+    "가을"
+   ]
+  },
+  {
+   "id": "b4",
+   "label": "4~9도",
+   "minC": 4,
+   "maxC": 9,
+   "seasons": [
+    "겨울",
+    "봄",
+    "가을"
+   ]
+  },
+  {
+   "id": "bm1",
+   "label": "-1~3도",
+   "minC": -1,
+   "maxC": 3,
+   "seasons": [
+    "겨울"
+   ]
+  },
+  {
+   "id": "bm7",
+   "label": "-7~-2도",
+   "minC": -7,
+   "maxC": -2,
+   "seasons": [
+    "겨울"
+   ]
+  },
+  {
+   "id": "bmx",
+   "label": "-7도 미만",
+   "minC": null,
+   "maxC": -7,
+   "seasons": [
+    "겨울"
+   ]
+  }
+ ],
+ "seasons": [
+  {
+   "id": "winter",
+   "nameKo": "겨울",
+   "minC": null,
+   "maxC": 5
+  },
+  {
+   "id": "spring",
+   "nameKo": "봄",
+   "minC": 5,
+   "maxC": 20
+  },
+  {
+   "id": "summer",
+   "nameKo": "여름",
+   "minC": 20,
+   "maxC": null
+  },
+  {
+   "id": "autumn",
+   "nameKo": "가을",
+   "minC": 5,
+   "maxC": 20
+  }
+ ],
+ "levels": {
+  "need": "꼭 필요함",
+  "nice": "있으면 좋음"
+ },
+ "items": [
+  {
+   "id": "singlet",
+   "nameKo": "민소매(싱글렛)",
+   "part": "상체",
+   "layer": "안",
+   "temp": true
+  },
+  {
+   "id": "short_sleeve",
+   "nameKo": "반팔",
+   "part": "상체",
+   "layer": "안",
+   "temp": true
+  },
+  {
+   "id": "long_sleeve",
+   "nameKo": "긴팔",
+   "part": "상체",
+   "layer": "안",
+   "temp": true
+  },
+  {
+   "id": "mid_layer",
+   "nameKo": "집업·후디",
+   "part": "상체",
+   "layer": "중간",
+   "temp": true
+  },
+  {
+   "id": "windbreaker",
+   "nameKo": "바람막이",
+   "part": "상체",
+   "layer": "겉",
+   "temp": true
+  },
+  {
+   "id": "rain_jacket",
+   "nameKo": "방수 재킷",
+   "part": "상체",
+   "layer": "겉",
+   "temp": true
+  },
+  {
+   "id": "insulated_jacket",
+   "nameKo": "보온 재킷",
+   "part": "상체",
+   "layer": "겉",
+   "temp": true
+  },
+  {
+   "id": "vest",
+   "nameKo": "조끼",
+   "part": "상체",
+   "layer": "겉",
+   "temp": true
+  },
+  {
+   "id": "sports_bra",
+   "nameKo": "스포츠 브라",
+   "part": "상체",
+   "layer": "안",
+   "temp": false
+  },
+  {
+   "id": "shorts",
+   "nameKo": "반바지",
+   "part": "하체",
+   "layer": "안",
+   "temp": true
+  },
+  {
+   "id": "half_tights",
+   "nameKo": "하프·7부 타이츠",
+   "part": "하체",
+   "layer": "안",
+   "temp": true
+  },
+  {
+   "id": "long_tights",
+   "nameKo": "긴 타이츠",
+   "part": "하체",
+   "layer": "안",
+   "temp": true
+  },
+  {
+   "id": "pants",
+   "nameKo": "긴바지",
+   "part": "하체",
+   "layer": "겉",
+   "temp": true
+  },
+  {
+   "id": "underwear",
+   "nameKo": "속옷",
+   "part": "하체",
+   "layer": "안",
+   "temp": false
+  },
+  {
+   "id": "cap",
+   "nameKo": "캡모자",
+   "part": "머리·목",
+   "layer": "해당 없음",
+   "temp": true
+  },
+  {
+   "id": "beanie",
+   "nameKo": "비니",
+   "part": "머리·목",
+   "layer": "해당 없음",
+   "temp": true
+  },
+  {
+   "id": "headband",
+   "nameKo": "헤어밴드",
+   "part": "머리·목",
+   "layer": "해당 없음",
+   "temp": false
+  },
+  {
+   "id": "ear_warmer",
+   "nameKo": "귀마개 밴드(이어워머)",
+   "part": "머리·목",
+   "layer": "해당 없음",
+   "temp": true
+  },
+  {
+   "id": "neck_warmer",
+   "nameKo": "넥워머",
+   "part": "머리·목",
+   "layer": "해당 없음",
+   "temp": true
+  },
+  {
+   "id": "balaclava",
+   "nameKo": "바라클라바(얼굴까지 덮는 모자)",
+   "part": "머리·목",
+   "layer": "해당 없음",
+   "temp": true
+  },
+  {
+   "id": "bandana",
+   "nameKo": "반다나(두건)",
+   "part": "머리·목",
+   "layer": "해당 없음",
+   "temp": false
+  },
+  {
+   "id": "sunglasses",
+   "nameKo": "선글라스",
+   "part": "머리·목",
+   "layer": "해당 없음",
+   "temp": false
+  },
+  {
+   "id": "gloves",
+   "nameKo": "장갑",
+   "part": "손·팔",
+   "layer": "해당 없음",
+   "temp": true
+  },
+  {
+   "id": "mittens",
+   "nameKo": "벙어리장갑(미튼)",
+   "part": "손·팔",
+   "layer": "해당 없음",
+   "temp": true
+  },
+  {
+   "id": "arm_sleeve",
+   "nameKo": "팔토시(암슬리브)",
+   "part": "손·팔",
+   "layer": "해당 없음",
+   "temp": false
+  },
+  {
+   "id": "socks",
+   "nameKo": "양말",
+   "part": "발",
+   "layer": "해당 없음",
+   "temp": false
+  },
+  {
+   "id": "wool_socks",
+   "nameKo": "울 양말",
+   "part": "발",
+   "layer": "해당 없음",
+   "temp": true
+  },
+  {
+   "id": "calf_sleeve",
+   "nameKo": "종아리 슬리브",
+   "part": "하체",
+   "layer": "해당 없음",
+   "temp": false
+  },
+  {
+   "id": "belt",
+   "nameKo": "벨트·파우치",
+   "part": "소품",
+   "layer": "해당 없음",
+   "temp": false
+  },
+  {
+   "id": "hydration_vest",
+   "nameKo": "러닝 조끼 가방(물 수납)",
+   "part": "소품",
+   "layer": "해당 없음",
+   "temp": false
+  },
+  {
+   "id": "flask",
+   "nameKo": "물통(플라스크)",
+   "part": "소품",
+   "layer": "해당 없음",
+   "temp": false
+  },
+  {
+   "id": "light",
+   "nameKo": "헤드램프·라이트",
+   "part": "소품",
+   "layer": "해당 없음",
+   "temp": false
+  },
+  {
+   "id": "reflective_vest",
+   "nameKo": "반사 조끼",
+   "part": "소품",
+   "layer": "해당 없음",
+   "temp": false
+  }
+ ],
+ "outfit": {
+  "shorts": {
+   "b16": "need",
+   "b10": "nice",
+   "b4": "nice"
+  },
+  "cap": {
+   "b16": "need"
+  },
+  "long_sleeve": {
+   "b4": "need",
+   "bm1": "need",
+   "bm7": "need",
+   "bmx": "need",
+   "b10": "nice"
+  },
+  "gloves": {
+   "b4": "need",
+   "bm1": "need",
+   "bm7": "need",
+   "bmx": "nice"
+  },
+  "ear_warmer": {
+   "b4": "need",
+   "bm1": "nice"
+  },
+  "long_tights": {
+   "bm1": "need",
+   "bm7": "need",
+   "bmx": "need",
+   "b4": "nice"
+  },
+  "mid_layer": {
+   "bm7": "need",
+   "bmx": "need",
+   "bm1": "nice"
+  },
+  "windbreaker": {
+   "bm7": "need",
+   "b4": "nice",
+   "bm1": "nice"
+  },
+  "beanie": {
+   "bm7": "need",
+   "bmx": "need",
+   "bm1": "nice"
+  },
+  "neck_warmer": {
+   "bm7": "need",
+   "bmx": "need"
+  },
+  "wool_socks": {
+   "bm7": "need",
+   "bmx": "need"
+  },
+  "insulated_jacket": {
+   "bmx": "need"
+  },
+  "pants": {
+   "bmx": "need",
+   "bm7": "nice"
+  },
+  "singlet": {
+   "b16": "nice"
+  },
+  "short_sleeve": {
+   "b16": "nice",
+   "b10": "nice"
+  },
+  "half_tights": {
+   "b10": "nice"
+  },
+  "vest": {
+   "b4": "nice",
+   "bm1": "nice",
+   "bm7": "nice",
+   "bmx": "nice"
+  },
+  "mittens": {
+   "bmx": "nice"
+  },
+  "rain_jacket": {
+   "b16": "nice",
+   "b10": "nice",
+   "b4": "nice",
+   "bm1": "nice",
+   "bm7": "nice",
+   "bmx": "nice"
+  },
+  "balaclava": {
+   "bm7": "nice",
+   "bmx": "nice"
+  }
+ },
+ "files": {
+  "singlet": 1,
+  "short_sleeve": 1,
+  "long_sleeve": 1,
+  "mid_layer": 1,
+  "windbreaker": 1,
+  "rain_jacket": 1,
+  "insulated_jacket": 1,
+  "vest": 1,
+  "sports_bra": 1,
+  "shorts": 1,
+  "half_tights": 1,
+  "long_tights": 1,
+  "pants": 1,
+  "underwear": 1,
+  "cap": 1,
+  "beanie": 1,
+  "headband": 1,
+  "ear_warmer": 1,
+  "neck_warmer": 1,
+  "balaclava": 1,
+  "bandana": 1,
+  "sunglasses": 1,
+  "gloves": 1,
+  "mittens": 1,
+  "arm_sleeve": 1,
+  "socks": 1,
+  "wool_socks": 1,
+  "calf_sleeve": 1,
+  "belt": 1,
+  "hydration_vest": 1,
+  "flask": 1,
+  "light": 1,
+  "reflective_vest": 0
+ },
+ "counts": {
+  "singlet": {
+   "all": 290,
+   "b16": 290,
+   "b10": 0,
+   "b4": 0,
+   "bm1": 0,
+   "bm7": 0,
+   "bmx": 0
+  },
+  "short_sleeve": {
+   "all": 307,
+   "b16": 307,
+   "b10": 297,
+   "b4": 0,
+   "bm1": 0,
+   "bm7": 0,
+   "bmx": 0
+  },
+  "long_sleeve": {
+   "all": 187,
+   "b16": 2,
+   "b10": 180,
+   "b4": 184,
+   "bm1": 169,
+   "bm7": 169,
+   "bmx": 169
+  },
+  "mid_layer": {
+   "all": 181,
+   "b16": 0,
+   "b10": 6,
+   "b4": 8,
+   "bm1": 177,
+   "bm7": 176,
+   "bmx": 175
+  },
+  "windbreaker": {
+   "all": 118,
+   "b16": 0,
+   "b10": 0,
+   "b4": 118,
+   "bm1": 101,
+   "bm7": 101,
+   "bmx": 0
+  },
+  "rain_jacket": {
+   "all": 45,
+   "b16": 41,
+   "b10": 42,
+   "b4": 45,
+   "bm1": 38,
+   "bm7": 37,
+   "bmx": 37
+  },
+  "insulated_jacket": {
+   "all": 42,
+   "b16": 0,
+   "b10": 1,
+   "b4": 3,
+   "bm1": 4,
+   "bm7": 4,
+   "bmx": 42
+  },
+  "vest": {
+   "all": 52,
+   "b16": 1,
+   "b10": 1,
+   "b4": 51,
+   "bm1": 48,
+   "bm7": 47,
+   "bmx": 47
+  },
+  "sports_bra": {
+   "all": 77,
+   "b16": 77,
+   "b10": 77,
+   "b4": 77,
+   "bm1": 77,
+   "bm7": 77,
+   "bmx": 77
+  },
+  "shorts": {
+   "all": 549,
+   "b16": 549,
+   "b10": 522,
+   "b4": 522,
+   "bm1": 0,
+   "bm7": 0,
+   "bmx": 0
+  },
+  "half_tights": {
+   "all": 102,
+   "b16": 0,
+   "b10": 102,
+   "b4": 0,
+   "bm1": 0,
+   "bm7": 0,
+   "bmx": 0
+  },
+  "long_tights": {
+   "all": 142,
+   "b16": 1,
+   "b10": 10,
+   "b4": 138,
+   "bm1": 135,
+   "bm7": 135,
+   "bmx": 133
+  },
+  "pants": {
+   "all": 90,
+   "b16": 0,
+   "b10": 2,
+   "b4": 2,
+   "bm1": 2,
+   "bm7": 90,
+   "bmx": 90
+  },
+  "underwear": {
+   "all": 34,
+   "b16": 34,
+   "b10": 34,
+   "b4": 34,
+   "bm1": 34,
+   "bm7": 34,
+   "bmx": 34
+  },
+  "cap": {
+   "all": 429,
+   "b16": 429,
+   "b10": 0,
+   "b4": 0,
+   "bm1": 0,
+   "bm7": 0,
+   "bmx": 0
+  },
+  "beanie": {
+   "all": 65,
+   "b16": 0,
+   "b10": 0,
+   "b4": 0,
+   "bm1": 65,
+   "bm7": 65,
+   "bmx": 65
+  },
+  "headband": {
+   "all": 88,
+   "b16": 88,
+   "b10": 88,
+   "b4": 88,
+   "bm1": 88,
+   "bm7": 88,
+   "bmx": 88
+  },
+  "ear_warmer": {
+   "all": 15,
+   "b16": 0,
+   "b10": 0,
+   "b4": 15,
+   "bm1": 15,
+   "bm7": 0,
+   "bmx": 0
+  },
+  "neck_warmer": {
+   "all": 18,
+   "b16": 0,
+   "b10": 0,
+   "b4": 0,
+   "bm1": 0,
+   "bm7": 18,
+   "bmx": 18
+  },
+  "balaclava": {
+   "all": 27,
+   "b16": 0,
+   "b10": 0,
+   "b4": 0,
+   "bm1": 0,
+   "bm7": 27,
+   "bmx": 27
+  },
+  "bandana": {
+   "all": 17,
+   "b16": 17,
+   "b10": 17,
+   "b4": 17,
+   "bm1": 17,
+   "bm7": 17,
+   "bmx": 17
+  },
+  "sunglasses": {
+   "all": 381,
+   "b16": 381,
+   "b10": 381,
+   "b4": 381,
+   "bm1": 381,
+   "bm7": 381,
+   "bmx": 381
+  },
+  "gloves": {
+   "all": 92,
+   "b16": 0,
+   "b10": 1,
+   "b4": 92,
+   "bm1": 91,
+   "bm7": 91,
+   "bmx": 91
+  },
+  "mittens": {
+   "all": 17,
+   "b16": 0,
+   "b10": 0,
+   "b4": 0,
+   "bm1": 0,
+   "bm7": 0,
+   "bmx": 17
+  },
+  "arm_sleeve": {
+   "all": 20,
+   "b16": 20,
+   "b10": 20,
+   "b4": 20,
+   "bm1": 20,
+   "bm7": 20,
+   "bmx": 20
+  },
+  "socks": {
+   "all": 348,
+   "b16": 348,
+   "b10": 348,
+   "b4": 348,
+   "bm1": 348,
+   "bm7": 348,
+   "bmx": 348
+  },
+  "wool_socks": {
+   "all": 14,
+   "b16": 0,
+   "b10": 0,
+   "b4": 0,
+   "bm1": 0,
+   "bm7": 14,
+   "bmx": 14
+  },
+  "calf_sleeve": {
+   "all": 21,
+   "b16": 21,
+   "b10": 21,
+   "b4": 21,
+   "bm1": 21,
+   "bm7": 21,
+   "bmx": 21
+  },
+  "belt": {
+   "all": 71,
+   "b16": 71,
+   "b10": 71,
+   "b4": 71,
+   "bm1": 71,
+   "bm7": 71,
+   "bmx": 71
+  },
+  "hydration_vest": {
+   "all": 71,
+   "b16": 71,
+   "b10": 71,
+   "b4": 71,
+   "bm1": 71,
+   "bm7": 71,
+   "bmx": 71
+  },
+  "flask": {
+   "all": 35,
+   "b16": 35,
+   "b10": 35,
+   "b4": 35,
+   "bm1": 35,
+   "bm7": 35,
+   "bmx": 35
+  },
+  "light": {
+   "all": 17,
+   "b16": 17,
+   "b10": 17,
+   "b4": 17,
+   "bm1": 17,
+   "bm7": 17,
+   "bmx": 17
+  },
+  "reflective_vest": {
+   "all": 0,
+   "b16": 0,
+   "b10": 0,
+   "b4": 0,
+   "bm1": 0,
+   "bm7": 0,
+   "bmx": 0
+  }
+ }
+}
