@@ -42,18 +42,19 @@ export default function TermsPage() {
         </p>
         <p className="text-sm font-medium text-gray-700 mb-1">점수에 쓰는 연구</p>
         <ul className="text-sm text-gray-600 space-y-1 list-disc list-inside mb-3">
-          <li>Malisoux et al. (2016) Br J Sports Med — 모션컨트롤화 시험. 발이 안쪽으로 쏠리는 사람에서 부상 위험이 낮았음 → 평발을 고르면 안정화 신발에 작은 가점</li>
+          <li>Malisoux et al. (2016) Br J Sports Med — 모션컨트롤화 시험. 발이 안쪽으로 쏠리는 사람에서 부상 위험이 낮았음 → 평발을 고르면 안정화 신발을 조금 먼저 보여 줌</li>
           <li>Willems et al. (2021) J Orthop Sports Phys Ther — 같은 시험의 2차 분석</li>
-          <li>Malisoux et al. (2016) Am J Sports Med — 앞뒤 굽 차이 10·6·0mm 시험. 가끔 뛰는 사람은 낮은 굽, 꾸준히 뛰는 사람은 높은 굽에서 위험이 낮았음(하위 집단) → 달려 온 기간에 따라 작은 가점</li>
-          <li>Buldt &amp; Menz (2018) J Foot Ankle Res — 발 폭에 안 맞는 신발이 발 통증과 관련 → 넓은 발볼을 고르면 앞쪽이 넓은 신발에 가점</li>
+          <li>Malisoux et al. (2016) Am J Sports Med — 앞뒤 굽 차이 10·6·0mm 시험. 가끔 뛰는 사람은 낮은 굽, 꾸준히 뛰는 사람은 높은 굽에서 위험이 낮았음(하위 집단) → 달려 온 기간에 맞는 굽 차이의 신발을 조금 먼저 보여 줌</li>
+          {/* 2026-12-26 아래 목록에서 옮김. 전 문장 「딱딱한 신발은 체중과 무관하게 위험했고」는 초록과 달랐다 — 초록에서 위험이 뚜렷하게 높았던 것은 가벼운 쪽(1.80배, 1.09–2.98)이고 무거운 쪽(1.23배, 0.75–2.03)은 뚜렷하지 않았다 */}
+          <li>Malisoux et al. (2020) Am J Sports Med — 체중이 가벼운 러너는 푹신한 신발에서 부상이 적었음 → 가벼운 체중을 고르면 푹신한 신발을 조금 먼저 보여 줌</li>
+          <li>Buldt &amp; Menz (2018) J Foot Ankle Res — 발 폭에 안 맞는 신발이 발 통증과 관련 → 넓은 발볼을 고르면 앞쪽이 넓은 신발을 먼저 보여 줌</li>
         </ul>
         <p className="text-sm font-medium text-gray-700 mb-1">점수에 쓰지 않는 이유가 된 연구</p>
         <ul className="text-sm text-gray-600 space-y-1 list-disc list-inside mb-3">
-          <li>Malisoux et al. (2020) Am J Sports Med — 848명 RCT. 딱딱한 신발은 체중과 무관하게 위험했고, 무거운 러너에서 쿠션의 추가 이득은 확인되지 않음 → 체중은 순위에 쓰지 않음</li>
           <li>Richards et al. (2009) Br J Sports Med — 발 타입별 처방을 지지하는 연구를 찾지 못한 고찰(2009년 기준)</li>
           <li>Knapik et al. (2009) J Strength Cond Res — 발 모양에 맞춰 신발을 골라도 부상이 줄지 않은 시험 → 발 모양 맞춤 가점을 없앰</li>
-          <li>Wunderlich &amp; Cavanagh (2001) Med Sci Sports Exerc — 남녀 발 모양이 다르다는 측정 연구로 착용감은 시험하지 않음 → 여성 전용 틀 가점을 없애고, 여성에게는 여성판을 보여 줌</li>
-          <li>Bolliger et al. (2026) Sports Med Open — 느린 속도에서도 카본화의 산소 비용이 낮았음 → 입문자 카본화 감점을 없앰</li>
+          <li>Wunderlich &amp; Cavanagh (2001) Med Sci Sports Exerc — 남녀 발 모양이 다르다는 측정 연구로 착용감은 시험하지 않음 → 여성 전용 틀이라고 먼저 보여 주지 않고, 여성에게는 여성판을 보여 줌</li>
+          <li>Bolliger et al. (2026) Sports Med Open — 느린 속도에서도 카본화의 산소 비용이 낮았음 → 처음 달리는 사람에게도 카본화를 뒤로 미루지 않음</li>
         </ul>
         <p className="text-sm font-medium text-gray-700 mb-1">고른 값과 맞는지 보는 점수(연구가 아니라 선택)</p>
         <ul className="text-sm text-gray-600 space-y-1 list-disc list-inside">

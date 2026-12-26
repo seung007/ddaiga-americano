@@ -620,7 +620,8 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
       more: [],
       usedFallback: true,
       fallbackNote: `${budget.toLocaleString()}원 이하 신발은 아직 없어요. 가장 싼 신발이 약 ${cheapest.toLocaleString()}원이라 그 근처 가격으로 보여 드려요.`,
-      analysis: buildProfileComment(profile, scoredAll.length, overBudget.map((r) => r.shoe), everyone), bodyType,
+      // 여기는 싼 순서로만 골랐다 — 체중 줄(푹신한 신발부터 골랐어요)이 붙지 않게 체중을 뺀다
+      analysis: buildProfileComment({ ...profile, weightKg: undefined }, scoredAll.length, overBudget.map((r) => r.shoe), everyone), bodyType,
     };
   }
 
@@ -637,7 +638,7 @@ export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResu
 }
 
 /** 근거 논문의 열쇠 — 화면의 「근거와 출처」 항목(app/shoe-finder/page.tsx 의 SRC)과 짝이다 */
-export type SrcKey = "buldt2018" | "malisoux2016bjsm" | "ryan2011" | "malisoux2016ajsm" | "malisoux2025" | "bolliger2026" | "bruneau2026" | "alexander2022";
+export type SrcKey = "buldt2018" | "malisoux2016bjsm" | "ryan2011" | "malisoux2016ajsm" | "malisoux2020" | "malisoux2025" | "bolliger2026" | "bruneau2026" | "alexander2022";
 
 /** 한 줄 — 「골라 드린 것 / 독자가 할 일」(pick)이 먼저, 이유(why)는 뒤에 한 문장. src 는 그 이유의 근거 */
 export interface Finding { pick: string; why?: string; src: SrcKey[]; link?: { href: string; label: string } }
@@ -748,6 +749,12 @@ function buildProfileComment(profile: RunnerProfile, considered: number, picks: 
       // 같은 하위 집단 결과(낮은 굽 HR 1.67)를 좋은 쪽에서 읽은 문장
       ? { pick: `꾸준히 달려 오셔서 앞뒤 굽 차이가 8mm 이상인 신발부터 골랐어요${of(k, picked)}.`, why: "꾸준히 달리는 사람은 굽 차이가 큰 신발에서 부상이 적은 편이었어요.", src: ["malisoux2016ajsm"] }
       : { pick: "고르신 조건에는 앞뒤 굽 차이가 8mm 이상인 신발이 없어서 조건에 가장 잘 맞는 신발로 골랐어요.", src: [] });
+  }
+
+  if (softFirst(profile)) {
+    // Malisoux 2020 AJSM, 가벼운 쪽 하위 집단 — 「~한 편」. 푹신한 편이 한 켤레도 없으면 이 줄을 넣지 않는다(문장과 화면이 어긋나지 않게)
+    const k = count((x) => x.softness === "soft");
+    if (k > 0) findings.push({ pick: `체중이 가벼운 편이라 푹신한 신발부터 골랐어요${of(k, picked)}.`, why: "체중이 가벼운 러너는 푹신한 신발에서 부상이 적은 편이었어요.", src: ["malisoux2020"] });
   }
 
   const notes: string[] = [];

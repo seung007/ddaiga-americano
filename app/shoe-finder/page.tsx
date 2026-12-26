@@ -161,6 +161,11 @@ const SRC: Record<SrcKey, (n: number) => React.ReactNode> = {
     <Ref>Am J Sports Med · <a href="https://pubmed.ncbi.nlm.nih.gov/27501833/" {...A}>PubMed</a></Ref>
   </Src>),
 
+  malisoux2020: (n) => (<Src n={n}>
+    <strong>Malisoux et al. (2020)</strong> 체중이 가벼운 러너는 푹신한 신발에서 부상이 적은 편이었어요.
+    <Ref>Am J Sports Med 48(2):473-480 · <a href="https://pubmed.ncbi.nlm.nih.gov/31877062/" {...A}>PubMed</a></Ref>
+  </Src>),
+
   malisoux2025: (n) => (<Src n={n}>
     <strong>Malisoux et al. (2025)</strong> 러너 527명을 6개월 지켜본 시험을 다시 분석했어요. 신은 신발을 가장 좋게 평가한 사람들이 부상이 적은 편이었어요.
     <Ref>Eur J Sport Sci · <a href="https://pubmed.ncbi.nlm.nih.gov/41122014/" {...A}>PubMed</a></Ref>
@@ -795,7 +800,7 @@ export default function ShoeFinderPage() {
                 <p className="text-xs text-gray-500">키를 고르면 체중 구간이 나와요.</p>
               </div>
             )}
-            <Why text="키와 체중은 체형 표시에만 쓰고 신발 순서에는 넣지 않아요. 성별을 고르면 여성용이 따로 나오는 신발은 여성용으로 보여 드려요." />
+            <Why text="키와 체중은 안 골라도 돼요. 체중이 가벼우면 푹신한 신발부터 보여 드려요. 성별을 고르면 여성용이 따로 나오는 신발은 여성용으로 보여 드려요." />
           </>
         )}
 
