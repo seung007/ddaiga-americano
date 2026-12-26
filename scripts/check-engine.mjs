@@ -12,7 +12,8 @@
  * 하는 일
  * ───────
  * 1. 불변식 — 끄기로 결정한 축은 정말 꺼져 있어야 한다.
- *    · 체중은 순위에 안 쓴다(2026-10-06 hyun 결정). 키 구간이 같으면 체중만 바꿔도 상위 추천이 같아야 한다.
+ *    · 체중은 한 방향만 쓴다(2026-12-26 hyun 결정, recommend.ts softFirst). 전에는 「체중은 순위에 안 쓴다」(2026-10-06)였다.
+ *      61kg 이상과 체중 안 고름은 서로 같아야 하고, 60kg 이하에서 달라지는 것은 푹신한 편 신발이 앞으로 오는 것뿐이어야 한다. 키는 순위에 안 쓴다.
  * 2. 스냅샷 — 대표 프로필의 상위 추천(2026-11-23 부터 4켤레)을 lib/shoes/engine-snapshot.json 과 비교한다.
  *    달라지면 실패. 의도한 변경이면 `npm run engine:snapshot` 으로 갱신하고 커밋 메시지에 이유를 적는다.
  *
@@ -79,15 +80,71 @@ profiles.push(...feelProfiles);
 const out = {};
 for (const p of profiles) out[key(p)] = recommendShoes(p).primary.map((r) => r.shoe.id);
 
-// 1. 불변식 — 체중 독립
+// 1. 불변식 — 체중은 한 방향만 (2026-12-26, recommend.ts softFirst)
+//    모든 프로필에서 키·체중만 바꿔 본다. 용도를 고른 프로필은 스냅샷에 68kg 하나뿐이라 여기서 따로 계산한다. 체중은 화면 선택지의 값 전부 + 경계 60·61
+//    (가) 61kg 이상끼리, 그리고 체중을 안 고른 사람은 상위 추천 · 더 보기 · 목록 순서가 모두 같다. 키만 바꿔도 같다
+//    (나) 60kg 이하: 적합도(score)는 모든 신발이 그대로다. 푹신한 편끼리, 나머지끼리의 순서도 그대로고, 푹신한 편 신발이 나머지보다 뒤로 가지 않는다.
+//         용도를 고른 사람의 상위 4켤레에 새로 들어온 신발은 모두 푹신한 편이다. 용도를 안 고른 사람은 용도별 자리와 「브랜드 겹치지 않게」가
+//         함께 걸려(예: 장거리 자리에 뉴발란스 푹신한 편이 들어오면 대회 자리의 뉴발란스가 다른 브랜드로 바뀐다) 푹신한 편 수가 줄지 않는지로 본다
+//    (다) 60kg 이하라도 느낌에서 단단한 쪽을 고르면 (가)와 같다
 const problems = [];
-for (const p of profiles) {
-  if (p.weightKg !== WEIGHTS[0]) continue;
-  const base = out[key(p)].join(",");
-  for (const w of WEIGHTS.slice(1)) {
-    const other = out[key({ ...p, weightKg: w })].join(",");
-    if (other !== base) { problems.push(`체중만 다른데 상위 추천이 다름: ${key(p)} → ${w}kg`); break; }
+let lightProfiles = 0, lightChanged = 0, nanLists = 0;
+{
+  const { WEIGHT_OPTIONS } = await jiti.import(path.join(ROOT, "lib/shoes/profileOptions.ts"));
+  const kgs = [...new Set([60, 61, ...WEIGHTS, ...Object.values(WEIGHT_OPTIONS).flat().map((o) => o.kg)])].sort((a, b) => a - b);
+  const LIGHT = kgs.filter((k) => k <= 60), HEAVY = kgs.filter((k) => k > 60);
+  if (LIGHT.length < 3 || HEAVY.length < 3) problems.push("체중 불변식: 화면 선택지의 체중을 못 읽음");
+  const shoe = new Map(MANUAL_SHOES.map((s) => [s.id, s]));
+  const womens = new Map(MANUAL_SHOES.filter((s) => s.variantOf).map((s) => [s.variantOf, s]));
+  const run = (p) => {
+    const r = recommendShoes(p);
+    // 목록은 여성판을 공용판 id 로 돌려준다 — 여성이면 여성판의 푹신함으로 본다
+    const list = rankAllShoes(p).map((x) => ({ id: x.id, score: x.score, raw: x.rawScore, soft: ((p.gender === "female" && womens.get(x.id)) || shoe.get(x.id)).softness === "soft" }));
+    return { top: r.primary.map((x) => x.shoe), all: [...r.primary, ...r.more].map((x) => x.shoe.id).join(","), list, order: list.map((x) => x.id).join(",") };
+  };
+  const seen = new Set();
+  const fail = new Map();
+  const bad = (kind, p) => fail.set(kind, [...(fail.get(kind) ?? []), key(p)]);
+  for (const p of profiles) {
+    const { heightCm, weightKg, ...rest } = p;
+    const k = JSON.stringify(rest);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    const base = run(rest); // 키·체중을 안 고른 사람
+    const same = (q) => { const r = run(q); return r.all === base.all && r.order === base.order; };
+    if (HEAVY.some((w) => !same({ ...rest, heightCm: 171, weightKg: w }))) bad("61kg 이상인데 체중을 안 고른 사람과 추천이 다름", p);
+    if (HEIGHTS.some((h) => !same({ ...rest, heightCm: h }) || !same({ ...rest, heightCm: h, weightKg: HEAVY[0] }))) bad("키만 다른데 추천이 다름", p);
+    if (rest.feel?.includes("firm")) {
+      if (LIGHT.some((w) => !same({ ...rest, heightCm: 171, weightKg: w }))) bad("단단한 쪽을 골랐는데 체중으로 추천이 바뀜", p);
+      continue;
+    }
+    lightProfiles++;
+    const light = LIGHT.map((w) => run({ ...rest, heightCm: 171, weightKg: w }));
+    const L = light[0];
+    if (light.some((x) => x.all !== L.all || x.order !== L.order)) bad("60kg 이하끼리 추천이 다름", p);
+    if (HEIGHTS.some((h) => { const x = run({ ...rest, heightCm: h, weightKg: LIGHT[0] }); return x.all !== L.all || x.order !== L.order; })) bad("60kg 이하에서 키만 다른데 추천이 다름", p);
+    // 답이 발볼 「보통」뿐이면(용도·경험·예산·평발 없음) 폭을 모르는 신발의 만점이 0 이라 점수가 NaN 이고 목록 순서가 정해지지 않는다.
+    //   2026-12-26 전부터 있던 일이고 화면에서는 용도가 필수라 나오지 않는다. 그 프로필만 목록 비교를 건너뛴다(상위 4켤레는 본다)
+    if (base.list.some((x) => Number.isNaN(x.raw))) nanLists++;
+    else {
+      const scoreOf = new Map(base.list.map((x) => [x.id, x.score]));
+      if (L.list.some((x) => scoreOf.get(x.id) !== x.score)) bad("60kg 이하에서 적합도가 바뀜", p);
+      const part = (r, soft) => r.list.filter((x) => x.soft === soft).map((x) => x.id).join(",");
+      if (part(L, true) !== part(base, true) || part(L, false) !== part(base, false)) bad("60kg 이하에서 푹신한 편끼리 또는 나머지끼리의 순서가 바뀜", p);
+      const ahead = (r) => { let n = 0; const m = new Map(); for (const x of r.list) { if (x.soft) m.set(x.id, n); else n++; } return m; };
+      const before = ahead(base);
+      if ([...ahead(L)].some(([id, n]) => n > before.get(id))) bad("60kg 이하에서 푹신한 편 신발이 뒤로 감", p);
+    }
+    const had = new Set(base.top.map((s) => s.id));
+    const softs = (r) => r.top.filter((s) => s.softness === "soft").length;
+    if (rest.use && L.top.some((s) => !had.has(s.id) && s.softness !== "soft")) bad("60kg 이하에서 푹신한 편이 아닌 신발이 상위 4켤레에 새로 들어옴", p);
+    if (softs(L) < softs(base)) bad("60kg 이하인데 상위 4켤레의 푹신한 편이 줄어듦", p);
+    if (L.top.map((s) => s.id).join(",") !== base.top.map((s) => s.id).join(",")) lightChanged++;
   }
+  // 규칙이 꺼진 채 통과하지 않게 — 60kg 이하에서 바뀐 프로필이 하나도 없으면 실패
+  if (nanLists > 6) problems.push(`점수가 NaN 이라 목록 비교를 건너뛴 프로필이 ${nanLists}개(전에는 6개)`);
+  if (!lightChanged) problems.push("60kg 이하인데 상위 추천이 바뀐 프로필이 하나도 없음 — 규칙이 걸리지 않는다");
+  for (const [kind, ks] of fail) problems.push(`${kind}: ${ks.length}개 프로필 — ${ks.slice(0, 2).join(" / ")}`);
 }
 
 // 2. 불변식 — 국내 정가를 모르는 신발(priceKrw 비어 있음, 2026-12-14)은 추천에 안 나오고, 정가가 들어오면 따로 켜지 않아도 후보가 된다
@@ -313,4 +370,4 @@ else {
 }
 
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
-console.log(`추천 엔진 ${Object.keys(out).length}개 프로필 — 체중 독립 · 국내 정가 미확인 ${noPrice.length}켤레 제외 · 스냅샷 일치(수집기 파일 제외) · 실제 동작에서 추천이 4켤레 미만인 프로필 ${liveShort}개`);
+console.log(`추천 엔진 ${Object.keys(out).length}개 프로필 — 체중은 60kg 이하에서 푹신한 편만 앞으로(키·체중을 뺀 ${lightProfiles}개 중 ${lightChanged}개 바뀜) · 국내 정가 미확인 ${noPrice.length}켤레 제외 · 스냅샷 일치(수집기 파일 제외) · 실제 동작에서 추천이 4켤레 미만인 프로필 ${liveShort}개`);

@@ -36,9 +36,9 @@ const krwOf = (s: Shoe): number => priceKrwOf(s) ?? s.priceKrw ?? 0;
  * 2026-09-14 STEP 0 주석에 「Warby Parker·ThirdLove 도 8단계라 길이는 문제가 아니다」라고 적었는데,
  * 그건 남의 성공 사례였지 우리 이탈을 잰 것이 아니었다. 그 주석은 지웠다.
  *
- * 화면별 질문 (값·필수 여부는 바꾸지 않았다. 필수 = 용도·키·체중):
+ * 화면별 질문 (필수 = 용도. 키·체중은 2026-12-26 hyun 님 결정으로 골라도 되고 안 골라도 되는 질문이 됐다):
  *   0 어떻게 달려요?       용도(필수) · 경험 · 주간 거리
- *   1 몸에 대해 알려 주세요  성별 · 키(필수) · 체중(필수)
+ *   1 몸에 대해 알려 주세요  성별 · 키 · 체중(키를 골라야 구간이 나온다)
  *   2 발은 어떤가요?        발볼 · 발바닥 모양
  *   3 아픈 곳과 예산        부상 이력 · 예산 → 제출
  *
@@ -159,6 +159,11 @@ const SRC: Record<SrcKey, (n: number) => React.ReactNode> = {
   malisoux2016ajsm: (n) => (<Src n={n}>
     <strong>Malisoux et al. (2016)</strong> 러너 553명을 6개월 지켜본 시험이에요. 전체로는 굽 차이와 부상이 관계없었어요. 지난 1년 동안 달린 기간이 6개월 미만인 사람은 굽 차이가 작은 신발에서, 6개월 이상인 사람은 큰 신발에서 부상이 적은 편이었어요.
     <Ref>Am J Sports Med · <a href="https://pubmed.ncbi.nlm.nih.gov/27501833/" {...A}>PubMed</a></Ref>
+  </Src>),
+
+  malisoux2020: (n) => (<Src n={n}>
+    <strong>Malisoux et al. (2020)</strong> 체중이 가벼운 러너는 푹신한 신발에서 부상이 적은 편이었어요.
+    <Ref>Am J Sports Med 48(2):473-480 · <a href="https://pubmed.ncbi.nlm.nih.gov/31877062/" {...A}>PubMed</a></Ref>
   </Src>),
 
   malisoux2025: (n) => (<Src n={n}>
@@ -310,10 +315,10 @@ export default function ShoeFinderPage() {
 
   // 저장된 프로필을 상태에 적용 (공유 URL · 지난 추천 다시보기 공용)
   function applyProfile(p: SavedProfile, submit: boolean) {
-    const h = HEIGHT_OPTIONS.find(o => o.value === p.h)?.value;
-    if (!h) return;
-    const w = WEIGHT_OPTIONS[h].find(o => o.value === p.w)?.value;
-    if (!w) return;
+    // 안 고른 키·체중은 빈 값으로 둔다. 고른 값이 선택지 밖이면 적용하지 않는다
+    const h = HEIGHT_OPTIONS.find(o => o.value === p.h)?.value ?? "";
+    const w = (h && WEIGHT_OPTIONS[h].find(o => o.value === p.w)?.value) || "";
+    if ((p.h && !h) || (p.w && !w)) return;
     setHeightRange(h);
     setWeightRange(w);
     setGender(p.g === "male" || p.g === "female" ? (p.g as Gender) : "");
@@ -373,7 +378,7 @@ export default function ShoeFinderPage() {
           if (u) setUse(u);
           if (f) setFootSelections([f]);
           setFromHome({ f, u });
-          // 필수 질문이 남은 첫 화면을 연다. 첫 화면의 필수는 용도 하나라, 용도를 골라 왔으면 몸(키·체중) 화면부터.
+          // 아직 답하지 않은 첫 화면을 연다. 첫 화면의 필수는 용도 하나라, 용도를 골라 왔으면 몸(키·체중) 화면부터.
           // 발볼만 골라 왔으면 용도가 남았으니 첫 화면. 발볼은 3번째 화면에서 골라진 채로 보인다
           if (u) setCurrentStep(1);
         }
@@ -412,16 +417,16 @@ export default function ShoeFinderPage() {
 
   const weightKg = heightRange && weightRange
     ? WEIGHT_OPTIONS[heightRange].find(o => o.value === weightRange)!.kg
-    : null;
+    : undefined;
   const heightCm = heightRange
     ? HEIGHT_OPTIONS.find(o => o.value === heightRange)!.cm
-    : null;
+    : undefined;
 
   const selectedWidth = FOOT_OPTIONS.find(o => o.category === "width" && footSelections.includes(o.id))?.width ?? "normal";
   const selectedType  = FOOT_OPTIONS.find(o => o.category === "type"  && footSelections.includes(o.id))?.footType ?? "neutral";
 
   const result = useMemo(() => {
-    if (!submitted || !weightKg || !heightCm) return null;
+    if (!submitted) return null;
     return recommendShoes({
       weightKg, heightCm, footWidth: selectedWidth, footType: selectedType,
       use: use || undefined,
@@ -442,7 +447,8 @@ export default function ShoeFinderPage() {
     statsKindRef.current = null;
     const shoe_ids = result.primary.map(r => r.shoe.id);
     if (kind === "shared_view") sendFinderRun({ kind, use, shoe_ids });
-    if (kind === "answered" && use && heightRange && weightRange) {
+    // 필수는 용도뿐이다. 안 고른 칸은 sendFinderRun 이 null 로 보낸다(2026-12-26)
+    if (kind === "answered" && use) {
       sendFinderRun({
         kind, use, level, distance, gender, height_range: heightRange, weight_range: weightRange,
         foot_width: FOOT_OPTIONS.find(o => o.category === "width" && footSelections.includes(o.id))?.id ?? "",
@@ -487,11 +493,9 @@ export default function ShoeFinderPage() {
     /**
      * ⚠️ 2026-09-14 — **오류가 해당 화면으로 데려가게 했다.**
      * 필수 질문을 건너뛴 채 마지막 화면까지 오면, 그 화면엔 고칠 데가 없다. 그래서 그 질문이 있는 화면으로 보낸다.
-     * 2026-11-10 부터 번호는 화면 번호다(용도 = 0, 키·체중 = 1).
+     * 2026-11-10 부터 번호는 화면 번호다(용도 = 0). 2026-12-26 부터 필수는 용도 하나다.
      */
     if (!use)         { setCurrentStep(0); setError("어떤 달리기를 하시는지 먼저 골라 주세요."); return; }
-    if (!heightRange) { setCurrentStep(1); setError("키를 골라 주세요."); return; }
-    if (!weightRange) { setCurrentStep(1); setError("체중도 골라 주세요."); return; }
     setError("");
     setSubmitted(true);
     setExpandedId(null);
@@ -542,8 +546,6 @@ export default function ShoeFinderPage() {
   }
 
   function finishInlineEdit() {
-    // 키를 바꾸면 체중 구간이 달라져 체중이 비워진다. 그대로 닫으면 결과가 통째로 사라지므로 막는다
-    if (!heightRange || !weightRange) { setError("체중도 골라 주세요. 키에 따라 체중 구간이 달라져요."); return; }
     setEditingStep(null);
     setError("");
   }
@@ -665,7 +667,7 @@ export default function ShoeFinderPage() {
           이전에는 여기에 「← 조건 다시 고르기」 하나만 있었고, 그게 handleReset()이라
           예산 하나 바꾸려면 처음부터 다시 돌아야 했다. 이제 칩을 누르면
           그 질문이 있는 화면만 열리고, 고치는 즉시 아래 결과가 갱신된다.
-          키를 바꾸면 체중이 비어 결과가 잠시 없어지므로, 편집 중에는 결과가 없어도 바를 남긴다. */}
+          고른 것만 칩으로 보인다(2026-12-26). 안 고른 질문은 「처음부터」로 돌아가 답한다 — 고른 답은 그대로 남아 있다. */}
       {submitted && (result || isEditing) && (
         <div className="mb-4">
           <div className="mb-2 flex items-center justify-between">
@@ -677,6 +679,7 @@ export default function ShoeFinderPage() {
           <div className="flex flex-wrap gap-1.5">
             {FIELDS.map((f, i) => {
               const val = fieldSummaries[i];
+              if (val === null) return null;
               const open = editingStep === f.screen;
               return (
                 <button key={f.label} type="button"
@@ -687,7 +690,7 @@ export default function ShoeFinderPage() {
                       ? "border-emerald-500 bg-emerald-600 text-white"
                       : "border-gray-200 bg-white text-gray-700 hover:border-emerald-300 hover:bg-emerald-50"}`}>
                   <span className={open ? "text-emerald-100" : "text-gray-400"}>{f.label}</span>
-                  <span className="font-semibold">{val ?? "선택 안 함"}</span>
+                  <span className="font-semibold">{val}</span>
                 </button>
               );
             })}
@@ -764,8 +767,8 @@ export default function ShoeFinderPage() {
         )}
 
         {/* ── 화면 1: 몸에 대해 알려 주세요 (성별 · 키 · 체중) ──
-            왜 묻는지 한 줄은 recommend.ts v4 가 실제로 하는 것만 적는다:
-            키·체중 → 순위에 안 씀, 체형 표시만(2026-11-23 키→굽 차이 점수를 뛰는 빈도 기준으로 바꿈) /
+            왜 묻는지 한 줄은 recommend.ts 가 실제로 하는 것만 적는다:
+            체중 → 60kg 이하 구간이면 푹신한 편 신발을 조금 먼저(2026-12-26 softFirst) / 키 → 체중 구간을 정할 뿐 순위에 안 씀 /
             성별 → 점수 없음. 여성을 고르면 여성판이 있는 모델은 여성판으로 보여 준다(recommend.ts isGenderEligible). */}
         {activeStep === 1 && (
           <>
@@ -777,27 +780,27 @@ export default function ShoeFinderPage() {
               ]}
               isActive={v => (v === "none" ? gender === "" : gender === v)}
               onPick={v => { setGender(v === "none" ? "" : v); handleChange(); }} />
-            <ChipRow title="키"
+            <ChipRow title="키" optional
               options={HEIGHT_OPTIONS.map(o => ({ value: o.value, label: o.label.replace(" – ", "~") }))}
               isActive={v => heightRange === v}
               onPick={v => {
-                // 체중 구간이 키마다 다르다. 키가 바뀌면 체중을 비운다
-                if (v !== heightRange) setWeightRange("");
-                setHeightRange(v);
+                // 체중 구간이 키마다 다르다. 키가 바뀌거나 풀리면 체중을 비운다. 다시 누르면 풀린다(경험·거리 칩과 같게)
+                setWeightRange("");
+                setHeightRange(v === heightRange ? "" : v);
                 handleChange();
               }} />
             {heightRange ? (
-              <ChipRow title="체중"
+              <ChipRow title="체중" optional
                 options={WEIGHT_OPTIONS[heightRange].map(o => ({ value: o.value, label: o.label.replace(" – ", "~") }))}
                 isActive={v => weightRange === v}
-                onPick={v => { setWeightRange(v); handleChange(); }} />
+                onPick={v => { setWeightRange(prev => prev === v ? "" : v); handleChange(); }} />
             ) : (
               <div>
                 <p className="mb-2 text-sm font-semibold text-gray-800">체중</p>
                 <p className="text-xs text-gray-500">키를 고르면 체중 구간이 나와요.</p>
               </div>
             )}
-            <Why text="키와 체중은 체형 표시에만 쓰고 신발 순서에는 넣지 않아요. 성별을 고르면 여성용이 따로 나오는 신발은 여성용으로 보여 드려요." />
+            <Why text="키와 체중은 안 골라도 돼요. 체중이 가벼우면 푹신한 신발부터 보여 드려요. 성별을 고르면 여성용이 따로 나오는 신발은 여성용으로 보여 드려요." />
           </>
         )}
 
@@ -887,14 +890,12 @@ export default function ShoeFinderPage() {
               <button type="button" onClick={() => {
                 // 화면마다 필수 질문이 답해졌을 때만 넘어간다. 안 막으면 마지막 화면에서 되돌려 보내야 한다
                 if (currentStep === 0 && !use) { setError("어떤 달리기를 하시는지 먼저 골라 주세요."); return; }
-                if (currentStep === 1 && !heightRange) { setError("키를 골라 주세요."); return; }
-                if (currentStep === 1 && !weightRange) { setError("체중도 골라 주세요."); return; }
                 setError("");
                 goNext();
               }}
-                aria-disabled={(currentStep === 0 && !use) || (currentStep === 1 && (!heightRange || !weightRange))}
+                aria-disabled={currentStep === 0 && !use}
                 className={`min-h-11 flex-1 px-4 rounded-lg text-sm font-semibold transition-colors ${
-                  (currentStep === 0 && !use) || (currentStep === 1 && (!heightRange || !weightRange))
+                  currentStep === 0 && !use
                     ? "bg-gray-200 text-gray-500"
                     : "bg-emerald-600 text-white hover:bg-emerald-700"
                 }`}>
@@ -910,9 +911,7 @@ export default function ShoeFinderPage() {
             실시간 갱신은 의미가 없으므로, 1순위만 패널 안에 붙여둔다. */}
         {isEditing && (
           <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
-            {!weightRange ? (
-              <p className="text-sm text-amber-700">체중을 고르면 결과가 다시 나와요.</p>
-            ) : topPick ? (
+            {topPick ? (
               <>
                 <p className="text-xs font-bold tracking-wide text-emerald-700">지금 1순위</p>
                 <p className="mt-0.5 truncate text-sm font-bold text-gray-900">
@@ -935,7 +934,7 @@ export default function ShoeFinderPage() {
       )}
 
       {/* 결과 */}
-      {result && weightKg && heightCm && (
+      {result && (
         <section className="mt-10">
 
           <div className="mb-5 rounded-2xl border border-blue-200 bg-blue-50 px-5 py-4">
@@ -1275,7 +1274,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                 ["발볼 폭", shoe.widthOptions.length ? shoe.widthOptions.join(" · ") : NONE, widthHelp(shoe)],
                 // 2026-09-21: 판단 필드가 선택이 됐다. 추천 결과에는 값이 있는 신발만
                 // 오지만(recommend.ts 의 RECOMMENDABLE), 타입상 없을 수 있어 방어한다
-                // 2026-10-06: 「권장 체중」「권장 신장」 행을 뺐다 — 출처 없는 사이트 분류이고 체중은 추천에 안 쓴다.
+                // 2026-10-06: 「권장 체중」「권장 신장」 행을 뺐다 — 출처 없는 사이트 분류다.
                 ["한국 가격", priceText(shoe), shownPrice(shoe).estimated ? SPEC_HELP.priceEstimated : SPEC_HELP.priceKnown],
               ] as [string, string, string][]).map(([label, value, help]) => (
                 <div key={label} className="bg-white rounded-lg border border-gray-200 px-3 py-2">

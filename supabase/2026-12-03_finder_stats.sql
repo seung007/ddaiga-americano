@@ -48,10 +48,9 @@ create table if not exists public.finder_runs (
   ),
   -- 키가 큰 구간의 체중 선택지는 둘뿐이다(화면 선택지와 같게)
   constraint finder_runs_tall_weight check (height_range is distinct from 'tall' or weight_range in ('light', 'heavy')),
-  -- 직접 답한 줄은 필수 질문(용도·키·체중)이 있어야 한다
-  constraint finder_runs_answered check (
-    kind <> 'answered' or (use is not null and height_range is not null and weight_range is not null)
-  ),
+  -- 직접 답한 줄은 필수 질문(용도)이 있어야 한다. 키·체중은 안 고르면 null
+  -- (2026-12-26 전에는 키·체중도 필수였다 — supabase/2026-12-26_finder_optional_body.sql)
+  constraint finder_runs_answered check (kind <> 'answered' or use is not null),
   -- 공유 주소로 본 줄은 용도·신발만. 몸·발·부상·예산이 들어오면 거절
   constraint finder_runs_shared_view check (
     kind <> 'shared_view' or (

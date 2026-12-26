@@ -15,8 +15,8 @@ export const HEIGHT_OPTIONS: { value: HeightRange; label: string; cm: number; de
   { value: "tall",  label: "178cm 이상", cm: 182, desc: "충격 흡수가 우선인 신발" },
 ];
 
-// 2026-10-06: 체중별 쿠션 문구(「두꺼운 쿠션이 무릎을 지켜줘요」 등)를 비웠다. 체중은 순위에 쓰지 않는다
-// (recommend.ts v4). 체형 표시에만 쓰인다.
+// 2026-10-06: 체중별 쿠션 문구(「두꺼운 쿠션이 무릎을 지켜줘요」 등)를 비웠다. 무거울수록 쿠션이라는 점수를 껐기
+// 때문이다(recommend.ts v4). 2026-12-26 부터 60kg 이하 구간만 푹신한 편 신발을 조금 먼저 보여 준다(recommend.ts softFirst).
 export const WEIGHT_OPTIONS: Record<HeightRange, { value: WeightRange; label: string; kg: number; desc: string }[]> = {
   small: [
     { value: "very_light", label: "50kg 미만", kg: 45,  desc: "" },
@@ -87,19 +87,19 @@ export function cleanFeel(v: unknown): FeelPref[] {
 }
 
 /**
- * 저장된 답 → 추천 입력. 키·체중을 모르면 null.
+ * 저장된 답 → 추천 입력. 키·체중은 안 골랐으면 비워 둔다(2026-12-26). 고른 값이 선택지 밖이면 null.
  * 폼과 **같은 규칙**이다(발볼 미선택 = 보통, 아치 미선택 = 중립).
  */
 export function profileFromSaved(p: SavedProfile): RunnerProfile | null {
   const h = HEIGHT_OPTIONS.find((o) => o.value === p.h);
   const w = h ? WEIGHT_OPTIONS[h.value].find((o) => o.value === p.w) : undefined;
-  if (!h || !w) return null;
+  if ((p.h !== "" && !h) || (p.w !== "" && !w)) return null;
   const f = Array.isArray(p.f) ? p.f : [];
   const width: FootWidth = FOOT_OPTIONS.find((o) => o.category === "width" && f.includes(o.id))?.width ?? "normal";
   const type: FootType = FOOT_OPTIONS.find((o) => o.category === "type" && f.includes(o.id))?.footType ?? "neutral";
   return {
-    heightCm: h.cm,
-    weightKg: w.kg,
+    heightCm: h?.cm,
+    weightKg: w?.kg,
     footWidth: width,
     footType: type,
     use: (p.u || undefined) as ShoeUse | undefined,
@@ -119,7 +119,7 @@ export function profileFromSaved(p: SavedProfile): RunnerProfile | null {
 export const SAVED_PROFILE_DAYS = 30;
 
 /**
- * 저장된 답을 읽는다. t(저장 시각)가 없거나 · 숫자가 아니거나 · 미래이거나 · 30일을 넘었거나 · 키·체중이 선택지 밖이거나 ·
+ * 저장된 답을 읽는다. t(저장 시각)가 없거나 · 숫자가 아니거나 · 미래이거나 · 30일을 넘었거나 · 키·체중이 선택지 밖이거나(안 고른 빈 값은 괜찮다) ·
  * JSON 이 깨졌으면 **지우고** null. 저장소가 막힌 브라우저도 null.
  */
 export function readSavedProfile(now: number = Date.now()): SavedProfile | null {

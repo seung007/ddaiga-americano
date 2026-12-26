@@ -57,7 +57,7 @@ export function sendFinderRun(run: FinderRun) {
   send("finder_runs", {
     kind: "answered",
     use: run.use, level: blank(run.level), distance: blank(run.distance), gender: blank(run.gender),
-    height_range: run.height_range, weight_range: run.weight_range,
+    height_range: blank(run.height_range), weight_range: blank(run.weight_range),
     foot_width: blank(run.foot_width), foot_type: blank(run.foot_type),
     injuries: run.injuries.length ? run.injuries : null,
     budget: run.budget, shoe_ids,
