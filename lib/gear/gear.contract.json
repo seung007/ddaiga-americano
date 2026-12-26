@@ -13,6 +13,6 @@
   "datePattern": "^\\d{4}-\\d{2}-\\d{2}$",
   "idPattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
   "photoPath": "/gear/photo/",
-  "photoSources": ["https://kor.mizuno.com/", "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/"],
+  "photoSources": ["https://kor.mizuno.com/", "https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/", "https://cdn.salomon.co.kr/", "https://image.nbkorea.com/"],
   "maxBytes": 1000000
 }
