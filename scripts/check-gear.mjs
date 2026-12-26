@@ -38,6 +38,8 @@ for (const k of ["fields", "required", "genders", "tempBasis", "levels", "parts"
 if (!C.required.every((k) => C.fields.includes(k))) stop("required 에 fields 밖의 칸이 있음");
 const ID = new RegExp(C.idPattern);
 const DATE = new RegExp(C.datePattern);
+/** 사진을 받은 주소. 카페24 는 여러 쇼핑몰이 같이 쓰는 서버라 써코니 폴더까지 적는다 */
+const isPhotoSrc = (v) => typeof v === "string" && C.photoSources.some((s) => v.startsWith(s));
 const isUrl = (v) => {
   try {
     const u = new URL(v);
@@ -109,6 +111,8 @@ const SELFTEST = [
   const strip = (e) => Object.fromEntries(Object.entries(e).filter(([, v]) => v !== undefined));
   const ctx = { items: new Map([["short_sleeve", "상체"], ["shorts", "하체"]]), fileItem: "short_sleeve", today: "2026-12-31" };
   const fails = SELFTEST.filter(([, e, want]) => (checkRow(strip(e), ctx).length === 0) !== want).map(([label]) => label);
+  for (const [src, want] of [["https://ecimg.cafe24img.com/pg2062b97563073024/sauconykorea/a.jpg", true], ["https://ecimg.cafe24img.com/pg1/othershop/a.jpg", false], ["https://image.a-rt.com/a.jpg", false]])
+    if (isPhotoSrc(src) !== want) fails.push(`사진 주소 ${src}`);
   if (fails.length) {
     console.error(`용품 파일 검사기 자체 시험 실패 ${fails.length}/${SELFTEST.length}건\n  ` + fails.join("\n  "));
     process.exit(1);
@@ -156,7 +160,7 @@ const shots = new Set(existsSync(PHOTO_DIR) ? readdirSync(PHOTO_DIR) : []);
 for (const [id, p] of Object.entries(photos)) {
   if (!seen.has(id)) bad.push(`photos.json ${id}: 없는 상품`);
   if (!shots.has(`${id}.webp`)) bad.push(`photos.json ${id}: 사진 파일 없음`);
-  if (!(p.w > 0 && p.h > 0 && DATE.test(p.checkedAt) && isUrl(p.src))) bad.push(`photos.json ${id}: 크기·날짜·주소 오류`);
+  if (!(p.w > 0 && p.h > 0 && DATE.test(p.checkedAt) && isPhotoSrc(p.src))) bad.push(`photos.json ${id}: 크기·날짜·주소 오류`);
 }
 for (const f of shots) if (!photos[f.replace(/\.webp$/, "")]) bad.push(`public/gear/photo/${f}: photos.json 에 없는 파일`);
 if (bad.length) {
