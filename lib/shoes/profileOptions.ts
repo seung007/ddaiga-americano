@@ -15,8 +15,8 @@ export const HEIGHT_OPTIONS: { value: HeightRange; label: string; cm: number; de
   { value: "tall",  label: "178cm 이상", cm: 182, desc: "충격 흡수가 우선인 신발" },
 ];
 
-// 2026-10-06: 체중별 쿠션 문구(「두꺼운 쿠션이 무릎을 지켜줘요」 등)를 비웠다. 체중은 순위에 쓰지 않는다
-// (recommend.ts v4). 체형 표시에만 쓰인다.
+// 2026-10-06: 체중별 쿠션 문구(「두꺼운 쿠션이 무릎을 지켜줘요」 등)를 비웠다. 무거울수록 쿠션이라는 점수를 껐기
+// 때문이다(recommend.ts v4). 2026-12-26 부터 60kg 이하 구간만 푹신한 편 신발을 조금 먼저 보여 준다(recommend.ts softFirst).
 export const WEIGHT_OPTIONS: Record<HeightRange, { value: WeightRange; label: string; kg: number; desc: string }[]> = {
   small: [
     { value: "very_light", label: "50kg 미만", kg: 45,  desc: "" },

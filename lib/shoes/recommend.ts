@@ -1,9 +1,19 @@
 /**
- * 러닝화 추천 로직 v4 — 2026-10-06 체중 경로 중립화
+ * 러닝화 추천 로직 v4 — 2026-10-06 체중 경로 중립화 · 2026-12-26 가벼운 체중 한 방향만 넣음
+ *
+ * ⚠️ 2026-12-26 hyun 님 결정 — 체중은 논문이 지지하는 한 방향만 쓴다
+ *  · 고른 체중 구간이 60kg 이하면 푹신한 편(softness soft) 신발의 순위 점수를 조금 올린다(아래 softFirst · SOFT_LIFT).
+ *    61kg 이상이거나 체중을 안 골랐으면 아무것도 바꾸지 않는다. 키는 순위에 쓰지 않는다.
+ *  · 근거: Malisoux, Delattre, Urhausen, Theisen (2020) Am J Sports Med 48(2):473-480 (PMID 31877062, 2026-12-26 PubMed 초록 다시 확인).
+ *    848명 무작위 시험. 단단한 판의 부상 위험 1.52배(1.07–2.16). 체중으로 나누면 가벼운 쪽 1.80배(1.09–2.98), 무거운 쪽 1.23배(0.75–2.03).
+ *    나눈 기준은 남 78.2kg · 여 62.8kg 이라 60kg 이하 구간은 성별과 상관없이 가벼운 쪽에 든다.
+ *    무거운 쪽은 구간이 1 을 지나 어느 방향으로도 말할 수 없어 규칙을 넣지 않는다.
+ *  · ⚠️ 우리 단단함 값(specs.json softness)은 밑창을 경도계로 잰 값이고, 논문은 신발 전체의 단단함(61.3 · 94.9 N/mm)이다. 같은 측정이 아니다.
+ *  · 아래 v4 에서 끈 틀린 방향의 점수 세 가지(무거울수록 쿠션 등급 · 권장 체중 범위 · 체형 태그)는 꺼 둔 그대로다.
  *
  * ⚠️ v4 에서 바뀐 것 (인용 전수 대조 + council 심의 → hyun 결정)
- *  · **체중은 순위에 쓰지 않는다.** Malisoux 2020(AJSM 48(2):473-480, 848명 RCT, PubMed 초록 확인):
- *    딱딱한 신발은 부상 위험 ↑(SHR 1.52, 1.07–2.16), 체중 자체는 부상과 무관(SHR 1.00).
+ *  · **무거울수록 쿠션을 더 주던 점수를 껐다.** Malisoux 2020(위와 같은 논문):
+ *    딱딱한 신발은 부상 위험 ↑(SHR 1.52, 1.07–2.16), 체중 하나만 보면 부상 위험과 관련이 없었다(SHR 1.00, 0.99–1.01).
  *    체중 중앙값으로 나누면 쿠션의 보호 효과는 가벼운 군에서만 유의(1.80 vs 1.23 (0.75–2.03)).
  *    「무거우면 쿠션을 더」는 저자가 시험한 통념이고 지지되지 않았다. 그런데 v3 는 체중이 무거울수록
  *    최소 쿠션 등급을 올리고(등급당 −7) 권장 체중 범위(+14)·체형 태그(+25)로 같은 가정을 세 번 실었다.
@@ -14,10 +24,10 @@
  *    2026-11-23 hyun 님 결정: 예산 「상관없음」이면 정가 **높은** 순(같은 정도로 맞으면 상위 모델 먼저), 예산을 고르면 낮은 순.
  *  · 2026-11-23 hyun 님 결정: 화면에는 확실한 것만 이유로 보여 준다. 근거가 약하거나 사이트가 정한 가점은 점수에만 두고
  *    이유 문구(reasons)에 올리지 않는다 — 전에는 「사이트 기준」「근거는 약해요」를 붙여 보여 줬다. 점수 자체를 무엇으로 바꿀지는 별도 보고.
- *  · 출력 회귀 검사: scripts/check-engine.mjs (체중 독립 불변식 + 스냅샷)
+ *  · 출력 회귀 검사: scripts/check-engine.mjs (체중 불변식 + 스냅샷)
  *
  * 참고 문헌 (역할을 정확히):
- * 1. Malisoux et al. (2020) Am J Sports Med — 위 설명. **체중별 쿠션 처방의 근거가 아니다.**
+ * 1. Malisoux et al. (2020) Am J Sports Med — 위 설명. 가벼운 러너와 푹신한 신발까지만. **무거운 러너에게 쿠션을 더 권하는 근거가 아니다.**
  * 2. 신장·드롭 매칭 — 자체 설계 휴리스틱 (뒷받침하는 논문 없음)
  * 3. Malisoux et al. (2016) BJSM 50(8):481-7 — 모션컨트롤화 RCT 372명. 전체 부상 HR 0.55(0.36–0.85),
  *    회내 발(Foot Posture Index) 층에서 0.34(0.13–0.84). 2026-10-06 까지 저장소에 없던 1차 RCT.
@@ -193,6 +203,22 @@ interface Scored {
   genderFitNote?: string;
 }
 
+/**
+ * 가벼운 체중 → 푹신한 편 신발을 조금 먼저 (2026-12-26 hyun 님 결정, 근거는 맨 위)
+ *   · 고른 체중 구간이 60kg 이하(profileOptions.ts WEIGHT_OPTIONS 의 50 미만 · 50~55 · 50~60). 안 골랐으면 적용하지 않는다
+ *   · 느낌에서 단단한 쪽을 직접 고른 사람에게는 적용하지 않는다
+ *   · 푹신함 값이 없는 신발은 그대로 둔다
+ * 크기 0.5 — 순위 점수(rawScore)에만 더하고 화면 적합도(score)와 만점(possible)에는 넣지 않는다. 적합도는 「고른 조건에 얼마나 맞는지」인데
+ *   체중은 신발이 맞춰야 할 조건이 아니기 때문이다. 넣으면 푹신함 값이 없는 신발의 적합도까지 내려간다.
+ *   다른 점수는 모두 정수(가장 작은 것이 평발 3)라 0.5 는 적합도가 같은 신발끼리의 순서만 바꾼다. 1 만 돼도 굽 차이(4)와 평발(3)이 갈린
+ *   신발의 순서가 뒤집혔다(용도를 고른 1,728 프로필 중 21개에서 상위 4켤레의 적합도 합이 낮아짐, 0.5 는 0개 — 2026-12-26 실측)
+ */
+const LIGHT_MAX_KG = 60;
+const SOFT_LIFT = 0.5;
+/** 이 사람에게 푹신한 편 신발을 먼저 보여 주는가 */
+export const softFirst = (p: RunnerProfile): boolean =>
+  p.weightKg !== undefined && p.weightKg <= LIGHT_MAX_KG && !p.feel?.includes("firm");
+
 // 판단 필드가 다 찬 신발만 받는다 — 타입으로 막아 둔다(2026-09-21)
 function scoreShoe(shoe: RecommendableShoe, profile: RunnerProfile, bodyType: BodyType | null): Scored {
   const reasons: string[] = [];
@@ -271,6 +297,7 @@ function scoreShoe(shoe: RecommendableShoe, profile: RunnerProfile, bodyType: Bo
 
   // ── 4. 체중 × 쿠셔닝 — 2026-10-06 삭제 ─────────────────────
   // 권장 체중 범위(+14/+7/+4)와 최소 쿠션 등급(+6/+4/+2, 미달 시 등급당 −7)을 모두 뺐다. 맨 위 v4 설명 참고.
+  // 2026-12-26 가벼운 체중에 넣은 것은 여기가 아니라 맨 아래 rawScore 에 있다(softFirst).
 
   // ── 5. 앞뒤 굽 차이 — 키 기준 → 뛰는 빈도 기준 (2026-11-23) ──────────
   // (옛) 키별 굽 차이 10/5점 — 키와 굽 차이를 잇는 자료를 찾지 못했다.
@@ -341,7 +368,9 @@ function scoreShoe(shoe: RecommendableShoe, profile: RunnerProfile, bodyType: Bo
     score: Math.max(0, Math.min(100, Math.round(((score - free) / possible) * 100))),
     // 2026-12-08 폭을 모르는 신발(widthUnknown) — 발볼 20점을 뺀 나머지 항목으로만 비교한다.
     //   다른 신발과 같은 눈금에 올리려고, 나머지 항목에서 받은 비율을 발볼을 넣은 만점에 그대로 늘린다(받은 비율 = 화면 점수)
-    rawScore: shoe.widthUnknown ? free + ((score - free) * (possible + 20)) / possible : score,
+    // 2026-12-26 가벼운 체중(softFirst)은 여기에만 더한다. 위의 score(화면 적합도)와 possible 에는 넣지 않는다
+    rawScore: (shoe.widthUnknown ? free + ((score - free) * (possible + 20)) / possible : score)
+      + (softFirst(profile) && shoe.softness === "soft" ? SOFT_LIFT : 0),
     possible,
     reasons,
     widthOk,

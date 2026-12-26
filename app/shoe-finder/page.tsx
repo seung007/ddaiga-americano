@@ -762,8 +762,8 @@ export default function ShoeFinderPage() {
         )}
 
         {/* ── 화면 1: 몸에 대해 알려 주세요 (성별 · 키 · 체중) ──
-            왜 묻는지 한 줄은 recommend.ts v4 가 실제로 하는 것만 적는다:
-            키·체중 → 순위에 안 씀, 체형 표시만(2026-11-23 키→굽 차이 점수를 뛰는 빈도 기준으로 바꿈) /
+            왜 묻는지 한 줄은 recommend.ts 가 실제로 하는 것만 적는다:
+            체중 → 60kg 이하 구간이면 푹신한 편 신발을 조금 먼저(2026-12-26 softFirst) / 키 → 체중 구간을 정할 뿐 순위에 안 씀 /
             성별 → 점수 없음. 여성을 고르면 여성판이 있는 모델은 여성판으로 보여 준다(recommend.ts isGenderEligible). */}
         {activeStep === 1 && (
           <>
@@ -1269,7 +1269,7 @@ function ShoeCard({ rec, rank, expanded, onToggle, inCompare, canAddCompare, onT
                 ["발볼 폭", shoe.widthOptions.length ? shoe.widthOptions.join(" · ") : NONE, widthHelp(shoe)],
                 // 2026-09-21: 판단 필드가 선택이 됐다. 추천 결과에는 값이 있는 신발만
                 // 오지만(recommend.ts 의 RECOMMENDABLE), 타입상 없을 수 있어 방어한다
-                // 2026-10-06: 「권장 체중」「권장 신장」 행을 뺐다 — 출처 없는 사이트 분류이고 체중은 추천에 안 쓴다.
+                // 2026-10-06: 「권장 체중」「권장 신장」 행을 뺐다 — 출처 없는 사이트 분류다.
                 ["한국 가격", priceText(shoe), shownPrice(shoe).estimated ? SPEC_HELP.priceEstimated : SPEC_HELP.priceKnown],
               ] as [string, string, string][]).map(([label, value, help]) => (
                 <div key={label} className="bg-white rounded-lg border border-gray-200 px-3 py-2">
