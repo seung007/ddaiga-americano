@@ -194,7 +194,7 @@ interface Scored {
 }
 
 // 판단 필드가 다 찬 신발만 받는다 — 타입으로 막아 둔다(2026-09-21)
-function scoreShoe(shoe: RecommendableShoe, profile: RunnerProfile, bodyType: BodyType): Scored {
+function scoreShoe(shoe: RecommendableShoe, profile: RunnerProfile, bodyType: BodyType | null): Scored {
   const reasons: string[] = [];
   let score = 0;
   // 이 프로필이 받을 수 있는 최고점. 규칙마다 그 자리에서 같이 더한다 — 가점을 고치면 바로 옆 줄도 같이 고친다.
@@ -365,8 +365,12 @@ export interface RecommendResult {
   /** 내 분석 결과 — 맨 위 한 줄 · 근거가 있는 답의 두 문장 · 안내 · 점수에 넣지 않은 것 (2026-11-23) */
   analysis: Analysis;
 
-  bodyType: BodyType;
+  /** 체형 — 키와 체중을 둘 다 골랐을 때만. 하나라도 안 골랐으면 null (2026-12-26) */
+  bodyType: BodyType | null;
 }
+
+const bodyTypeOf = (p: RunnerProfile): BodyType | null =>
+  p.heightCm !== undefined && p.weightKg !== undefined ? getBodyType(p.heightCm, p.weightKg) : null;
 
 /**
  * 공개 동점 규칙 (2026-10-06) — 잘리기 전 점수 → 정가 → id 순.
@@ -499,7 +503,7 @@ function pickBySlots(sorted: Scored[], profile: RunnerProfile, limit: number): {
 }
 
 export function recommendShoes(profile: RunnerProfile, limit = 4): RecommendResult {
-  const bodyType = getBodyType(profile.heightCm, profile.weightKg);
+  const bodyType = bodyTypeOf(profile);
 
   // 성별 자격(여성 전용 라스트는 여성에게만) 통과한 후보만 사용
   const scoredAll = RECOMMENDABLE
@@ -755,7 +759,7 @@ function buildProfileComment(profile: RunnerProfile, considered: number, picks: 
 export function rankAllShoes(
   profile: RunnerProfile
 ): { id: string; score: number; rawScore: number; reason: string | null; fits: boolean; discontinued: boolean }[] {
-  const bodyType = getBodyType(profile.heightCm, profile.weightKg);
+  const bodyType = bodyTypeOf(profile);
   const budget = profile.budgetKrw && profile.budgetKrw > 0 ? profile.budgetKrw : null;
   const byRank = rankBy(cheapFirstFor(profile, budget), profile.feel);
   return RECOMMENDABLE.map((shoe) => scoreShoe(shoe, profile, bodyType))

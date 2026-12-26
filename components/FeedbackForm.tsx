@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase";
 
 interface FeedbackFormProps {
   shoeIds: string[];   // 추천받은 신발 id 목록
-  bodyType: string;    // 체형 분류
+  bodyType: string | null; // 체형 분류 — 키와 체중을 둘 다 골랐을 때만, 아니면 빈 칸(null)
 }
 
 export default function FeedbackForm({ shoeIds, bodyType }: FeedbackFormProps) {

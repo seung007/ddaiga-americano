@@ -325,8 +325,9 @@ export const INJURY_LABEL: Record<InjuryArea, string> = {
 };
 
 export interface RunnerProfile {
-  weightKg: number;
-  heightCm: number;
+  /** 키·체중 — 안 골라도 된다(2026-12-26). 안 고르면 비워 둔다 */
+  weightKg?: number;
+  heightCm?: number;
   footWidth: FootWidth;
   footType: FootType;
   use?: ShoeUse;
