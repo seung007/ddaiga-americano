@@ -39,7 +39,7 @@ export default function BuyLinkButtons({
               from,
             })
           }
-          className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors ${
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold text-white transition-colors ${
             link.isOfficial || (!hasOfficial && i === 0) ? "bg-emerald-600 hover:bg-emerald-700" : "bg-gray-700 hover:bg-gray-800"
           }`}
         >

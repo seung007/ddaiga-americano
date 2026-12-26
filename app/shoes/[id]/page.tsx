@@ -1,17 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AffiliateNotice from "@/components/AffiliateNotice";
 import BuyLinkButtons from "@/components/BuyLinkButtons";
 import { photoOf } from "@/lib/shoes/photos";
 import ShoeJsonLd, { BreadcrumbJsonLd } from "@/components/ShoeJsonLd";
-import ShoeThumb from "@/components/ShoeThumb";
+import ShoeHeroPhoto from "@/components/ShoeHeroPhoto";
 import FinderCta from "@/components/FinderCta";
 import FaqSection from "@/components/FaqSection";
+import ShoeDetailMotion from "@/components/ShoeDetailMotion";
 import ShoeGuideLinks from "@/components/ShoeGuideLinks";
 import { shoeFaq } from "@/lib/faq";
 import ShoeReactions from "@/components/ShoeReactions";
 import ShoeReviews from "@/components/ShoeReviews";
+import ShoeSectionTabs from "@/components/ShoeSectionTabs";
 import LikeButton from "@/components/LikeButton";
 import { enNameOf, koNameOf, nicknamesOf } from "@/lib/shoes/aliases";
 import ShoeHeading from "@/components/ShoeHeading";
@@ -41,6 +43,12 @@ export function generateStaticParams() {
   return [...SHOES.map((s) => ({ id: s.id })), ...NEW_FAMILIES.map((s) => ({ id: s.id }))];
 }
 export const dynamicParams = false;
+
+/** 아래 구매 버튼이 있는 신발만 화면 끝까지 쓴다(viewport-fit). 그래야 아이폰이 아래 안전 영역 값을 준다. 가로로 들었을 때의 좌우 여백은 globals.css 맨 끝 */
+export async function generateViewport({ params }: { params: Promise<{ id: string }> }): Promise<Viewport> {
+  const { id } = await params;
+  return SHOES.some((x) => x.id === id) ? { viewportFit: "cover" } : {};
+}
 
 const PAGE = (id: string) => pageUrl(`/shoes/${id}`);
 
@@ -165,6 +173,15 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
 
   const name = `${s.brand} ${s.model}`;
   const official = officialOf(s.id);
+  const similar = similarShoes(s);
+  const thick = thicknessOf(s.stackHeightMm);
+  /** 구역 이동 탭 — 아래에 실제로 그리는 구역만, 이름은 그 구역 제목 그대로 */
+  const tabs = [
+    { id: "spec", label: "스펙" },
+    ...(similar.length && thick ? [{ id: "similar", label: "비슷한 신발" }] : []),
+    { id: "faq", label: "자주 묻는 질문" },
+    { id: "buy", label: "구매" },
+  ];
   const compares = COMPARE_SLUGS.filter((slug) => slug.split("-vs-").includes(s.id));
   const nameOf = (sid: string) => {
     const x = SHOES.find((y) => y.id === sid);
@@ -172,36 +189,23 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
   };
 
   return (
-    <>
+    <ShoeDetailMotion>
       <BreadcrumbJsonLd trail={[["러닝화", "/shoes"], [name, `/shoes/${s.id}`]]} />
       <ShoeJsonLd shoes={[s]} name={name} url={PAGE(s.id)} />
-      <main className="pb-24 text-gray-800 md:pb-0">
+      <main className="text-gray-800">
       <div className="mx-auto max-w-5xl px-6 pt-8 md:pt-12">
         <AffiliateNotice show={!!affiliateFor(s.id)} />
-        <Link href="/shoes" className="mb-4 inline-flex min-h-11 items-center text-sm text-emerald-600 hover:underline">
+        <Link href="/shoes" className="-mt-3 mb-1 inline-flex min-h-11 items-center text-sm text-emerald-600 hover:underline md:mt-0 md:mb-4">
           ← 러닝화 목록
         </Link>
 
         {/**
           * 2026-11-10 디자인 점검(패턴 30): PC 에서 사진이 220px 칸 하나라 작았다.
-          * → 넓은 화면은 사진 왼쪽 크게(약 55%)·정보 오른쪽, 휴대폰은 화면 폭 4:3.
+          * → 넓은 화면은 사진 왼쪽 크게(약 55%)·정보 오른쪽, 휴대폰은 화면 폭 가득(components/ShoeHeroPhoto).
           *   공식몰 옆모습 사진(lib/shoes/photos.json)이 있으면 그것을 쓴다. 여러 장(3~5장)은 아직 모으지 않았다.
           */}
         <header className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
-          {(() => {
-            // 2026-12-24: 줄 높이를 상자에 묶는다(grid-rows). 안 묶으면 세로형 사진이 상자를 넘어 아래가 잘렸다
-            const ph = photoOf(s.id);
-            return (
-              <div className="grid aspect-[4/3] w-full shrink-0 grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-2xl bg-gray-50 p-6 md:w-[55%] md:p-10">
-                {ph ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={`/shoes/photo/${s.id}.webp`} alt={name} width={ph.w} height={ph.h} fetchPriority="high" className="h-auto w-full" />
-                ) : (
-                  <ShoeThumb src={s.imageUrl} alt={name} model={s.model} className="h-full w-full" />
-                )}
-              </div>
-            );
-          })()}
+          <ShoeHeroPhoto src={photoOf(s.id) ? `/shoes/photo/${s.id}.webp` : s.imageUrl} cutout={!!photoOf(s.id)} alt={name} model={s.model} />
           <div className="min-w-0">
             <p className="text-sm text-gray-500">{s.brand}</p>
             <ShoeHeading brand={s.brand} model={s.model} />
@@ -218,19 +222,21 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
               <p className="text-xl text-gray-800">{shownPrice(s).krw === undefined ? <span className="text-base text-gray-600">{KRW_UNKNOWN}</span> : priceText(s)}</p>
               <LikeButton id={s.id} name={name} />
             </div>
+            {/* 이 화면의 모서리는 세 가지만 쓴다 (2026-12-24): 상자 2xl(16) · 버튼과 안쪽 칸 xl(12) · 꼬리표 full */}
             <div className="mt-2 flex flex-wrap gap-1.5">
               {s.uses.map((u) => (
-                <span key={u} className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
+                <span key={u} className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
                   {USE_KO[u]}
                 </span>
               ))}
-              {hasWide(s) && <span className="rounded bg-blue-50 px-2 py-0.5 text-xs text-blue-700">와이드 있음</span>}
-              {s.hasCarbon && <span className="rounded bg-gray-900 px-2 py-0.5 text-xs text-white">카본 플레이트</span>}
-              {s.terrain === "trail" && <span className="rounded border border-gray-300 px-2 py-0.5 text-xs font-medium text-gray-700">트레일</span>}
+              {hasWide(s) && <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs text-blue-700">와이드 있음</span>}
+              {s.hasCarbon && <span className="rounded-full bg-gray-900 px-2 py-0.5 text-xs text-white">카본 플레이트</span>}
+              {s.terrain === "trail" && <span className="rounded-full border border-gray-300 px-2 py-0.5 text-xs font-medium text-gray-700">트레일</span>}
             </div>
           </div>
         </header>
       </div>
+      <ShoeSectionTabs tabs={tabs} />
       <article className="mx-auto max-w-5xl px-6 pb-12 [&>*]:max-w-2xl">
 
         {s.auto && (
@@ -341,7 +347,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
 
         <p className="mt-6 text-base leading-relaxed text-gray-700">{s.blurb}</p>
 
-        <section className="mt-8">
+        <section id="spec" className="mt-8 scroll-mt-32">
           <h2 className="mb-3 text-xl font-bold text-gray-900">스펙</h2>
           {/* 2026-11-24: 밑창 두께와 푹신함을 한 줄로(lib/shoes/labels.ts feelText). 화면에는 값만 — 출처는 lib/shoes/specs.json */}
           {feelText(s) && <p className="mb-3 text-base font-medium text-gray-900">{feelText(s)}</p>}
@@ -416,17 +422,15 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
         {/* 2026-12-17 비슷한 신발 — 같은 용도 · 같은 밑창 두께 구간의 지금 모델, 브랜드마다 한 켤레(lib/shoes/related.ts similarShoes).
             값은 각 신발의 원장 값 그대로. 좋고 나쁨·추천 문구는 붙이지 않는다 */}
         {(() => {
-          const sim = similarShoes(s);
-          const t = thicknessOf(s.stackHeightMm);
-          if (!sim.length || !t) return null;
+          if (!similar.length || !thick) return null;
           return (
-            <section className="mt-8">
+            <section id="similar" className="mt-8 scroll-mt-32">
               <h2 className="mb-3 text-xl font-bold text-gray-900">비슷한 신발</h2>
               <p className="mb-3 text-sm text-gray-600">
-                {s.terrain === "trail" ? "같은 트레일 신발이고" : "같은 용도가 있고"} 밑창 두께가 같은 구간({THICK_KO[t]})인 지금 모델이에요. 브랜드마다 한 켤레씩 골랐어요.
+                {s.terrain === "trail" ? "같은 트레일 신발이고" : "같은 용도가 있고"} 밑창 두께가 같은 구간({THICK_KO[thick]})인 지금 모델이에요. 브랜드마다 한 켤레씩 골랐어요.
               </p>
               <ul className="divide-y divide-gray-100 rounded-2xl border border-gray-200">
-                {sim.map((x) => (
+                {similar.map((x) => (
                   <li key={x.id} className="px-4 py-3 text-sm">
                     <Link href={`/shoes/${x.id}`} className="font-semibold text-gray-900 underline underline-offset-2">
                       {x.brand} {x.model}
@@ -463,7 +467,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
         <ShoeGuideLinks shoes={[s]} className="mt-8" />
 
         {/* 2026-11-02 — 스펙·가격 표의 값을 질문-답으로. 값이 없는 질문은 만들지 않는다 (lib/faq.ts) */}
-        <div className="mt-8">
+        <div id="faq" className="mt-8 scroll-mt-32">
           <FaqSection
             items={shoeFaq(s, official)}
             title={`${s.model}, 자주 묻는 질문`}
@@ -471,7 +475,7 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
           />
         </div>
 
-        <section id="buy" className="mt-8 scroll-mt-20">
+        <section id="buy" className="mt-8 scroll-mt-32">
           <h2 className="mb-3 text-xl font-bold text-gray-900">구매</h2>
           <BuyLinkButtons shoeId={s.id} shoeName={name} links={s.buyLinks} from="shoe-detail" />
           {/* 2026-12-16 hyun 님: 출처·날짜 대신 한 줄. 가격은 한국 판매처 기준으로 확인한 값이고, 시세·할인으로 바뀔 수 있다 */}
@@ -511,13 +515,16 @@ export default async function ShoeDetailPage({ params }: { params: Promise<{ id:
           />
         </div>
       </article>
-      {/* 2026-11-10 디자인 점검(패턴 34): 구매가 페이지 맨 아래였다 → 휴대폰은 아래 고정 버튼으로 구매 구역에 바로 간다 */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 px-5 py-3 backdrop-blur md:hidden">
-        <a href="#buy" className="flex h-12 items-center justify-center rounded-full bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700">
-          구매처 보기 →
-        </a>
-      </div>
+      {/* 2026-11-10 디자인 점검(패턴 34): 구매가 페이지 맨 아래였다 → 휴대폰은 아래 고정 버튼으로 구매 구역에 바로 간다
+          2026-12-24: 높이 56 · 폭 가득, 아래 안전 영역까지 같은 색. fixed 대신 sticky 라 본문이 끝나면 제자리에 멈춰 본문 끝과 바닥글을 가리지 않는다 */}
+      <a
+        id="buy-bar"
+        href="#buy"
+        className="sticky bottom-0 z-40 block bg-emerald-600 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 text-center text-base font-semibold text-white hover:bg-emerald-700 focus-visible:-outline-offset-4 focus-visible:outline-white md:hidden"
+      >
+        구매처 보기 →
+      </a>
       </main>
-    </>
+    </ShoeDetailMotion>
   );
 }

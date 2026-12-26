@@ -36,7 +36,7 @@ export default function ShoeReviews({ shoeId }: { shoeId: string }) {
             {it.facts.length > 0 && (
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {it.facts.map((f) => (
-                  <li key={f} className="rounded-md bg-emerald-50 px-2 py-0.5 text-xs text-emerald-800">
+                  <li key={f} className="rounded-xl bg-emerald-50 px-2 py-0.5 text-xs text-emerald-800">
                     {f}
                   </li>
                 ))}

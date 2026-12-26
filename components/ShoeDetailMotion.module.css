@@ -1,0 +1,13 @@
+/* 신발 상세의 버튼 눌림 — 버튼과, 바탕색이 있어 버튼으로 보이는 링크만. 글자 링크와 탭은 움직이지 않는다 (2026-12-24)
+   globals.css 에 두지 않은 까닭: 이 화면에서만 쓰고, 이 항목만 따로 뺄 수 있게 */
+@media (prefers-reduced-motion: no-preference) {
+  .motion :is(button, a[class*="bg-"]) {
+    transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms, border-color 150ms, color 150ms;
+  }
+  .motion :is(button, a[class*="bg-"]):active { transform: scale(0.97); }
+  /* 화면 폭을 채우는 아래 구매 버튼은 줄이면 양옆이 벌어져서 색만 진하게 */
+  .motion a[href="#buy"][class*="bg-"]:active { transform: none; background-color: var(--color-emerald-700); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion * { transition: none; }
+}
