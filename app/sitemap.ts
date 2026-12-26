@@ -76,6 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 2026-09-16: 러닝화 목록
     { url: `${BASE_URL}/shoes`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/community`,   changeFrequency: "weekly",  priority: 0.4 },
+    { url: `${BASE_URL}/contact`,     changeFrequency: "yearly",  priority: 0.3 },
     { url: `${BASE_URL}/terms`,       changeFrequency: "yearly",  priority: 0.3 },
     { url: `${BASE_URL}/privacy`,     changeFrequency: "yearly",  priority: 0.3 },
   ];

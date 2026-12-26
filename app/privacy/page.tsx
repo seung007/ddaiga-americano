@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_KEEP } from "@/lib/contact/shared";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
@@ -53,6 +54,8 @@ export default function PrivacyPage() {
           {/* 2026-12-24 초안 — 커뮤니티 문구는 운영자 확인 필요. 이 파일에서 커뮤니티가 나오는 줄 전부 */}
           <li id="community" className="scroll-mt-24"><strong>커뮤니티 글과 답글</strong>: 쓴 내용의 원문, 자동으로 붙은 닉네임, 쓴 시각, 접속 IP, 비밀번호(되돌릴 수 없게 섞은 값)를 Supabase에 저장합니다. IP와 원문은 화면에 보이지 않고 운영 목적으로만 씁니다</li>
           <li><strong>커뮤니티 신고</strong>: 신고한 글이나 답글, 적은 이유(선택), 신고한 시각을 Supabase에 저장합니다. 신고 기록에 IP는 넣지 않습니다</li>
+          {/* 2026-12-26 초안: 문의 문구는 운영자 확인 필요. 이 파일에서 문의 기능이 나오는 줄 전부(1항, 2항, 4항, 6항) */}
+          <li><strong>문의</strong>: 제목과 내용, 쓴 시각, 접속 IP, 비밀번호(되돌릴 수 없게 섞은 값)를 Supabase에 저장합니다.</li>
           <li><strong>이용 통계</strong>(방문 페이지, 체류 시간, 기기·브라우저 종류, 대략적 지역, 유입 경로): 아래 3항의 분석 도구를 통해 자동 수집</li>
         </ul>
       </section>
@@ -62,6 +65,7 @@ export default function PrivacyPage() {
         <ul className="text-sm leading-relaxed text-gray-700 space-y-2 list-disc list-inside">
           <li>신체 데이터 기반 맞춤 러닝화 추천 결과 생성</li>
           <li>커뮤니티 글 표시, 본인 확인 후 삭제, 욕설 낱말 가리기, 분쟁이나 신고가 있을 때 확인</li>
+          <li>문의에 답하기, 본인 확인 후 답 보기, 연달아 보내는 것 막기</li>
           <li>서비스 개선을 위한 방문·이용 패턴 분석(어떤 콘텐츠가 도움이 되는지 파악)</li>
         </ul>
         <p className="text-sm leading-relaxed text-gray-700 mt-3">
@@ -111,6 +115,7 @@ export default function PrivacyPage() {
           <li>추천기 통계(1항 상자): 12개월이 지난 줄은 지우고, 달마다 칸별로 합친 숫자(예: 그 달 「장거리」를 고른 횟수)만 남깁니다. 칸을 엮은 조합은 남기지 않습니다.</li>
           <li>「지난 추천 다시 보기」용 답: 이 브라우저에 30일 보관한 뒤 지웁니다.</li>
           <li>커뮤니티 글과 답글의 원문, IP, 비밀번호 섞은 값: 5년 보관한 뒤 지웁니다. 글을 지우면 화면에서는 바로 사라지지만 원문과 IP는 이 기간 동안 남습니다.</li>
+          <li>문의의 IP는 {CONTACT_KEEP.ipDays}일 뒤, 비밀번호 섞은 값은 {CONTACT_KEEP.rawYears}년 뒤 지웁니다. 문의 내용과 답은 개인을 알아볼 수 있는 부분을 지운 것만 남깁니다.</li>
           <li>이용 통계는 분석 도구 제공사(Google·Vercel)의 정책에 따라 보관됩니다.</li>
           <li>본 서비스는 이용자 정보를 제3자에게 판매·대여하지 않습니다.</li>
           <li>법령에 따른 요청이 있는 경우를 제외하고 외부에 제공하지 않습니다.</li>
@@ -130,7 +135,7 @@ export default function PrivacyPage() {
         <h2 className="text-base font-semibold text-gray-900 mb-3">6. 이용자의 권리</h2>
         <p className="text-sm leading-relaxed text-gray-700">
           커뮤니티 글과 답글은 쓸 때 넣은 비밀번호로 화면에서 지울 수 있습니다. 보관 중인 원문과 IP의 열람·정정·삭제는
-          운영팀에 요청할 수 있습니다. 그 밖에는 식별 가능한 개인정보를 저장하지 않습니다. 분석 데이터 수집을 원치 않으면 위 3항의 방법으로 차단할 수 있습니다.
+          운영팀에 요청할 수 있습니다. 문의는 문의 번호와 비밀번호로 볼 수 있습니다. 그 밖에는 식별 가능한 개인정보를 저장하지 않습니다. 분석 데이터 수집을 원치 않으면 위 3항의 방법으로 차단할 수 있습니다.
           추천기 통계는 추천기 화면의 「통계에 포함하지 않기」로 끌 수 있습니다.
           14세 미만 아동의 개인정보는 수집하지 않습니다.
         </p>

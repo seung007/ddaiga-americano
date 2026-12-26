@@ -1,5 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { serverDb } from "@/lib/talk/server";
+import { logDb, notInstalled } from "@/lib/contact/server";
+import { CONTACT_KEEP } from "@/lib/contact/shared";
 
 /**
  * Supabase 자동 정지 방지 (2026-09-23) — Vercel Cron 이 하루 한 번 부른다 (`vercel.json`).
@@ -17,6 +19,7 @@ import { serverDb } from "@/lib/talk/server";
  *
  * 2026-12-24: 커뮤니티의 5년 지난 원문과 IP 지우기를 여기에 붙였다(hyun 님 결정, 새 서비스 없이 하루 한 번).
  * DB 함수 community_purge_old() 가 5년 지난 줄만 지운다. 누가 이 주소를 여러 번 불러도 결과가 같다.
+ * 2026-12-26: 문의의 오래된 IP, 비밀번호 값, 원문 지우기(contact_purge_old)도 여기서 부른다. 기간은 CONTACT_KEEP.
  * `CRON_SECRET` 을 Vercel 에 설정하면 그때부터는 Cron 호출만 받는다.
  */
 export async function GET(request: Request) {
@@ -44,10 +47,16 @@ export async function GET(request: Request) {
   // 지우기가 실패해도 정지 방지 읽기는 이미 됐다. 그래도 Cron 로그에 보이게 500 으로 낸다
   const db = serverDb();
   if (!db) return Response.json({ ok: true, ms, purged: null, reason: "service key missing" });
+  // 한쪽이 실패해도 다른 쪽은 지운다
   const purge = await db.rpc("community_purge_old");
+  const contact = await db.rpc("contact_purge_old", { p_ip_days: CONTACT_KEEP.ipDays, p_raw_years: CONTACT_KEEP.rawYears });
+  // 문의 SQL 을 아직 안 돌렸으면 지울 것도 없다. 실패로 세지 않는다
+  const contactFailed = contact.error && !notInstalled(contact.error);
+  if (contactFailed) logDb("오래된 문의 정보 지우기", contact.error!);
   if (purge.error) {
     console.error("[keepalive] 커뮤니티 5년 지난 원문 지우기 실패", purge.error);
     return Response.json({ ok: false, step: "purge", ms }, { status: 500 });
   }
-  return Response.json({ ok: true, ms, purged: purge.data });
+  if (contactFailed) return Response.json({ ok: false, step: "contact purge", ms }, { status: 500 });
+  return Response.json({ ok: true, ms, purged: purge.data, contactPurged: contact.error ? null : contact.data });
 }

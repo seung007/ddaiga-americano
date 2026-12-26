@@ -44,7 +44,7 @@ const ROOT = process.cwd();
  * 전역 네비게이션 — 여기 링크는 인바운드로 세지 않는다.
  * 2026-12-24: 휴대폰 메뉴(MobileNav)가 빠져 있어, 메뉴에만 있는 새 페이지(/shoe-map)가 본문 링크 없이 통과했다. 넣었다.
  */
-const CHROME = ["components/SiteHeader.tsx", "components/SiteFooter.tsx", "components/MobileNav.tsx"];
+const CHROME = ["components/SiteHeader.tsx", "components/SiteFooter.tsx", "components/MobileNav.tsx", "components/ContactButton.tsx"];
 
 /**
  * **일부러 연결하지 않은 라우트.** 이유를 반드시 적는다.
@@ -200,7 +200,7 @@ const sitemapPaths = new Set(
 // `${BASE_URL}/injury/${slug}` 처럼 목록을 map 하는 자리는 접두어 전체를 덮는 것으로 본다.
 const sitemapPrefixes = [...sitemapSrc.matchAll(/\$\{BASE_URL\}(\/[a-z0-9-]+)\/\$\{/gi)].map((m) => m[1]);
 const notInSitemap = [...routes].filter((r) => {
-  if (r === "/login") return false; // 로그인은 색인 대상이 아니다
+  if (r === "/login" || r === "/contact/view") return false; // 로그인과 내 문의 보기는 색인 대상이 아니다
   if (sitemapPaths.has(r)) return false;
   return !sitemapPrefixes.some((p) => r.startsWith(p + "/"));
 });
